@@ -30,18 +30,13 @@ on:
         description: 'Send to a pull request preview instead of the site: its number (blank: the site)'
         required: false
         type: string
-  # Before this is on main neither trigger above can start it. Until then a
-  # change to the test request on the build branch starts a run.
-  push:
-    branches: ['claude/project-thread-zlgarp']
-    paths: ['MDYsync/tools/caption-sync/live-test-request.json']
 
 permissions:
   contents: read
   id-token: write
 
 concurrency:
-  group: live-caption-${{ github.event.client_payload.videoId || inputs.videoId || 'test' }}
+  group: live-caption-${{ github.event.client_payload.videoId || inputs.videoId }}
   cancel-in-progress: false
 
 jobs:
@@ -73,11 +68,7 @@ jobs:
                 site="https://deploy-preview-${IN_PREVIEW}--dafsync.netlify.app"
               fi ;;
             *)
-              file=MDYsync/tools/caption-sync/live-test-request.json
-              video_id=$(jq -r '.videoId // ""' "$file")
-              refs_json=$(jq -c '.refs // []' "$file")
-              site=$(jq -r '.site // ""' "$file")
-              max_minutes=$(jq -r '.minutes // 10' "$file") ;;
+              echo "This workflow is started by the live poll or by hand, not by $EVENT."; exit 1 ;;
           esac
           if ! printf '%s' "$video_id" | grep -Eq '^[A-Za-z0-9_-]{11}$'; then
             echo "No usable video id in the request."; exit 1
