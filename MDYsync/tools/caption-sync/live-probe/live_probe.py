@@ -148,10 +148,10 @@ class FrameTracker:
     step with that function by hand: this is a test, and the real build
     should make the two share one piece of code."""
 
-    def __init__(self, coa, canon):
+    def __init__(self, coa, canon, crop=None):
         self.coa = coa
         self.canon = canon
-        self.crop = None
+        self.crop = crop
         self.cursor = 0
         self.locked = False
         self.local_misses = 0
@@ -592,6 +592,9 @@ def main():
     parser.add_argument("--minutes", type=float, default=12.0)
     parser.add_argument("--sample-fps", type=float, default=3.0)
     parser.add_argument("--out-dir", default="probe-out")
+    parser.add_argument("--crop", default=None,
+                        help="Caption box as x,y,w,h. Left out, the engine finds it on the first frame that "
+                             "has a white strip, which on a live stream can be something shown before the shiur.")
     parser.add_argument("--no-frames", action="store_true",
                         help="Save no pictures: for a rehearsal on a stream that is not a shiur.")
     args = parser.parse_args()
@@ -618,6 +621,7 @@ def main():
     dash = pick_dash_format(info)
     describe = lambda fmt: {key: fmt.get(key) for key in ("format_id", "protocol", "vcodec", "height", "width", "fps")} if fmt else None
     report["hlsFormat"], report["dashFormat"] = describe(hls), describe(dash)
+    report["cropGiven"] = args.crop
     log(f"HLS format: {json.dumps(report['hlsFormat'])}; DASH format: {json.dumps(report['dashFormat'])}")
     if info.get("live_status") != "is_live":
         report["outcome"] = "not-live"
@@ -655,7 +659,8 @@ def main():
         log(f"The engine could not be set up ({report['engineError']}). Reading the stream anyway.")
 
     def new_reader(name):
-        tracker = FrameTracker(coa, canon) if coa is not None else None
+        crop = tuple(int(v) for v in args.crop.split(",")) if args.crop else None
+        tracker = FrameTracker(coa, canon, crop) if coa is not None else None
         reader = Reader(name, tracker, canon, args.sample_fps, None if args.no_frames else frames_dir,
                         args.out_dir, save)
         readers[name] = reader

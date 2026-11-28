@@ -57,6 +57,10 @@ jobs:
             refs_json=$(jq -c '.refs // []' "$file")
             minutes=$(jq -r '.minutes // 12' "$file")
             if [ "$(jq -r '.saveFrames' "$file")" = "false" ]; then no_frames=--no-frames; fi
+            crop=$(jq -r '.crop // ""' "$file")
+            if [ -n "$crop" ] && ! printf '%s' "$crop" | grep -Eq '^[0-9]+,[0-9]+,[0-9]+,[0-9]+$'; then
+              echo "crop must be x,y,w,h."; exit 1
+            fi
           fi
           # A rehearsal may name a channel instead ("channel": "SomeHandle"):
           # whatever that channel has on the air right now is read.
@@ -82,6 +86,7 @@ jobs:
           minutes=$(awk -v m="$minutes" 'BEGIN { if (m > 30) m = 30; if (m < 1) m = 1; print m }')
           echo "minutes=$minutes" >> "$GITHUB_OUTPUT"
           echo "noFrames=${no_frames:-}" >> "$GITHUB_OUTPUT"
+          echo "crop=${crop:-}" >> "$GITHUB_OUTPUT"
           { echo "refsJson<<REQUEST_EOF"; echo "$refs_json"; echo "REQUEST_EOF"; } >> "$GITHUB_OUTPUT"
           echo "Probe ${channel:+channel }${channel:-$video_id} for $minutes minutes, refs $refs_json"
 
@@ -150,12 +155,15 @@ jobs:
           REFS_JSON: ${{ steps.request.outputs.refsJson }}
           MINUTES: ${{ steps.request.outputs.minutes }}
           NO_FRAMES: ${{ steps.request.outputs.noFrames }}
+          CROP: ${{ steps.request.outputs.crop }}
         run: |
+          extra=()
+          if [ -n "$CROP" ]; then extra+=(--crop "$CROP"); fi
           python3 live-probe/live_probe.py \
             --info "$RUNNER_TEMP/probe/info.json" \
             --cookies "$RUNNER_TEMP/probe/cookies.txt" \
             --refs-json "$REFS_JSON" --minutes "$MINUTES" \
-            --out-dir probe-out $NO_FRAMES
+            --out-dir probe-out $NO_FRAMES "${extra[@]}"
 
       # One more way to read the same stream, for comparison: yt-dlp's own
       # "from the start" download, video only, piped straight into ffmpeg

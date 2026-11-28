@@ -2,5 +2,6 @@
   "videoId": "ugJu_QRAhss",
   "refs": ["Arakhin 11b", "Arakhin 12a", "Arakhin 12b"],
   "minutes": 12,
-  "note": "The Hebrew Arachin 12 shiur, on the air now (started 9:32 PM Israel time)."
+  "crop": "271,601,810,112",
+  "note": "The Hebrew Arachin 12 shiur again, with the caption box given by hand. The first run found the box on a clip shown before the shiur and read only part of the real one."
 }
