@@ -22,8 +22,8 @@
   width: 8px;
 }
 
-body.is-live-broadcast .daf-segment.active,
-body.is-live-broadcast .daf-segment.past {
+body.is-live-broadcast:not(.has-live-captions) .daf-segment.active,
+body.is-live-broadcast:not(.has-live-captions) .daf-segment.past {
   background: transparent;
   box-shadow: none;
 }

@@ -16,6 +16,7 @@ import {
   parseIsoDuration,
   selectRecording,
   shouldDispatchLiveAlignment,
+  shouldDispatchLiveCaptions,
   shouldHighlightWords,
   videosListUrl,
   webSubVerification,
@@ -293,6 +294,131 @@ test('length has to agree for ten minutes before a kept finished recording is al
   });
   assert.equal(dispatches.length, 1);
   assert.deepEqual(again.dispatched, []);
+});
+
+test('a reader is started for a stream that is on the air: once, and again only if it went silent', () => {
+  const at = (minutes) => new Date(Date.parse('2026-11-14T20:00:00Z') + minutes * 60000);
+  const base = { autoSync: true, liveStatus: 'live', isKept: true };
+  assert.equal(shouldDispatchLiveCaptions(base, at(0)), true);
+  assert.equal(shouldDispatchLiveCaptions({ ...base, autoSync: false }, at(0)), false);
+  assert.equal(shouldDispatchLiveCaptions({ ...base, liveStatus: 'finished' }, at(0)), false);
+  assert.equal(shouldDispatchLiveCaptions({ ...base, liveStatus: 'upcoming' }, at(0)), false);
+  assert.equal(shouldDispatchLiveCaptions({ ...base, isKept: false }, at(0)), false);
+  assert.equal(shouldDispatchLiveCaptions(null, at(0)), false);
+  const started = { ...base, dispatchedAt: at(0).toISOString() };
+  // A job takes a few minutes to install and join; it is given that long.
+  assert.equal(shouldDispatchLiveCaptions({ ...started, readerHeardAt: null }, at(5)), false);
+  // Never heard from at all after that: start another.
+  assert.equal(shouldDispatchLiveCaptions({ ...started, readerHeardAt: null }, at(9)), true);
+  // Heard from a moment ago: it is running.
+  assert.equal(shouldDispatchLiveCaptions({ ...started, readerHeardAt: at(8.5).toISOString() }, at(9)), false);
+  // Heard from, then nothing for three minutes: it stopped.
+  assert.equal(shouldDispatchLiveCaptions({ ...started, readerHeardAt: at(20).toISOString() }, at(24)), true);
+  // Where nobody can say whether it is running, one start is all there is.
+  assert.equal(shouldDispatchLiveCaptions(started, at(60)), false);
+});
+
+test('the poll starts the reader when a stream goes live, records it on the link, and does not start a second one', async () => {
+  const puts = [];
+  const dispatches = [];
+  const files = {};
+  const fetchImpl = async (input, init = {}) => {
+    const url = String(input);
+    if (url.includes('/dispatches')) {
+      dispatches.push(JSON.parse(init.body));
+      return new Response(null, { status: 204 });
+    }
+    return githubFetch({ files, puts, calls: [] })(input, init);
+  };
+  const keep = () => {
+    for (const put of puts.splice(0)) files[put.path] = put.decoded;
+  };
+  const live = describeLiveVideo(ENGLISH_LIVE);
+  const at = (minutes) => new Date(NOW.getTime() + minutes * 60000);
+  const heard = { at: null, asked: 0 };
+  const liveReaderHeardAt = async (videoId) => {
+    assert.equal(videoId, 'aK6dGXjrTDw');
+    heard.asked += 1;
+    return heard.at;
+  };
+  const run = (minutes, extra = {}) => ingestDescribed([live], {
+    fetchImpl, token: 'token', lookup, autoSync: true, now: at(minutes), liveReaderHeardAt, ...extra,
+  });
+
+  const first = await run(0);
+  assert.equal(dispatches.length, 1);
+  assert.equal(dispatches[0].event_type, 'run-live-caption-job');
+  assert.deepEqual(dispatches[0].client_payload, {
+    videoId: 'aK6dGXjrTDw',
+    refs: ['Bekhorot 56b', 'Bekhorot 57a', 'Bekhorot 57b'],
+  });
+  assert.deepEqual(first.dispatched, [{ videoId: 'aK6dGXjrTDw', liveCaptions: true }]);
+  assert.equal(heard.asked, 0); // nothing to ask about before the first start
+  const link = puts.find((put) => put.path === 'video-links/Bekhorot-57a.json').decoded;
+  assert.equal(link.liveCaptionsDispatchedAt, at(0).toISOString());
+  assert.equal(link.liveStatus, 'live');
+  assert.equal(link.alignmentDispatchedAt, undefined);
+  keep();
+
+  // Two minutes on the job is still installing: nothing is started or written.
+  const soon = await run(2);
+  assert.equal(dispatches.length, 1);
+  assert.deepEqual(soon.dispatched, []);
+  assert.equal(puts.length, 0);
+
+  // Ten minutes on and the reader is sending: left alone.
+  heard.at = at(9.5).toISOString();
+  await run(10);
+  assert.equal(dispatches.length, 1);
+  assert.equal(puts.length, 0);
+
+  // It then goes quiet for three minutes: another is started, and the link
+  // remembers when.
+  await run(13);
+  assert.equal(dispatches.length, 2);
+  assert.equal(puts.find((put) => put.path === 'video-links/Bekhorot-57a.json').decoded.liveCaptionsDispatchedAt, at(13).toISOString());
+  keep();
+
+  // A lookup that fails is not a reason to start readers.
+  await run(40, { liveReaderHeardAt: async () => { throw new Error('store is down'); } });
+  assert.equal(dispatches.length, 2);
+  // Nor is having no lookup at all.
+  await run(41, { liveReaderHeardAt: null });
+  assert.equal(dispatches.length, 2);
+
+  // The setting off: no reader, whatever the link says.
+  await run(60, { autoSync: false });
+  assert.equal(dispatches.length, 2);
+
+  // When the stream is over the time stays on the link and nothing more starts.
+  const finished = describeLiveVideo({
+    ...ENGLISH_LIVE,
+    snippet: { ...ENGLISH_LIVE.snippet, liveBroadcastContent: 'none' },
+    liveStreamingDetails: { actualStartTime: '2026-11-13T13:15:11Z', actualEndTime: '2026-11-13T14:30:08Z' },
+  });
+  await ingestDescribed([finished], { fetchImpl, token: 'token', lookup, autoSync: true, now: at(90), liveReaderHeardAt });
+  assert.equal(dispatches.filter((body) => body.event_type === 'run-live-caption-job').length, 2);
+  const after = puts.find((put) => put.path === 'video-links/Bekhorot-57a.json').decoded;
+  assert.equal(after.liveStatus, 'finished');
+  assert.equal(after.liveCaptionsDispatchedAt, at(13).toISOString());
+});
+
+test('a reader that cannot be started does not undo the live link', async () => {
+  const puts = [];
+  const fetchImpl = async (input, init = {}) => {
+    if (String(input).includes('/dispatches')) return new Response('no', { status: 500 });
+    return githubFetch({ files: {}, puts, calls: [] })(input, init);
+  };
+  const result = await ingestDescribed([describeLiveVideo(ENGLISH_LIVE)], {
+    fetchImpl, token: 'token', lookup, autoSync: true, now: NOW,
+  });
+  assert.deepEqual(result.dispatched, []);
+  assert.ok(result.skipped.some((item) => /live caption dispatch returned 500/.test(item.reason)));
+  assert.deepEqual(puts.filter((put) => put.path.startsWith('video-links/')).map((put) => put.path).sort(), [
+    'video-links/Bekhorot-57a.json',
+    'video-links/Bekhorot-57b.json',
+  ]);
+  assert.equal(result.published.length, 2);
 });
 
 test('a finished live id still gets aligned after it leaves the Live-tab feed', async () => {
