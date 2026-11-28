@@ -365,6 +365,14 @@ const state = {
   // with no other change. Null everywhere else, where none of the hooks below
   // do anything.
   liveFollow: null,
+  // Live captions (live-captions.js): a Mercaz stream that is on the air,
+  // with a reader following its captions as it goes out. While
+  // { activeIndex, spans }, the daf's position comes from that reader's list
+  // looked up by the player's clock: findSegmentAt answers with activeIndex,
+  // and the segments are the paragraphs of the dapim the shiur covers, the
+  // active one's w0/w1 narrowed to the words being read. Null everywhere
+  // else, where none of its hooks do anything.
+  liveCaptions: null,
   // Set by loadDaf() when the NEXT daf's own recording reviews the tail of
   // the one just loaded as its lead-in -- see seekToVilnaWord's own comment
   // for why a boundary word tap should redirect there instead of seeking
@@ -1373,6 +1381,9 @@ function liveBroadcastHidesHighlight(source, alignment) {
 
 function syncLiveBroadcastChrome(source, plain) {
   document.body.classList.toggle('is-live-broadcast', Boolean(plain));
+  // A stream that is on the air may have a reader following its captions
+  // (live-captions.js). Anything else on screen turns that off.
+  window.dafLiveCaptions?.sync(source, Boolean(plain));
   let banner = document.getElementById('liveBroadcastBanner');
   if (!plain) {
     banner?.remove();
@@ -1495,6 +1506,7 @@ function owningRealSegment(segments, time) {
 
 function findSegmentAt(time) {
   if (state.liveFollow?.active) return state.liveFollow.activeIndex;
+  if (state.liveCaptions) return state.liveCaptions.activeIndex;
   const segments = state.segments;
   if (!segments.length) return -1;
   // Estimated placeholders packed in front of the first real anchor are not
@@ -5322,6 +5334,14 @@ function appendLineRects(overlay, rects, className) {
 function activeSegmentWordBoxes(segment) {
   const live = state.liveFollow?.active ? window.dafLiveFollow?.activeWordBoxes() : null;
   if (live) return live;
+  // Live captions: the same, for a stream on the air (live-captions.js).
+  const spans = state.liveCaptions?.spans;
+  if (spans?.length > 1) {
+    const order = (box) => spans.findIndex((span) => span.ref === box.ref && box.wordIndex >= span.w0 && box.wordIndex <= span.w1);
+    return state.vilnaPageMap.wordBoxes
+      .filter((box) => order(box) >= 0)
+      .sort((a, b) => order(a) - order(b) || a.wordIndex - b.wordIndex);
+  }
   const hasRange = segment.w0 !== null && segment.w1 !== null;
   return state.vilnaPageMap.wordBoxes
     .filter((box) => box.ref === segment.ref
@@ -8524,7 +8544,9 @@ function scrollActiveIntoView(force) {
 }
 
 function updateActiveSegment(force = false, timeOverride = null) {
-  if (state.livePlainDaf || state.unsyncedDaf) return;
+  // A stream on the air stays a "plain" live daf (no alignment of its own,
+  // taps do not seek) while live-captions.js moves the highlight on it.
+  if ((state.livePlainDaf && !state.liveCaptions) || state.unsyncedDaf) return;
   const time = timeOverride ?? getCurrentTime();
   let jumpedBack = false;
   let jumpedForward = false;

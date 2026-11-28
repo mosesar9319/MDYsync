@@ -1,7 +1,7 @@
 {
   "videoId": "ugJu_QRAhss",
   "refs": ["Arakhin 11b", "Arakhin 12a", "Arakhin 12b"],
-  "minutes": 6,
-  "site": "",
-  "note": "A dry run of the new reader on tonight's Hebrew shiur while it is still on the air: it reads and places, and sends nothing."
+  "minutes": 8,
+  "site": "https://deploy-preview-262--dafsync.netlify.app",
+  "note": "The whole chain on tonight's Hebrew shiur if it is still on the air: the reader finds the caption strip itself and sends its list to this pull request's preview, never to the site."
 }
