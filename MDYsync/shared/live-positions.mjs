@@ -15,6 +15,7 @@
 // made for a pull request preview is no use against the site.
 
 import { createPublicKey, verify as verifySignature } from 'node:crypto';
+import { getStore } from '@netlify/blobs';
 import { OWNER, REPO, DEPLOY_PREVIEW_ORIGIN } from './dafsync-config.mjs';
 
 export const SCHEMA = 'dafsync-live-positions-v1';
@@ -48,6 +49,20 @@ export function placeOf(requestUrl) {
 }
 
 export const storeKey = (space, videoId) => `${space}/${videoId}`;
+
+let storeOverride = null;
+export const setStoreForTests = (store) => { storeOverride = store; };
+// Strong consistency: a viewer's next request must see what the reader just sent.
+export const positionsStore = () => storeOverride || getStore({ name: 'live-positions', consistency: 'strong' });
+
+// When the site last received the reader's list for a stream (ISO time), or
+// null when it never has. The live poll uses this to tell a reader that is
+// running from one that has stopped.
+export async function readerLastHeard(store, videoId) {
+  if (!isVideoId(videoId)) return null;
+  const document = await store.get(storeKey('site', videoId), { type: 'json' }).catch(() => null);
+  return typeof document?.receivedAt === 'string' ? document.receivedAt : null;
+}
 
 // ---- the token -------------------------------------------------------------
 

@@ -20,6 +20,7 @@ import {
   isWithinLookback,
   selectRecording,
   shouldDispatchLiveAlignment,
+  shouldDispatchLiveCaptions,
   advanceLengthCheck,
   videosListUrl,
   parseFeedEntries,
@@ -227,7 +228,27 @@ async function dispatchLiveOcr(fetchImpl, token, { video, refs, expectedDuration
   return jobId;
 }
 
-export async function publishGroups({ groups, fetchImpl, token, lookup, autoSync = false, now = new Date() }) {
+// Starts the reader that follows a stream's captions while it is on the air
+// (.github/workflows/live-caption-job.yml). It publishes nothing to the
+// results branch; what it finds goes to /api/live-positions.
+async function dispatchLiveCaptions(fetchImpl, token, { videoId, refs }) {
+  const response = await fetchImpl(
+    `https://api.github.com/repos/${OWNER}/${REPO}/dispatches`,
+    {
+      method: 'POST',
+      headers: githubHeaders(token),
+      body: JSON.stringify({ event_type: 'run-live-caption-job', client_payload: { videoId, refs } }),
+    }
+  );
+  if (!(response.ok || response.status === 204)) {
+    throw new Error(`live caption dispatch returned ${response.status}`);
+  }
+}
+
+// liveReaderHeardAt: async (videoId) => when the site last received that
+// stream's live positions (ISO time or null). Left out where that cannot be
+// looked up; a reader is then started once per stream and never again.
+export async function publishGroups({ groups, fetchImpl, token, lookup, autoSync = false, now = new Date(), liveReaderHeardAt = null }) {
   const published = [];
   const skipped = [];
   const dispatched = [];
@@ -323,14 +344,30 @@ export async function publishGroups({ groups, fetchImpl, token, lookup, autoSync
       dispatchedAt,
     }, now);
     if (dispatch) dispatchedAt = now.toISOString();
+    // On the air: a reader follows the captions as they go out.
+    const priorCaptionsAt = same ? anchor.file?.liveCaptionsDispatchedAt || null : null;
+    let captionsAt = priorCaptionsAt;
+    let startReader = false;
+    if (chosen.liveStatus === 'live') {
+      let readerHeardAt;
+      if (priorCaptionsAt && liveReaderHeardAt) {
+        try { readerHeardAt = await liveReaderHeardAt(chosen.videoId); } catch { readerHeardAt = undefined; }
+      }
+      startReader = shouldDispatchLiveCaptions({
+        autoSync, liveStatus: chosen.liveStatus, isKept: true, dispatchedAt: priorCaptionsAt, readerHeardAt,
+      }, now);
+      if (startReader) captionsAt = now.toISOString();
+    }
     const source = {
       ...liveVideoSource(chosen, group.readings),
+      ...(captionsAt ? { liveCaptionsDispatchedAt: captionsAt } : {}),
       ...(lengthCheck ? { lengthCheck } : {}),
       ...(dispatchedAt ? { alignmentDispatchedAt: dispatchedAt } : {}),
       ...(outcome ? { alignmentOutcome: outcome } : {}),
     };
     const trackingChanged = JSON.stringify(lengthCheck || null) !== JSON.stringify(priorCheck || null)
-      || (dispatch && dispatchedAt !== anchor.file?.alignmentDispatchedAt);
+      || (dispatch && dispatchedAt !== anchor.file?.alignmentDispatchedAt)
+      || startReader;
     if (decision.action === 'keep' && !trackingChanged) {
       skipped.push({
         ref: refDisplay(amudA),
@@ -359,6 +396,19 @@ export async function publishGroups({ groups, fetchImpl, token, lookup, autoSync
       }
     } catch (error) {
       skipped.push({ ref: refDisplay(amudA), videoId: chosen.videoId, reason: error.message });
+      continue;
+    }
+    if (startReader) {
+      // After the link is written, and on its own: a reader that could not
+      // be started must not undo the link. The next poll tries again once
+      // the retry time has passed.
+      try {
+        const refs = readingsForVideo(group.parsed, lookup).map((reading) => plainRef(reading));
+        await dispatchLiveCaptions(fetchImpl, token, { videoId: chosen.videoId, refs });
+        dispatched.push({ videoId: chosen.videoId, liveCaptions: true });
+      } catch (error) {
+        skipped.push({ ref: refDisplay(amudA), videoId: chosen.videoId, reason: error.message });
+      }
     }
   }
   return { published, skipped, dispatched };
@@ -391,11 +441,11 @@ export async function verifyVideoIds(ids, { fetchImpl, apiKey }) {
   return { videos, unavailableIds, error: null };
 }
 
-export async function ingestDescribed(videos, { fetchImpl, token, lookup, autoSync = false, now = new Date() }) {
+export async function ingestDescribed(videos, { fetchImpl, token, lookup, autoSync = false, now = new Date(), liveReaderHeardAt = null }) {
   const recent = videos.filter((video) => video.liveStatus === 'live' || isWithinLookback(video.publishedAt, now));
   const groups = planGroups(recent, lookup);
   if (!token) return { published: [], skipped: [{ reason: 'GitHub token is not set' }], dispatched: [] };
-  return publishGroups({ groups, fetchImpl, token, lookup, autoSync, now });
+  return publishGroups({ groups, fetchImpl, token, lookup, autoSync, now, liveReaderHeardAt });
 }
 
 // A live id YouTube no longer returns (Mercaz makes the recording private
@@ -478,7 +528,7 @@ async function fetchFeed(fetchImpl) {
   return last;
 }
 
-export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken = '', now = new Date() }) {
+export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken = '', now = new Date(), liveReaderHeardAt = null }) {
   const renewed = await maybeRenewLease({ fetchImpl, callback, verifyToken, now });
   const feedResponse = await fetchFeed(fetchImpl);
   let feedError = null;
@@ -514,7 +564,7 @@ export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken
   const lookup = await loadLookup(fetchImpl);
   const unavailable = await noteUnavailableLives(verified.unavailableIds, entries, { fetchImpl, token, lookup });
   const autoSync = await readAutoSync(fetchImpl);
-  const result = await ingestDescribed(verified.videos, { fetchImpl, token, lookup, autoSync, now });
+  const result = await ingestDescribed(verified.videos, { fetchImpl, token, lookup, autoSync, now, liveReaderHeardAt });
   return { renewed, autoSync, unavailable, ...result, checked, feedError };
 }
 

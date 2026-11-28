@@ -5,9 +5,13 @@
 // way even after it leaves that feed, which is what starts alignment
 // once the length has held. Also renews the hub lease three times a day.
 //
+// A stream that is on the air gets a live caption reader started for it
+// (live-caption-job.yml), once, and again if that reader goes silent.
+//
 // search.list is not called.
 
 import { pollLive, webSubCallbackFromEnv } from '../../shared/live-publish.mjs';
+import { positionsStore, readerLastHeard } from '../../shared/live-positions.mjs';
 
 export default async () => {
   const envGet = (name) => Netlify.env.get(name) || '';
@@ -19,6 +23,9 @@ export default async () => {
       verifyToken: envGet('YOUTUBE_WEBSUB_TOKEN'),
       callback: webSubCallbackFromEnv(envGet),
       now: new Date(),
+      // Lets the poll start a stream's caption reader again if the one it
+      // started has gone silent.
+      liveReaderHeardAt: (videoId) => readerLastHeard(positionsStore(), videoId),
     });
     return Response.json(result);
   } catch (error) {

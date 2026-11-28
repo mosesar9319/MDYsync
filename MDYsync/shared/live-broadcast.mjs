@@ -180,6 +180,34 @@ export function shouldHighlightWords(source, alignment) {
   );
 }
 
+// ---- while the stream is on the air: the live caption reader -----------------
+// A reader started this recently is still setting up (about a minute) or has
+// only just joined. It is not started again before this.
+export const LIVE_READER_RETRY_MS = 8 * 60 * 1000;
+// A reader the site has not heard from for this long has stopped. It sends
+// its list at least every 20 seconds while it runs.
+export const LIVE_READER_SILENT_MS = 3 * 60 * 1000;
+
+// Start a reader (live-caption-job.yml) for a stream that is on the air?
+// Once per stream, and again only if the one started has gone silent.
+//   readerHeardAt  when the site last received that stream's list: an ISO
+//                  time, null for never, undefined when that cannot be
+//                  looked up from here (then a reader is never restarted).
+export function shouldDispatchLiveCaptions(input, now = new Date()) {
+  if (!input || typeof input !== 'object') return false;
+  if (input.autoSync !== true) return false;
+  if (input.liveStatus !== 'live') return false;
+  if (input.isKept !== true) return false;
+  if (!input.dispatchedAt) return true;
+  const instant = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  const age = instant - Date.parse(input.dispatchedAt);
+  if (!Number.isFinite(age) || age < LIVE_READER_RETRY_MS) return false;
+  if (input.readerHeardAt === undefined) return false;
+  if (!input.readerHeardAt) return true;
+  const silent = instant - Date.parse(input.readerHeardAt);
+  return !Number.isFinite(silent) || silent >= LIVE_READER_SILENT_MS;
+}
+
 // Two YouTube length readings this close count as the same processed file.
 export const LENGTH_MATCH_SECONDS = 2;
 // The second reading has to be at least this long after the first.

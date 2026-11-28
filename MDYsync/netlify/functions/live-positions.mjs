@@ -18,17 +18,11 @@
 // Netlify's edge for three seconds: the number of people watching does not
 // change how often this function runs.
 
-import { getStore } from '@netlify/blobs';
 import {
   placeOf, storeKey, isVideoId, verifyRunToken, githubKeys, tokenKeyId,
-  acceptDocument, mergeWithEarlier, MAX_BODY_BYTES,
+  acceptDocument, mergeWithEarlier, MAX_BODY_BYTES, positionsStore,
 } from '../../shared/live-positions.mjs';
 import { isAllowedOrigin } from '../../shared/dafsync-config.mjs';
-
-let storeOverride = null;
-export const setStoreForTests = (store) => { storeOverride = store; };
-// Strong consistency: a viewer's next request must see what the reader just sent.
-const positionsStore = () => storeOverride || getStore({ name: 'live-positions', consistency: 'strong' });
 
 export async function readPositions({ request, store }) {
   const origin = request.headers.get('Origin');

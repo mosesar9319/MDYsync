@@ -64,6 +64,28 @@ A shiur's opening on the previous amud is still sent to the caption job, so that
 
 If Mercaz makes the live video private before the edit's alignment is ready, the poll marks the link `liveUnavailable`. The player leaves the embed blank, keeps the daf, and says the edited shiur will show up when its sync is ready. A private id is not linked again. If the edit's alignment is already there when the live video disappears, the poll swaps straight to the edit.
 
+## While the stream is on the air (live captions)
+
+Until the stream is over there is no alignment for it, because the caption job needs the finished file. So that the words are still highlighted as they are read, a reader follows the stream's captions while it is going out.
+
+**The reader.** `.github/workflows/live-caption-job.yml` runs `tools/caption-sync/live_caption_sync.py`. It asks yt-dlp for the stream's HLS playlist (the only format YouTube lists while a stream is live), fetches each five-second piece as it appears, and puts three frames a second through the same caption reading and matching as the caption job (`CaptionTracker` is `process_video`'s loop, one frame at a time; `test_live_caption_sync.py` holds the two to the same answers). It never downloads the whole stream and writes nothing to the `results` branch.
+
+**The clock.** Each place is stamped with the frame's presentation time in the piece, which is what the embedded player reports as `getCurrentTime()` for that frame. Piece number times five seconds is not that clock (it was about three seconds off on the test stream).
+
+**The caption strip.** The caption job's `auto_detect_box` keeps the first box it sees, and on a live stream the first thing on screen is often a clip before the shiur. The reader's `StripFinder` asks for the box on every frame instead, believes a wide low strip only after it has been in the same place three times, and until then reads the whole bottom of the picture.
+
+**What is sent.** A short list of rows, `[t, ref, w0, w1]` for "from stream second `t` these words are being read" and `[t]` for "from `t` nothing is highlighted", with `readFrom` and `readTo` (the stretch of the stream the reader has covered). A row is added only when the words change. The whole list is posted to `/api/live-positions` whenever it changes, and every 20 seconds otherwise so the site can tell the reader is still running.
+
+**The site.** `netlify/functions/live-positions.mjs` keeps the list in the `live-positions` Blobs store and serves it at `GET /api/live-positions?v=<videoId>`, cached for a few seconds at the CDN so that every viewer of a stream shares one function call. A write has to carry a GitHub Actions identity token: it must be signed by GitHub, be for this repository, come from `live-caption-job.yml`, and be addressed to the site it is sent to. No secret is stored anywhere for this. The production site accepts only a run from `main`. A numbered deploy preview accepts a run from any branch of this repository and keeps its lists apart from production's.
+
+**The player.** `live-captions.js` runs only for a stream that is on the air and has no alignment of its own. It asks for the list every four seconds and, four times a second, shows the row whose time the viewer's own player has reached. A viewer twenty seconds behind the broadcast sees each place twenty seconds after the reader found it, which is when it is said on their screen. A viewer who rewinds sees the places for where they are. If the player gets more than 20 seconds past what the reader has read, the highlight is taken off, not left on an old place. The page shows the paragraphs of every amud the reader was given, since a shiur opens on the previous amud. A tap on the daf still does not seek the stream.
+
+**Starting it.** The five-minute poll sends `run-live-caption-job` with the video id and the amudim (the previous amud b and the new daf) when a Mercaz stream is `live` and `autoSyncNewUploads` is on. The link records it as `liveCaptionsDispatchedAt`. Another reader is started only if the first has not been heard from: eight minutes after the start, with nothing received in the last three. The workflow allows one reader per stream at a time. The reader stops when the playlist ends, when YouTube says the stream is over, or after 180 minutes.
+
+**After the stream.** Nothing here changes phase 2. The finished recording is still aligned by the caption job, and once `by-video/<id>.json` exists the player uses that and this script stays off.
+
+**To try it on a stream by hand:** Actions, "Live caption sync (reads a stream as it airs)", Run workflow, with the video id and the amudim as a JSON list (`["Arakhin 11b","Arakhin 12a","Arakhin 12b"]`). Leave "preview" empty to send to the site, or give a pull request number to send to that pull request's deploy preview. The run's summary says how many frames were placed and how long after the broadcast.
+
 ## The first real shiur after this is merged
 
 1. Confirm `autoSyncNewUploads` is on (it is the admin switch already used for new uploads).

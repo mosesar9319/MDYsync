@@ -7,10 +7,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, createSign } from 'node:crypto';
-import handler, { readPositions, writePositions, setStoreForTests } from '../../netlify/functions/live-positions.mjs';
+import handler, { readPositions, writePositions } from '../../netlify/functions/live-positions.mjs';
 import {
   SCHEMA, GITHUB_ISSUER, REPOSITORY_ID, WORKFLOW, placeOf, verifyRunToken, acceptDocument, mergeWithEarlier,
-  githubKeys, forgetKeysForTests, GITHUB_KEYS_URL,
+  githubKeys, forgetKeysForTests, GITHUB_KEYS_URL, setStoreForTests, readerLastHeard,
 } from '../../shared/live-positions.mjs';
 
 const SITE = 'https://dafsync.com';
@@ -243,6 +243,10 @@ test('anyone watching may read, and gets the list for the place they are on', as
   assert.deepEqual(preview.body, { status: 'absent', videoId: 'ugJu_QRAhss' });
   const none = await readPositions({ request: get(SITE, '?v=AAAAAAAAAAA'), store });
   assert.deepEqual(none.body, { status: 'absent', videoId: 'AAAAAAAAAAA' });
+  // What the live poll asks: when was this stream's reader last heard from?
+  assert.equal(await readerLastHeard(store, 'ugJu_QRAhss'), '2026-11-28T20:00:00.000Z');
+  assert.equal(await readerLastHeard(store, 'AAAAAAAAAAA'), null);
+  assert.equal(await readerLastHeard(store, '../x'), null);
 });
 
 test('a bad video id or a foreign page is turned away', async () => {
