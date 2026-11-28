@@ -684,7 +684,10 @@ def follow_playlist(run, *, playlist_url, get_text, get_bytes, deadline, refresh
                     log(f"Piece {piece['sq']}: {json.dumps(run.summary(), ensure_ascii=False)}")
             if playlist["ended"]:
                 return "ended"
-            run.publish()
+        # Sent when something changed, and every so often regardless, also
+        # while the playlist is failing: the site takes silence to mean the
+        # reader has stopped.
+        run.publish()
         # A playlist that keeps failing, or stops growing, is either over
         # or its address has lapsed. Ask YouTube which.
         if errors >= 15 or clock() - last_piece_at > 60:

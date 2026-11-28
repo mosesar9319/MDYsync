@@ -1,8 +1,0 @@
-{
-  "videoId": "ugJu_QRAhss",
-  "refs": ["Arakhin 11b", "Arakhin 12a", "Arakhin 12b"],
-  "minutes": 8,
-  "crop": "0,432,1280,288",
-  "saveFrames": false,
-  "note": "The same shiur with the bottom of the picture as the caption box, the setting the caption job gets for live recordings in pull request 261, to see that it follows a live stream as well as the hand-measured box did."
-}
