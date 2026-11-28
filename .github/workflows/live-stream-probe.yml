@@ -56,6 +56,7 @@ jobs:
             video_id=$(jq -r '.videoId // ""' "$file")
             refs_json=$(jq -c '.refs // []' "$file")
             minutes=$(jq -r '.minutes // 12' "$file")
+            if [ "$(jq -r '.saveFrames' "$file")" = "false" ]; then no_frames=--no-frames; fi
           fi
           if ! printf '%s' "$video_id" | grep -Eq '^[A-Za-z0-9_-]{11}$'; then
             echo "No usable video id in the request ('$video_id')."; exit 1
@@ -67,6 +68,7 @@ jobs:
           minutes=$(awk -v m="$minutes" 'BEGIN { if (m > 30) m = 30; if (m < 1) m = 1; print m }')
           echo "videoId=$video_id" >> "$GITHUB_OUTPUT"
           echo "minutes=$minutes" >> "$GITHUB_OUTPUT"
+          echo "noFrames=${no_frames:-}" >> "$GITHUB_OUTPUT"
           { echo "refsJson<<REQUEST_EOF"; echo "$refs_json"; echo "REQUEST_EOF"; } >> "$GITHUB_OUTPUT"
           echo "Probe $video_id for $minutes minutes, refs $refs_json"
 
@@ -125,7 +127,7 @@ jobs:
             > "$RUNNER_TEMP/probe/info.json" 2> "$RUNNER_TEMP/probe/resolve.err" || status=$?
           sed -E 's#https?://[^ ]+#<address>#g' "$RUNNER_TEMP/probe/resolve.err" | tail -30
           if [ -n "${status:-}" ]; then echo "yt-dlp could not describe the stream (exit $status)."; exit 1; fi
-          jq -r '"live_status=\(.live_status) release_timestamp=\(.release_timestamp) formats=\(.formats | length)"' \
+          jq -r '"live_status=\(.live_status) release_timestamp=\(.release_timestamp) formats=\(.formats | length) protocols=\([.formats[].protocol] | unique | join(","))"' \
             "$RUNNER_TEMP/probe/info.json"
           echo "liveStatus=$(jq -r '.live_status' "$RUNNER_TEMP/probe/info.json")" >> "$GITHUB_OUTPUT"
 
@@ -134,39 +136,42 @@ jobs:
         env:
           REFS_JSON: ${{ steps.request.outputs.refsJson }}
           MINUTES: ${{ steps.request.outputs.minutes }}
+          NO_FRAMES: ${{ steps.request.outputs.noFrames }}
         run: |
           python3 live-probe/live_probe.py \
             --info "$RUNNER_TEMP/probe/info.json" \
             --cookies "$RUNNER_TEMP/probe/cookies.txt" \
             --refs-json "$REFS_JSON" --minutes "$MINUTES" \
-            --out-dir probe-out
+            --out-dir probe-out $NO_FRAMES
 
-      # A second way to read the same stream, for comparison: yt-dlp's own
-      # live download for one minute. If the playlist read above could not
-      # fetch the pieces and this can, the real build reads through yt-dlp.
-      - name: One minute through yt-dlp itself
+      # One more way to read the same stream, for comparison: yt-dlp's own
+      # "from the start" download, video only, piped straight into ffmpeg
+      # for a minute and a half. It shows whether that pipe works at all,
+      # what timestamps the frames carry, and how fast it catches up with
+      # the broadcast.
+      - name: A minute and a half through yt-dlp itself
         if: ${{ steps.resolve.outputs.liveStatus == 'is_live' }}
         continue-on-error: true
-        working-directory: MDYsync/tools/caption-sync
         env:
           VIDEO_ID: ${{ steps.request.outputs.videoId }}
         run: |
-          started=$(date +%s.%N)
-          timeout -s INT 70 yt-dlp --cookies "$RUNNER_TEMP/probe/cookies.txt" \
-            --remote-components ejs:github --no-playlist --no-part --hls-use-mpegts \
-            -f "b[height<=720][vcodec^=avc1][protocol^=m3u8]/bv*[height<=720][vcodec^=avc1][protocol^=m3u8]/b[protocol^=m3u8]" \
-            -o "$RUNNER_TEMP/probe/sample.ts" "https://www.youtube.com/watch?v=${VIDEO_ID}" 2>&1 \
-            | sed -E 's#https?://[^ ]+#<address>#g' | tail -15 || true
-          echo "Started at $started, stopped at $(date +%s.%N)"
-          ls -la "$RUNNER_TEMP/probe/" | grep -i sample || echo "No sample file was written."
-          sample=$(ls "$RUNNER_TEMP"/probe/sample.ts* 2>/dev/null | head -1)
-          if [ -n "$sample" ]; then
-            ffprobe -v error -show_entries format=start_time,duration,size -of json "$sample"
-          fi
+          started=$(date +%s)
+          timeout -s INT 100 yt-dlp --cookies "$RUNNER_TEMP/probe/cookies.txt" \
+            --remote-components ejs:github --no-playlist --live-from-start \
+            -f "bv*[height<=480][vcodec^=avc1]/bv*[height<=480]" \
+            -o - "https://www.youtube.com/watch?v=${VIDEO_ID}" 2> "$RUNNER_TEMP/probe/ytdlp.err" \
+            | ffmpeg -hide_banner -nostdin -i pipe:0 -an -vf "fps=1,showinfo" -f null - 2>&1 \
+            | grep -o "pts_time:[0-9.]*" > "$RUNNER_TEMP/probe/pts.txt" || true
+          echo "Ran for $(( $(date +%s) - started )) seconds."
+          echo "Seconds of video decoded: $(wc -l < "$RUNNER_TEMP/probe/pts.txt")"
+          echo "First frames:"; head -3 "$RUNNER_TEMP/probe/pts.txt"
+          echo "Last frames:"; tail -3 "$RUNNER_TEMP/probe/pts.txt"
+          echo "yt-dlp said:"
+          sed -E 's#https?://[^ ]+#<address>#g' "$RUNNER_TEMP/probe/ytdlp.err" | tr '\r' '\n' | grep -v '^$' | tail -12
 
       - name: Remove the cookies
         if: always()
-        run: rm -f "$RUNNER_TEMP/probe/cookies.txt" "$RUNNER_TEMP/probe/info.json" "$RUNNER_TEMP/probe/resolve.err"
+        run: rm -rf "$RUNNER_TEMP/probe"
 
       - name: Summary
         if: always()
@@ -176,7 +181,10 @@ jobs:
             {
               echo '### Live stream probe'
               echo '```json'
-              jq '{outcome, video, format, playlistHasProgramDateTime, piecesRead, pieceErrors, playlistErrors, typicalPieceSeconds, noticedAfterPieceEnd, fetchSeconds, workSecondsPerPiece, matchLagSeconds, tracker, captionBox, locked, streamZeroFromPieceNumbers, streamZeroFromPts, engineError}' probe-out/report.json
+              jq '{outcome, video, hlsFormat, dashFormat, hlsPlaylist, dashNotes,
+                   hls: (if .hls then (.hls | del(.pieces, .events)) else null end),
+                   dash: (if .dash then (.dash | del(.pieces, .events)) else null end),
+                   hlsError, dashError, engineError}' probe-out/report.json
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           else
