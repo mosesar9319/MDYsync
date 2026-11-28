@@ -58,19 +58,32 @@ jobs:
             minutes=$(jq -r '.minutes // 12' "$file")
             if [ "$(jq -r '.saveFrames' "$file")" = "false" ]; then no_frames=--no-frames; fi
           fi
-          if ! printf '%s' "$video_id" | grep -Eq '^[A-Za-z0-9_-]{11}$'; then
-            echo "No usable video id in the request ('$video_id')."; exit 1
+          # A rehearsal may name a channel instead ("channel": "SomeHandle"):
+          # whatever that channel has on the air right now is read.
+          channel=""
+          if [ -z "$IN_VIDEO_ID" ]; then channel=$(jq -r '.channel // ""' "$file"); fi
+          if [ -n "$channel" ]; then
+            if ! printf '%s' "$channel" | grep -Eq '^[A-Za-z0-9_.-]{3,30}$'; then
+              echo "Not a usable channel handle."; exit 1
+            fi
+            echo "target=https://www.youtube.com/@${channel}/live" >> "$GITHUB_OUTPUT"
+            echo "label=channel-${channel}" >> "$GITHUB_OUTPUT"
+          else
+            if ! printf '%s' "$video_id" | grep -Eq '^[A-Za-z0-9_-]{11}$'; then
+              echo "No usable video id in the request ('$video_id')."; exit 1
+            fi
+            echo "target=https://www.youtube.com/watch?v=${video_id}" >> "$GITHUB_OUTPUT"
+            echo "label=${video_id}" >> "$GITHUB_OUTPUT"
           fi
           if ! printf '%s' "$refs_json" | jq -e 'type == "array" and length > 0 and all(.[]; type == "string")' >/dev/null; then
             echo "refs must be a JSON array of Sefaria refs."; exit 1
           fi
           if ! printf '%s' "$minutes" | grep -Eq '^[0-9]+(\.[0-9]+)?$'; then minutes=12; fi
           minutes=$(awk -v m="$minutes" 'BEGIN { if (m > 30) m = 30; if (m < 1) m = 1; print m }')
-          echo "videoId=$video_id" >> "$GITHUB_OUTPUT"
           echo "minutes=$minutes" >> "$GITHUB_OUTPUT"
           echo "noFrames=${no_frames:-}" >> "$GITHUB_OUTPUT"
           { echo "refsJson<<REQUEST_EOF"; echo "$refs_json"; echo "REQUEST_EOF"; } >> "$GITHUB_OUTPUT"
-          echo "Probe $video_id for $minutes minutes, refs $refs_json"
+          echo "Probe ${channel:+channel }${channel:-$video_id} for $minutes minutes, refs $refs_json"
 
       - uses: actions/setup-python@v5
         with:
@@ -111,7 +124,7 @@ jobs:
         id: resolve
         working-directory: MDYsync/tools/caption-sync
         env:
-          VIDEO_ID: ${{ steps.request.outputs.videoId }}
+          TARGET_URL: ${{ steps.request.outputs.target }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
           if [ -z "$YOUTUBE_COOKIES" ]; then
@@ -123,7 +136,7 @@ jobs:
           # temp folder and is never uploaded or printed.
           yt-dlp --cookies "$RUNNER_TEMP/probe/cookies.txt" \
             --remote-components ejs:github \
-            --no-playlist -J "https://www.youtube.com/watch?v=${VIDEO_ID}" \
+            --no-playlist -J "$TARGET_URL" \
             > "$RUNNER_TEMP/probe/info.json" 2> "$RUNNER_TEMP/probe/resolve.err" || status=$?
           sed -E 's#https?://[^ ]+#<address>#g' "$RUNNER_TEMP/probe/resolve.err" | tail -30
           if [ -n "${status:-}" ]; then echo "yt-dlp could not describe the stream (exit $status)."; exit 1; fi
@@ -153,13 +166,13 @@ jobs:
         if: ${{ steps.resolve.outputs.liveStatus == 'is_live' }}
         continue-on-error: true
         env:
-          VIDEO_ID: ${{ steps.request.outputs.videoId }}
+          TARGET_URL: ${{ steps.request.outputs.target }}
         run: |
           started=$(date +%s)
           timeout -s INT 100 yt-dlp --cookies "$RUNNER_TEMP/probe/cookies.txt" \
             --remote-components ejs:github --no-playlist --live-from-start \
             -f "bv*[height<=480][vcodec^=avc1]/bv*[height<=480]" \
-            -o - "https://www.youtube.com/watch?v=${VIDEO_ID}" 2> "$RUNNER_TEMP/probe/ytdlp.err" \
+            -o - "$TARGET_URL" 2> "$RUNNER_TEMP/probe/ytdlp.err" \
             | ffmpeg -hide_banner -nostdin -i pipe:0 -an -vf "fps=1,showinfo" -f null - 2>&1 \
             | grep -o "pts_time:[0-9.]*" > "$RUNNER_TEMP/probe/pts.txt" || true
           echo "Ran for $(( $(date +%s) - started )) seconds."
@@ -194,7 +207,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: live-probe-${{ steps.request.outputs.videoId }}
+          name: live-probe-${{ steps.request.outputs.label }}-${{ github.run_number }}
           path: |
             MDYsync/tools/caption-sync/probe-out/report.json
             MDYsync/tools/caption-sync/probe-out/frames/
