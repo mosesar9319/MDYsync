@@ -1,0 +1,183 @@
+name: Live caption sync (reads a stream as it airs)
+
+# Follows a Mercaz Daf Yomi shiur's captions WHILE it streams, and tells the
+# site where on the daf the reading is, so the people watching it live on
+# DafSync see the words highlighted. The caption job (ocr-job.yml) cannot do
+# this: it needs a finished file, and runs once the stream is over.
+#
+# One run follows one stream from the moment it joins until the stream
+# ends. It publishes nothing to the results branch. What it finds goes to
+# the site's /api/live-positions, which keeps it for the viewers. The site
+# believes the run because GitHub signs a short-lived token saying which
+# repository and workflow is speaking (id-token below); there is no stored
+# secret for it.
+
+on:
+  # Sent by the site's live poll when a Mercaz stream goes on the air.
+  repository_dispatch:
+    types: [run-live-caption-job]
+  workflow_dispatch:
+    inputs:
+      videoId:
+        description: 'YouTube video id of the stream'
+        required: true
+        type: string
+      refs:
+        description: 'JSON array of the dapim the shiur covers, in reading order, e.g. ["Arakhin 11b","Arakhin 12a","Arakhin 12b"]'
+        required: true
+        type: string
+      preview:
+        description: 'Send to a pull request preview instead of the site: its number (blank: the site)'
+        required: false
+        type: string
+  # Before this is on main neither trigger above can start it. Until then a
+  # change to the test request on the build branch starts a run.
+  push:
+    branches: ['claude/project-thread-zlgarp']
+    paths: ['MDYsync/tools/caption-sync/live-test-request.json']
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: live-caption-${{ github.event.client_payload.videoId || inputs.videoId || 'test' }}
+  cancel-in-progress: false
+
+jobs:
+  follow:
+    runs-on: ubuntu-latest
+    # A shiur is about an hour. The reader stops itself after three.
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the request
+        id: request
+        env:
+          EVENT: ${{ github.event_name }}
+          PAYLOAD_VIDEO_ID: ${{ github.event.client_payload.videoId }}
+          PAYLOAD_REFS: ${{ toJSON(github.event.client_payload.refs) }}
+          IN_VIDEO_ID: ${{ inputs.videoId }}
+          IN_REFS: ${{ inputs.refs }}
+          IN_PREVIEW: ${{ inputs.preview }}
+        run: |
+          max_minutes=180
+          case "$EVENT" in
+            repository_dispatch)
+              video_id="$PAYLOAD_VIDEO_ID"; refs_json="$PAYLOAD_REFS"; site="https://dafsync.com" ;;
+            workflow_dispatch)
+              video_id="$IN_VIDEO_ID"; refs_json="$IN_REFS"; site="https://dafsync.com"
+              if [ -n "$IN_PREVIEW" ]; then
+                if ! printf '%s' "$IN_PREVIEW" | grep -Eq '^[0-9]{1,6}$'; then echo "preview must be a pull request number."; exit 1; fi
+                site="https://deploy-preview-${IN_PREVIEW}--dafsync.netlify.app"
+              fi ;;
+            *)
+              file=MDYsync/tools/caption-sync/live-test-request.json
+              video_id=$(jq -r '.videoId // ""' "$file")
+              refs_json=$(jq -c '.refs // []' "$file")
+              site=$(jq -r '.site // ""' "$file")
+              max_minutes=$(jq -r '.minutes // 10' "$file") ;;
+          esac
+          if ! printf '%s' "$video_id" | grep -Eq '^[A-Za-z0-9_-]{11}$'; then
+            echo "No usable video id in the request."; exit 1
+          fi
+          if ! printf '%s' "$refs_json" | jq -e 'type == "array" and length > 0 and length <= 8 and all(.[]; type == "string" and test("^[A-Za-z .'"'"']{2,40} [0-9]{1,3}[ab]$"))' >/dev/null; then
+            echo "refs must be a JSON array of dapim such as \"Arakhin 12a\"."; exit 1
+          fi
+          if [ -n "$site" ] && ! printf '%s' "$site" | grep -Eq '^https://(dafsync\.com|deploy-preview-[0-9]+--dafsync\.netlify\.app)$'; then
+            echo "The positions can only be sent to the site or to a numbered preview of it."; exit 1
+          fi
+          if ! printf '%s' "$max_minutes" | grep -Eq '^[0-9]+$'; then max_minutes=10; fi
+          if [ "$max_minutes" -gt 180 ]; then max_minutes=180; fi
+          {
+            echo "videoId=$video_id"
+            echo "site=$site"
+            echo "maxMinutes=$max_minutes"
+            echo "refsJson<<REQUEST_EOF"; echo "$refs_json"; echo "REQUEST_EOF"
+          } >> "$GITHUB_OUTPUT"
+          echo "Follow $video_id, refs $refs_json, for at most $max_minutes minutes, sending to ${site:-nowhere (a dry run)}"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Tesseract with Hebrew
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-heb ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install opencv-python-headless pytesseract rapidfuzz requests yt-dlp
+
+      # The next two steps are the caption job's own (ocr-job.yml): yt-dlp
+      # needs a JavaScript runtime for YouTube's signature challenge, and a
+      # PO token provider for the media addresses.
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Start the PO token provider
+        run: |
+          pip install bgutil-ytdlp-pot-provider
+          docker run --name bgutil-provider -d -p 4416:4416 \
+            brainicism/bgutil-ytdlp-pot-provider
+          for _ in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null 2>&1; then
+              echo "PO token provider is up."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "PO token provider never became ready:"
+          docker logs bgutil-provider || true
+          exit 1
+
+      - name: The reader's own tests
+        working-directory: MDYsync/tools/caption-sync
+        run: python3 test_live_caption_sync.py
+
+      - name: Follow the stream
+        working-directory: MDYsync/tools/caption-sync
+        env:
+          VIDEO_ID: ${{ steps.request.outputs.videoId }}
+          REFS_JSON: ${{ steps.request.outputs.refsJson }}
+          SITE: ${{ steps.request.outputs.site }}
+          MAX_MINUTES: ${{ steps.request.outputs.maxMinutes }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+        run: |
+          if [ -z "$YOUTUBE_COOKIES" ]; then
+            echo "The YOUTUBE_COOKIES secret is not set. YouTube refuses a runner without it."; exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/live"
+          umask 077
+          printf '%s' "$YOUTUBE_COOKIES" > "$RUNNER_TEMP/live/cookies.txt"
+          python3 live_caption_sync.py \
+            --video-id "$VIDEO_ID" --refs-json "$REFS_JSON" --site "$SITE" \
+            --max-minutes "$MAX_MINUTES" --cookies "$RUNNER_TEMP/live/cookies.txt" --out-dir live-out
+
+      - name: Remove the cookies
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/live"
+
+      - name: Summary
+        if: always()
+        working-directory: MDYsync/tools/caption-sync
+        run: |
+          if [ -f live-out/summary.json ]; then
+            { echo '```json'; cat live-out/summary.json; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The reader wrote no summary." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # What was sent to the site: stream seconds and word numbers. No media
+      # address and nothing from the cookies is in either file.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-positions-${{ steps.request.outputs.videoId }}-${{ github.run_number }}
+          path: |
+            MDYsync/tools/caption-sync/live-out/summary.json
+            MDYsync/tools/caption-sync/live-out/positions.json
+          retention-days: 14
+          if-no-files-found: ignore
