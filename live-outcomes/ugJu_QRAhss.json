@@ -1,10 +1,11 @@
 {
-  "outcome": "rejected-captions",
-  "at": "2026-11-28T21:13:04Z",
+  "outcome": "synced",
+  "at": "2026-11-28T22:26:52Z",
   "videoId": "ugJu_QRAhss",
-  "highlightSamples": 255,
-  "realSegments": 9,
-  "segments": 137,
-  "realSegmentRatio": 0.0657,
-  "downloadedDurationSeconds": 4472.13
+  "highlightSamples": 7876,
+  "realSegments": 199,
+  "segments": 272,
+  "realSegmentRatio": 0.7316,
+  "downloadedDurationSeconds": 4472.13,
+  "youtubeLengthSeconds": 4473.0
 }
