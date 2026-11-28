@@ -1,7 +1,6 @@
 {
-  "channel": "SkyNews",
-  "refs": ["Arakhin 11a"],
-  "minutes": 4,
-  "saveFrames": false,
-  "note": "Rehearsal: a channel that is always on the air (not a shiur), to check that the reading itself works before the next live shiur. No pictures are kept."
+  "videoId": "ugJu_QRAhss",
+  "refs": ["Arakhin 11b", "Arakhin 12a", "Arakhin 12b"],
+  "minutes": 12,
+  "note": "The Hebrew Arachin 12 shiur, on the air now (started 9:32 PM Israel time)."
 }
