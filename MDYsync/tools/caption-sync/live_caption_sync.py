@@ -53,6 +53,17 @@ SCHEMA = "dafsync-live-positions-v1"
 # share of the frame the caption job reads on a finished live recording.
 BOTTOM_REGION_TOP = 0.6
 
+# Inside that bottom part, the strip itself is found frame by frame (see
+# StripFinder). A bright patch counts as the strip only if it is this low and
+# this flat: at most a fifth of the picture tall, with its middle in the
+# bottom quarter. A bright picture or slide above the captions is neither.
+STRIP_MAX_HEIGHT = 0.2
+STRIP_MIN_CENTRE = 0.75
+# The same strip, to within this many pixels, this many sightings in a row,
+# before it is believed.
+STRIP_TOLERANCE = 8
+STRIP_CONFIRM = 3
+
 # A highlight that has not been seen for this long is taken off the daf.
 # Shorter than this it is a frame or two the reader could not make out.
 CLEAR_AFTER_SECONDS = 8.0
@@ -169,15 +180,60 @@ def pick_format(info):
 # ---------------------------------------------------------------------------
 
 def bottom_region(frame):
-    """The bottom of the picture, full width: (x, y, w, h). Not
-    auto_detect_box: that keeps the first bright strip it sees for the
-    whole video, and a live stream opens on a "starting soon" screen or a
-    clip whose bright patch is somewhere else (measured on a live Hebrew
-    shiur: it kept x=499 y=620 w=449 h=76 where the captions were at about
-    x=271 y=601 w=810 h=112, and lost a fifth of the reading)."""
+    """The bottom of the picture, full width: (x, y, w, h). What is read
+    until the caption strip itself has been found (StripFinder)."""
     h, w = frame.shape[:2]
     top = int(h * BOTTOM_REGION_TOP)
     return (0, top, w, h - top)
+
+
+class StripFinder:
+    """Where the caption strip is, kept up to date as the stream goes.
+
+    The caption job looks for the strip once, in the first frame that has a
+    bright patch, and keeps that box for the whole video. On a live stream
+    the first bright patch is a "starting soon" screen or a clip, so the box
+    is wrong for the shiur that follows. Here the same detector
+    (auto_detect_box) is asked on every frame, and its answer is believed
+    once it has said the same thing a few times running. Frames where a
+    bright slide above the captions runs into the strip give one big box;
+    those are not strips and change nothing, so the last strip stays.
+
+    Until a strip has been found the whole bottom of the picture is read,
+    which works, less well: the picture above the captions is read with
+    them. Measured on a live Hebrew shiur (28 November 2026): with the
+    strip, a place in every one of 730 seconds; with the whole bottom, in
+    seven seconds of ten."""
+
+    def __init__(self, engine):
+        self.engine = engine
+        self.strip = None
+        self.candidate = None
+        self.sightings = 0
+        self.changes = 0
+
+    @staticmethod
+    def _is_strip(box, frame):
+        height = frame.shape[0]
+        _x, y, _w, h = box
+        return h <= height * STRIP_MAX_HEIGHT and y + h / 2 >= height * STRIP_MIN_CENTRE
+
+    @staticmethod
+    def _same(a, b):
+        return all(abs(p - q) <= STRIP_TOLERANCE for p, q in zip(a, b))
+
+    def box_for(self, frame):
+        found = self.engine.auto_detect_box(frame)
+        if found is not None and self._is_strip(found, frame):
+            if self.candidate is not None and self._same(found, self.candidate):
+                self.sightings += 1
+            else:
+                self.candidate, self.sightings = tuple(int(v) for v in found), 1
+            if self.sightings >= STRIP_CONFIRM and (self.strip is None or not self._same(self.strip, self.candidate)):
+                self.strip = self.candidate
+                self.changes += 1
+                log(f"Caption strip at x={self.strip[0]} y={self.strip[1]} w={self.strip[2]} h={self.strip[3]}")
+        return self.strip if self.strip is not None else bottom_region(frame)
 
 
 class CaptionTracker:
@@ -190,19 +246,21 @@ class CaptionTracker:
     test_live_caption_sync.py runs both over the same frames and fails if
     they ever place a word differently.
 
-    crop: (x, y, w, h), or None for the bottom of the picture."""
+    crop: (x, y, w, h) to read one fixed box, or None to find the caption
+    strip as the stream goes (StripFinder)."""
 
     def __init__(self, engine, canon, crop=None):
         self.engine = engine
         self.canon = canon
         self.crop = crop
+        self.finder = None if crop is not None else StripFinder(engine)
         self.cursor = 0
         self.locked = False
         self.local_misses = 0
         self.pending = None
         self.signature = None
         self.words = None
-        self.counts = {"frames": 0, "boxHidden": 0, "noWords": 0, "noHighlight": 0,
+        self.counts = {"frames": 0, "wholeBottomRead": 0, "boxHidden": 0, "noWords": 0, "noHighlight": 0,
                        "highlight": 0, "placed": 0, "held": 0, "lookedOverWholeDaf": 0, "ocrRuns": 0}
 
     def feed(self, frame, t):
@@ -211,10 +269,10 @@ class CaptionTracker:
         text being followed."""
         engine, counts = self.engine, self.counts
         counts["frames"] += 1
-        if self.crop is None:
-            self.crop = bottom_region(frame)
-            log(f"Reading the bottom of the picture: x={self.crop[0]} y={self.crop[1]} "
-                f"w={self.crop[2]} h={self.crop[3]}")
+        if self.finder is not None:
+            self.crop = self.finder.box_for(frame)
+            if self.finder.strip is None:
+                counts["wholeBottomRead"] += 1
         x, y, w, h = self.crop
         box = frame[y:y + h, x:x + w]
         if not engine.box_is_visible(box):
@@ -567,6 +625,8 @@ class LiveRun:
         return {
             "pieces": self.pieces, "pieceErrors": self.piece_errors,
             "rows": len(self.positions.rows), "tracker": dict(self.tracker.counts),
+            "captionStrip": list(self.tracker.finder.strip) if self.tracker.finder and self.tracker.finder.strip else None,
+            "captionStripChanges": self.tracker.finder.changes if self.tracker.finder else 0,
             "readFrom": self.read_from, "readTo": self.read_to, "streamZero": self.stream_zero,
             "sent": self.publisher.sent, "sendFailures": self.publisher.failed,
             "secondsFromBroadcastToPlaced": None if not lags else {
@@ -691,7 +751,8 @@ def main(argv=None):
     parser.add_argument("--wait-minutes", type=float, default=20.0,
                         help="How long to wait for a stream that has not started yet.")
     parser.add_argument("--sample-fps", type=float, default=3.0)
-    parser.add_argument("--crop", default=None, help="Caption box as x,y,w,h (default: the bottom of the picture)")
+    parser.add_argument("--crop", default=None,
+                        help="Caption box as x,y,w,h (default: found as the stream goes)")
     parser.add_argument("--out-dir", default="live-out")
     args = parser.parse_args(argv)
 

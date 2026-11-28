@@ -187,18 +187,91 @@ class SameAsTheCaptionJob(unittest.TestCase):
         self.assertGreater(confirmed, 20, "a far jump that the next frame confirmed")
 
 
-class TheBottomOfThePicture(unittest.TestCase):
-    def test_default_caption_box_is_the_bottom_two_fifths_full_width(self):
-        frame = np.zeros((720, 1280, 3), dtype=np.uint8)
-        self.assertEqual(live.bottom_region(frame), (0, 432, 1280, 288))
+def picture(strip=None, slide=None, size=(720, 1280)):
+    """A dark frame with, optionally, a white caption strip and a bright
+    slide above it: (x, y, w, h) each."""
+    frame = np.zeros((size[0], size[1], 3), dtype=np.uint8)
+    for box in (strip, slide):
+        if box:
+            x, y, w, h = box
+            frame[y:y + h, x:x + w] = 255
+    return frame
 
-    def test_the_tracker_takes_it_when_no_box_is_given(self):
-        script = [{"visible": False, "sig": 0, "words": False, "highlight": False, "local": None, "global": None}]
-        scripted = ScriptedEngine(script)
-        tracker = live.CaptionTracker(scripted, [], None)
+
+class FindingTheCaptionStrip(unittest.TestCase):
+    """With the caption engine's real detector (auto_detect_box)."""
+
+    CAPTIONS = (271, 601, 810, 112)       # where a Mercaz live stream shows them
+    CLIP = (499, 620, 449, 76)            # the bright patch of a clip shown before the shiur
+
+    def finder(self):
+        return live.StripFinder(engine)
+
+    def close(self, box, expected):
+        self.assertTrue(all(abs(a - b) <= 3 for a, b in zip(box, expected)), f"{box} is not {expected}")
+
+    def test_the_whole_bottom_is_read_until_a_strip_is_found(self):
+        finder = self.finder()
+        self.assertEqual(finder.box_for(picture()), (0, 432, 1280, 288))
+        self.assertEqual(live.bottom_region(picture()), (0, 432, 1280, 288))
+
+    def test_a_strip_seen_a_few_times_running_is_believed(self):
+        finder = self.finder()
         with mock.patch("builtins.print"):
-            tracker.feed(np.zeros((720, 1280, 3), dtype=np.int32), 0.0)
-        self.assertEqual(tracker.crop, (0, 432, 1280, 288))
+            boxes = [finder.box_for(picture(strip=self.CAPTIONS)) for _ in range(3)]
+        self.assertEqual(boxes[0], (0, 432, 1280, 288))
+        self.assertEqual(boxes[1], (0, 432, 1280, 288))
+        self.close(boxes[2], self.CAPTIONS)
+
+    def test_the_clip_before_the_shiur_does_not_keep_the_box(self):
+        # What went wrong in the live test: the first bright patch was kept.
+        finder = self.finder()
+        with mock.patch("builtins.print"):
+            for _ in range(30):
+                finder.box_for(picture(strip=self.CLIP))
+            self.close(finder.strip, self.CLIP)
+            for _ in range(3):
+                box = finder.box_for(picture(strip=self.CAPTIONS))
+        self.close(box, self.CAPTIONS)
+        self.assertEqual(finder.changes, 2)
+
+    def test_a_bright_slide_running_into_the_captions_changes_nothing(self):
+        finder = self.finder()
+        with mock.patch("builtins.print"):
+            for _ in range(3):
+                finder.box_for(picture(strip=self.CAPTIONS))
+            # One big bright box from the slide down through the captions.
+            box = finder.box_for(picture(strip=self.CAPTIONS, slide=(84, 440, 1000, 180)))
+            self.close(box, self.CAPTIONS)
+            # A bright patch that is flat but high up is not the strip either.
+            for _ in range(10):
+                box = finder.box_for(picture(slide=(0, 432, 863, 100)))
+        self.close(box, self.CAPTIONS)
+        self.assertEqual(finder.changes, 1)
+
+    def test_one_odd_frame_is_not_enough(self):
+        finder = self.finder()
+        with mock.patch("builtins.print"):
+            for _ in range(3):
+                finder.box_for(picture(strip=self.CAPTIONS))
+            finder.box_for(picture(strip=(76, 597, 1007, 116)))
+            box = finder.box_for(picture(strip=self.CAPTIONS))
+        self.close(box, self.CAPTIONS)
+
+    def test_the_tracker_finds_the_strip_when_no_box_is_given(self):
+        # The real detector, and a frame step that stops there (nothing visible).
+        stub = SimpleNamespace(auto_detect_box=engine.auto_detect_box, box_is_visible=lambda box: False)
+        tracker = live.CaptionTracker(stub, [], None)
+        with mock.patch("builtins.print"):
+            for _ in range(2):
+                tracker.feed(picture(), 0.0)
+            self.assertEqual(tracker.crop, (0, 432, 1280, 288))
+            for _ in range(3):
+                tracker.feed(picture(strip=self.CAPTIONS), 0.0)
+        self.close(tracker.crop, self.CAPTIONS)
+        # Two empty frames and the two sightings before the strip was believed.
+        self.assertEqual(tracker.counts["wholeBottomRead"], 4)
+        self.assertEqual(tracker.counts["boxHidden"], 5)
 
 
 class Playlist(unittest.TestCase):
