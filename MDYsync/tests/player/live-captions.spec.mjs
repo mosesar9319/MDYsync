@@ -52,7 +52,7 @@ window.YT.Player = function (id, options) {
     destroy() {},
   };
   window.__yt = self;
-  setTimeout(() => options.events.onReady({ target: self }), 0);
+  setTimeout(() => options.events.onReady({ target: self }), window.__ytReadyAfter || 0);
   return self;
 };
 if (typeof window.onYouTubeIframeAPIReady === 'function') window.onYouTubeIframeAPIReady();
@@ -81,9 +81,10 @@ function listFor(extra = {}) {
   };
 }
 
-async function openLiveShiur(page, list) {
+async function openLiveShiur(page, list, { playerReadyAfter = 0 } = {}) {
   const served = { list, asked: 0 };
   await preparePage(page, { user: null });
+  if (playerReadyAfter) await page.addInitScript((ms) => { window.__ytReadyAfter = ms; }, playerReadyAfter);
   await page.route('https://www.youtube.com/**', (route) => route.abort());
   await page.route('https://www.youtube.com/iframe_api*', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: YT_STUB }));
   await page.route(/cdn\.jsdelivr\.net/, (route) => route.abort());
@@ -207,6 +208,27 @@ test.describe('a live shiur with a reader following its captions', () => {
     await page.waitForFunction(() => { window.dafLiveCaptions.__test.tick(); return Boolean(state.liveCaptions); }, null, { timeout: 15000 });
     await playerAt(page, 820);
     expect(await placeNow(page)).toMatchObject({ ref: 'Arakhin 12a.1', words: [2, 4] });
+  });
+
+  // On the real page the player takes a second or more to be ready, and
+  // only then does state.videoSource name the stream. The first preview
+  // against a real stream turned itself off in that second.
+  test('it waits for a player that is slow to be ready', async ({ page }) => {
+    await openLiveShiur(page, listFor(), { playerReadyAfter: 1500 });
+    await page.waitForFunction(() => Boolean(state.liveCaptions), null, { timeout: 15000 });
+    await playerAt(page, 820);
+    expect(await placeNow(page)).toMatchObject({ ref: 'Arakhin 12a.1', words: [2, 4] });
+    // The amud being read is named, not the amud that was opened.
+    await playerAt(page, 720);
+    await placeNow(page);
+    await expect(page.locator('#currentRef')).toHaveText('Arakhin 11b');
+  });
+
+  test('another video put in its place without a word turns it off', async ({ page }) => {
+    await openLiveShiur(page, listFor());
+    await page.waitForFunction(() => Boolean(state.liveCaptions), null, { timeout: 15000 });
+    await page.evaluate(() => { state.videoSource = { type: 'direct', url: 'https://example.com/a.mp4' }; window.dafLiveCaptions.__test.tick(); });
+    expect(await page.evaluate(() => ({ live: state.liveCaptions, watching: window.dafLiveCaptions.__test.state() }))).toEqual({ live: null, watching: null });
   });
 
   test('leaving the stream turns it off', async ({ page }) => {

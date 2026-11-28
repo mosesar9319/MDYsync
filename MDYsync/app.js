@@ -8445,7 +8445,8 @@ function updateReaderNotes(time, index) {
       ? state.statusHoldText
       : 'Between phrases';
   } else {
-    refText = requested;
+    // A live shiur's page holds every amud it covers: name the one being read.
+    refText = (state.liveCaptions && segmentDafKey(active?.ref)) || requested;
     state.statusHoldText = refText;
     state.statusHoldUntil = (Number(active?.end) || time) + STATUS_GAP_HOLD_S;
   }

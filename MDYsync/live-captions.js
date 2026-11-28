@@ -169,7 +169,15 @@
   function tick() {
     const current = watch;
     if (!current) return;
-    if (state.videoSource?.videoId !== current.videoId) { stop(); return; }
+    if (state.videoSource?.videoId !== current.videoId) {
+      // app.js names the stream (sync, below) before its player is ready,
+      // and state.videoSource only says so once it is: a second or more on
+      // a real page. Until then this waits. Once the stream has been on
+      // screen, something else in its place means it was replaced.
+      if (current.onScreen) stop();
+      return;
+    }
+    current.onScreen = true;
     if (!current.document?.positions?.length) return;
     if (!current.segments || state.segments !== current.segments || !state.liveCaptions) {
       // Not shown yet, or the page loaded the daf again under the same
@@ -249,4 +257,13 @@
     // For the tests: the same functions the timers drive.
     __test: { tick, state: () => watch, pollNow: () => (watch ? poll(watch) : null) },
   };
+
+  // This script can finish loading after app.js has already settled the
+  // video (seen on the first visit to a preview: the stream was on the air
+  // and nothing was watching it). Pick up what is on screen now.
+  try {
+    if (state.videoSource) sync(state.videoSource, document.body.classList.contains('is-live-broadcast'));
+  } catch (error) {
+    // app.js is not there yet; it calls sync() itself when it is.
+  }
 })();
