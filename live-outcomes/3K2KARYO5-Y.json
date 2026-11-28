@@ -1,11 +1,11 @@
 {
   "outcome": "synced",
-  "at": "2026-11-28T20:17:44Z",
+  "at": "2026-11-28T22:33:06Z",
   "videoId": "3K2KARYO5-Y",
-  "highlightSamples": 315,
-  "realSegments": 53,
-  "segments": 230,
-  "realSegmentRatio": 0.2304,
+  "highlightSamples": 5546,
+  "realSegments": 276,
+  "segments": 385,
+  "realSegmentRatio": 0.7169,
   "downloadedDurationSeconds": 4977.0,
   "youtubeLengthSeconds": 4984.0
 }
