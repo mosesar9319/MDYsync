@@ -2330,15 +2330,15 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
       return (state.language === "all" || comboLanguage(key) === state.language)
         && (state.variant === "all" || comboVariant(key) === state.variant);
     }
-    // Drop livestreams when this daf also has a finished upload, keeping
-    // COMBO_KEYS order so the automatic pick matches the player. A daf whose
-    // only recording is a livestream still uses it. (The Today's Daf banner,
-    // which does not know which recording is wanted, offers them all: see
-    // shiurimOnDaf and firstChoice.)
-    function withoutLivestreams(row, keys) {
-      const finished = keys.filter((key) => row[key] && !row[key].liveBroadcast);
-      return finished.length ? finished : keys;
-    }
+    // A livestream is listed like any other shiur, on the air and afterwards
+    // as its unedited recording, whatever else the daf has. It leaves the
+    // page only when the edited upload of that same shiur takes its place:
+    // the live publisher then writes the edit into the same slot of the
+    // catalog (docs/LIVE_BROADCAST.md, phase 3), so there is nothing to drop
+    // here. Until 29 November 2026 a daf's livestream was dropped whenever
+    // the daf had any finished upload, and that morning the English shiur
+    // was on the air and not on this page, because the daf's Hebrew shiur
+    // had already been posted.
     function entryForCombo(row, key) {
       return {
         tractate: row.tractate, daf: row.daf, amud: row[key].amud,
@@ -2788,7 +2788,7 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
       const items = [];
       for (const row of rows) {
         const matching = COMBO_KEYS.filter((combo) => row[combo] && comboMatchesFilters(combo));
-        for (const combo of withoutLivestreams(row, matching)) items.push({ row, combo });
+        for (const combo of matching) items.push({ row, combo });
       }
       // A higher daf number is later *within a tractate*, but the site now
       // has more than one tractate's worth of content (see SITE_TRACTATES),
@@ -2821,7 +2821,7 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
       const choices = [];
       for (const row of state.catalog.concat(state.maggidRows)) {
         if (row.tractate !== tractate || row.daf !== daf) continue;
-        for (const combo of withoutLivestreams(row, COMBO_KEYS.filter((key) => row[key]))) choices.push({ row, combo });
+        for (const combo of COMBO_KEYS.filter((key) => row[key])) choices.push({ row, combo });
       }
       const maggidOrder = (choice) => MAGGIDIM.findIndex((m) => m.id === rowMaggid(choice.row));
       // In Hebrew, the daf's Hebrew shiurim first, whoever gives them.

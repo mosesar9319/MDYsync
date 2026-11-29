@@ -285,6 +285,51 @@ test.describe('Desktop home is unchanged', () => {
     await expect(page.locator('#modal')).toBeHidden();
   });
 
+  // 29 November 2026: the English shiur was on the air, and the home page
+  // did not show it because the daf's Hebrew shiur was already posted.
+  test('a livestream stays listed until its own edited upload takes its place', async ({ page }) => {
+    const live = JSON.parse(JSON.stringify(CATALOG));
+    live.tractates.Chullin[0] = {
+      daf: 89,
+      regularHe: { videoId: 'TODAYhe0001', label: 'חולין פט', amud: 'a' },
+      regularEn: { videoId: 'LIVEen00001', label: 'Chullin 89 (unedited)', amud: 'a', liveBroadcast: true, liveStatus: 'live' },
+    };
+    const show = async (catalog) => {
+      await page.route('**/api/get-catalog', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(catalog) }));
+      await page.reload();
+      await expect(cards(page).filter({ hasText: 'חולין פט' })).toHaveCount(1);
+    };
+    await open(page);
+
+    // On the air.
+    await show(live);
+    const card = cards(page).filter({ hasText: 'Chullin 89 (unedited)' });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator('.live-pill')).toHaveText('Live');
+    // The Today's Daf banner offers it too, and opens on it.
+    await page.locator('#hero-card').click();
+    await expect(page.locator('#modal-variant-toggle button')).toHaveText(['English', 'Hebrew']);
+    await expect(page.locator('#modal-variant-toggle button.active')).toHaveText('English');
+    await page.locator('#modal-close').click();
+
+    // The stream is over. Its recording is still the daf's English shiur.
+    live.tractates.Chullin[0].regularEn.liveStatus = 'finished';
+    await show(live);
+    await expect(card).toHaveCount(1);
+    await expect(card.locator('.live-pill')).toHaveText('Live recording');
+    await page.locator('#hero-card').click();
+    await expect(page.locator('#modal-variant-toggle button')).toHaveText(['English', 'Hebrew']);
+    await page.locator('#modal-close').click();
+
+    // The edited upload of that shiur is posted: the publisher writes it into
+    // the same place, and the livestream is gone.
+    live.tractates.Chullin[0].regularEn = { videoId: 'EDITen00001', label: 'The edited shiur', amud: 'a' };
+    await show(live);
+    await expect(card).toHaveCount(0);
+    await expect(cards(page).locator('.live-pill')).toHaveCount(0);
+    await expect(cards(page).filter({ hasText: 'The edited shiur' })).toHaveCount(1);
+  });
+
   // The day Eruchin began, MDY's English shiur was not linked and the banner
   // offered his Hebrew one alone, though R' Bornstein's English shiur of the
   // same daf was on the site.
