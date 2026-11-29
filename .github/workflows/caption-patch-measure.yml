@@ -1,0 +1,225 @@
+name: Caption patch, stage 1 (measures the highlight against the voice)
+
+# TEMPORARY. Stage 1 of the plan for a Claude patch job on MDY caption syncs:
+# before anything is built, measure how far the on-screen highlight is from
+# what the Rabbi is saying, and whether YouTube's free automatic captions can
+# be the job's ears.
+#
+# For each shiur in MDYsync/tools/caption-sync/measure-request.json it
+#   - reads that shiur's caption sync from the results branch,
+#   - asks YouTube which automatic captions the video has and fetches them,
+#   - places those captions on the daf with the voice engine (voice_align.py
+#     --transcript: nothing is transcribed, no ElevenLabs credit),
+#   - compares the two (caption_voice_compare.py),
+# and, only for a shiur the request marks "elevenlabs": true, transcribes its
+# audio once with ElevenLabs as the yardstick the YouTube captions are checked
+# against.
+#
+# It publishes nothing: no results branch, no site. What it found is in the
+# run's summary and its artifact. A push that changes the request file on this
+# one branch starts it; the trigger, the request file and this file go again
+# before the branch is merged.
+
+on:
+  push:
+    branches: [claude/project-thread-zlgarp]
+    paths: ['MDYsync/tools/caption-sync/measure-request.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: caption-patch-measure
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: MDYsync/tools/caption-sync
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: MDYsync/tools/caption-sync/requirements-voice.txt
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg jq
+
+      - name: Install Python dependencies
+        run: pip install -q -r requirements-voice.txt
+
+      # yt-dlp needs both of these for YouTube (see ocr-job.yml's own copy).
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Start the PO token provider
+        run: |
+          docker run --name bgutil-provider -d -p 4416:4416 \
+            brainicism/bgutil-ytdlp-pot-provider
+          for _ in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null 2>&1; then
+              echo "PO token provider is up."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "PO token provider never became ready:"
+          docker logs bgutil-provider || true
+          exit 1
+
+      - name: Tests of the comparison
+        run: python3 test_caption_voice_compare.py
+
+      - name: Fetch each caption sync and YouTube's automatic captions
+        env:
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          if [ -z "$YOUTUBE_COOKIES" ]; then echo "YOUTUBE_COOKIES is not set."; exit 1; fi
+          printf '%s' "$YOUTUBE_COOKIES" > "$RUNNER_TEMP/cookies.txt"
+          # What yt-dlp says goes to a file; only its own short lines are shown,
+          # with any address taken out (a media address is signed).
+          show() { grep -E "^(ERROR|WARNING)" "$1" | sed -E 's#https?://[^ ]+#<address>#g' | cut -c1-220 | head -8 || true; }
+          n=$(jq length measure-request.json)
+          for i in $(seq 0 $((n - 1))); do
+            id=$(jq -r ".[$i].videoId" measure-request.json)
+            lang=$(jq -r ".[$i].language // \"en\"" measure-request.json)
+            cap=$(jq -r ".[$i].captions // empty" measure-request.json)
+            case "$id" in *[!A-Za-z0-9_-]*|"") echo "Not a video id; skipped."; continue;; esac
+            mkdir -p "work/$id"
+            echo "::group::$id ($lang)"
+            if [ -n "$cap" ]; then
+              curl -sfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" \
+                "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/$cap?ref=results" -o "work/$id/captions.json" \
+                && echo "Caption sync: $cap ($(stat -c%s "work/$id/captions.json") bytes)" \
+                || echo "No caption sync at $cap."
+            fi
+            timeout 240 yt-dlp --cookies "$RUNNER_TEMP/cookies.txt" --remote-components ejs:github \
+              --skip-download --list-subs "https://www.youtube.com/watch?v=$id" \
+              > "work/$id/list-subs.txt" 2> "$RUNNER_TEMP/$id-list.err" || true
+            show "$RUNNER_TEMP/$id-list.err"
+            echo "Automatic captions listed for $id (original-language rows only):"
+            grep -E "has no automatic captions|has no subtitles" "work/$id/list-subs.txt" | cut -c1-120 || true
+            grep -E "^(en|iw|he)(-orig)?[[:space:]]" "work/$id/list-subs.txt" | cut -c1-100 || echo "  (none of en, iw, he)"
+            if [ "$lang" = "he" ]; then langs="iw-orig,iw,he-orig,he"; else langs="en-orig,en"; fi
+            timeout 420 yt-dlp --cookies "$RUNNER_TEMP/cookies.txt" --remote-components ejs:github \
+              --skip-download --write-auto-subs --sub-langs "$langs" --sub-format json3 --sleep-subtitles 4 \
+              -o "work/$id/subs" "https://www.youtube.com/watch?v=$id" \
+              > "$RUNNER_TEMP/$id-subs.out" 2> "$RUNNER_TEMP/$id-subs.err" || true
+            show "$RUNNER_TEMP/$id-subs.err"
+            ls "work/$id" | tr '\n' ' '; echo
+            echo "::endgroup::"
+            sleep 5
+          done
+          rm -f "$RUNNER_TEMP/cookies.txt"
+
+      - name: Place YouTube's captions on the daf and compare (no credits)
+        run: |
+          set -u
+          n=$(jq length measure-request.json)
+          for i in $(seq 0 $((n - 1))); do
+            id=$(jq -r ".[$i].videoId" measure-request.json)
+            lang=$(jq -r ".[$i].language // \"en\"" measure-request.json)
+            refs=$(jq -c ".[$i].refs" measure-request.json)
+            [ -d "work/$id" ] || continue
+            echo "::group::$id: YouTube's captions on the daf"
+            subs=""
+            if [ "$lang" = "he" ]; then order="iw-orig iw he-orig he"; else order="en-orig en"; fi
+            for l in $order; do
+              if [ -s "work/$id/subs.$l.json3" ]; then subs="work/$id/subs.$l.json3"; echo "Using the $l captions."; break; fi
+            done
+            if [ -z "$subs" ]; then echo "$id: no automatic captions were fetched."; echo "::endgroup::"; continue; fi
+            python3 caption_voice_compare.py yt-transcript --json3 "$subs" --out "work/$id/yt.json" || { echo "::endgroup::"; continue; }
+            python3 -W ignore voice_align.py "work/$id/none.mp3" --refs-json "$refs" \
+              --transcript "work/$id/yt.json" --no-llm-patch --out-dir "work/$id/out-yt" \
+              > "work/$id/yt-align.txt" 2>&1 || echo "Placing YouTube's captions failed."
+            grep -E "^(Canonical|Using|Transcribed|Matched|Path alignment|  |No confident|Wrote)" "work/$id/yt-align.txt" | cut -c1-200 | tail -30 || true
+            echo "::endgroup::"
+            if [ -s "work/$id/out-yt/alignment.json" ] && [ -s "work/$id/captions.json" ]; then
+              python3 caption_voice_compare.py compare --captions "work/$id/captions.json" \
+                --voice "work/$id/out-yt/alignment.json" --label "$id: captions against YouTube's automatic captions" \
+                --out "work/$id/compare-youtube.json" || echo "The comparison failed."
+            fi
+          done
+
+      - name: ElevenLabs, once, as the yardstick (only where the request says so)
+        env:
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -u
+          n=$(jq length measure-request.json)
+          for i in $(seq 0 $((n - 1))); do
+            want=$(jq -r ".[$i].elevenlabs // false" measure-request.json)
+            [ "$want" = "true" ] || continue
+            id=$(jq -r ".[$i].videoId" measure-request.json)
+            refs=$(jq -c ".[$i].refs" measure-request.json)
+            [ -d "work/$id" ] || continue
+            if [ -z "$ELEVENLABS_API_KEY" ]; then echo "ELEVENLABS_API_KEY is not set; nothing transcribed."; exit 1; fi
+            echo "::group::$id: the audio"
+            printf '%s' "$YOUTUBE_COOKIES" > "$RUNNER_TEMP/cookies.txt"
+            yt-dlp --cookies "$RUNNER_TEMP/cookies.txt" --remote-components ejs:github \
+              -f "bestaudio/best" -x --audio-format mp3 --audio-quality 0 \
+              -o "work/$id/audio.mp3" "https://www.youtube.com/watch?v=$id" \
+              > "$RUNNER_TEMP/$id-audio.out" 2> "$RUNNER_TEMP/$id-audio.err" || true
+            rm -f "$RUNNER_TEMP/cookies.txt"
+            grep -E "^(ERROR|WARNING)" "$RUNNER_TEMP/$id-audio.err" | sed -E 's#https?://[^ ]+#<address>#g' | cut -c1-220 | head -8 || true
+            if [ ! -s "work/$id/audio.mp3" ] || [ "$(stat -c%s "work/$id/audio.mp3")" -lt 100000 ]; then
+              echo "No audio for $id; nothing transcribed."; echo "::endgroup::"; exit 1
+            fi
+            echo "Audio: $(stat -c%s "work/$id/audio.mp3") bytes"
+            echo "::endgroup::"
+            echo "::group::$id: ElevenLabs transcript on the daf"
+            # One transcription with the daf's words as hints; no second listen,
+            # no Claude, and no falling back to another engine if it fails.
+            python3 -W ignore voice_align.py "work/$id/audio.mp3" --refs-json "$refs" \
+              --engine elevenlabs --no-fallback --witnesses hints --no-llm-patch --out-dir "work/$id/out-el" \
+              > "work/$id/el-align.txt" 2>&1 || echo "The ElevenLabs run failed."
+            grep -E "^(Canonical|Using|Transcribed|Matched|Path alignment|  |No confident|Wrote|ElevenLabs|Credits|Witness)" "work/$id/el-align.txt" | cut -c1-200 | tail -40 || true
+            tail -5 "work/$id/el-align.txt" | cut -c1-200
+            echo "::endgroup::"
+            rm -f "work/$id/audio.mp3"
+            if [ -s "work/$id/out-el/alignment.json" ] && [ -s "work/$id/captions.json" ]; then
+              second=""
+              [ -s "work/$id/out-yt/alignment.json" ] && second="--voice-b work/$id/out-yt/alignment.json"
+              python3 caption_voice_compare.py compare --captions "work/$id/captions.json" \
+                --voice "work/$id/out-el/alignment.json" $second \
+                --label "$id: captions against ElevenLabs (voiceB and agreement: YouTube's captions)" \
+                --out "work/$id/compare-elevenlabs.json" || echo "The comparison failed."
+            fi
+          done
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            for f in work/*/compare-*.json; do
+              [ -s "$f" ] || continue
+              echo "### $f"; echo '```json'; cat "$f"; echo; echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: caption-patch-measure-${{ github.run_number }}
+          retention-days: 30
+          if-no-files-found: ignore
+          path: |
+            MDYsync/tools/caption-sync/work/*/compare-*.json
+            MDYsync/tools/caption-sync/work/*/yt.json
+            MDYsync/tools/caption-sync/work/*/list-subs.txt
+            MDYsync/tools/caption-sync/work/*/*-align.txt
+            MDYsync/tools/caption-sync/work/*/out-*/alignment.json
+            MDYsync/tools/caption-sync/work/*/out-*/transcripts.json
+            MDYsync/tools/caption-sync/work/*/out-*/credits.json

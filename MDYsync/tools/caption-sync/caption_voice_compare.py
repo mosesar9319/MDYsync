@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""How far the on-screen highlight is from the voice, for one MDY shiur.
+
+Mercaz Daf Yomi's captions are highlighted by a person while the shiur goes
+out. A caption sync (caption_ocr_align.py) records when each word was lit --
+where that person was, not where the Rabbi was. This puts a voice alignment of
+the SAME video beside it (voice_align.py, from an ElevenLabs transcript or from
+YouTube's automatic captions) and says how the two differ:
+
+    python3 caption_voice_compare.py yt-transcript --json3 subs.json3 --out yt.json
+    python3 caption_voice_compare.py compare --captions Arakhin-11a.json \
+        --voice out-el/alignment.json [--voice-b out-yt/alignment.json] --out compare.json
+
+yt-transcript  turns YouTube's automatic captions (yt-dlp --write-auto-subs
+               --sub-format json3) into the transcript voice_align.py reads
+               with --transcript: {"words": [[text, start, end], ...]}.
+compare        lag: for the first word of each newly lit phrase, the second it
+               was lit minus the second the voice says it (positive = the
+               highlight came late); neverLit: of the daf words no caption
+               lit, how many the voice heard read; and, with --voice-b, how
+               far two voice alignments are from each other.
+
+score_against_captions.py asks the opposite question (is the voice engine
+where the captions are). Stdlib only. Nothing is published.
+"""
+import argparse
+import json
+import statistics
+import sys
+
+# Two sayings of the same words further apart than this are not the same
+# saying (the Rabbi reads a line, explains it for a minute, reads it again).
+SAME_SAYING_SECONDS = 60
+# A voice placement gives a run of words one start; the words after the first
+# are taken to follow at about reading pace.
+SECONDS_A_WORD = 0.45
+
+
+def youtube_words(json3):
+    """YouTube's automatic captions, word by word: [[text, start, end], ...]."""
+    stamped = []
+    for event in json3.get('events') or []:
+        base = event.get('tStartMs')
+        if base is None:
+            continue
+        event_end = (base + (event.get('dDurationMs') or 0)) / 1000.0
+        for seg in event.get('segs') or []:
+            text = (seg.get('utf8') or '').strip()
+            if not text or text.startswith('['):     # a line break, or [Music]
+                continue
+            start = (base + (seg.get('tOffsetMs') or 0)) / 1000.0
+            for piece in text.split():
+                stamped.append([piece, start, event_end])
+    stamped.sort(key=lambda w: w[1])
+    words = []
+    for i, (text, start, event_end) in enumerate(stamped):
+        nxt = stamped[i + 1][1] if i + 1 < len(stamped) else event_end
+        end = nxt if start < nxt <= start + 3 else min(max(event_end, start + 0.2), start + 1.0)
+        words.append([text, round(start, 3), round(max(end, start + 0.05), 3)])
+    return words
+
+
+def _amud(ref):
+    return ref.rsplit(':', 1)[0]
+
+
+def _rows(alignment):
+    rows = [r for r in alignment.get('wordTimeline') or [] if r.get('ref') is not None and r.get('w1') is not None]
+    return sorted(rows, key=lambda r: r['start'])
+
+
+def first_lit(captions):
+    """({(ref, w): second it was first lit}, {(ref, w): second} for the first
+    word of each newly lit phrase only). A highlight is put on a phrase at a
+    time, so only its first word says when the phrase was reached."""
+    lit, leading, previous = {}, {}, None
+    for row in _rows(captions):
+        words = range(int(row['w0']), int(row['w1']) + 1)
+        before = set(range(int(previous['w0']), int(previous['w1']) + 1)) \
+            if previous and previous['ref'] == row['ref'] else set()
+        new = [w for w in words if w not in before and (row['ref'], w) not in lit]
+        if new:
+            leading[(row['ref'], new[0])] = row['start']
+        for w in words:
+            lit.setdefault((row['ref'], w), row['start'])
+        previous = row
+    return lit, leading
+
+
+def said_at(voice):
+    """{(ref, w): second the voice says it, heard text} from a voice alignment."""
+    said = {}
+    for row in _rows(voice):
+        n = int(row['w1']) - int(row['w0']) + 1
+        pace = min(max(row['end'] - row['start'], 0.0) / n, SECONDS_A_WORD)
+        for k in range(n):
+            said.setdefault((row['ref'], int(row['w0']) + k), (row['start'] + k * pace, row.get('heardText') or ''))
+    return said
+
+
+def _spread(values):
+    if not values:
+        return None
+    ordered = sorted(values)
+    at = lambda q: ordered[min(len(ordered) - 1, int(q * len(ordered)))]
+    return {'n': len(ordered), 'median': round(statistics.median(ordered), 2),
+            'p10': round(at(0.10), 2), 'p25': round(at(0.25), 2), 'p75': round(at(0.75), 2), 'p90': round(at(0.90), 2)}
+
+
+def _share(values, test):
+    return round(sum(1 for v in values if test(v)) / len(values), 3) if values else None
+
+
+def compare(captions, voice):
+    primary = set(captions.get('primaryRefs') or captions.get('coveredRefs') or [])
+    own = lambda ref: not primary or _amud(ref) in primary
+    lit, leading = first_lit(captions)
+    said = said_at(voice)
+
+    pairs = [(key, t, said[key][0], said[key][1]) for key, t in leading.items() if own(key[0]) and key in said]
+    lags = [t - v for _, t, v, _ in pairs if abs(t - v) <= SAME_SAYING_SECONDS]
+    worst = sorted(((round(t - v, 1), key[0], key[1], round(t, 1), round(v, 1), heard[:40])
+                    for key, t, v, heard in pairs if abs(t - v) <= SAME_SAYING_SECONDS), reverse=True)[:12]
+
+    words = set()
+    never_lit = set()
+    for seg in captions.get('segments') or []:
+        if not own(seg['ref']):
+            continue
+        span = {(seg['ref'], w) for w in range(int(seg['w0']), int(seg['w1']) + 1)}
+        words |= span
+        if seg.get('estimated'):
+            never_lit |= {key for key in span if key not in lit}
+    read_unlit = [key for key in never_lit if key in said]
+    estimate_of = {}
+    for seg in captions.get('segments') or []:
+        if seg.get('estimated'):
+            for w in range(int(seg['w0']), int(seg['w1']) + 1):
+                estimate_of[(seg['ref'], w)] = seg['start']
+    estimate_off = [abs(estimate_of[key] - said[key][0]) for key in read_unlit if key in estimate_of]
+
+    return {
+        'dafWords': len(words),
+        'litByCaptions': sum(1 for key in words if key in lit),
+        'saidByVoice': sum(1 for key in words if key in said),
+        'lag': {
+            'phrasesCompared': len(lags),
+            'otherSaying': len(pairs) - len(lags),
+            'seconds': _spread(lags),
+            'within1': _share(lags, lambda x: abs(x) <= 1),
+            'within2': _share(lags, lambda x: abs(x) <= 2),
+            'late2to5': _share(lags, lambda x: 2 < x <= 5),
+            'lateOver5': _share(lags, lambda x: x > 5),
+            'lateOver10': _share(lags, lambda x: x > 10),
+            'early2to5': _share(lags, lambda x: -5 <= x < -2),
+            'earlyOver5': _share(lags, lambda x: x < -5),
+            'latest': worst,
+        },
+        'neverLit': {
+            'words': len(never_lit),
+            'readAccordingToVoice': len(read_unlit),
+            'notHeard': len(never_lit) - len(read_unlit),
+            'estimateOffSeconds': _spread(estimate_off),
+            'estimateWithin5': _share(estimate_off, lambda x: x <= 5),
+        },
+    }
+
+
+def agreement(a, b, captions=None):
+    """Two voice alignments of one video: where both place a daf word, how far apart."""
+    primary = set((captions or {}).get('primaryRefs') or [])
+    own = lambda ref: not primary or _amud(ref) in primary
+    sa, sb = said_at(a), said_at(b)
+    both = [abs(sa[key][0] - sb[key][0]) for key in sa if key in sb and own(key[0])]
+    return {
+        'wordsA': sum(1 for key in sa if own(key[0])),
+        'wordsB': sum(1 for key in sb if own(key[0])),
+        'wordsBoth': len(both),
+        'apartSeconds': _spread(both),
+        'within2': _share(both, lambda x: x <= 2),
+        'within5': _share(both, lambda x: x <= 5),
+        'over30': _share(both, lambda x: x > 30),
+    }
+
+
+def _load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='command', required=True)
+    y = sub.add_parser('yt-transcript')
+    y.add_argument('--json3', required=True)
+    y.add_argument('--out', required=True)
+    c = sub.add_parser('compare')
+    c.add_argument('--captions', required=True, help='The caption (OCR) alignment.')
+    c.add_argument('--voice', required=True, help='A voice alignment of the same video.')
+    c.add_argument('--voice-b', help='A second voice alignment, to compare with the first.')
+    c.add_argument('--label', default='')
+    c.add_argument('--out')
+    args = p.parse_args()
+
+    if args.command == 'yt-transcript':
+        words = youtube_words(_load(args.json3))
+        if not words:
+            sys.exit('No words in the captions file.')
+        with open(args.out, 'w', encoding='utf-8') as f:
+            json.dump({'words': words, 'seconds': words[-1][2]}, f, ensure_ascii=False)
+        print(f'{len(words)} words, {words[0][1]:.1f}s to {words[-1][2]:.1f}s')
+        return
+
+    captions = _load(args.captions)
+    result = {'label': args.label, 'voice': compare(captions, _load(args.voice))}
+    if args.voice_b:
+        second = _load(args.voice_b)
+        result['voiceB'] = compare(captions, second)
+        result['agreement'] = agreement(_load(args.voice), second, captions)
+    text = json.dumps(result, ensure_ascii=False, indent=1)
+    if args.out:
+        with open(args.out, 'w', encoding='utf-8') as f:
+            f.write(text)
+    print(text)
+
+
+if __name__ == '__main__':
+    main()

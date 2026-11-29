@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Unit tests for caption_voice_compare.py. Stdlib only: `python3 test_caption_voice_compare.py`."""
+import unittest
+
+import caption_voice_compare as cvc
+
+
+def row(start, end, ref, w0, w1, heard=''):
+    return {'start': start, 'end': end, 'ref': ref, 'w0': w0, 'w1': w1, 'heardText': heard}
+
+
+def captions():
+    return {
+        'primaryRefs': ['Arakhin 12a'],
+        'segments': [
+            {'ref': 'Arakhin 11b:1', 'start': 5, 'end': 9, 'w0': 0, 'w1': 3},
+            {'ref': 'Arakhin 12a:1', 'start': 100, 'end': 110, 'w0': 0, 'w1': 2},
+            {'ref': 'Arakhin 12a:1', 'start': 110, 'end': 120, 'w0': 3, 'w1': 5},
+            {'ref': 'Arakhin 12a:1', 'start': 120, 'end': 120, 'w0': 6, 'w1': 7, 'estimated': True},
+            {'ref': 'Arakhin 12a:2', 'start': 130, 'end': 140, 'w0': 0, 'w1': 1},
+            {'ref': 'Arakhin 12a:3', 'start': 140, 'end': 140, 'w0': 0, 'w1': 3, 'estimated': True},
+        ],
+        'wordTimeline': [
+            row(5, 9, 'Arakhin 11b:1', 0, 3),
+            row(100, 110, 'Arakhin 12a:1', 0, 2),
+            row(110, 112, 'Arakhin 12a:1', 3, 5),
+            row(112, 113, 'Arakhin 12a:1', 4, 5),      # the reading wavers: nothing new is lit
+            row(113, 130, 'Arakhin 12a:1', 3, 5),
+            row(130, 140, 'Arakhin 12a:2', 0, 1),
+        ],
+    }
+
+
+def voice(shift=0.0, extra=()):
+    rows = [
+        row(2, 3, 'Arakhin 11b:1', 0, 3),
+        row(98 + shift, 99, 'Arakhin 12a:1', 0, 2, 'amar rav'),
+        row(104 + shift, 105, 'Arakhin 12a:1', 3, 5),
+        row(129 + shift, 130, 'Arakhin 12a:2', 0, 1),
+    ]
+    return {'wordTimeline': rows + list(extra)}
+
+
+class Compare(unittest.TestCase):
+    def test_lag_is_when_a_phrase_was_lit_minus_when_it_is_said(self):
+        result = cvc.compare(captions(), voice())
+        lag = result['lag']
+        # Three phrases of the daf itself; the amud before is not counted, and
+        # the wavering row lights nothing new.
+        self.assertEqual(lag['phrasesCompared'], 3)
+        self.assertEqual(lag['seconds']['median'], 2.0)       # 100-98, 110-104, 130-129
+        self.assertEqual(lag['latest'][0][:3], (6.0, 'Arakhin 12a:1', 3))
+        self.assertEqual(lag['lateOver5'], round(1 / 3, 3))
+        self.assertEqual(result['dafWords'], 14)
+        self.assertEqual(result['litByCaptions'], 8)
+        self.assertEqual(result['saidByVoice'], 8)
+
+    def test_another_saying_of_the_words_is_not_a_lag(self):
+        lag = cvc.compare(captions(), voice(shift=-200))['lag']
+        self.assertEqual((lag['phrasesCompared'], lag['otherSaying']), (0, 3))
+
+    def test_words_no_caption_lit_are_split_by_whether_the_voice_heard_them(self):
+        heard = [row(121, 122, 'Arakhin 12a:1', 6, 7)]         # read, never lit; 12a:3 is not read at all
+        never = cvc.compare(captions(), voice(extra=heard))['neverLit']
+        self.assertEqual((never['words'], never['readAccordingToVoice'], never['notHeard']), (6, 2, 4))
+        self.assertEqual(never['estimateWithin5'], 1.0)
+
+    def test_two_voice_alignments_are_compared_word_by_word(self):
+        agree = cvc.agreement(voice(), voice(shift=1.0), captions())
+        self.assertEqual((agree['wordsBoth'], agree['within2']), (8, 1.0))
+
+
+class YouTube(unittest.TestCase):
+    def test_automatic_captions_become_words_with_times(self):
+        json3 = {'events': [
+            {'tStartMs': 1000, 'dDurationMs': 3000, 'segs': [
+                {'utf8': 'the'}, {'utf8': ' Gemara', 'tOffsetMs': 400}, {'utf8': ' says', 'tOffsetMs': 900}]},
+            {'tStartMs': 2500, 'dDurationMs': 100, 'aAppend': 1, 'segs': [{'utf8': '\n'}]},
+            {'tStartMs': 4000, 'dDurationMs': 2000, 'segs': [{'utf8': '[Music]'}]},
+            {'tStartMs': 9000, 'dDurationMs': 2000, 'segs': [{'utf8': 'tanu rabanan'}]},
+            {'dDurationMs': 5},
+        ]}
+        words = cvc.youtube_words(json3)
+        self.assertEqual([w[0] for w in words], ['the', 'Gemara', 'says', 'tanu', 'rabanan'])
+        self.assertEqual(words[0][1:], [1.0, 1.4])
+        self.assertEqual(words[1][1:], [1.4, 1.9])
+        self.assertEqual(words[2][1], 1.9)
+        self.assertLessEqual(words[2][2], 2.9)                  # not stretched across the silence after it
+        self.assertEqual(words[3][1], 9.0)
+
+
+if __name__ == '__main__':
+    unittest.main()
