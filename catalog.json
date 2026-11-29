@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T00:40:18.965Z",
+  "generatedAt": "2026-11-29T02:01:12.644Z",
   "tractates": {
     "Arakhin": [
       {
@@ -234,6 +234,12 @@
           "videoId": "dJqvdvD1Z18",
           "label": "מרכז דף יומי - ערכין דף יא. - ר' אלי סטפנסקי שליט\"א",
           "amud": "a"
+        },
+        "chazarahHe": {
+          "videoId": "Oynn0WCVKFY",
+          "label": "חזרה - ערכין דף יא | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a",
+          "published": "2026-11-29T01:05:01+00:00"
         }
       },
       {
