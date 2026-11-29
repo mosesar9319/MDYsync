@@ -2335,9 +2335,16 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
     // only recording is a livestream still uses it. (The Today's Daf banner,
     // which does not know which recording is wanted, offers them all: see
     // shiurimOnDaf and firstChoice.)
+    //
+    // A stream that is on the air right now is never dropped. It is the
+    // shiur being given, with its words highlighted as they are read, and
+    // another language's finished upload is no substitute for it: on 29
+    // November 2026 the English shiur was live and the home page did not
+    // show it, because the daf's Hebrew shiur had already been posted.
     function withoutLivestreams(row, keys) {
       const finished = keys.filter((key) => row[key] && !row[key].liveBroadcast);
-      return finished.length ? finished : keys;
+      if (!finished.length) return keys;
+      return keys.filter((key) => row[key] && (!row[key].liveBroadcast || row[key].liveStatus === "live"));
     }
     function entryForCombo(row, key) {
       return {
