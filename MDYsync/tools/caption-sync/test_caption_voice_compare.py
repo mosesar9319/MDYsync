@@ -70,6 +70,24 @@ class Compare(unittest.TestCase):
         self.assertEqual((agree['wordsBoth'], agree['within2']), (8, 1.0))
 
 
+class Samples(unittest.TestCase):
+    def test_a_sample_shows_what_was_heard_around_the_second_a_phrase_was_lit(self):
+        caps = captions()
+        caps['segments'][2]['he'] = 'daf words'
+        words = [['before', 90.0, 90.5], ['amar', 104.0, 104.4], ['rav', 109.0, 109.3], ['yehuda', 111.0, 111.5],
+                 ['later', 150.0, 150.4]]
+        got = cvc.samples(caps, words, count=3)
+        self.assertEqual([one['ref'] for one in got], ['Arakhin 12a:1', 'Arakhin 12a:1', 'Arakhin 12a:2'])
+        second = got[1]
+        self.assertEqual((second['lit'], second['word'], second['daf']), (110.0, 3, 'daf words'))
+        self.assertEqual(second['heard'], 'rav |yehuda')         # 105 to 122; the mark is where it was lit
+
+    def test_a_saved_transcripts_file_gives_its_first_witness(self):
+        bundle = {'witnesses': [{'name': 'hints', 'words': [['a', 1, 2]]}, {'name': 'relisten', 'words': []}]}
+        self.assertEqual(cvc.transcript_words(bundle), [['a', 1, 2]])
+        self.assertEqual(cvc.transcript_words({'words': [{'text': 'b', 'start': 3, 'end': 4}]}), [['b', 3, 4]])
+
+
 class YouTube(unittest.TestCase):
     def test_automatic_captions_become_words_with_times(self):
         json3 = {'events': [

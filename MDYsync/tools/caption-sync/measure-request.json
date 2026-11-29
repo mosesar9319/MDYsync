@@ -1,7 +1,6 @@
 [
-  {"videoId": "4DFg5PNMlBg", "language": "en", "refs": ["Arakhin 11a", "Arakhin 11b"], "captions": "by-ref/Arakhin-11a.json", "elevenlabs": false},
+  {"videoId": "4DFg5PNMlBg", "language": "en", "refs": ["Arakhin 11a", "Arakhin 11b"], "captions": "by-ref/Arakhin-11a.json", "elevenlabs": true},
   {"videoId": "JUIzCy28DpY", "language": "en", "refs": ["Arakhin 10a", "Arakhin 10b"], "captions": "by-ref/Arakhin-10a.json"},
   {"videoId": "dJqvdvD1Z18", "language": "he", "refs": ["Arakhin 11a", "Arakhin 11b"], "captions": "by-ref/Hebrew-Arakhin-11a.json"},
-  {"videoId": "7sJBwiNGso4", "language": "he", "refs": ["Arakhin 12a", "Arakhin 12b"], "captions": "by-ref/Hebrew-Arakhin-12a.json"},
-  {"videoId": "w-PLgAEyW9U", "language": "en", "refs": ["Arakhin 12a", "Arakhin 12b"], "captions": "by-video/w-PLgAEyW9U.json"}
+  {"videoId": "7sJBwiNGso4", "language": "he", "refs": ["Arakhin 12a", "Arakhin 12b"], "captions": "by-ref/Hebrew-Arakhin-12a.json"}
 ]

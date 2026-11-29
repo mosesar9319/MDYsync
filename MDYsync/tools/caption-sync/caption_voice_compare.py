@@ -10,6 +10,7 @@ YouTube's automatic captions) and says how the two differ:
     python3 caption_voice_compare.py yt-transcript --json3 subs.json3 --out yt.json
     python3 caption_voice_compare.py compare --captions Arakhin-11a.json \
         --voice out-el/alignment.json [--voice-b out-yt/alignment.json] --out compare.json
+    python3 caption_voice_compare.py sample --captions Arakhin-11a.json --transcript yt.json
 
 yt-transcript  turns YouTube's automatic captions (yt-dlp --write-auto-subs
                --sub-format json3) into the transcript voice_align.py reads
@@ -19,6 +20,11 @@ compare        lag: for the first word of each newly lit phrase, the second it
                highlight came late); neverLit: of the daf words no caption
                lit, how many the voice heard read; and, with --voice-b, how
                far two voice alignments are from each other.
+
+sample         for a dozen newly lit phrases spread over the shiur: the daf's
+               words, and what the transcript holds around the second they
+               were lit -- what a reader of that transcript would have to
+               recognise them in.
 
 score_against_captions.py asks the opposite question (is the voice engine
 where the captions are). Stdlib only. Nothing is published.
@@ -183,8 +189,48 @@ def agreement(a, b, captions=None):
     }
 
 
+def transcript_words(data):
+    """[[text, start, end], ...] from a transcript as voice_align.py reads one
+    (--transcript) or as it saves them (transcripts.json: the first witness)."""
+    if isinstance(data, dict) and data.get('witnesses'):
+        return data['witnesses'][0]['words']
+    rows = data.get('words', []) if isinstance(data, dict) else data
+    return [r if isinstance(r, (list, tuple)) else [r.get('text', ''), r['start'], r['end']] for r in rows]
+
+
+def samples(captions, words, count=12, before=5.0, after=12.0):
+    """What a reader of the transcript would be shown for a newly lit phrase:
+    the daf's words, the second they were lit, and everything heard from
+    `before` seconds earlier to `after` seconds later. `count` phrases, spread
+    evenly over the daf's own amudim."""
+    primary = set(captions.get('primaryRefs') or captions.get('coveredRefs') or [])
+    _, leading = first_lit(captions)
+    phrases = sorted((t, ref, w) for (ref, w), t in leading.items() if not primary or _amud(ref) in primary)
+    if not phrases:
+        return []
+    step = max(1, len(phrases) // count)
+    out = []
+    for t, ref, w in phrases[step // 2::step][:count]:
+        he = next((seg.get('he', '') for seg in captions.get('segments') or []
+                   if seg['ref'] == ref and int(seg['w0']) <= w <= int(seg['w1'])), '')
+        heard = ' '.join(f"{'|' if row[1] >= t and (i == 0 or prev < t) else ''}{row[0]}"
+                         for i, (row, prev) in enumerate(_with_previous(
+                             [r for r in words if t - before <= r[1] <= t + after])))
+        out.append({'lit': round(t, 1), 'ref': ref, 'word': w, 'daf': he, 'heard': heard})
+    return out
+
+
+def _with_previous(rows):
+    previous = None
+    for row in rows:
+        yield row, (previous if previous is not None else float('-inf'))
+        previous = row[1]
+
+
 def _load(path):
-    with open(path, encoding='utf-8') as f:
+    import gzip
+    opener = gzip.open if str(path).endswith('.gz') else open
+    with opener(path, 'rt', encoding='utf-8') as f:
         return json.load(f)
 
 
@@ -200,7 +246,17 @@ def main():
     c.add_argument('--voice-b', help='A second voice alignment, to compare with the first.')
     c.add_argument('--label', default='')
     c.add_argument('--out')
+    m = sub.add_parser('sample')
+    m.add_argument('--captions', required=True)
+    m.add_argument('--transcript', required=True, help='yt-transcript output, or a saved transcripts.json.')
+    m.add_argument('--count', type=int, default=12)
     args = p.parse_args()
+
+    if args.command == 'sample':
+        for one in samples(_load(args.captions), transcript_words(_load(args.transcript)), count=args.count):
+            print(f"{one['lit']:8.1f}s  {one['ref']} word {one['word']}:  {one['daf']}")
+            print(f"            heard (| = the second it was lit):  {one['heard']}")
+        return
 
     if args.command == 'yt-transcript':
         words = youtube_words(_load(args.json3))

@@ -140,6 +140,10 @@ jobs:
             done
             if [ -z "$subs" ]; then echo "$id: no automatic captions were fetched."; echo "::endgroup::"; continue; fi
             python3 caption_voice_compare.py yt-transcript --json3 "$subs" --out "work/$id/yt.json" || { echo "::endgroup::"; continue; }
+            if [ -s "work/$id/captions.json" ]; then
+              echo "What YouTube's captions hold around the second a phrase was lit:"
+              python3 caption_voice_compare.py sample --captions "work/$id/captions.json" --transcript "work/$id/yt.json" --count 14 || true
+            fi
             python3 -W ignore voice_align.py "work/$id/none.mp3" --refs-json "$refs" \
               --transcript "work/$id/yt.json" --no-llm-patch --out-dir "work/$id/out-yt" \
               > "work/$id/yt-align.txt" 2>&1 || echo "Placing YouTube's captions failed."
@@ -189,6 +193,11 @@ jobs:
             tail -5 "work/$id/el-align.txt" | cut -c1-200
             echo "::endgroup::"
             rm -f "work/$id/audio.mp3"
+            if [ -s "work/$id/out-el/transcripts.json" ] && [ -s "work/$id/captions.json" ]; then
+              echo "::group::$id: what the ElevenLabs transcript holds around the second a phrase was lit"
+              python3 caption_voice_compare.py sample --captions "work/$id/captions.json" --transcript "work/$id/out-el/transcripts.json" --count 14 || true
+              echo "::endgroup::"
+            fi
             if [ -s "work/$id/out-el/alignment.json" ] && [ -s "work/$id/captions.json" ]; then
               second=""
               [ -s "work/$id/out-yt/alignment.json" ] && second="--voice-b work/$id/out-yt/alignment.json"
