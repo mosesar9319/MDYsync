@@ -273,6 +273,8 @@ jobs:
               echo "::group::$id: what the local model's transcript holds around the second a phrase was lit"
               python3 caption_voice_compare.py sample --captions "work/$id/captions.json" --transcript "work/$id/out-wh/transcripts.json" --count 14 || true
               echo "::endgroup::"
+              echo "Questions a reader of this transcript would be asked:"
+              python3 caption_voice_compare.py questions --captions "work/$id/captions.json" --transcript "work/$id/out-wh/transcripts.json" --lit 24 --unlit 16 || true
             fi
             if [ -s "work/$id/out-wh/alignment.json" ] && [ -s "work/$id/captions.json" ]; then
               second=""
