@@ -1259,4 +1259,40 @@ window.DafSyncI18n && window.DafSyncI18n.addWords({
   'Daf Yomi schedule': 'סדר הדף היומי',
   'Daf Yomi cycle': 'מחזור הדף היומי',
   'Day {n} of {count}': 'יום {n} מתוך {count}',
+
+  // ----- the privacy page (privacy/index.html) -----------------------------
+  'Privacy': 'פרטיות',
+  'DafSync — Privacy': 'DafSync — פרטיות',
+  'What DafSync keeps when you learn here, and what it does not.':
+    'מה DafSync שומר כשלומדים כאן, ומה לא.',
+  'DafSync is a place to learn the daf. This page says in plain words what the site keeps when you learn here, and what it does not.':
+    'DafSync הוא מקום ללמוד בו את הדף. העמוד הזה אומר במילים פשוטות מה האתר שומר כשלומדים כאן, ומה לא.',
+  'Counting plays': 'ספירת ההאזנות',
+  'When a shiur plays here for 30 seconds or more, DafSync counts one play, and how long the shiur was played. It is counted so that those who give and publish the shiurim can know how many people learn them on DafSync.':
+    'כששיעור מתנגן כאן 30 שניות או יותר, DafSync סופר האזנה אחת, וכמה זמן השיעור התנגן. הספירה נועדה כדי שמי שמוסרים ומפיצים את השיעורים יוכלו לדעת כמה אנשים לומדים אותם ב-DafSync.',
+  'What is kept for a play: which shiur it was, whether it was live or recorded, whether it played from the publisher\'s own server or from YouTube, and how long it was listened to. No name, no email address, no account and no internet address is kept with it. If you are signed in, your plays are still not tied to your account.':
+    'מה נשמר על האזנה: איזה שיעור זה היה, אם היה בשידור חי או מוקלט, אם התנגן מהשרת של מפיץ השיעור או מיוטיוב, וכמה זמן האזינו לו. לא נשמרים איתה שם, כתובת אימייל, חשבון או כתובת אינטרנט. גם אם התחברת, ההאזנות שלך אינן מקושרות לחשבון שלך.',
+  'To count how many different devices learn here, your browser makes up a random number, keeps it on your own device, and replaces it with a new one every month. It says nothing about you, and it cannot be followed from one month to the next.':
+    'כדי לספור כמה מכשירים שונים לומדים כאן, הדפדפן שלך ממציא מספר אקראי, שומר אותו במכשיר שלך, ומחליף אותו במספר חדש בכל חודש. המספר אינו אומר עליך דבר, ואי אפשר לעקוב אחריו מחודש לחודש.',
+  'Each play is deleted after 90 days. Only the totals are kept: so many plays of this shiur on this day.':
+    'כל האזנה נמחקת אחרי 90 יום. נשארים רק הסיכומים: כך וכך האזנות לשיעור הזה ביום הזה.',
+  'The totals for a maggid\'s shiurim may be shared with the publisher of those shiurim, such as Mercaz Daf Yomi for Rabbi Stefansky\'s. They see numbers only, never who listened.':
+    'הסיכומים של שיעורי מגיד שיעור עשויים להימסר למפיץ השיעורים, כמו מרכז דף יומי בשיעורי הרב סטפנסקי. הם רואים מספרים בלבד, ולעולם לא מי האזין.',
+  'If you sign in': 'אם מתחברים',
+  'An account is your email address and a password. With an account, DafSync keeps what you ask it to keep: your notes, highlights and favorites, where you stopped in a shiur, and which dapim you have learned, for your calendar.':
+    'חשבון הוא כתובת האימייל שלך וסיסמה. עם חשבון, DafSync שומר את מה שביקשת ממנו לשמור: ההערות, ההדגשות והמועדפים שלך, היכן עצרת בשיעור, ואילו דפים למדת, בשביל הלוח שלך.',
+  'Only you see these. The exception is what you choose to post to the Cloud Chaburah, which other learners see under the name you chose.':
+    'רק אתה רואה אותם. יוצא מן הכלל מה שבחרת לפרסם בחבורה בענן, שלומדים אחרים רואים תחת השם שבחרת.',
+  'Where the shiurim come from': 'מהיכן מגיעים השיעורים',
+  'The picture and sound of a shiur come straight from its publisher: Mercaz Daf Yomi\'s own server, Lakewood Daf Yomi\'s server, or YouTube. The site\'s fonts come from Google. Each of these sees the request your browser makes to it, as any website does, and follows its own privacy policy.':
+    'התמונה והקול של שיעור מגיעים ישירות מהמפיץ שלו: השרת של מרכז דף יומי, השרת של Lakewood Daf Yomi, או יוטיוב. הגופנים של האתר מגיעים מגוגל. כל אחד מאלה רואה את הבקשה שהדפדפן שלך שולח אליו, כמו כל אתר, ופועל לפי מדיניות הפרטיות שלו.',
+  'Two tools that send more': 'שני כלים ששולחים יותר',
+  'Daf Scan: the photo you take of a daf is sent to DafSync\'s server to be read, which may use Google\'s text-reading service, so the daf can be found. The photo is not kept.':
+    'סריקת דף: התמונה שצילמת של הדף נשלחת לשרת של DafSync כדי לקרוא אותה, אולי בעזרת שירות קריאת הטקסט של גוגל, כדי למצוא את הדף. התמונה אינה נשמרת.',
+  'Live Follow: when you ask DafSync to follow a shiur by its sound, the sound goes from your browser to ElevenLabs, a service that turns speech into words. DafSync does not keep it.':
+    'מעקב חי: כשמבקשים מ-DafSync לעקוב אחרי שיעור לפי הקול שלו, הקול עובר מהדפדפן שלך אל ElevenLabs, שירות שהופך דיבור למילים. DafSync אינו שומר אותו.',
+  'What DafSync does not do': 'מה DafSync אינו עושה',
+  'DafSync shows no advertising, and nothing about you is sold or given to anyone for marketing.':
+    'ב-DafSync אין פרסומות, ושום דבר עליך אינו נמכר או נמסר לאיש לצורכי שיווק.',
+  'Last updated November 2026.': 'עודכן לאחרונה בנובמבר 2026.',
 });

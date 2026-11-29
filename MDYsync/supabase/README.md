@@ -32,7 +32,9 @@ directly the way a caller bypassing the UI would.
 | `migrations/*.sql` | Forward migrations, applied in filename order. |
 | `migrations/*.down.sql` | Rollbacks, where one exists. |
 | `tests/rls_authorization.sql` | The adversarial suite. 133 checks. |
-| `run-tests.sh` | Applies baseline + seed + every migration, then runs the suite. |
+| `tests/live_chaburah.sql` | The same for Cloud Chaburah Live. |
+| `tests/shiur_plays.sql` | The play counter: what `record_play()` accepts and refuses, who can read what, and the totals the roll-up works out. |
+| `run-tests.sh` | Applies baseline + seed + every migration, then runs the suites. |
 
 ## Running locally
 

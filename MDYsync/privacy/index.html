@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DafSync">
+  <script src="/i18n.js?v=12"></script>
+  <script src="/pwa.js" defer></script>
+  <meta name="description" content="What DafSync keeps when you learn here, and what it does not." />
+  <title>DafSync — Privacy</title>
+  <link rel="canonical" href="https://dafsync.com/privacy/">
+  <meta property="og:url" content="https://dafsync.com/privacy/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- The same three stylesheets, in the same order, as /chaburah/ and /notes/,
+       so this page wears the same palette. It is words only: no account widget,
+       no Supabase, nothing that could fail to load. -->
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../watch-theme.css?v=2" />
+  <link rel="stylesheet" href="../chaburah.css" />
+  <style>
+    .privacy-page { max-width: 720px; margin: 0 auto; padding: 8px 4px 40px; }
+    .privacy-page h1 { font-size: clamp(30px, 5vw, 42px); margin: 0 0 10px; }
+    .privacy-page .privacy-lead { font-size: 18px; line-height: 1.6; margin: 0 0 8px; }
+    .privacy-page h2 { font-size: 22px; margin: 34px 0 10px; }
+    .privacy-page p { font-size: 16px; line-height: 1.7; margin: 0 0 14px; }
+    /* The topbar holds only the language switch: at the end, as on every other page. */
+    body[data-page="privacy"] .top-actions { margin-inline-start: auto; }
+    .privacy-page .privacy-updated { color: var(--muted); font-size: 14px; margin-top: 34px; }
+  </style>
+</head>
+<body data-page="privacy" class="cloud-chabura">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="DafSync home"><span class="brand-mark"><img src="/assets/dafsync-lockup.png" alt="" /></span></a>
+    <nav class="desktop-navigation" aria-label="Primary navigation"></nav>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="mobile-brand"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/dafsync-mark.png" alt="" /></span><span class="brand-name" translate="no">DafSync</span></a></div>
+      <div class="top-actions">
+        <button class="button secondary small lang-switch" type="button" data-lang-switch translate="no"></button>
+      </div>
+    </header>
+
+    <!-- Every paragraph is one run of text with no markup inside it, so its
+         Hebrew (i18n-he.js, "the privacy page") is found by the whole English. -->
+    <main class="privacy-page">
+      <h1>Privacy</h1>
+      <p class="privacy-lead">DafSync is a place to learn the daf. This page says in plain words what the site keeps when you learn here, and what it does not.</p>
+
+      <h2>Counting plays</h2>
+      <p>When a shiur plays here for 30 seconds or more, DafSync counts one play, and how long the shiur was played. It is counted so that those who give and publish the shiurim can know how many people learn them on DafSync.</p>
+      <p>What is kept for a play: which shiur it was, whether it was live or recorded, whether it played from the publisher's own server or from YouTube, and how long it was listened to. No name, no email address, no account and no internet address is kept with it. If you are signed in, your plays are still not tied to your account.</p>
+      <p>To count how many different devices learn here, your browser makes up a random number, keeps it on your own device, and replaces it with a new one every month. It says nothing about you, and it cannot be followed from one month to the next.</p>
+      <p>Each play is deleted after 90 days. Only the totals are kept: so many plays of this shiur on this day.</p>
+      <p>The totals for a maggid's shiurim may be shared with the publisher of those shiurim, such as Mercaz Daf Yomi for Rabbi Stefansky's. They see numbers only, never who listened.</p>
+
+      <h2>If you sign in</h2>
+      <p>An account is your email address and a password. With an account, DafSync keeps what you ask it to keep: your notes, highlights and favorites, where you stopped in a shiur, and which dapim you have learned, for your calendar.</p>
+      <p>Only you see these. The exception is what you choose to post to the Cloud Chaburah, which other learners see under the name you chose.</p>
+
+      <h2>Where the shiurim come from</h2>
+      <p>The picture and sound of a shiur come straight from its publisher: Mercaz Daf Yomi's own server, Lakewood Daf Yomi's server, or YouTube. The site's fonts come from Google. Each of these sees the request your browser makes to it, as any website does, and follows its own privacy policy.</p>
+
+      <h2>Two tools that send more</h2>
+      <p>Daf Scan: the photo you take of a daf is sent to DafSync's server to be read, which may use Google's text-reading service, so the daf can be found. The photo is not kept.</p>
+      <p>Live Follow: when you ask DafSync to follow a shiur by its sound, the sound goes from your browser to ElevenLabs, a service that turns speech into words. DafSync does not keep it.</p>
+
+      <h2>What DafSync does not do</h2>
+      <p>DafSync shows no advertising, and nothing about you is sold or given to anyone for marketing.</p>
+
+      <p class="privacy-updated">Last updated November 2026.</p>
+    </main>
+  </div>
+
+  <script src="../nav.js" defer></script>
+  <script src="../collapse.js" defer></script>
+</body>
+</html>
