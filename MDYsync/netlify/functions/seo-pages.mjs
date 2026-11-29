@@ -22,6 +22,7 @@ import {
 import { MAGGIDIM, DEFAULT_MAGGID_ID, maggidById } from '../../shared/maggidim.mjs';
 import { OWNER, REPO, PUBLIC_SITE_ORIGIN } from '../../shared/dafsync-config.mjs';
 import MdyFiles from '../../mdy-files.js';
+import { CYCLE, CYCLE_START, CYCLE_LENGTH } from '../../shared/daf-yomi.mjs';
 
 // The four recordings a daf can have, in the order a page lists them, and
 // the address segment each one's shiur page gets after the maggid.
@@ -211,6 +212,73 @@ export function shiurAddressFor(shiur, searchParams) {
 
 const hebrewDaf = (m, daf) => `${m.hebrew} ${hebrewNumeral(daf)}`;
 const dafName = (m, daf) => `${displayName(m)} ${daf}`;
+// ---------------------------------------------------------------------------
+// When a shiur was given
+// ---------------------------------------------------------------------------
+//
+// A daily shiur is given for that day's daf, so the day it was given is the
+// daf's Daf Yomi day: known for every shiur, where the date it was posted is
+// known for only a few (the catalog keeps no date for a shiur that came in as
+// a livestream, nor for any linked before dates were kept). The latest Daf
+// Yomi day for the daf up to tomorrow (a shiur is sometimes given the night
+// before); a recording posted days before that is an older one, and its own
+// date is used instead.
+
+const DAY_MS = 86400000;
+const dayOf = (iso) => Math.floor(Date.parse(iso) / DAY_MS);
+
+export function dafYomiDay(masechta, daf, today = Math.floor(Date.now() / DAY_MS)) {
+  const entry = CYCLE.find((m) => m.name === masechta?.name);
+  if (!entry || daf < entry.startDaf || daf > entry.endDaf) return null;
+  const offset = entry.first + daf - entry.startDaf;
+  const cycles = Math.floor((today + 1 - CYCLE_START.day - offset) / CYCLE_LENGTH);
+  return cycles < 0 ? null : CYCLE_START.day + cycles * CYCLE_LENGTH + offset;
+}
+
+// The day number a shiur was given on, or null.
+export function givenDay(s, today) {
+  const day = dafYomiDay(s.masechta, s.daf, today);
+  const posted = isDate(s.published) ? dayOf(s.published) : null;
+  if (day === null) return posted;
+  return posted !== null && posted < day - 3 ? posted : day;
+}
+
+// Hebrew letters for a number up to 999, with gershayim: 19 -> י״ט, 787 -> תשפ״ז.
+function gematria(n) {
+  let rest = n;
+  let out = '';
+  for (const [value, letter] of [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק']]) {
+    while (rest >= value) { out += letter; rest -= value; }
+  }
+  if (rest === 15) out += 'טו';
+  else if (rest === 16) out += 'טז';
+  else {
+    out += ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'][Math.floor(rest / 10)];
+    out += ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'][rest % 10];
+  }
+  return out.length > 1 ? `${out.slice(0, -1)}״${out.slice(-1)}` : `${out}׳`;
+}
+
+// "Sunday, November 29, 2026 (19 Kislev 5787)": a moment's date where the
+// maggid is (timeZone), or a day number's (UTC). Saturday is Shabbos.
+export function dateText(when, { lang = 'en', timeZone = 'UTC' } = {}) {
+  const date = typeof when === 'number' ? new Date(when * DAY_MS) : new Date(when);
+  const zone = typeof when === 'number' ? 'UTC' : timeZone;
+  const he = lang === 'he';
+  const weekday = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'long' }).format(date);
+  const civil = new Intl.DateTimeFormat(he ? 'he-IL' : 'en-US', { timeZone: zone, day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+  const parts = Object.fromEntries(new Intl.DateTimeFormat(he ? 'he-u-ca-hebrew' : 'en-u-ca-hebrew', { timeZone: zone, day: 'numeric', month: 'long', year: 'numeric' })
+    .formatToParts(date).map((p) => [p.type, p.value]));
+  if (he) {
+    const day = weekday === 'Saturday' ? 'שבת' : new Intl.DateTimeFormat('he-IL', { timeZone: zone, weekday: 'long' }).format(date);
+    return `${day}, ${civil} (${gematria(Number(parts.day))} ב${parts.month} ${gematria(Number(parts.year) % 1000)})`;
+  }
+  return `${weekday === 'Saturday' ? 'Shabbos' : weekday}, ${civil} (${parts.day} ${parts.month} ${parts.year})`;
+}
+
+// The calendar date of a moment where the maggid is: "2026-11-29".
+const isoDay = (when, timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(when));
+
 // "Rabbi Eli Stefansky": as people search for him, where the site itself
 // says "R' Eli Stefansky".
 const maggidName = (id) => (maggidById(id)?.name || id).replace(/^R' /, 'Rabbi ');
@@ -474,6 +542,26 @@ function personLd(id, lang = 'en') {
   };
 }
 
+// On his own page, his picture and the words about him too.
+function personDetails(id, lang = 'en') {
+  const maggid = maggidById(id);
+  const about = lang === 'he' ? maggid?.aboutHe : maggid?.about;
+  return { ...(maggid?.portrait ? { image: absolute(maggid.portrait) } : {}), ...(about ? { description: about } : {}) };
+}
+
+// His picture and the few words about him (shared/maggidim.mjs), above the
+// sentence on how his shiurim play here.
+function maggidIntro(id, lang = 'en') {
+  const maggid = maggidById(id);
+  const he = lang === 'he';
+  const about = he ? maggid?.aboutHe : maggid?.about;
+  const how = he ? maggidAboutHe(id) : maggidAbout(id);
+  const name = he ? maggidNameHe(id) : maggidName(id);
+  return `<div class="maggid-intro">${maggid?.portrait ? `<img src="${escapeHtml(maggid.portrait)}" alt="${escapeHtml(name)}" width="112" height="112">` : ''}<div>
+${about ? `<p>${escapeHtml(about)}</p>\n` : ''}<p class="lead">${escapeHtml(how)}</p>
+</div></div>`;
+}
+
 const jsonLd = (objects) => objects.filter(Boolean)
   .map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
 
@@ -497,7 +585,9 @@ h2{font-size:20px;margin:32px 0 12px}.lead{color:var(--muted);margin:6px 0 0}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
 .dapim{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .dapim a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit}
-.dapim small{display:block;color:var(--muted)}.by-maggid{margin:14px 0 0}footer{color:var(--muted);font-size:14px;text-align:center;padding:24px 16px}
+.dapim small{display:block;color:var(--muted)}
+.maggid-intro{display:flex;gap:18px;align-items:flex-start;margin:14px 0 0}.maggid-intro img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}.maggid-intro p{margin:0 0 8px}
+@media (max-width:560px){.maggid-intro{flex-direction:column;align-items:center;text-align:center}}.by-maggid{margin:14px 0 0}footer{color:var(--muted);font-size:14px;text-align:center;padding:24px 16px}
 @media (max-width:560px){.shiurim img{width:112px}h1{font-size:25px}}`;
 
 // The same page in the other language, for search engines (hreflang) and for
@@ -634,9 +724,14 @@ ${next ? `<a rel="next" href="${dafPath(masechta, next)}">${escapeHtml(name)} ${
 // ---------------------------------------------------------------------------
 
 const MAGGID_LATEST = 12;
-const newestFirst = (a, b) => (b.published || '').localeCompare(a.published || '')
-  || MASECHTOS.indexOf(b.masechta) - MASECHTOS.indexOf(a.masechta) || b.daf - a.daf;
+// Newest first by the day each was given (every shiur has one; few have the
+// day they were posted), the shiur before its chazarah and the English before
+// the Hebrew on the same day.
+const newestFirst = (a, b) => (givenDay(b) ?? -1) - (givenDay(a) ?? -1)
+  || MASECHTOS.indexOf(b.masechta) - MASECHTOS.indexOf(a.masechta) || b.daf - a.daf
+  || VARIANTS.indexOf(a.variant) - VARIANTS.indexOf(b.variant);
 const shortDate = (iso) => (isDate(iso) ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) : '');
+const givenIso = (s) => { const day = givenDay(s); return day === null ? '' : new Date(day * DAY_MS).toISOString(); };
 
 // What he gives, said once for both pages.
 function maggidAbout(id) {
@@ -647,7 +742,7 @@ function maggidAbout(id) {
 }
 
 function shiurItem(s) {
-  const when = shortDate(s.published);
+  const when = shortDate(givenIso(s));
   return `<li><a href="${shiurPath(s)}"><strong>${escapeHtml(dafAmudim(s.masechta, s.daf))}</strong><small lang="he" dir="rtl">${escapeHtml(hebrewDaf(s.masechta, s.daf))}</small><small>${escapeHtml([s.variant.label === 'Shiur' ? '' : s.variant.label, when].filter(Boolean).join(' · ') || 'Shiur')}</small></a></li>`;
 }
 
@@ -663,7 +758,7 @@ export function maggidPage(id, shiurim) {
   const latest = [...his].sort(newestFirst).slice(0, MAGGID_LATEST).map(shiurItem).join('\n');
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">DafSync</a> › ${escapeHtml(name)}</nav>
 <h1>${escapeHtml(name)} — Daf Yomi Shiurim</h1>
-<p class="lead">${escapeHtml(maggidAbout(id))}</p>
+${maggidIntro(id)}
 <h2>Latest shiurim</h2>
 <ul class="dapim">
 ${latest}
@@ -680,7 +775,7 @@ ${masechtaItems}
     body,
     ld: jsonLd([
       breadcrumbs([['DafSync', '/'], [name, maggidPath(id)]]),
-      { '@context': 'https://schema.org', ...personLd(id) },
+      { '@context': 'https://schema.org', ...personLd(id), ...personDetails(id) },
     ]),
   });
 }
@@ -824,7 +919,7 @@ ${next ? `<a rel="next" href="${hePath(dafPath(masechta, next))}">${escapeHtml(d
 const shortDateHe = (iso) => (isDate(iso) ? new Date(iso).toLocaleDateString('he-IL', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) : '');
 
 function shiurItemHe(s) {
-  const when = shortDateHe(s.published);
+  const when = shortDateHe(givenIso(s));
   return `<li><a href="${hePath(shiurPath(s))}"><strong>${escapeHtml(dafNameHe(s.masechta, s.daf))}</strong><small>${escapeHtml([s.variant.segment ? VARIANT_LABEL_HE[s.variant.segment] : '', when].filter(Boolean).join(' · ') || 'שיעור')}</small></a></li>`;
 }
 
@@ -846,7 +941,7 @@ export function maggidPageHe(id, shiurim) {
   const latest = [...his].sort(newestFirst).slice(0, MAGGID_LATEST).map(shiurItemHe).join('\n');
   const body = `${crumbsHe([['DafSync', '/he/'], [name, '']])}
 <h1>${escapeHtml(name)} – שיעורי דף יומי</h1>
-<p class="lead">${escapeHtml(maggidAboutHe(id))}</p>
+${maggidIntro(id, 'he')}
 <h2>השיעורים האחרונים</h2>
 <ul class="dapim">
 ${latest}
@@ -863,7 +958,7 @@ ${masechtaItems}
     body,
     ld: jsonLd([
       breadcrumbs([['DafSync', '/he/'], [name, hePath(maggidPath(id))]]),
-      { '@context': 'https://schema.org', ...personLd(id, 'he') },
+      { '@context': 'https://schema.org', ...personLd(id, 'he'), ...personDetails(id, 'he') },
     ]),
   });
 }
@@ -898,7 +993,109 @@ ${his.map(shiurItemHe).join('\n')}
 // Takes the player's head tags that describe the page and puts this shiur's
 // in their place; the first thing the page runs moves the address bar to the
 // player's own address, so everything below works as on /player/.
-export function shiurPage(playerHtml, shiur, { mode = 'split', extra = null, details = {}, pictures = new Map(), lang = 'en' } = {}) {
+//
+// Under the player goes what this page alone says: the shiur, its maggid, the
+// daf's opening lines, and links to the daf, the other shiurim on it and this
+// maggid's shiurim before and after. Without it every shiur page was the same
+// player, word for word but for its title, and led nowhere: to a search engine
+// a thousand copies of one page, which it put off reading.
+const SHIUR_ABOUT_STYLE = `<style>
+.shiur-about{margin:24px 0 8px;padding:20px 22px;line-height:1.6}
+.shiur-about h2{margin:0 0 8px;font-size:1.15rem}
+.shiur-about h3{margin:18px 0 6px;font-size:1rem}
+.shiur-about p{margin:6px 0}
+.shiur-about .daf-text{font-size:1.05rem}
+.shiur-about .given{font-size:1.05rem}
+.shiur-about ul{margin:6px 0;padding-inline-start:20px}
+.shiur-about a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent,#4d8ab8);text-underline-offset:3px}
+.shiur-about .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px}
+</style>`;
+
+const kindOf = (s) => ({ '': 'Daf Yomi shiur', chazarah: 'chazarah', hebrew: 'Daf Yomi shiur in Hebrew', 'chazarah-hebrew': 'chazarah in Hebrew' }[s.variant.segment]);
+
+export function shiurAbout(shiur, shiurim = [shiur], { text = '', lang = 'en', details = {} } = {}) {
+  const he = lang === 'he';
+  const at = (path) => inLang(lang, path);
+  const m = shiur.masechta;
+  const audio = Boolean(MAGGID_PICTURES[shiur.maggidId]);
+  // The other recordings of this daf, by every maggid, in the daf page's order.
+  const others = shiurim.filter((s) => s !== shiur && s.masechta === m && s.daf === shiur.daf);
+  // This maggid's same kind of recording on the dapim before and after, across masechtos.
+  const his = shiurim.filter((s) => s.maggidId === shiur.maggidId && s.variant === shiur.variant)
+    .sort((a, b) => MASECHTOS.indexOf(a.masechta) - MASECHTOS.indexOf(b.masechta) || a.daf - b.daf);
+  const i = his.indexOf(shiur);
+  const prev = i > 0 ? his[i - 1] : null;
+  const next = i >= 0 && i < his.length - 1 ? his[i + 1] : null;
+  const ref = `${m.name} ${shiur.daf}a`;
+  // When it was posted (the catalog's date, else YouTube's), where the maggid
+  // is, and the Daf Yomi day it is the shiur for -- not always the same day:
+  // the daf of Shabbos is given before or after it.
+  const timeZone = maggidById(shiur.maggidId)?.timeZone || 'UTC';
+  const postedAt = [shiur.published, details?.[shiur.videoId]?.publishedAt].find(isDate) || '';
+  const daf = dafYomiDay(m, shiur.daf);
+  const forDay = daf !== null && !(postedAt && dayOf(postedAt) < daf - 3) ? daf : null;
+  const dateLine = (posted, dafYomi) => [
+    postedAt ? `<strong>${posted}</strong> <time datetime="${isoDay(postedAt, timeZone)}">${escapeHtml(dateText(postedAt, { lang, timeZone }))}</time>` : '',
+    forDay !== null ? `<strong>${dafYomi}</strong> <time datetime="${new Date(forDay * DAY_MS).toISOString().slice(0, 10)}">${escapeHtml(dateText(forDay, { lang }))}</time>` : '',
+  ].filter(Boolean).join(' · ');
+  if (he) {
+    const channel = maggidChannelHe(shiur.maggidId);
+    const kind = { '': 'שיעור הדף היומי', chazarah: 'החזרה', hebrew: 'שיעור הדף היומי בעברית', 'chazarah-hebrew': 'החזרה בעברית' }[shiur.variant.segment];
+    const name = `מסכת ${m.hebrew}`;
+    return `${SHIUR_ABOUT_STYLE}
+<section class="card shiur-about" lang="he" dir="rtl" aria-labelledby="shiurAboutTitle">
+<h2 id="shiurAboutTitle">על השיעור</h2>
+${postedAt || forDay !== null ? `<p class="given">${dateLine('פורסם:', 'הדף היומי של:')}</p>\n` : ''}<p>${escapeHtml(kind)} של ${escapeHtml(maggidNameHe(shiur.maggidId))}${channel ? ` (${escapeHtml(channel)})` : ''} על ${escapeHtml(dafNameHe(m, shiur.daf))} (${escapeHtml(dafAmudim(m, shiur.daf))}). ב-DafSync השיעור ${audio ? 'מתנגן' : 'מתנגן כווידאו'} עם הגמרא לצדו, וכל שורה בדף מודגשת כשהמגיד קורא אותה; הקשה על שורה מקפיצה את השיעור לאותו רגע.</p>
+${shiur.label ? `<p>ההקלטה: <span dir="auto">${escapeHtml(shiur.label)}</span></p>` : ''}
+${text ? `<h3>הדף</h3>
+<p class="daf-text">${escapeHtml(text)}</p>
+<p><a href="/browse/?ref=${encodeURIComponent(ref)}&amp;lang=he">לפתוח את ${escapeHtml(dafNameHe(m, shiur.daf))} בדף האינטראקטיבי</a></p>` : ''}
+${others.length ? `<h3>עוד שיעורים על ${escapeHtml(dafNameHe(m, shiur.daf))}</h3>
+<ul>
+${others.map((s) => `<li><a href="${hePath(shiurPath(s))}">${escapeHtml(maggidNameHe(s.maggidId))} · ${escapeHtml(VARIANT_LABEL_HE[s.variant.segment])}</a></li>`).join('\n')}
+</ul>` : ''}
+<p><a href="${hePath(dafPath(m, shiur.daf))}">כל השיעורים על ${escapeHtml(dafNameHe(m, shiur.daf))}</a> · <a href="${hePath(maggidMasechtaPath(shiur.maggidId, m))}">${escapeHtml(maggidNameHe(shiur.maggidId))} על ${escapeHtml(name)}</a> · <a href="${hePath(masechtaPath(m))}">כל ${escapeHtml(name)}</a></p>
+<nav class="pager" aria-label="השיעור הקודם והבא">
+${prev ? `<a rel="prev" href="${hePath(shiurPath(prev))}">› ${escapeHtml(dafNameHe(prev.masechta, prev.daf))}</a>` : '<span></span>'}
+${next ? `<a rel="next" href="${hePath(shiurPath(next))}">${escapeHtml(dafNameHe(next.masechta, next.daf))} ‹</a>` : '<span></span>'}
+</nav>
+</section>
+`;
+  }
+  const channel = maggidChannel(shiur.maggidId);
+  const name = displayName(m);
+  const spellings = otherSpellings(m);
+  return `${SHIUR_ABOUT_STYLE}
+<section class="card shiur-about" aria-labelledby="shiurAboutTitle">
+<h2 id="shiurAboutTitle">About this shiur</h2>
+${postedAt || forDay !== null ? `<p class="given">${dateLine('Posted:', 'Daf Yomi of')}</p>\n` : ''}<p>${escapeHtml(maggidName(shiur.maggidId))}'s ${escapeHtml(kindOf(shiur))}${channel ? ` (${escapeHtml(channel)})` : ''} on ${escapeHtml(dafAmudim(m, shiur.daf))}, <span lang="he" dir="rtl">${escapeHtml(hebrewDaf(m, shiur.daf))}</span>${spellings.length ? ` (also spelled ${escapeHtml(spellings.map((x) => `${x} ${shiur.daf}`).join(', '))})` : ''}. On DafSync it plays ${audio ? '' : 'as a video '}with the Gemara beside it, and each line of the daf is highlighted as the maggid reads it; tapping a line takes the shiur to that moment.</p>
+${shiur.label ? `<p>Recording: <span dir="auto">${escapeHtml(shiur.label)}</span></p>` : ''}
+${text ? `<h3>The daf</h3>
+<p class="daf-text" lang="he" dir="rtl">${escapeHtml(text)}</p>
+<p><a href="/browse/?ref=${encodeURIComponent(ref)}">Open ${escapeHtml(dafName(m, shiur.daf))} on the Interactive Daf</a></p>` : ''}
+${others.length ? `<h3>More shiurim on ${escapeHtml(dafName(m, shiur.daf))}</h3>
+<ul>
+${others.map((s) => `<li><a href="${shiurPath(s)}">${escapeHtml(maggidName(s.maggidId))} · ${escapeHtml(s.variant.label)}</a></li>`).join('\n')}
+</ul>` : ''}
+<p><a href="${dafPath(m, shiur.daf)}">All shiurim on ${escapeHtml(dafName(m, shiur.daf))}</a> · <a href="${maggidMasechtaPath(shiur.maggidId, m)}">${escapeHtml(maggidName(shiur.maggidId))} on ${escapeHtml(name)}</a> · <a href="${masechtaPath(m)}">All of ${escapeHtml(name)}</a></p>
+<nav class="pager" aria-label="Previous and next shiur">
+${prev ? `<a rel="prev" href="${shiurPath(prev)}">‹ ${escapeHtml(dafName(prev.masechta, prev.daf))}</a>` : '<span></span>'}
+${next ? `<a rel="next" href="${shiurPath(next)}">${escapeHtml(dafName(next.masechta, next.daf))} ›</a>` : '<span></span>'}
+</nav>
+</section>
+`;
+}
+
+// The player's breadcrumb ("DafSync / Shiur player"), as links to the pages above this one.
+function shiurCrumbs(shiur, lang) {
+  const m = shiur.masechta;
+  const items = lang === 'he'
+    ? [['DafSync', '/he/'], [`מסכת ${m.hebrew}`, hePath(masechtaPath(m))], [`דף ${hebrewNumeral(shiur.daf)}`, hePath(dafPath(m, shiur.daf))], [maggidNameHe(shiur.maggidId), '']]
+    : [['DafSync', '/'], [displayName(m), masechtaPath(m)], [`Daf ${shiur.daf}`, dafPath(m, shiur.daf)], [maggidName(shiur.maggidId), '']];
+  return `<nav class="breadcrumb" aria-label="Breadcrumb">${items.map(([label, path]) => (path ? `<a href="${path}">${escapeHtml(label)}</a>` : `<span>${escapeHtml(label)}</span>`)).join('<span>/</span>')}</nav>`;
+}
+
+export function shiurPage(playerHtml, shiur, { mode = 'split', extra = null, details = {}, pictures = new Map(), lang = 'en', shiurim = [shiur], text = '' } = {}) {
   const he = lang === 'he';
   const title = he ? shiurTitleHe(shiur) : shiurTitle(shiur);
   const description = he ? shiurDescriptionHe(shiur) : shiurDescription(shiur);
@@ -939,7 +1136,9 @@ export function shiurPage(playerHtml, shiur, { mode = 'split', extra = null, det
     // Spelled that way here so the browser's look-ahead loader, which fetches
     // them before the address change above runs, asks for the right files.
     .replace(/(\s(?:src|href)=")\.\.\//g, '$1/')
-    .replace(/<h1 id="lectureTitle">[^<]*<\/h1>/, `<h1 id="lectureTitle">${escapeHtml(he ? shiurHeading(shiur) : `${dafName(shiur.masechta, shiur.daf)} — ${maggidName(shiur.maggidId)}`)}</h1>`);
+    .replace(/<h1 id="lectureTitle">[^<]*<\/h1>/, `<h1 id="lectureTitle">${escapeHtml(he ? shiurHeading(shiur) : `${dafName(shiur.masechta, shiur.daf)} — ${maggidName(shiur.maggidId)}`)}</h1>`)
+    .replace(/<nav class="breadcrumb"[^>]*>[\s\S]*?<\/nav>/, () => shiurCrumbs(shiur, lang))
+    .replace(/<\/main>/, () => `${shiurAbout(shiur, shiurim, { text, lang, details })}</main>`);
   if (he) html = html.replace(/<html lang="en">/i, '<html lang="he" dir="rtl">');
   const charset = /<meta\s+charset="[^"]*"\s*\/?>/i.exec(html);
   if (!charset) throw new Error('The player page has no <meta charset>.');
@@ -1237,14 +1436,15 @@ export async function handle(request, env = {}) {
     const daf = shiurim.some((s) => s.masechta === route.masechta && s.daf === route.daf);
     return daf ? Response.redirect(`${url.origin}${inLang(route.lang, dafPath(route.masechta, route.daf))}`, 302) : notFound();
   }
-  const [playerResponse, details, pictures] = await Promise.all([
+  const [playerResponse, details, pictures, text] = await Promise.all([
     fetchWithTimeout(new URL('/player/index.html', url.origin)),
     videoDetails(MAGGID_PICTURES[shiur.maggidId] || shiur.published ? [] : [shiur.videoId], env.YOUTUBE_API_KEY),
     shiurPictures([shiur]),
+    openingLines(shiur.masechta, shiur.daf),
   ]);
   if (!playerResponse.ok) throw new Error(`player page: ${playerResponse.status}`);
   const mode = /^[a-z-]{1,20}$/.test(url.searchParams.get('mode') || '') ? url.searchParams.get('mode') : 'split';
-  return new Response(shiurPage(await playerResponse.text(), shiur, { mode, extra: url.searchParams, details, pictures, lang: route.lang }), { headers: PLAYER_HEADERS });
+  return new Response(shiurPage(await playerResponse.text(), shiur, { mode, extra: url.searchParams, details, pictures, lang: route.lang, shiurim, text }), { headers: PLAYER_HEADERS });
 }
 
 export default async (request) => handle(request, {

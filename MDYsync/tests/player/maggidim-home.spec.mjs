@@ -139,15 +139,23 @@ test.describe('Home page — the viewing mode a shiur opens in', () => {
 test.describe('Maggidei Shiur tab', () => {
   test('lists R’ Eli Stefansky and R’ Sruly Bornstein', async ({ page }) => {
     await open(page, { query: '?nav=maggidei' });
-    const names = page.locator('#maggidCards .maggid-card strong');
+    const names = page.locator('#maggidCards [data-maggid] strong');
     await expect(names).toHaveText(['R’ Eli Stefansky', 'R’ Sruly Bornstein']);
-    await expect(page.locator('#maggidCards .maggid-card').nth(1)).toContainText('Lakewood Daf Yomi');
+    await expect(page.locator('#maggidCards [data-maggid]').nth(1)).toContainText('Lakewood Daf Yomi');
+    // Each with his picture, and after them a card saying more are coming.
+    await expect(page.locator('#maggidCards [data-maggid="stefansky"] img')).toHaveAttribute('src', '/assets/maggidim/stefansky-portrait.jpg');
+    await expect(page.locator('#maggidCards [data-maggid="bornstein"] img')).toHaveAttribute('src', '/assets/maggidim/bornstein-portrait.jpg');
+    await expect(page.locator('#maggidCards .maggid-card').last()).toContainText('More maggidei shiur coming soon');
   });
 
   test('his page shows only his dapim, the rest of his shiurim, and a way back', async ({ page }) => {
     await open(page, { query: '?nav=maggidei' });
     await page.locator('#maggidCards [data-maggid="bornstein"]').click();
     await expect(page.locator('#section-title')).toHaveText('R’ Sruly Bornstein');
+    // His picture and a few words about him above his shiurim.
+    await expect(page.locator('#maggidIntro')).toBeVisible();
+    await expect(page.locator('#maggidIntro')).toContainText('Rabbi Sruly Bornstein gives the Lakewood Daf Yomi shiur');
+    await expect(page.locator('#maggidIntro img')).toHaveAttribute('src', '/assets/maggidim/bornstein-portrait.jpg');
     await expect(page.locator('#section-eyebrow')).toHaveText('3 DAPIM AVAILABLE');
     await expect(cards(page)).toHaveCount(3);
     for (const text of await cards(page).allInnerTexts()) expect(text).toContain('R’ Sruly Bornstein');
@@ -161,6 +169,7 @@ test.describe('Maggidei Shiur tab', () => {
     // Back to the list of maggidim.
     await page.locator('#maggidBack').click();
     await expect(page.locator('#maggidCards')).toBeVisible();
+    await expect(page.locator('#maggidIntro')).toBeHidden();
     await expect(page.locator('#maggidOther')).toBeHidden();
   });
 

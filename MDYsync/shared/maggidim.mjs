@@ -30,6 +30,13 @@ export const MAGGIDIM = [
     channelNameHe: 'מרכז דף יומי',
     channelId: 'UCKwQa5DB_VR98ac_r-Wyl-g', // @MercazDafYomi
     handle: '@MercazDafYomi',
+    // His picture and a few words about him, for his page and the Maggidei
+    // Shiur list (index.html keeps its own copy, as it does the names).
+    portrait: '/assets/maggidim/stefansky-portrait.jpg',
+    // Where he gives the shiur: the day a shiur was posted is that day there.
+    timeZone: 'Asia/Jerusalem',
+    about: 'Rabbi Eli Stefansky founded Mercaz Daf Yomi (MDY) in Ramat Beit Shemesh, where he gives the daily Daf Yomi shiur in a beis medrash built for it. His shiur is known for its energy, warmth and humor, and learners around the world follow it live and on recording. Besides the full shiur in English he gives it in Hebrew, and a short chazarah each day, “Nothing but the Daf.”',
+    aboutHe: 'הרב אלי סטפנסקי הקים את מרכז דף יומי (MDY) ברמת בית שמש, ושם הוא מוסר את שיעור הדף היומי בבית מדרש שנבנה לשם כך. השיעור ידוע בחיות, בחום ובהומור שלו, ולומדים בכל העולם שומעים אותו בשידור חי ובהקלטה. מלבד השיעור המלא באנגלית הוא מוסר אותו גם בעברית, וחזרה קצרה בכל יום, „רק הדף”.',
     keyPrefix: '',
     marker: '',
     follow: true,
@@ -42,6 +49,10 @@ export const MAGGIDIM = [
     channelNameHe: 'דף יומי לייקווד',
     channelId: 'UCyk5Q9nuhwqJC_-zrP2Ojcg', // @lakewooddafyomi
     handle: '@lakewooddafyomi',
+    portrait: '/assets/maggidim/bornstein-portrait.jpg',
+    timeZone: 'America/New_York',
+    about: 'Rabbi Sruly Bornstein gives the Lakewood Daf Yomi shiur in Lakewood, New Jersey. His lively shiur brings lomdus, halacha and hashkafa into the daf, and it is one of the most listened-to Daf Yomi shiurim online, heard on the Lakewood Daf Yomi app, TorahAnytime, AllDaf and more.',
+    aboutHe: 'הרב שרולי בורנשטיין מוסר את שיעור הדף היומי של דף יומי לייקווד, בלייקווד שבניו ג׳רזי. בשיעור מלא החיות שלו הוא משלב לומדות, הלכה והשקפה בלימוד הדף, והוא מהשיעורים הנשמעים ביותר ברשת: באפליקציה של Lakewood Daf Yomi, ב-TorahAnytime, ב-AllDaf ועוד.',
     keyPrefix: 'Bornstein-',
     marker: 'Bornstein',
     // Whether the hourly channel sync links this channel's new uploads on its
