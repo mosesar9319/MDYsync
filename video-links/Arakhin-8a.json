@@ -1,13 +1,8 @@
 {
+  "label": "Daf Yomi Arachin Daf 8 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=uQvOwE33GKs",
-  "videoId": "uQvOwE33GKs",
-  "label": "Daf Yomi Arachin Daf 8 by R' Eli Stefansky",
-  "coveredRefs": [
-    "Arakhin 7b",
-    "Arakhin 8a",
-    "Arakhin 8b"
-  ],
-  "source": "channel-auto",
-  "locked": false
+  "videoId": "uQvOwE33GKs"
 }
