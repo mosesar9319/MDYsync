@@ -1,6 +1,6 @@
 -- The play counter: how many times each shiur is played on DafSync, and for how long.
 --
--- NOT YET APPLIED TO PRODUCTION. Rollback: 20261129200000_shiur_plays.down.sql
+-- APPLIED TO PRODUCTION 2026-11-29. Rollback: 20261129200000_shiur_plays.down.sql
 --
 -- Why this exists: DafSync counted nothing. A maggid's publisher (Mercaz Daf Yomi
 -- asked first) could not be told how many people learn their shiurim here. The
