@@ -22,6 +22,10 @@
 // dapim the shiur covers. Placing a row sets the active paragraph and narrows
 // its w0/w1 to the words being read, which is all the page's views need.
 // The few hooks in app.js are inert while state.liveCaptions is null.
+//
+// A tap on words that were already read takes the stream back to where they
+// were read: the list says when. The page's own taps cannot, since a live
+// shiur's paragraphs carry no times of their own.
 
 (function (root, factory) {
   const core = factory();
@@ -65,7 +69,40 @@
     return Array.isArray(document?.refs) ? document.refs.filter((ref) => typeof ref === 'string' && ref) : [];
   }
 
-  return { rowsAt, dapimOf, paragraphKey, STALE_AFTER_SECONDS };
+  // -> the stream second the reading first reached a word of a paragraph, or
+  // null when that paragraph has not been read. With no word (the text view
+  // only has paragraphs to tap): when the paragraph was first read.
+  //
+  // The first time, not the latest: a phrase he stays on for minutes goes off
+  // and on in the list, and a line is read again after its Rashi. The reader
+  // who taps it wants where it begins. A word that was never itself lit (the
+  // captions light two to four words at a time, and not every one is caught)
+  // goes to the nearest words of its paragraph that were.
+  function firstReadAt(document, ref, wordIndex) {
+    const rows = document?.positions;
+    if (!Array.isArray(rows)) return null;
+    const key = paragraphKey(ref);
+    const word = Number.isInteger(wordIndex) ? wordIndex : null;
+    let best = null;
+    let bestGap = Infinity;
+    for (const row of rows) {
+      if (row.length < 4 || paragraphKey(row[1]) !== key) continue;
+      const gap = word === null ? 0 : Math.max(row[2] - word, word - row[3], 0);
+      if (gap < bestGap) { best = row[0]; bestGap = gap; }
+    }
+    return best;
+  }
+
+  // A viewer at the live edge is some 15 to 25 seconds behind the reader.
+  // This far behind it, they have gone back (or paused) and may want a way
+  // to where the shiur is now.
+  const BEHIND_LIVE_SECONDS = 60;
+  function isBehindLive(document, t) {
+    return document?.status === 'reading' && Number.isFinite(document.readTo) && Number.isFinite(t)
+      && document.readTo - t > BEHIND_LIVE_SECONDS;
+  }
+
+  return { rowsAt, dapimOf, paragraphKey, firstReadAt, isBehindLive, STALE_AFTER_SECONDS, BEHIND_LIVE_SECONDS };
 }));
 
 // ---- on the page -------------------------------------------------------------------
@@ -77,13 +114,33 @@
   const WAITING_POLL_MS = 15000; // while none has started yet
   const TICK_MS = 250;
   const ON_AIR_TEXT = 'Live. The shiur is on now. The words are highlighted as they are read.';
+  const NOT_READ_TEXT = 'This line has not been read yet in this shiur.';
 
   let watch = null;
 
   const wordCount = (he) => String(he || '').trim().split(/\s+/).filter(Boolean).length;
 
+  // "Back to live": shown once the viewer is well behind where the shiur is.
+  function setBackToLive(show) {
+    let button = document.getElementById('liveCaptionsBackToLive');
+    if (!show) { if (button) button.hidden = true; return; }
+    if (!button) {
+      const banner = document.getElementById('liveBroadcastBanner');
+      if (!banner) return;
+      button = document.createElement('button');
+      button.type = 'button';
+      button.id = 'liveCaptionsBackToLive';
+      button.className = 'live-back-button';
+      button.textContent = typeof T === 'function' ? T('Back to live') : 'Back to live';
+      button.addEventListener('click', backToLive);
+      banner.insertAdjacentElement('afterend', button);
+    }
+    button.hidden = false;
+  }
+
   function setBanner(on) {
     document.body.classList.toggle('has-live-captions', on);
+    if (!on) setBackToLive(false);
     const banner = document.getElementById('liveBroadcastBanner');
     if (!banner) return;
     if (on) {
@@ -189,13 +246,78 @@
       showSegmentsFor(current).catch((error) => console.error(error));
       return;
     }
-    const rows = LC.rowsAt(current.document, getCurrentTime());
+    const now = getCurrentTime();
+    setBackToLive(LC.isBehindLive(current.document, now));
+    const rows = LC.rowsAt(current.document, now);
     const key = rows ? rows.map((row) => row.slice(1).join(',')).join('|') : '';
     if (key === current.lastKey) return;
     current.lastKey = key;
     if (rows) place(current, rows);
     else clearPlace(current);
   }
+
+  // ---- taps ---------------------------------------------------------------------
+  // A tap on words that were already read takes the stream back to where they
+  // were read (a stream keeps what it has broadcast). -> true when this
+  // script answered the tap.
+  function tap(ref, wordIndex) {
+    const current = watch;
+    if (!current?.document || !state.liveCaptions || !ref) return false;
+    const t = LC.firstReadAt(current.document, ref, wordIndex);
+    if (t === null) { showToast(NOT_READ_TEXT); return true; }
+    // To the second itself, with no lead-in: the player lands a little
+    // early on its own (a stream is cut into pieces a few seconds long), and
+    // until it arrives the page shows the place that was asked for.
+    seekLiveStream(t);
+    current.lastKey = null;
+    tick();
+    return true;
+  }
+
+  // To where the shiur is now: the last second the reader has read. The
+  // player cannot go past its own live edge and stops there.
+  function backToLive() {
+    const current = watch;
+    if (!current?.document || !Number.isFinite(current.document.readTo)) return;
+    seekLiveStream(current.document.readTo);
+    setBackToLive(false);
+    current.lastKey = null;
+    tick();
+  }
+
+  // The printed page: the word under the finger. Capture phase, so it runs
+  // before the page's own phrase boxes, which here are whole paragraphs and
+  // would send the tap to the paragraph's start. (live-follow.js does the
+  // same for its own taps.)
+  function printedWordAt(boxes, fx, fy) {
+    const PAD = 0.004;
+    let best = null;
+    let bestDistance = Infinity;
+    for (const box of boxes) {
+      const dx = Math.max(box.x - PAD - fx, 0, fx - (box.x + box.w + PAD));
+      const dy = Math.max(box.y - PAD - fy, 0, fy - (box.y + box.h + PAD));
+      if (dx || dy) continue;
+      const distance = Math.hypot(fx - (box.x + box.w / 2), fy - (box.y + box.h / 2));
+      if (distance < bestDistance) { bestDistance = distance; best = box; }
+    }
+    return best;
+  }
+
+  document.getElementById('vilnaPageWrap')?.addEventListener('click', (event) => {
+    if (!watch || !state.liveCaptions || state.liveFollow?.active) return;
+    if (state.vilnaSelectTextMode || state.vilnaMarkMode) return;
+    if (event.target.closest?.('#vilnaSelectTextActionBar')) return;
+    const canvas = document.getElementById('vilnaPageCanvas');
+    const map = state.vilnaPageMap;
+    if (!map?.wordBoxes || !canvas || canvas.hidden) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const box = printedWordAt(map.wordBoxes, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+    if (!box) return;
+    event.stopPropagation();
+    hapticTap();
+    tap(box.ref, box.wordIndex);
+  }, true);
 
   async function poll(current) {
     if (watch !== current) return;
@@ -258,6 +380,7 @@
   window.dafLiveCaptions = {
     sync,
     stop,
+    tap,
     // For the tests: the same functions the timers drive.
     __test: { tick, state: () => watch, pollNow: () => (watch ? poll(watch) : null) },
   };

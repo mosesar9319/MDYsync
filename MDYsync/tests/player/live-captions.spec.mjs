@@ -233,6 +233,103 @@ test.describe('a live shiur with a reader following its captions', () => {
     expect(await page.evaluate(() => ({ live: state.liveCaptions, watching: window.dafLiveCaptions.__test.state() }))).toEqual({ live: null, watching: null });
   });
 
+  // A stream keeps what it has broadcast, and the list says when each place
+  // was read: a tap on words already read goes back there.
+  test('a tap on a paragraph already read takes the stream back to it', async ({ page }) => {
+    await openLiveShiur(page, listFor());
+    await page.waitForFunction(() => Boolean(state.liveCaptions), null, { timeout: 15000 });
+    await playerAt(page, 960);
+    await placeNow(page);
+    // The text view has paragraphs to tap: where the paragraph was first read.
+    // (seekToSegment is what a click on a paragraph calls.)
+    await page.evaluate(() => seekToSegment(2));          // Arakhin 12a.1, first read at 800
+    expect(await page.evaluate(() => window.__yt._time)).toBe(800);
+    expect(await placeNow(page)).toMatchObject({ ref: 'Arakhin 12a.1', words: [2, 4] });
+    // A paragraph the shiur has not reached: nothing moves, and it says why.
+    await page.evaluate(() => seekToSegment(5));          // Arakhin 12b.1
+    expect(await page.evaluate(() => window.__yt._time)).toBe(800);
+    await expect(page.locator('#toast')).toContainText('has not been read yet');
+  });
+
+  test('a tap on a word goes to when that word was read', async ({ page }) => {
+    await openLiveShiur(page, listFor());
+    await page.waitForFunction(() => Boolean(state.liveCaptions), null, { timeout: 15000 });
+    await playerAt(page, 960);
+    await placeNow(page);
+    const tapWord = (ref, word) => page.evaluate(async ([r, w]) => { await seekToVilnaWord(r, w); return window.__yt._time; }, [ref, word]);
+    expect(await tapWord('Arakhin 12a.1', 6)).toBe(850);
+    expect(await tapWord('Arakhin 12a.1', 3)).toBe(800);
+    // A word the captions never lit: the nearest words of its paragraph that were.
+    expect(await tapWord('Arakhin 12a.1', 0)).toBe(800);
+    expect(await tapWord('Arakhin 12a.2', 4)).toBe(850);
+    expect(await placeNow(page)).toMatchObject({ ref: 'Arakhin 12a.1', words: [5, 6] });
+
+    // The printed page: the word under the finger, not the paragraph around it.
+    await page.evaluate(() => {
+      state.vilnaPageMap = { wordBoxes: [
+        { ref: 'Arakhin 12a.1', wordIndex: 3, x: 0.10, y: 0.10, w: 0.10, h: 0.05 },
+        { ref: 'Arakhin 12a.3', wordIndex: 1, x: 0.60, y: 0.50, w: 0.10, h: 0.05 },
+      ] };
+      const canvas = document.getElementById('vilnaPageCanvas');
+      Object.assign(canvas.style, { display: 'block', position: 'fixed', left: '0px', top: '0px', width: '200px', height: '400px', zIndex: '99999' });
+      window.__clickPage = (fx, fy) => {
+        // This test page is on the text view, which hides the printed page
+        // again each time it draws. And the canvas is measured where it
+        // really is: an ancestor with a transform moves a fixed box.
+        canvas.hidden = false;
+        const rect = canvas.getBoundingClientRect();
+        canvas.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: rect.left + fx * rect.width, clientY: rect.top + fy * rect.height }));
+      };
+    });
+    await page.evaluate(() => window.__clickPage(0.65, 0.525));
+    expect(await page.evaluate(() => window.__yt._time)).toBe(950);
+    await page.evaluate(() => window.__clickPage(0.15, 0.125));
+    expect(await page.evaluate(() => window.__yt._time)).toBe(800);
+  });
+
+  test('Back to live is offered once the viewer is well behind, and goes to where the shiur is', async ({ page }) => {
+    await openLiveShiur(page, listFor());
+    await page.waitForFunction(() => Boolean(state.liveCaptions), null, { timeout: 15000 });
+    const button = page.locator('#liveCaptionsBackToLive');
+    // At the live edge a viewer is some 20 seconds behind the reader: no button.
+    await playerAt(page, 980);
+    await placeNow(page);
+    await expect(button).toBeHidden();
+    // They tap a line read five minutes ago.
+    await page.evaluate(() => seekToSegment(1));          // Arakhin 11b.2, read at 700
+    await placeNow(page);
+    await expect(button).toBeVisible();
+    await button.click();
+    expect(await page.evaluate(() => window.__yt._time)).toBe(1000);
+    await expect(button).toBeHidden();
+    // A stream that is over has no "now" to go back to.
+    await page.evaluate(() => {
+      const watching = window.dafLiveCaptions.__test.state();
+      watching.document = { ...watching.document, status: 'ended' };
+      window.__yt._time = 700;
+      window.dafLiveCaptions.__test.tick();
+    });
+    await expect(button).toBeHidden();
+  });
+
+  test('the list answers when words were first read', async ({ page }) => {
+    await openLiveShiur(page, listFor());
+    const answers = await page.evaluate((list) => {
+      const { firstReadAt, isBehindLive } = window.LiveCaptions;
+      const again = { ...list, positions: [...list.positions, [960, 'Arakhin 12a:1', 2, 4]] };   // read again later
+      return {
+        paragraph: firstReadAt(list, 'Arakhin 12a.1', null),
+        word: firstReadAt(list, 'Arakhin 12a.1', 6),
+        colon: firstReadAt(list, 'Arakhin 12a:3', 1),
+        firstOfTwo: firstReadAt(again, 'Arakhin 12a.1', 3),
+        unread: firstReadAt(list, 'Arakhin 12b.1', 0),
+        nothing: firstReadAt(null, 'Arakhin 12a.1', 0),
+        behind: [isBehindLive(list, 900), isBehindLive(list, 970), isBehindLive({ ...list, status: 'ended' }, 100)],
+      };
+    }, listFor());
+    expect(answers).toEqual({ paragraph: 800, word: 850, colon: 950, firstOfTwo: 800, unread: null, nothing: null, behind: [true, false, false] });
+  });
+
   test('leaving the stream turns it off', async ({ page }) => {
     await openLiveShiur(page, listFor());
     await page.waitForFunction(() => Boolean(state.liveCaptions), null, { timeout: 15000 });

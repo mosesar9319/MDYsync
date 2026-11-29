@@ -27,3 +27,22 @@ body.is-live-broadcast:not(.has-live-captions) .daf-segment.past {
   background: transparent;
   box-shadow: none;
 }
+
+/* Offered once a viewer of a live shiur has gone back in it (a tap on words
+   already read) or fallen well behind. */
+.live-back-button {
+  background: #d92d20;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 8px 0 0;
+  padding: 6px 14px;
+}
+
+.live-back-button[hidden] {
+  display: none;
+}
