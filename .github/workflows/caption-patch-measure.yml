@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: read
+  actions: read      # to read an earlier run's ElevenLabs transcript, never to pay for it twice
 
 concurrency:
   group: caption-patch-measure
@@ -35,7 +36,7 @@ concurrency:
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     defaults:
       run:
         working-directory: MDYsync/tools/caption-sync
@@ -205,6 +206,76 @@ jobs:
                 --voice "work/$id/out-el/alignment.json" $second \
                 --label "$id: captions against ElevenLabs (voiceB and agreement: YouTube's captions)" \
                 --out "work/$id/compare-elevenlabs.json" || echo "The comparison failed."
+            fi
+          done
+
+      # The speech model the voice job can run on this machine for nothing
+      # (faster-whisper, voice_align.py --engine whisper), on a shiur the
+      # request marks "whisper": true. An earlier run's ElevenLabs alignment of
+      # the same shiur ("yardstickRun": that run's id) is what it is checked
+      # against.
+      - name: An earlier run's ElevenLabs transcript, to check against
+        id: yardstick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          run=$(jq -r '[.[] | select(.whisper == true) | .yardstickRun // empty][0] // empty' measure-request.json)
+          case "$run" in ""|*[!0-9]*) echo "No earlier run named."; exit 0;; esac
+          mkdir -p yardstick
+          gh run download "$run" --repo "$GITHUB_REPOSITORY" --dir yardstick || echo "The earlier run's files could not be read."
+          find yardstick -name alignment.json -path "*out-el*" | head -5
+
+      - name: The free local model, checked against it (only where the request says so)
+        env:
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+        run: |
+          set -u
+          n=$(jq length measure-request.json)
+          for i in $(seq 0 $((n - 1))); do
+            want=$(jq -r ".[$i].whisper // false" measure-request.json)
+            [ "$want" = "true" ] || continue
+            id=$(jq -r ".[$i].videoId" measure-request.json)
+            refs=$(jq -c ".[$i].refs" measure-request.json)
+            model=$(jq -r ".[$i].whisperModel // \"small\"" measure-request.json)
+            case "$model" in *[!A-Za-z0-9._-]*|"") model=small;; esac
+            [ -d "work/$id" ] || continue
+            echo "::group::$id: the audio"
+            printf '%s' "$YOUTUBE_COOKIES" > "$RUNNER_TEMP/cookies.txt"
+            yt-dlp --cookies "$RUNNER_TEMP/cookies.txt" --remote-components ejs:github \
+              -f "bestaudio/best" -x --audio-format mp3 --audio-quality 0 \
+              -o "work/$id/audio.mp3" "https://www.youtube.com/watch?v=$id" \
+              > "$RUNNER_TEMP/$id-audio.out" 2> "$RUNNER_TEMP/$id-audio.err" || true
+            rm -f "$RUNNER_TEMP/cookies.txt"
+            grep -E "^(ERROR|WARNING)" "$RUNNER_TEMP/$id-audio.err" | sed -E 's#https?://[^ ]+#<address>#g' | cut -c1-220 | head -8 || true
+            if [ ! -s "work/$id/audio.mp3" ] || [ "$(stat -c%s "work/$id/audio.mp3")" -lt 100000 ]; then
+              echo "No audio for $id."; echo "::endgroup::"; continue
+            fi
+            echo "::endgroup::"
+            echo "::group::$id: the local model ($model) on the daf"
+            started=$(date +%s)
+            # No key in this step: nothing here can reach ElevenLabs.
+            python3 -W ignore voice_align.py "work/$id/audio.mp3" --refs-json "$refs" \
+              --engine whisper --model "$model" --witnesses hints --no-llm-patch --out-dir "work/$id/out-wh" \
+              > "work/$id/wh-align.txt" 2>&1 || echo "The local model's run failed."
+            echo "Took $(( ($(date +%s) - started) / 60 )) minutes."
+            grep -E "^(Canonical|Using|Transcribed|Matched|Path alignment|  |No confident|Wrote|Witness)" "work/$id/wh-align.txt" | cut -c1-200 | tail -40 || true
+            tail -4 "work/$id/wh-align.txt" | cut -c1-200
+            echo "::endgroup::"
+            rm -f "work/$id/audio.mp3"
+            if [ -s "work/$id/out-wh/transcripts.json" ] && [ -s "work/$id/captions.json" ]; then
+              echo "::group::$id: what the local model's transcript holds around the second a phrase was lit"
+              python3 caption_voice_compare.py sample --captions "work/$id/captions.json" --transcript "work/$id/out-wh/transcripts.json" --count 14 || true
+              echo "::endgroup::"
+            fi
+            if [ -s "work/$id/out-wh/alignment.json" ] && [ -s "work/$id/captions.json" ]; then
+              second=""
+              yard=$(find yardstick -path "*$id/out-el/alignment.json" 2>/dev/null | head -1)
+              [ -n "$yard" ] && second="--voice-b $yard"
+              python3 caption_voice_compare.py compare --captions "work/$id/captions.json" \
+                --voice "work/$id/out-wh/alignment.json" $second \
+                --label "$id: captions against the local model $model (voiceB and agreement: ElevenLabs)" \
+                --out "work/$id/compare-local-$model.json" || echo "The comparison failed."
             fi
           done
 

@@ -145,14 +145,19 @@ def compare(captions, voice):
                 estimate_of[(seg['ref'], w)] = seg['start']
     estimate_off = [abs(estimate_of[key] - said[key][0]) for key in read_unlit if key in estimate_of]
 
+    usual = statistics.median(lags) if lags else 0.0
     return {
         'dafWords': len(words),
         'litByCaptions': sum(1 for key in words if key in lit),
         'saidByVoice': sum(1 for key in words if key in said),
+        'litOrSaid': sum(1 for key in words if key in lit or key in said),
         'lag': {
             'phrasesCompared': len(lags),
             'otherSaying': len(pairs) - len(lags),
             'seconds': _spread(lags),
+            # Were every phrase lit earlier by the usual delay: how many would be on time.
+            'within1AfterUsualDelay': _share(lags, lambda x: abs(x - usual) <= 1),
+            'within2AfterUsualDelay': _share(lags, lambda x: abs(x - usual) <= 2),
             'within1': _share(lags, lambda x: abs(x) <= 1),
             'within2': _share(lags, lambda x: abs(x) <= 2),
             'late2to5': _share(lags, lambda x: 2 < x <= 5),

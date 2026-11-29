@@ -54,6 +54,9 @@ class Compare(unittest.TestCase):
         self.assertEqual(result['dafWords'], 14)
         self.assertEqual(result['litByCaptions'], 8)
         self.assertEqual(result['saidByVoice'], 8)
+        self.assertEqual(result['litOrSaid'], 8)
+        # Lit two seconds earlier (the usual delay), two of the three would be within a second.
+        self.assertEqual(lag['within1AfterUsualDelay'], round(2 / 3, 3))
 
     def test_another_saying_of_the_words_is_not_a_lag(self):
         lag = cvc.compare(captions(), voice(shift=-200))['lag']
