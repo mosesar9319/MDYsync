@@ -130,6 +130,10 @@
     state.activeIndex = -1;
     state.vilnaOverlayKey = '';
     setBanner(true);
+    // As the page loaded it said the words are not highlighted yet. They
+    // are now, and the banner says so; the two must not be up together.
+    const toast = document.getElementById('toast');
+    if (toast && !toast.classList.contains('error')) toast.classList.remove('show');
     renderDaf({ forceActiveSegment: true });
     return true;
   }

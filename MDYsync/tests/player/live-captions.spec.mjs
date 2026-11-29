@@ -149,6 +149,8 @@ test.describe('a live shiur with a reader following its captions', () => {
     await playerAt(page, 720);
     expect(await placeNow(page)).toMatchObject({ ref: 'Arakhin 11b.2', words: [1, 3], active: 1 });
     await expect(page.locator('#liveBroadcastBanner')).toContainText('highlighted as they are read');
+    // The loading message ("Words are not highlighted yet") is taken down.
+    await expect(page.locator('#toast')).not.toHaveClass(/show/);
     await expect(page.locator('body')).toHaveClass(/has-live-captions/);
 
     await playerAt(page, 820);
