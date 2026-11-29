@@ -325,10 +325,12 @@ def score(qs, answers, words, yardstick):
     of the heard word where the phrase starts, None (cannot tell: leave the
     captions as they are) or 'unread' (not read near here)."""
     said = said_at(yardstick)
-    out = {}
+    # Questions the reader had already seen the answer to are left out ("skip": [ids]).
+    skip = set(answers.get('skip') or [])
+    out = {'skipped': sorted(skip & {q['id'] for q in qs})}
     for kind in ('lit', 'unlit'):
         mine, theirs, other, missed, wrongly_unread, unheard_placed, worst = [], [], 0, 0, 0, 0, []
-        asked = [q for q in qs if q['kind'] == kind]
+        asked = [q for q in qs if q['kind'] == kind and q['id'] not in skip]
         for q in asked:
             answer = answers.get(q['id'])
             truth = said.get((q['ref'], q['word']))
@@ -406,8 +408,8 @@ def main():
     if args.command == 'questions':
         words = transcript_words(_load(args.transcript))
         qs = questions(_load(args.captions), words, lit_count=args.lit, unlit_count=args.unlit)
-        answers = {k: v for k, v in (_load(args.answers) if args.answers else {}).items() if k.startswith('Q')}
-        if not (answers and args.yardstick):
+        answers = _load(args.answers) if args.answers else {}
+        if not (any(k.startswith('Q') for k in answers) and args.yardstick):
             print_questions(qs, words)
             return
         result = score(qs, answers, words, _load(args.yardstick))

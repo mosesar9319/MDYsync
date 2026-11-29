@@ -122,6 +122,9 @@ class BlindTest(unittest.TestCase):
         self.assertEqual((lit['readerWithin1'], lit['captionsWithin1']), (1.0, 0.0))
         unlit = got['unlit']
         self.assertEqual((unlit['yardstickHeardReaderSaidUnread'], unlit['readerPlacedYardstickDidNotHear']), (1, 1))
+        answers['skip'] = ['Q001']
+        again = cvc.score(qs, answers, self.words, voice(extra=heard))
+        self.assertEqual((again['skipped'], again['lit']['asked'], again['lit']['compared']), (['Q001'], 2, 1))
 
 
 class YouTube(unittest.TestCase):
