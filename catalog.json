@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:01:11.996Z",
+  "generatedAt": "2026-11-29T15:01:11.498Z",
   "tractates": {
     "Arakhin": [
       {
@@ -259,6 +259,12 @@
           "videoId": "1COZNEr3Q4o",
           "label": "Daf Yomi Arachin Daf 12 by R' Eli Stefansky",
           "amud": "a"
+        },
+        "chazarahHe": {
+          "videoId": "VXEvNmv5BTk",
+          "label": "חזרה - ערכין דף יב | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a",
+          "published": "2026-11-29T14:52:15+00:00"
         }
       }
     ],
