@@ -474,6 +474,26 @@ function personLd(id, lang = 'en') {
   };
 }
 
+// On his own page, his picture and the words about him too.
+function personDetails(id, lang = 'en') {
+  const maggid = maggidById(id);
+  const about = lang === 'he' ? maggid?.aboutHe : maggid?.about;
+  return { ...(maggid?.portrait ? { image: absolute(maggid.portrait) } : {}), ...(about ? { description: about } : {}) };
+}
+
+// His picture and the few words about him (shared/maggidim.mjs), above the
+// sentence on how his shiurim play here.
+function maggidIntro(id, lang = 'en') {
+  const maggid = maggidById(id);
+  const he = lang === 'he';
+  const about = he ? maggid?.aboutHe : maggid?.about;
+  const how = he ? maggidAboutHe(id) : maggidAbout(id);
+  const name = he ? maggidNameHe(id) : maggidName(id);
+  return `<div class="maggid-intro">${maggid?.portrait ? `<img src="${escapeHtml(maggid.portrait)}" alt="${escapeHtml(name)}" width="112" height="112">` : ''}<div>
+${about ? `<p>${escapeHtml(about)}</p>\n` : ''}<p class="lead">${escapeHtml(how)}</p>
+</div></div>`;
+}
+
 const jsonLd = (objects) => objects.filter(Boolean)
   .map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
 
@@ -497,7 +517,9 @@ h2{font-size:20px;margin:32px 0 12px}.lead{color:var(--muted);margin:6px 0 0}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
 .dapim{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .dapim a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit}
-.dapim small{display:block;color:var(--muted)}.by-maggid{margin:14px 0 0}footer{color:var(--muted);font-size:14px;text-align:center;padding:24px 16px}
+.dapim small{display:block;color:var(--muted)}
+.maggid-intro{display:flex;gap:18px;align-items:flex-start;margin:14px 0 0}.maggid-intro img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}.maggid-intro p{margin:0 0 8px}
+@media (max-width:560px){.maggid-intro{flex-direction:column;align-items:center;text-align:center}}.by-maggid{margin:14px 0 0}footer{color:var(--muted);font-size:14px;text-align:center;padding:24px 16px}
 @media (max-width:560px){.shiurim img{width:112px}h1{font-size:25px}}`;
 
 // The same page in the other language, for search engines (hreflang) and for
@@ -663,7 +685,7 @@ export function maggidPage(id, shiurim) {
   const latest = [...his].sort(newestFirst).slice(0, MAGGID_LATEST).map(shiurItem).join('\n');
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">DafSync</a> › ${escapeHtml(name)}</nav>
 <h1>${escapeHtml(name)} — Daf Yomi Shiurim</h1>
-<p class="lead">${escapeHtml(maggidAbout(id))}</p>
+${maggidIntro(id)}
 <h2>Latest shiurim</h2>
 <ul class="dapim">
 ${latest}
@@ -680,7 +702,7 @@ ${masechtaItems}
     body,
     ld: jsonLd([
       breadcrumbs([['DafSync', '/'], [name, maggidPath(id)]]),
-      { '@context': 'https://schema.org', ...personLd(id) },
+      { '@context': 'https://schema.org', ...personLd(id), ...personDetails(id) },
     ]),
   });
 }
@@ -846,7 +868,7 @@ export function maggidPageHe(id, shiurim) {
   const latest = [...his].sort(newestFirst).slice(0, MAGGID_LATEST).map(shiurItemHe).join('\n');
   const body = `${crumbsHe([['DafSync', '/he/'], [name, '']])}
 <h1>${escapeHtml(name)} – שיעורי דף יומי</h1>
-<p class="lead">${escapeHtml(maggidAboutHe(id))}</p>
+${maggidIntro(id, 'he')}
 <h2>השיעורים האחרונים</h2>
 <ul class="dapim">
 ${latest}
@@ -863,7 +885,7 @@ ${masechtaItems}
     body,
     ld: jsonLd([
       breadcrumbs([['DafSync', '/he/'], [name, hePath(maggidPath(id))]]),
-      { '@context': 'https://schema.org', ...personLd(id, 'he') },
+      { '@context': 'https://schema.org', ...personLd(id, 'he'), ...personDetails(id, 'he') },
     ]),
   });
 }

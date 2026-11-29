@@ -99,6 +99,11 @@ test('app.js, index.html and publish_alignment.py mirror the registry', () => {
   const indexBlock = /const MAGGIDIM = \[([\s\S]*?)\n\s*\];/.exec(index)[1];
   const indexEntries = [...indexBlock.matchAll(/\{ id: "([^"]+)", name: "([^"]+)"/g)].map((m) => ({ id: m[1], name: m[2].replace('’', "'") }));
   assert.deepEqual(indexEntries, MAGGIDIM.map(({ id, name }) => ({ id, name })), 'index.html');
+  // The picture and the words about each maggid are the same on his page and in the list.
+  for (const m of MAGGIDIM) {
+    assert.ok(m.portrait && fs.existsSync(path.join(ROOT, m.portrait)), `${m.id}: a picture`);
+    for (const value of [m.portrait, m.about, m.aboutHe]) assert.ok(value && indexBlock.includes(JSON.stringify(value)), `${m.id}: index.html has ${value?.slice(0, 30)}`);
+  }
 
   const py = read('tools/caption-sync/publish_alignment.py');
   const pyMap = /MAGGID_KEY_PREFIXES = \{([^}]*)\}/.exec(py)[1];

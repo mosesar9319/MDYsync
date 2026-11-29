@@ -108,7 +108,8 @@ test.describe('Phone home — the feed', () => {
     expect(first.slice(2)).toEqual(['Bechoros 41', 'Bechoros 40']);
     // Each card says whose shiur it is, which daf, and the language.
     await expect(cards(page).nth(0).locator('.card-meta-phone')).toHaveText('R’ Eli Stefansky · Chullin 89 · English');
-    await expect(cards(page).nth(0).locator('.card-avatar')).toHaveText('ES');
+    // His picture where the initials were.
+    await expect(cards(page).nth(0).locator('.card-avatar')).toHaveAttribute('src', '/assets/maggidim/stefansky-portrait.jpg');
     // Scrolling down adds the rest.
     for (let i = 0; i < 6; i += 1) {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

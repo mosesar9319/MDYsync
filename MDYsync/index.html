@@ -585,6 +585,14 @@ h1 {
 }
 .maggid-card:hover { box-shadow: 0 8px 20px rgba(29, 57, 88, 0.14); transform: translateY(-1px); }
 
+.maggid-photo { border-radius: 50%; flex: 0 0 auto; height: 64px; object-fit: cover; width: 64px; background: #e9eef5; }
+.maggid-soon { border-style: dashed; box-shadow: none; cursor: default; background: transparent; }
+.maggid-soon:hover { box-shadow: none; transform: none; }
+.maggid-soon-mark { align-items: center; border: 2px dashed #b9c7d6; border-radius: 50%; color: #7c8fa5; display: flex; flex: 0 0 auto; font-size: 28px; height: 64px; justify-content: center; width: 64px; }
+.maggid-intro { align-items: center; display: flex; gap: 18px; margin: 4px 0 18px; max-width: 860px; }
+.maggid-intro[hidden] { display: none; }
+.maggid-intro img { border-radius: 50%; flex: 0 0 auto; height: 96px; object-fit: cover; width: 96px; background: #e9eef5; }
+.maggid-intro p { color: #3c4f66; font-size: 16px; line-height: 1.6; margin: 0; }
 .maggid-avatar {
   align-items: center;
   background: var(--gold-light);
@@ -1878,6 +1886,12 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
     color: var(--feed-title);
   }
 
+  .maggid-soon { background: transparent; }
+  .maggid-intro { margin: 4px 14px 16px; }
+  .maggid-intro img { height: 72px; width: 72px; }
+  .maggid-intro p { color: var(--feed-meta); font-size: 14px; }
+  img.card-avatar { object-fit: cover; padding: 0; }
+
   .maggidim-section,
   .maggid-other,
   .site-index {
@@ -1988,6 +2002,7 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
               <h2 id="section-title">Continue Learning</h2>
             </div>
           </div>
+          <div class="maggid-intro" id="maggidIntro" hidden></div>
           <div class="subfilters" id="subfilters">
             <label class="subfilter-field">
               <span>Masechta</span>
@@ -2047,7 +2062,6 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
             </div>
           </div>
           <div class="maggid-list" id="maggidCards"></div>
-          <p class="field-note">More maggidei shiur coming soon.</p>
         </section>
 
         <!-- Links to every masechta and the newest dapim, as plain HTML a
@@ -2193,9 +2207,19 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
     // default maggid: his videos are the plain rows of catalog.json, everyone
     // else's sit under its maggidim section.
     const MAGGIDIM = [
-      { id: "stefansky", name: "R’ Eli Stefansky", blurb: "Daf Yomi · Mercaz Daf Yomi" },
-      { id: "bornstein", name: "R’ Sruly Bornstein", blurb: "Daf Yomi · Lakewood Daf Yomi" },
+      { id: "stefansky", name: "R’ Eli Stefansky", blurb: "Daf Yomi · Mercaz Daf Yomi",
+        // The picture and words about him: shared/maggidim.mjs has the same.
+        portrait: "/assets/maggidim/stefansky-portrait.jpg",
+        about: "Rabbi Eli Stefansky founded Mercaz Daf Yomi (MDY) in Ramat Beit Shemesh, where he gives the daily Daf Yomi shiur in a beis medrash built for it. His shiur is known for its energy, warmth and humor, and learners around the world follow it live and on recording. Besides the full shiur in English he gives it in Hebrew, and a short chazarah each day, “Nothing but the Daf.”",
+        aboutHe: "הרב אלי סטפנסקי הקים את מרכז דף יומי (MDY) ברמת בית שמש, ושם הוא מוסר את שיעור הדף היומי בבית מדרש שנבנה לשם כך. השיעור ידוע בחיות, בחום ובהומור שלו, ולומדים בכל העולם שומעים אותו בשידור חי ובהקלטה. מלבד השיעור המלא באנגלית הוא מוסר אותו גם בעברית, וחזרה קצרה בכל יום, „רק הדף”.",
+      },
+      { id: "bornstein", name: "R’ Sruly Bornstein", blurb: "Daf Yomi · Lakewood Daf Yomi",
+        portrait: "/assets/maggidim/bornstein-portrait.jpg",
+        about: "Rabbi Sruly Bornstein gives the Lakewood Daf Yomi shiur in Lakewood, New Jersey. His lively shiur brings lomdus, halacha and hashkafa into the daf, and it is one of the most listened-to Daf Yomi shiurim online, heard on the Lakewood Daf Yomi app, TorahAnytime, AllDaf and more.",
+        aboutHe: "הרב שרולי בורנשטיין מוסר את שיעור הדף היומי של דף יומי לייקווד, בלייקווד שבניו ג׳רזי. בשיעור מלא החיות שלו הוא משלב לומדות, הלכה והשקפה בלימוד הדף, והוא מהשיעורים הנשמעים ביותר ברשת: באפליקציה של Lakewood Daf Yomi, ב-TorahAnytime, ב-AllDaf ועוד.",
+      },
     ];
+    const maggidById = (id) => MAGGIDIM.find((m) => m.id === id) || null;
     const DEFAULT_MAGGID = MAGGIDIM[0].id;
     // The reader's language (i18n.js): T("English") is the Hebrew when the
     // page is in Hebrew, the English as it is otherwise.
@@ -2574,6 +2598,8 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
       return maggidEnglishName(id).replace(/^R[’']\s*/, "").split(/\s+/).map((word) => word[0] || "").join("").slice(0, 2).toUpperCase();
     }
     function avatarMarkup(id) {
+      const portrait = maggidById(id)?.portrait;
+      if (portrait) return `<img class="card-avatar" src="${escapeHtml(portrait)}" alt="" width="36" height="36" loading="lazy" />`;
       return `<span class="card-avatar" aria-hidden="true" style="--avatar:${MAGGID_COLORS[id] || "#2f6ea5"}">${escapeHtml(maggidInitials(id))}</span>`;
     }
     const isTodayRow = (row) => Boolean(state.today) && row.tractate === state.today.tractate && row.daf === state.today.daf;
@@ -2882,15 +2908,34 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
     function renderMaggidCards() {
       document.querySelector("#maggidCards").innerHTML = MAGGIDIM.map((maggid) => `
         <button class="maggid-card" data-maggid="${escapeHtml(maggid.id)}" type="button">
-          ${icon("teacher", 22)}
+          ${maggid.portrait ? `<img class="maggid-photo" src="${escapeHtml(maggid.portrait)}" alt="" width="64" height="64" loading="lazy" />` : icon("teacher", 22)}
           <div>
             <strong>${escapeHtml(maggid.name)}</strong>
-            <span>${escapeHtml(maggid.blurb)} &middot; view all his shiurim</span>
+            <span><span>${escapeHtml(maggid.blurb)}</span> &middot; <span>view all his shiurim</span></span>
           </div>
-        </button>`).join("");
+        </button>`).join("") + `
+        <div class="maggid-card maggid-soon" role="note">
+          <div class="maggid-soon-mark" aria-hidden="true">+</div>
+          <div>
+            <strong>More maggidei shiur coming soon</strong>
+            <span>More Daf Yomi shiurim are on the way.</span>
+          </div>
+        </div>`;
       document.querySelectorAll("#maggidCards [data-maggid]").forEach((card) => {
         card.addEventListener("click", () => openMaggid(card.dataset.maggid));
       });
+    }
+
+    // Above a maggid's own shiurim: his picture and a few words about him.
+    function renderMaggidIntro(id) {
+      const box = document.querySelector("#maggidIntro");
+      const maggid = id ? maggidById(id) : null;
+      const about = maggid && (HE ? maggid.aboutHe : maggid.about);
+      box.hidden = !about;
+      if (!about) { box.innerHTML = ""; return; }
+      // Hebrew or English as written: not run through the dictionary.
+      box.innerHTML = `${maggid.portrait ? `<img src="${escapeHtml(maggid.portrait)}" alt="${escapeHtml(maggidName(id))}" width="96" height="96" />` : ""}
+        <p data-no-i18n>${escapeHtml(about)}</p>`;
     }
 
     // A maggid's own page: the ordinary video grid narrowed to their dapim.
@@ -2972,6 +3017,7 @@ dialog#authDialog::backdrop { background: rgba(23, 33, 43, 0.5); }
       // and way back on the phone; the maggid chips are just a filter.
       const maggidPage = Boolean(state.maggidFilter) && (state.maggidPage || !phone);
       document.querySelector("#maggidBack").hidden = !maggidPage;
+      renderMaggidIntro(maggidPage && !state.query ? state.maggidFilter : null);
       document.querySelector(".learning-section").classList.toggle("is-searching", Boolean(state.query) || maggidPage);
       if (phone && state.showContinue && !state.query) {
         renderChips();
