@@ -26,6 +26,13 @@ sample         for a dozen newly lit phrases spread over the shiur: the daf's
                were lit -- what a reader of that transcript would have to
                recognise them in.
 
+questions      a blind test of whether a rough transcript can be read: for a
+               spread of newly lit phrases and of runs no caption lit, the
+               daf's words and the numbered words heard around them. The
+               reader answers with the number of the heard word where the
+               phrase starts.
+score          those answers against a voice alignment the reader did not see.
+
 score_against_captions.py asks the opposite question (is the voice engine
 where the captions are). Stdlib only. Nothing is published.
 """
@@ -232,6 +239,137 @@ def _with_previous(rows):
         previous = row[1]
 
 
+def daf_words(captions):
+    """{ref: {word number: the word}} from the segments' own text."""
+    out = {}
+    for seg in captions.get('segments') or []:
+        parts = (seg.get('he') or '').split()
+        for k, w in enumerate(range(int(seg['w0']), int(seg['w1']) + 1)):
+            if k < len(parts):
+                out.setdefault(seg['ref'], {}).setdefault(w, parts[k])
+    return out
+
+
+def _spread_pick(items, count):
+    if count <= 0 or not items:
+        return []
+    step = max(1, len(items) // count)
+    return items[step // 2::step][:count]
+
+
+def questions(captions, words, lit_count=40, unlit_count=30, before=25.0, after=12.0, widest=90.0):
+    """Questions for a reader of a rough transcript, chosen without looking at
+    any voice alignment. Two kinds, each spread evenly over the daf's own
+    amudim: 'lit', the first word of a newly lit phrase (when does he start
+    it?), and 'unlit', the first word of a run no caption lit (is it read
+    here, and when?). Each carries the numbers of the heard words to show:
+    from `before` seconds ahead of the caption's time to `after` behind it,
+    or, for an unlit run, from the lit word before it on its line to the lit
+    word after it."""
+    primary = set(captions.get('primaryRefs') or captions.get('coveredRefs') or [])
+    own = lambda ref: not primary or _amud(ref) in primary
+    lit, leading = first_lit(captions)
+    text = daf_words(captions)
+    chosen = [('lit', ref, w, t, t - before, t + after)
+              for t, ref, w in _spread_pick(sorted((t, ref, w) for (ref, w), t in leading.items() if own(ref)), lit_count)]
+
+    runs = []
+    for seg in captions.get('segments') or []:
+        if not seg.get('estimated') or not own(seg['ref']):
+            continue
+        run = None
+        for w in list(range(int(seg['w0']), int(seg['w1']) + 1)) + [None]:
+            if w is not None and (seg['ref'], w) not in lit:
+                run = run or [w, w]
+                run[1] = w
+            elif run:
+                runs.append((seg['start'], seg['ref'], run[0], run[1]))
+                run = None
+    for estimate, ref, first, last in _spread_pick(sorted(runs), unlit_count):
+        on_line = sorted(w for (r, w) in lit if r == ref)
+        ahead = [lit[(ref, w)] for w in on_line if w < first][-1:]
+        behind = [lit[(ref, w)] for w in on_line if w > last][:1]
+        lo, hi = estimate - 30, estimate + 30
+        if ahead and behind and 0 <= behind[0] - ahead[0] <= widest:
+            lo, hi = min(ahead[0], estimate) - 8, max(behind[0], estimate) + 8
+        chosen.append(('unlit', ref, first, estimate, lo, hi))
+
+    out = []
+    for n, (kind, ref, w, t, lo, hi) in enumerate(sorted(chosen, key=lambda c: c[3]), 1):
+        line = text.get(ref, {})
+        shown = [i for i, row in enumerate(words) if lo <= row[1] <= hi]
+        out.append({
+            'id': f'Q{n:03d}', 'kind': kind, 'ref': ref, 'word': w, 'captionTime': round(t, 2),
+            'before': ' '.join(line[k] for k in range(w - 3, w) if k in line),
+            'daf': ' '.join(line[k] for k in range(w, w + 8) if k in line),
+            'heardFrom': shown[0] if shown else None, 'heardTo': shown[-1] if shown else None,
+        })
+    return out
+
+
+def print_questions(qs, words, per_line=8):
+    for q in qs:
+        what = 'lit at' if q['kind'] == 'lit' else 'never lit; the sync guesses'
+        print(f"{q['id']} {q['kind']}  {q['ref']} word {q['word']}  ({what} {q['captionTime']:.1f}s)")
+        print(f"   daf: ({q['before']}) >> {q['daf']}")
+        if q['heardFrom'] is None:
+            print('   heard: nothing')
+            continue
+        for i in range(q['heardFrom'], q['heardTo'] + 1, per_line):
+            row = words[i:min(i + per_line, q['heardTo'] + 1)]
+            print(f"   [{i} {row[0][1]:.1f}] " + ' '.join(str(r[0]).strip() for r in row))
+
+
+def score(qs, answers, words, yardstick):
+    """The reader's answers against a voice alignment. An answer is the number
+    of the heard word where the phrase starts, None (cannot tell: leave the
+    captions as they are) or 'unread' (not read near here)."""
+    said = said_at(yardstick)
+    out = {}
+    for kind in ('lit', 'unlit'):
+        mine, theirs, other, missed, wrongly_unread, unheard_placed, worst = [], [], 0, 0, 0, 0, []
+        asked = [q for q in qs if q['kind'] == kind]
+        for q in asked:
+            answer = answers.get(q['id'])
+            truth = said.get((q['ref'], q['word']))
+            placed = isinstance(answer, int) and not isinstance(answer, bool) and 0 <= answer < len(words)
+            if truth is None:
+                unheard_placed += 1 if placed else 0
+                continue
+            if answer == 'unread':
+                wrongly_unread += 1
+            elif not placed:
+                missed += 1
+            elif abs(words[answer][1] - truth[0]) > SAME_SAYING_SECONDS:
+                other += 1
+            else:
+                mine.append(words[answer][1] - truth[0])
+                theirs.append(q['captionTime'] - truth[0])
+                worst.append((round(abs(mine[-1]), 1), q['id'], round(mine[-1], 1), round(theirs[-1], 1)))
+        out[kind] = {
+            'asked': len(asked),
+            'answeredWithAPlace': sum(1 for q in asked if isinstance(answers.get(q['id']), int)),
+            'saidUnread': sum(1 for q in asked if answers.get(q['id']) == 'unread'),
+            'leftAlone': sum(1 for q in asked if answers.get(q['id']) is None),
+            'yardstickHeard': sum(1 for q in asked if (q['ref'], q['word']) in said),
+            'compared': len(mine),
+            'readerOffSeconds': _spread([abs(x) for x in mine]),
+            'readerWithin1': _share(mine, lambda x: abs(x) <= 1),
+            'readerWithin2': _share(mine, lambda x: abs(x) <= 2),
+            'readerWithin5': _share(mine, lambda x: abs(x) <= 5),
+            'captionsOffSeconds': _spread([abs(x) for x in theirs]),
+            'captionsWithin1': _share(theirs, lambda x: abs(x) <= 1),
+            'captionsWithin2': _share(theirs, lambda x: abs(x) <= 2),
+            'captionsWithin5': _share(theirs, lambda x: abs(x) <= 5),
+            'otherSaying': other,
+            'yardstickHeardReaderLeftAlone': missed,
+            'yardstickHeardReaderSaidUnread': wrongly_unread,
+            'readerPlacedYardstickDidNotHear': unheard_placed,
+            'furthest': sorted(worst, reverse=True)[:8],
+        }
+    return out
+
+
 def _load(path):
     import gzip
     opener = gzip.open if str(path).endswith('.gz') else open
@@ -255,7 +393,30 @@ def main():
     m.add_argument('--captions', required=True)
     m.add_argument('--transcript', required=True, help='yt-transcript output, or a saved transcripts.json.')
     m.add_argument('--count', type=int, default=12)
+    q = sub.add_parser('questions')
+    q.add_argument('--captions', required=True)
+    q.add_argument('--transcript', required=True)
+    q.add_argument('--lit', type=int, default=40)
+    q.add_argument('--unlit', type=int, default=30)
+    q.add_argument('--answers', help='The reader\'s answers ({"Q001": 1234, "Q002": null, "Q003": "unread"}).')
+    q.add_argument('--yardstick', help='A voice alignment the reader did not see, to score the answers against.')
+    q.add_argument('--out')
     args = p.parse_args()
+
+    if args.command == 'questions':
+        words = transcript_words(_load(args.transcript))
+        qs = questions(_load(args.captions), words, lit_count=args.lit, unlit_count=args.unlit)
+        answers = {k: v for k, v in (_load(args.answers) if args.answers else {}).items() if k.startswith('Q')}
+        if not (answers and args.yardstick):
+            print_questions(qs, words)
+            return
+        result = score(qs, answers, words, _load(args.yardstick))
+        text = json.dumps(result, ensure_ascii=False, indent=1)
+        if args.out:
+            with open(args.out, 'w', encoding='utf-8') as f:
+                f.write(text)
+        print(text)
+        return
 
     if args.command == 'sample':
         for one in samples(_load(args.captions), transcript_words(_load(args.transcript)), count=args.count):

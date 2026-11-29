@@ -23,7 +23,7 @@ name: Caption patch, stage 1 (measures the highlight against the voice)
 on:
   push:
     branches: [claude/project-thread-zlgarp]
-    paths: ['MDYsync/tools/caption-sync/measure-request.json']
+    paths: ['MDYsync/tools/caption-sync/measure-request.json', 'MDYsync/tools/caption-sync/measure-answers.json']
 
 permissions:
   contents: read
@@ -41,7 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [medium, large-v3-turbo]
+        model: [medium]
     defaults:
       run:
         working-directory: MDYsync/tools/caption-sync
@@ -225,7 +225,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -u
-          run=$(jq -r '[.[] | select(.whisper == true) | .yardstickRun // empty][0] // empty' measure-request.json)
+          run=$(jq -r '[.[] | .yardstickRun // empty][0] // empty' measure-request.json)
           case "$run" in ""|*[!0-9]*) echo "No earlier run named."; exit 0;; esac
           mkdir -p yardstick
           gh run download "$run" --repo "$GITHUB_REPOSITORY" --dir yardstick || echo "The earlier run's files could not be read."
@@ -282,6 +282,39 @@ jobs:
                 --voice "work/$id/out-wh/alignment.json" $second \
                 --label "$id: captions against the local model $model (voiceB and agreement: ElevenLabs)" \
                 --out "work/$id/compare-local-$model.json" || echo "The comparison failed."
+            fi
+          done
+
+      # A blind test of whether a rough transcript can be READ where the engine
+      # cannot match it. The request names an earlier run's local-model
+      # transcript ("readTest": {"run": id, "artifact": name}). This prints the
+      # questions: the daf's words and the numbered words heard around them.
+      # The answers go in measure-answers.json; once it holds any, they are
+      # scored against the ElevenLabs alignment, which the questions never show.
+      - name: A blind test, reading the local model's transcript
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          n=$(jq length measure-request.json)
+          for i in $(seq 0 $((n - 1))); do
+            run=$(jq -r ".[$i].readTest.run // empty" measure-request.json)
+            name=$(jq -r ".[$i].readTest.artifact // empty" measure-request.json)
+            id=$(jq -r ".[$i].videoId" measure-request.json)
+            case "$run" in ""|*[!0-9]*) continue;; esac
+            case "$name" in *[!A-Za-z0-9._-]*|"") continue;; esac
+            [ -s "work/$id/captions.json" ] || { echo "No caption sync for $id."; continue; }
+            mkdir -p "readtest/$id"
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" -n "$name" --dir "readtest/$id" || echo "The transcript could not be read."
+            heard=$(find "readtest/$id" -path "*out-wh/transcripts.json" | head -1)
+            [ -n "$heard" ] || { echo "No transcript in $name."; continue; }
+            yard=$(find yardstick -path "*$id/out-el/alignment.json" 2>/dev/null | head -1)
+            if [ -n "$yard" ] && [ "$(jq '[keys[] | select(startswith("Q"))] | length' measure-answers.json 2>/dev/null || echo 0)" -gt 0 ]; then
+              echo "The answers, scored against ElevenLabs:"
+              python3 caption_voice_compare.py questions --captions "work/$id/captions.json" --transcript "$heard" \
+                --answers measure-answers.json --yardstick "$yard" --out "work/$id/compare-reading.json" || echo "The scoring failed."
+            else
+              python3 caption_voice_compare.py questions --captions "work/$id/captions.json" --transcript "$heard"
             fi
           done
 

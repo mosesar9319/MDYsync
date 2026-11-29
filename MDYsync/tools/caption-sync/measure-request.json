@@ -1,3 +1,3 @@
 [
-  {"videoId": "4DFg5PNMlBg", "language": "en", "refs": ["Arakhin 11a", "Arakhin 11b"], "captions": "by-ref/Arakhin-11a.json", "elevenlabs": false, "whisper": true, "yardstickRun": 46244541105}
+  {"videoId": "4DFg5PNMlBg", "language": "en", "refs": ["Arakhin 11a", "Arakhin 11b"], "captions": "by-ref/Arakhin-11a.json", "elevenlabs": false, "whisper": false, "yardstickRun": 46244541105, "readTest": {"run": 46250678586, "artifact": "caption-patch-measure-4-medium"}}
 ]

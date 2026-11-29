@@ -91,6 +91,39 @@ class Samples(unittest.TestCase):
         self.assertEqual(cvc.transcript_words({'words': [{'text': 'b', 'start': 3, 'end': 4}]}), [['b', 3, 4]])
 
 
+class BlindTest(unittest.TestCase):
+    def setUp(self):
+        self.caps = captions()
+        for seg, he in zip(self.caps['segments'], ['a b c d', 'e f g', 'h i j', 'k l', 'm n', 'o p q r']):
+            seg['he'] = he
+        # One heard word every two seconds from 90s: number i is said at 90 + 2i.
+        self.words = [[f'w{i}', 90.0 + 2 * i, 90.5 + 2 * i] for i in range(40)]
+
+    def test_questions_are_chosen_without_a_voice_and_show_the_heard_words_around(self):
+        qs = cvc.questions(self.caps, self.words, lit_count=10, unlit_count=10)
+        self.assertEqual([(q['kind'], q['ref'], q['word']) for q in qs],
+                         [('lit', 'Arakhin 12a:1', 0), ('lit', 'Arakhin 12a:1', 3), ('unlit', 'Arakhin 12a:1', 6),
+                          ('lit', 'Arakhin 12a:2', 0), ('unlit', 'Arakhin 12a:3', 0)])
+        second = qs[1]
+        self.assertEqual((second['id'], second['captionTime'], second['before'], second['daf']),
+                         ('Q002', 110.0, 'e f g', 'h i j k l'))
+        self.assertEqual((second['heardFrom'], second['heardTo']), (0, 16))      # 85s to 122s
+        # Nothing on its line is lit after the unlit run: thirty seconds either side of the guess.
+        self.assertEqual((qs[2]['heardFrom'], qs[2]['heardTo']), (0, 30))
+
+    def test_answers_are_scored_against_a_voice_the_reader_did_not_see(self):
+        qs = cvc.questions(self.caps, self.words, lit_count=10, unlit_count=10)
+        heard = [row(121, 122, 'Arakhin 12a:1', 6, 7)]
+        answers = {'Q001': 4, 'Q002': 7, 'Q003': 'unread', 'Q004': None, 'Q005': 30}
+        got = cvc.score(qs, answers, self.words, voice(extra=heard))
+        lit = got['lit']
+        # 12a:1 word 0 is said at 98 (answer: 98); word 3 at 104 (answer: 104); 12a:2 is left alone.
+        self.assertEqual((lit['asked'], lit['compared'], lit['yardstickHeardReaderLeftAlone']), (3, 2, 1))
+        self.assertEqual((lit['readerWithin1'], lit['captionsWithin1']), (1.0, 0.0))
+        unlit = got['unlit']
+        self.assertEqual((unlit['yardstickHeardReaderSaidUnread'], unlit['readerPlacedYardstickDidNotHear']), (1, 1))
+
+
 class YouTube(unittest.TestCase):
     def test_automatic_captions_become_words_with_times(self):
         json3 = {'events': [
