@@ -3448,7 +3448,12 @@ function sayNotSynced() {
 }
 
 function activatePhrase(index) {
-  if (state.livePlainDaf) return;
+  if (state.livePlainDaf) {
+    // A live shiur whose words are being highlighted: back to where this
+    // paragraph was read. With no reader there is nowhere to go.
+    if (state.liveCaptions) window.dafLiveCaptions?.tap(state.segments[index]?.ref, null);
+    return;
+  }
   if (state.unsyncedDaf) { sayNotSynced(); return; }
   const resolved = nearestSamePhrase(index);
   const segment = state.segments[resolved];
@@ -3470,7 +3475,10 @@ function activatePhrase(index) {
 
 async function seekToVilnaWord(ref, wordIndex) {
   if (state.liveFollow?.active) return window.dafLiveFollow?.tapWord(ref, wordIndex);
-  if (state.livePlainDaf) return;
+  if (state.livePlainDaf) {
+    if (state.liveCaptions) window.dafLiveCaptions?.tap(ref, wordIndex);
+    return;
+  }
   if (state.unsyncedDaf) { sayNotSynced(); return; }
   // state.forwardAlignment.ref is the NEXT daf (the recording to load), while
   // `ref` here is a paragraph ("Bekhorot 30b.4"). Comparing them never
@@ -9197,6 +9205,28 @@ function seek(time, allowSeekAhead = true) {
   }
 
   paintSeekUi(clamped);
+}
+
+// A jump inside a stream that is on the air (live-captions.js: a tap on words
+// already read, or back to where the shiur is now). Not seek(): that keeps the
+// landing inside the length the player reports, and a stream's length is
+// whatever it was the last time the player looked. It also pins a phrase by
+// its own start and end, which a live shiur's paragraphs do not have.
+function seekLiveStream(time) {
+  const target = Math.max(0, Number(time) || 0);
+  state.vaaterChain = null;
+  state.phrasePin = null;
+  state.lastManualScrollAt = 0;
+  armPendingSeek(target);
+  state.lastObservedTime = target;
+  if (state.playerType === 'youtube') {
+    coverYouTubeSeek();
+    if (state.youtubeReady && state.youtubePlayer?.seekTo) seekYouTubePlayer(target, true);
+    else state.queuedSeek = { time: target, allowSeekAhead: true };
+  } else {
+    seekHtmlVideo(target);
+  }
+  flashSeekPending();
 }
 
 function seekToSegment(index) {
