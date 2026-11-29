@@ -36,7 +36,12 @@ concurrency:
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 350
+    # The local model is tried in more than one size, side by side.
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [medium, large-v3-turbo]
     defaults:
       run:
         working-directory: MDYsync/tools/caption-sync
@@ -229,6 +234,7 @@ jobs:
       - name: The free local model, checked against it (only where the request says so)
         env:
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          MODEL: ${{ matrix.model }}
         run: |
           set -u
           n=$(jq length measure-request.json)
@@ -237,7 +243,7 @@ jobs:
             [ "$want" = "true" ] || continue
             id=$(jq -r ".[$i].videoId" measure-request.json)
             refs=$(jq -c ".[$i].refs" measure-request.json)
-            model=$(jq -r ".[$i].whisperModel // \"small\"" measure-request.json)
+            model="$MODEL"
             case "$model" in *[!A-Za-z0-9._-]*|"") model=small;; esac
             [ -d "work/$id" ] || continue
             echo "::group::$id: the audio"
@@ -292,7 +298,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: caption-patch-measure-${{ github.run_number }}
+          name: caption-patch-measure-${{ github.run_number }}-${{ matrix.model }}
           retention-days: 30
           if-no-files-found: ignore
           path: |
