@@ -35,15 +35,6 @@ the exact words being spoken on the daf, not just the active segment.
    corroborates it (see `JUMP_CONFIRM_WORDS` in `caption_ocr_align.py`).
 6. **Output** — consecutive samples collapse into a word-span timeline;
    segment start/end times are derived from it.
-7. **Steadying** (`steady_highlight.py`, the command-line job only) — while
-   one highlight sits on the screen the readings waver: an edge word is caught
-   in one frame and missed in the next, and a single frame is now and then read
-   as some other place. The published `wordTimeline` gathers the readings of
-   one highlight into a hold, in which a word, once lit, stays lit. No word the
-   frames lit is lost, and the segments are built from the frames as read.
-8. **The highlight's delay** — a person sets the highlight while the Rabbi
-   reads, about 1.5 seconds behind him, so every time is published that much
-   earlier (`--highlight-delay`, see `HIGHLIGHT_DELAY_SECONDS`).
 
 ## Usage
 
@@ -59,8 +50,6 @@ python3 caption_ocr_align.py lecture.mp4 \
 - `--refs` — Sefaria refs covering the lecture, in reading order.
 - `--crop x,y,w,h` — caption box position; omitted = auto-detect.
 - `--sample-fps` — sampling rate (default 3).
-- `--highlight-delay` — seconds the highlight trails the voice (default 1.5;
-  0 publishes the times as read).
 
 Outputs in `--out-dir`:
 
