@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:10:17.163Z",
+  "generatedAt": "2026-11-29T06:20:48.701Z",
   "tractates": {
     "Arakhin": [
       {
@@ -254,7 +254,8 @@
           "label": "Daf Yomi Arachin Daf 12 by R’ Eli Stefansky (unedited)",
           "amud": "a",
           "liveBroadcast": true,
-          "liveStatus": "live"
+          "liveStatus": "live",
+          "durationSeconds": 4348
         }
       }
     ],
