@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T02:40:19.931Z",
+  "generatedAt": "2026-11-29T05:10:17.163Z",
   "tractates": {
     "Arakhin": [
       {
@@ -248,6 +248,13 @@
           "videoId": "7sJBwiNGso4",
           "label": "מרכז דף יומי - ערכין דף יב. - ר' אלי סטפנסקי שליט\"א",
           "amud": "a"
+        },
+        "regularEn": {
+          "videoId": "w-PLgAEyW9U",
+          "label": "Daf Yomi Arachin Daf 12 by R’ Eli Stefansky (unedited)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ],
