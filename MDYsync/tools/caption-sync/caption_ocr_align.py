@@ -26,12 +26,14 @@ import os
 import re
 import sys
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import cv2
 import numpy as np
 import pytesseract
 from rapidfuzz import fuzz
+
+from steady_highlight import steady_events
 
 # ---------------------------------------------------------------------------
 # Hebrew text normalization
@@ -422,6 +424,31 @@ class WordEvent:
     source: str = ""
 
 
+def steadied(events, frame_seconds):
+    """The events with the highlight steadied (steady_highlight.py): the same
+    frames at the same times, but a phrase whose edge the reading caught in one
+    frame and missed in the next is one highlight, and a single frame read as
+    some other place is not a jump there and back."""
+    spans = steady_events(events, frame_seconds)
+    return [replace(ev, start_idx=a, end_idx=b) for ev, (a, b) in zip(events, spans)]
+
+
+# MDY's highlight is set by a person while the Rabbi reads, so it trails him.
+# Against a voice transcript of the English Arachin 11 shiur (128 phrases) it
+# was 1.5 seconds late at the median. Lighting everything that much earlier
+# took the phrases within a second of his voice from 20% to 33%, and those
+# more than five seconds late from 20% to 10% (those more than five seconds
+# early went from 9% to 11%).
+HIGHLIGHT_DELAY_SECONDS = 1.5
+
+
+def earlier(events, seconds):
+    """The events `seconds` earlier, none before the start of the video."""
+    if not seconds:
+        return list(events)
+    return [replace(ev, t=round(max(0.0, ev.t - seconds), 2)) for ev in events]
+
+
 def process_video(path, refs, crop=None, sample_fps=3.0, out_dir="out",
                   cache_dir=None, debug=False, progress=None):
     """crop: where the caption strip is. (x, y, w, h); "bottom" for the
@@ -744,15 +771,9 @@ def _keep_reading_order(align_segments):
         row["end"] = max(row["end"], row["start"])
 
 
-def build_outputs(canon, segments, events, duration, video_path, refs,
-                   generator="caption_ocr_align.py", title_prefix="Caption OCR alignment", straight=False):
-    """Collapse per-frame events into a word timeline and a segment alignment.
-
-    straight: the events are one straight path (path_align.py: each word at one
-    moment, never a step back), so every one of a segment's entries is kept --
-    a line read in two goes, minutes apart, has both halves at their own times,
-    where otherwise only the larger group of entries would be believed."""
-    # word-level timeline: merge consecutive samples with the same span
+def _word_spans(canon, events, duration):
+    """Per-frame events as a word-level timeline: consecutive samples with the
+    same span are one entry."""
     timeline = []
     for ev in events:
         if timeline and timeline[-1]["startWord"] == ev.start_idx \
@@ -790,6 +811,28 @@ def build_outputs(canon, segments, events, duration, video_path, refs,
         a["end"] = b["start"]
     if timeline:
         timeline[-1]["end"] = round(min(duration, timeline[-1]["end"] + 2.0), 2)
+    return timeline
+
+
+def build_outputs(canon, segments, events, duration, video_path, refs,
+                   generator="caption_ocr_align.py", title_prefix="Caption OCR alignment", straight=False,
+                   steady_frame_seconds=None):
+    """Collapse per-frame events into a word timeline and a segment alignment.
+
+    straight: the events are one straight path (path_align.py: each word at one
+    moment, never a step back), so every one of a segment's entries is kept --
+    a line read in two goes, minutes apart, has both halves at their own times,
+    where otherwise only the larger group of entries would be believed.
+
+    steady_frame_seconds: the seconds between two frames of a caption sync. When
+    given, the published word timeline (the highlight a viewer watches) is
+    steadied first, see steadied(). The phrase rows and the word map are built
+    from the frames as they were read, so nothing else moves."""
+    timeline = _word_spans(canon, events, duration)
+    shown = timeline
+    if steady_frame_seconds and events:
+        shown = _word_spans(canon, steadied(events, steady_frame_seconds), duration)
+        print(f"Steadied the highlight: {len(timeline)} changes of it became {len(shown)}")
 
     # segment-level alignment. Each canonical segment can accumulate several
     # timeline entries (repeats, relocalization after a gap, etc.); clip
@@ -874,7 +917,7 @@ def build_outputs(canon, segments, events, duration, video_path, refs,
     # word timeline embedded in the alignment file, split per segment so the
     # player can highlight words by (ref, word index) directly
     word_timeline = []
-    for entry in timeline:
+    for entry in shown:
         span = canon[entry["startWord"]:entry["endWord"] + 1]
         by_seg = {}
         for c in span:
@@ -964,11 +1007,14 @@ def main():
                         "picture, full width (default: auto-detect from the first "
                         "frame with a bright strip in it)")
     p.add_argument("--sample-fps", type=float, default=3.0)
+    p.add_argument("--highlight-delay", type=float, default=HIGHLIGHT_DELAY_SECONDS,
+                   help="Seconds the on-screen highlight trails the voice; everything is "
+                        "published that much earlier (default: %(default)s, 0 to leave the times as read).")
     p.add_argument("--out-dir", default="out")
     p.add_argument("--debug", action="store_true")
     # Finished live recordings only. A normal upload leaves these unset.
     p.add_argument("--expect-duration", type=float, default=None,
-                   help="YouTube lengthSeconds. Refuse to align if the file differs by more than max(30s, 1%).")
+                   help="YouTube lengthSeconds. Refuse to align if the file differs by more than max(30s, 1%%).")
     p.add_argument("--live-caption-gate", action="store_true",
                    help="Refuse a guessed timeline when burned-in captions were barely read.")
     p.add_argument("--outcome", default=None, help="Where to write synced/rejected-length/rejected-captions JSON.")
@@ -1002,7 +1048,8 @@ def main():
         print("No highlight matches found — check the crop region and refs.")
         sys.exit(1)
     alignment, word_map = build_outputs(
-        canon, segments, events, duration, args.video, refs)
+        canon, segments, earlier(events, args.highlight_delay), duration, args.video, refs,
+        steady_frame_seconds=1.0 / args.sample_fps)
     if args.live_caption_gate:
         from live_alignment_gate import captions_ok, outcome_document
         real = sum(1 for segment in alignment['segments'] if not segment.get('estimated'))
