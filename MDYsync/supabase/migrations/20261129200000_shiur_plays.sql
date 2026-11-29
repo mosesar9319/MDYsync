@@ -223,7 +223,7 @@ end $$;
 
 revoke all on function public.record_play(uuid, text, text, integer, text, text, text, text, text, boolean, text, integer, integer, integer, text) from public;
 grant execute on function public.record_play(uuid, text, text, integer, text, text, text, text, text, boolean, text, integer, integer, integer, text) to anon, authenticated;
-revoke all on function public.shiur_play_tractate_ok(text) from public;
+revoke all on function public.shiur_play_tractate_ok(text) from public, anon, authenticated;
 
 -- Works the totals out again for the last few days from the rows themselves
 -- (so running it twice changes nothing), then deletes rows older than 90 days.

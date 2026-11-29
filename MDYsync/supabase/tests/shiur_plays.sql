@@ -178,11 +178,11 @@ select dafsync_test.check('... and the rest are kept',
 -- The functions: who can call what.
 select dafsync_test.check('anon can call record_play and nothing else of the counter',
   (select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where n.nspname = 'public' and p.proname in ('record_play', 'roll_up_shiur_plays') and has_function_privilege('anon', p.oid, 'execute')),
+    where n.nspname = 'public' and p.proname in ('record_play', 'roll_up_shiur_plays', 'shiur_play_tractate_ok') and has_function_privilege('anon', p.oid, 'execute')),
   'record_play');
 select dafsync_test.check('so can a signed-in reader',
   (select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where n.nspname = 'public' and p.proname in ('record_play', 'roll_up_shiur_plays') and has_function_privilege('authenticated', p.oid, 'execute')),
+    where n.nspname = 'public' and p.proname in ('record_play', 'roll_up_shiur_plays', 'shiur_play_tractate_ok') and has_function_privilege('authenticated', p.oid, 'execute')),
   'record_play');
 
 do $$ begin raise notice 'ALL PLAY COUNTER TESTS PASSED'; end $$;
