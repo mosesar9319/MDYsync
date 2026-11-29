@@ -17,6 +17,13 @@ ElevenLabs credit:
         --video-id L0213511665 --video-url <mp3> --maggid bornstein --job-id <id>
     python3 saved_transcripts.py meta --file <results checkout>/transcripts/L0213511665.json.gz
 
+A caption sync (MDY's shiurim, read off the screen) has no transcript of its
+own. caption-transcript.yml listens to one with the free local model and keeps
+what it heard the same way, under its own folder (--folder caption-transcripts),
+for caption_patch.py to read. It is kept apart from transcripts/ on purpose:
+everything there is a voice sync that patch_here.py and realign.yml may place
+again, and a caption shiur is not one.
+
 Until November 2026 the transcript was thrown away with the job: R' Bornstein's
 Eruchin 2 lost five lines of Gemara to a rule in the engine, and seeing why (let
 alone trying a fix) meant buying the same hour of transcription again.
@@ -30,18 +37,22 @@ import sys
 from publish_alignment import video_key, youtube_id_from_url
 
 FOLDER = 'transcripts'
+CAPTION_FOLDER = 'caption-transcripts'
+FOLDERS = (FOLDER, CAPTION_FOLDER)
 SCHEMA = 'dafsync-transcripts-v1'
 
 
-def transcripts_path(out_dir, video_id=None, video_url=None, job_id=None):
+def transcripts_path(out_dir, video_id=None, video_url=None, job_id=None, folder=FOLDER):
     """Where a recording's transcripts are kept: by its video id (so a second
     sync of the same shiur replaces them), else as publish_alignment names it."""
+    if folder not in FOLDERS:
+        raise ValueError(f'transcripts are kept in one of {FOLDERS}, not {folder!r}')
     video_id = video_id or youtube_id_from_url(video_url)
-    return os.path.join(out_dir, FOLDER, f'{video_key(video_id, video_url, job_id)}.json.gz')
+    return os.path.join(out_dir, folder, f'{video_key(video_id, video_url, job_id)}.json.gz')
 
 
 def store(bundle, out_dir, refs, job_id=None, video_id=None, video_url=None, maggid=None,
-          variant=None, language=None, engine_version=None):
+          variant=None, language=None, engine_version=None, folder=FOLDER):
     """Writes the bundle with the job's own details and returns the path, relative
     to out_dir."""
     if bundle.get('schema') != SCHEMA or not bundle.get('witnesses'):
@@ -60,7 +71,7 @@ def store(bundle, out_dir, refs, job_id=None, video_id=None, video_url=None, mag
             'engineVersion': engine_version or None,
         },
     }
-    path = transcripts_path(out_dir, video_id, video_url, job_id)
+    path = transcripts_path(out_dir, video_id, video_url, job_id, folder)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     # mtime=0: the same transcripts make the same bytes, so a job run again
     # does not make git store a second copy.
@@ -93,6 +104,8 @@ def main(argv=None):
     s.add_argument('--variant')
     s.add_argument('--language')
     s.add_argument('--engine-version')
+    s.add_argument('--folder', default=FOLDER, choices=FOLDERS,
+                   help='transcripts (a voice sync, the default) or caption-transcripts (a caption shiur).')
     m = sub.add_parser('meta')
     m.add_argument('--file', required=True)
     args = p.parse_args(argv)
@@ -103,7 +116,8 @@ def main(argv=None):
         bundle = json.load(f)
     written = store(bundle, args.out_dir, json.loads(args.refs_json), job_id=args.job_id,
                     video_id=args.video_id, video_url=args.video_url, maggid=args.maggid,
-                    variant=args.variant, language=args.language, engine_version=args.engine_version)
+                    variant=args.variant, language=args.language, engine_version=args.engine_version,
+                    folder=args.folder)
     print(f'Kept {written}')
     return 0
 
