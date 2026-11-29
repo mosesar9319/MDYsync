@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T23:01:10.445Z",
+  "generatedAt": "2026-11-29T00:23:20.161Z",
   "tractates": {
     "Arakhin": [
       {
@@ -225,14 +225,6 @@
       },
       {
         "daf": 11,
-        "regularHe": {
-          "videoId": "rc4mqpV2IZI",
-          "label": "מרכז דף יומי -  ערכין דף יא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 4933
-        },
         "regularEn": {
           "videoId": "3K2KARYO5-Y",
           "label": "Daf Yomi Arachin Daf 11 by R’ Eli Stefansky (unedited)",
@@ -240,6 +232,14 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 4984
+        },
+        "regularHe": {
+          "videoId": "rc4mqpV2IZI",
+          "label": "מרכז דף יומי -  ערכין דף יא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "finished",
+          "durationSeconds": 4933
         }
       },
       {
@@ -4992,7 +4992,7 @@
               "videoId": "L0214262562",
               "label": "Eruchin 12",
               "amud": "a",
-              "published": "2026-11-27T21:22:38.000Z",
+              "published": "2026-11-28T23:35:29.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQkuSriAEaII-XC10FWrI6Wu1SjupRzI9c2GDqe4hscNw4zgJQA-3bIiCBfRlCeyoGnSlCtJO6q4lWgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAxMl8yMTQyNjI1NjIubXAz/Arachin%2012_214262562.mp3"
             }
