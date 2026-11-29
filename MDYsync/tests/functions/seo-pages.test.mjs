@@ -288,6 +288,34 @@ test('the Hebrew pages: Hebrew titles and names, right to left, links that stay 
   assert.match(english, /hreflang="he" href="https:\/\/dafsync.com\/he\/bechoros\/58\/"/);
 });
 
+test('a shiur page has words and links of its own under the player', () => {
+  const shiur = SHIURIM.find((s) => s.videoId === '0n7fE-jS0NE');   // R' Stefansky's shiur on Bechoros 58
+  const html = shiurPage(PLAYER_HTML, shiur, { shiurim: SHIURIM, text: 'אמר רבי יוחנן' });
+  const about = html.slice(html.indexOf('<section class="card shiur-about"'), html.indexOf('</main>'));
+  assert.ok(about.length > 0, 'the section is inside <main>');
+  assert.match(about, /Rabbi Eli Stefansky's Daf Yomi shiur \(Mercaz Daf Yomi\) on Bechoros 58a–58b/);
+  assert.match(about, /Recording: <span dir="auto">Daf Yomi Bechoros Daf 58 by R&#39; Eli Stefansky<\/span>/);
+  assert.match(about, /<p class="daf-text" lang="he" dir="rtl">אמר רבי יוחנן<\/p>/);
+  // The other recordings of the daf, by every maggid; never itself.
+  assert.ok(about.includes('href="/bechoros/58/stefansky/chazarah/"') && about.includes('href="/bechoros/58/bornstein/"'));
+  assert.ok(!about.includes('href="/bechoros/58/stefansky/"'));
+  assert.ok(about.includes('href="/bechoros/58/"') && about.includes('href="/stefansky/bechoros/"') && about.includes('href="/bechoros/"'));
+  // His shiur on the daf before; none after (and never his chazarah).
+  assert.match(about, /<a rel="prev" href="\/bechoros\/57\/stefansky\/">‹ Bechoros 57<\/a>/);
+  assert.doesNotMatch(about, /rel="next"/);
+  // The player's breadcrumb leads up to the daf and the masechta.
+  assert.match(html, /<nav class="breadcrumb" aria-label="Breadcrumb"><a href="\/">DafSync<\/a><span>\/<\/span><a href="\/bechoros\/">Bechoros<\/a><span>\/<\/span><a href="\/bechoros\/58\/">Daf 58<\/a><span>\/<\/span><span>Rabbi Eli Stefansky<\/span><\/nav>/);
+  // Two recordings of the same daf no longer read alike.
+  const chazarah = shiurPage(PLAYER_HTML, SHIURIM.find((s) => s.videoId === 'CCCCCCCCCC1'), { shiurim: SHIURIM });
+  assert.match(chazarah, /Rabbi Eli Stefansky's chazarah \(Mercaz Daf Yomi\)/);
+  // In Hebrew, every link stays under /he/.
+  const he = shiurPage(PLAYER_HTML, shiur, { shiurim: SHIURIM, lang: 'he' });
+  const aboutHe = he.slice(he.indexOf('<section class="card shiur-about"'), he.indexOf('</main>'));
+  assert.match(aboutHe, /<h2 id="shiurAboutTitle">על השיעור<\/h2>/);
+  assert.ok(aboutHe.includes('href="/he/bechoros/58/bornstein/"') && aboutHe.includes('href="/he/bechoros/58/"'));
+  assert.doesNotMatch(aboutHe, /href="\/bechoros\//);
+});
+
 test('the Hebrew shiur page: Hebrew head, and the player told to stay in Hebrew', () => {
   const shiur = SHIURIM.find((s) => s.videoId === 'TWCiP96dKXU');
   const html = shiurPage(PLAYER_HTML, shiur, { lang: 'he' });

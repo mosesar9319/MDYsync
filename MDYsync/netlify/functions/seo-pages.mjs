@@ -898,7 +898,99 @@ ${his.map(shiurItemHe).join('\n')}
 // Takes the player's head tags that describe the page and puts this shiur's
 // in their place; the first thing the page runs moves the address bar to the
 // player's own address, so everything below works as on /player/.
-export function shiurPage(playerHtml, shiur, { mode = 'split', extra = null, details = {}, pictures = new Map(), lang = 'en' } = {}) {
+//
+// Under the player goes what this page alone says: the shiur, its maggid, the
+// daf's opening lines, and links to the daf, the other shiurim on it and this
+// maggid's shiurim before and after. Without it every shiur page was the same
+// player, word for word but for its title, and led nowhere: to a search engine
+// a thousand copies of one page, which it put off reading.
+const SHIUR_ABOUT_STYLE = `<style>
+.shiur-about{margin:24px 0 8px;padding:20px 22px;line-height:1.6}
+.shiur-about h2{margin:0 0 8px;font-size:1.15rem}
+.shiur-about h3{margin:18px 0 6px;font-size:1rem}
+.shiur-about p{margin:6px 0}
+.shiur-about .daf-text{font-size:1.05rem}
+.shiur-about ul{margin:6px 0;padding-inline-start:20px}
+.shiur-about a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent,#4d8ab8);text-underline-offset:3px}
+.shiur-about .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px}
+</style>`;
+
+const kindOf = (s) => ({ '': 'Daf Yomi shiur', chazarah: 'chazarah', hebrew: 'Daf Yomi shiur in Hebrew', 'chazarah-hebrew': 'chazarah in Hebrew' }[s.variant.segment]);
+
+export function shiurAbout(shiur, shiurim = [shiur], { text = '', lang = 'en' } = {}) {
+  const he = lang === 'he';
+  const at = (path) => inLang(lang, path);
+  const m = shiur.masechta;
+  const audio = Boolean(MAGGID_PICTURES[shiur.maggidId]);
+  // The other recordings of this daf, by every maggid, in the daf page's order.
+  const others = shiurim.filter((s) => s !== shiur && s.masechta === m && s.daf === shiur.daf);
+  // This maggid's same kind of recording on the dapim before and after, across masechtos.
+  const his = shiurim.filter((s) => s.maggidId === shiur.maggidId && s.variant === shiur.variant)
+    .sort((a, b) => MASECHTOS.indexOf(a.masechta) - MASECHTOS.indexOf(b.masechta) || a.daf - b.daf);
+  const i = his.indexOf(shiur);
+  const prev = i > 0 ? his[i - 1] : null;
+  const next = i >= 0 && i < his.length - 1 ? his[i + 1] : null;
+  const ref = `${m.name} ${shiur.daf}a`;
+  if (he) {
+    const when = shortDateHe(shiur.published);
+    const channel = maggidChannelHe(shiur.maggidId);
+    const kind = { '': 'שיעור הדף היומי', chazarah: 'החזרה', hebrew: 'שיעור הדף היומי בעברית', 'chazarah-hebrew': 'החזרה בעברית' }[shiur.variant.segment];
+    const name = `מסכת ${m.hebrew}`;
+    return `${SHIUR_ABOUT_STYLE}
+<section class="card shiur-about" lang="he" dir="rtl" aria-labelledby="shiurAboutTitle">
+<h2 id="shiurAboutTitle">על השיעור</h2>
+<p>${escapeHtml(kind)} של ${escapeHtml(maggidNameHe(shiur.maggidId))}${channel ? ` (${escapeHtml(channel)})` : ''} על ${escapeHtml(dafNameHe(m, shiur.daf))} (${escapeHtml(dafAmudim(m, shiur.daf))})${when ? `, מיום ${escapeHtml(when)}` : ''}. ב-DafSync השיעור ${audio ? 'מתנגן' : 'מתנגן כווידאו'} עם הגמרא לצדו, וכל שורה בדף מודגשת כשהמגיד קורא אותה; הקשה על שורה מקפיצה את השיעור לאותו רגע.</p>
+${shiur.label ? `<p>ההקלטה: <span dir="auto">${escapeHtml(shiur.label)}</span></p>` : ''}
+${text ? `<h3>הדף</h3>
+<p class="daf-text">${escapeHtml(text)}</p>
+<p><a href="/browse/?ref=${encodeURIComponent(ref)}&amp;lang=he">לפתוח את ${escapeHtml(dafNameHe(m, shiur.daf))} בדף האינטראקטיבי</a></p>` : ''}
+${others.length ? `<h3>עוד שיעורים על ${escapeHtml(dafNameHe(m, shiur.daf))}</h3>
+<ul>
+${others.map((s) => `<li><a href="${hePath(shiurPath(s))}">${escapeHtml(maggidNameHe(s.maggidId))} · ${escapeHtml(VARIANT_LABEL_HE[s.variant.segment])}</a></li>`).join('\n')}
+</ul>` : ''}
+<p><a href="${hePath(dafPath(m, shiur.daf))}">כל השיעורים על ${escapeHtml(dafNameHe(m, shiur.daf))}</a> · <a href="${hePath(maggidMasechtaPath(shiur.maggidId, m))}">${escapeHtml(maggidNameHe(shiur.maggidId))} על ${escapeHtml(name)}</a> · <a href="${hePath(masechtaPath(m))}">כל ${escapeHtml(name)}</a></p>
+<nav class="pager" aria-label="השיעור הקודם והבא">
+${prev ? `<a rel="prev" href="${hePath(shiurPath(prev))}">› ${escapeHtml(dafNameHe(prev.masechta, prev.daf))}</a>` : '<span></span>'}
+${next ? `<a rel="next" href="${hePath(shiurPath(next))}">${escapeHtml(dafNameHe(next.masechta, next.daf))} ‹</a>` : '<span></span>'}
+</nav>
+</section>
+`;
+  }
+  const when = shortDate(shiur.published);
+  const channel = maggidChannel(shiur.maggidId);
+  const name = displayName(m);
+  const spellings = otherSpellings(m);
+  return `${SHIUR_ABOUT_STYLE}
+<section class="card shiur-about" aria-labelledby="shiurAboutTitle">
+<h2 id="shiurAboutTitle">About this shiur</h2>
+<p>${escapeHtml(maggidName(shiur.maggidId))}'s ${escapeHtml(kindOf(shiur))}${channel ? ` (${escapeHtml(channel)})` : ''} on ${escapeHtml(dafAmudim(m, shiur.daf))}, <span lang="he" dir="rtl">${escapeHtml(hebrewDaf(m, shiur.daf))}</span>${spellings.length ? ` (also spelled ${escapeHtml(spellings.map((x) => `${x} ${shiur.daf}`).join(', '))})` : ''}${when ? `, posted ${escapeHtml(when)}` : ''}. On DafSync it plays ${audio ? '' : 'as a video '}with the Gemara beside it, and each line of the daf is highlighted as the maggid reads it; tapping a line takes the shiur to that moment.</p>
+${shiur.label ? `<p>Recording: <span dir="auto">${escapeHtml(shiur.label)}</span></p>` : ''}
+${text ? `<h3>The daf</h3>
+<p class="daf-text" lang="he" dir="rtl">${escapeHtml(text)}</p>
+<p><a href="/browse/?ref=${encodeURIComponent(ref)}">Open ${escapeHtml(dafName(m, shiur.daf))} on the Interactive Daf</a></p>` : ''}
+${others.length ? `<h3>More shiurim on ${escapeHtml(dafName(m, shiur.daf))}</h3>
+<ul>
+${others.map((s) => `<li><a href="${shiurPath(s)}">${escapeHtml(maggidName(s.maggidId))} · ${escapeHtml(s.variant.label)}</a></li>`).join('\n')}
+</ul>` : ''}
+<p><a href="${dafPath(m, shiur.daf)}">All shiurim on ${escapeHtml(dafName(m, shiur.daf))}</a> · <a href="${maggidMasechtaPath(shiur.maggidId, m)}">${escapeHtml(maggidName(shiur.maggidId))} on ${escapeHtml(name)}</a> · <a href="${masechtaPath(m)}">All of ${escapeHtml(name)}</a></p>
+<nav class="pager" aria-label="Previous and next shiur">
+${prev ? `<a rel="prev" href="${shiurPath(prev)}">‹ ${escapeHtml(dafName(prev.masechta, prev.daf))}</a>` : '<span></span>'}
+${next ? `<a rel="next" href="${shiurPath(next)}">${escapeHtml(dafName(next.masechta, next.daf))} ›</a>` : '<span></span>'}
+</nav>
+</section>
+`;
+}
+
+// The player's breadcrumb ("DafSync / Shiur player"), as links to the pages above this one.
+function shiurCrumbs(shiur, lang) {
+  const m = shiur.masechta;
+  const items = lang === 'he'
+    ? [['DafSync', '/he/'], [`מסכת ${m.hebrew}`, hePath(masechtaPath(m))], [`דף ${hebrewNumeral(shiur.daf)}`, hePath(dafPath(m, shiur.daf))], [maggidNameHe(shiur.maggidId), '']]
+    : [['DafSync', '/'], [displayName(m), masechtaPath(m)], [`Daf ${shiur.daf}`, dafPath(m, shiur.daf)], [maggidName(shiur.maggidId), '']];
+  return `<nav class="breadcrumb" aria-label="Breadcrumb">${items.map(([label, path]) => (path ? `<a href="${path}">${escapeHtml(label)}</a>` : `<span>${escapeHtml(label)}</span>`)).join('<span>/</span>')}</nav>`;
+}
+
+export function shiurPage(playerHtml, shiur, { mode = 'split', extra = null, details = {}, pictures = new Map(), lang = 'en', shiurim = [shiur], text = '' } = {}) {
   const he = lang === 'he';
   const title = he ? shiurTitleHe(shiur) : shiurTitle(shiur);
   const description = he ? shiurDescriptionHe(shiur) : shiurDescription(shiur);
@@ -939,7 +1031,9 @@ export function shiurPage(playerHtml, shiur, { mode = 'split', extra = null, det
     // Spelled that way here so the browser's look-ahead loader, which fetches
     // them before the address change above runs, asks for the right files.
     .replace(/(\s(?:src|href)=")\.\.\//g, '$1/')
-    .replace(/<h1 id="lectureTitle">[^<]*<\/h1>/, `<h1 id="lectureTitle">${escapeHtml(he ? shiurHeading(shiur) : `${dafName(shiur.masechta, shiur.daf)} — ${maggidName(shiur.maggidId)}`)}</h1>`);
+    .replace(/<h1 id="lectureTitle">[^<]*<\/h1>/, `<h1 id="lectureTitle">${escapeHtml(he ? shiurHeading(shiur) : `${dafName(shiur.masechta, shiur.daf)} — ${maggidName(shiur.maggidId)}`)}</h1>`)
+    .replace(/<nav class="breadcrumb"[^>]*>[\s\S]*?<\/nav>/, () => shiurCrumbs(shiur, lang))
+    .replace(/<\/main>/, () => `${shiurAbout(shiur, shiurim, { text, lang })}</main>`);
   if (he) html = html.replace(/<html lang="en">/i, '<html lang="he" dir="rtl">');
   const charset = /<meta\s+charset="[^"]*"\s*\/?>/i.exec(html);
   if (!charset) throw new Error('The player page has no <meta charset>.');
@@ -1237,14 +1331,15 @@ export async function handle(request, env = {}) {
     const daf = shiurim.some((s) => s.masechta === route.masechta && s.daf === route.daf);
     return daf ? Response.redirect(`${url.origin}${inLang(route.lang, dafPath(route.masechta, route.daf))}`, 302) : notFound();
   }
-  const [playerResponse, details, pictures] = await Promise.all([
+  const [playerResponse, details, pictures, text] = await Promise.all([
     fetchWithTimeout(new URL('/player/index.html', url.origin)),
     videoDetails(MAGGID_PICTURES[shiur.maggidId] || shiur.published ? [] : [shiur.videoId], env.YOUTUBE_API_KEY),
     shiurPictures([shiur]),
+    openingLines(shiur.masechta, shiur.daf),
   ]);
   if (!playerResponse.ok) throw new Error(`player page: ${playerResponse.status}`);
   const mode = /^[a-z-]{1,20}$/.test(url.searchParams.get('mode') || '') ? url.searchParams.get('mode') : 'split';
-  return new Response(shiurPage(await playerResponse.text(), shiur, { mode, extra: url.searchParams, details, pictures, lang: route.lang }), { headers: PLAYER_HEADERS });
+  return new Response(shiurPage(await playerResponse.text(), shiur, { mode, extra: url.searchParams, details, pictures, lang: route.lang, shiurim, text }), { headers: PLAYER_HEADERS });
 }
 
 export default async (request) => handle(request, {
