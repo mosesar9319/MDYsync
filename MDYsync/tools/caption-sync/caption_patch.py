@@ -18,6 +18,8 @@ is the procedure):
     python3 caption_patch.py questions --results <results checkout> --video-id 4DFg5PNMlBg --out <dir>
     python3 caption_patch.py check     --results <results checkout> --video-id 4DFg5PNMlBg --out <dir>
     python3 caption_patch.py apply     --sync plain.json --transcript heard.json.gz --answers answers.json --out patched.json
+    python3 caption_patch.py publish   --results <results checkout> --video-id 4DFg5PNMlBg [--answers answers.json] [--write]
+    python3 caption_patch.py restore   --results <results checkout> --video-id 4DFg5PNMlBg [--write]
 
 list       the caption shiurim that have a transcript and no answers yet, one
            JSON object a line.
@@ -29,7 +31,14 @@ check      applies <dir>/answers.json to the sync and says what it did with
            each answer; fails when a word that was lit would no longer be, or
            the rows would not be in order; writes <dir>/patched.json and
            <dir>/answers-input.txt (the answers on one line).
-apply      the same patching, file to file, as the publishing workflow runs it.
+apply      the same patching, file to file.
+publish    what caption-patch.yml runs in a results checkout: patches the plain
+           sync with the answers given (or the ones kept for the shiur) and,
+           with --write, puts the patched sync where the plain one is
+           published, keeps the plain one as caption-plain/<same name> and the
+           answers as caption-patch-answers/<video id>.json. Without --write
+           it only reports. It commits and pushes nothing; the workflow does.
+restore    the opposite: with --write, puts the kept plain sync back.
 
 Two kinds of answer. A START says at which heard word the Rabbi begins a lit
 phrase; the phrase's highlight is moved to that word's time. A PLACEMENT says
@@ -746,6 +755,82 @@ def unpatched(results):
     return out
 
 
+def _read(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def _write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)      # as publish_alignment.py writes a sync
+
+
+def _daf_copies(results, published, video_id):
+    """The by-ref files that hold this same shiur's caption sync. A daf's file
+    belongs to whichever recording was synced for it last: one that now holds
+    another video's sync, or a voice sync, is not this shiur's and is left."""
+    name = os.path.basename(published)
+    prefix = name[:-len(f'{video_id}.json')]
+    out = []
+    for ref in _read(published).get('primaryRefs') or []:
+        path = os.path.join(results, 'by-ref', prefix + re.sub(r'\s+', '-', str(ref).strip()) + '.json')
+        try:
+            there = _read(path)
+        except (OSError, ValueError):
+            continue
+        if there.get('videoId') == video_id and there.get('generator') == 'caption_ocr_align.py':
+            out.append(path)
+    return out
+
+
+def publish(results, video_id, answers=None, write=False):
+    """Patches a shiur in a results checkout. Returns the report, with the
+    files written (or that would be) under "files", relative to the checkout."""
+    published = sync_path(results, video_id)
+    if published is None:
+        raise SystemExit(f'No caption sync is published for {video_id}.')
+    name = os.path.basename(published)
+    kept_answers = os.path.join(results, ANSWERS, f'{video_id}.json')
+    if answers is None:
+        if not os.path.exists(kept_answers):
+            raise SystemExit(f'No answers were given and none are kept for {video_id}.')
+        answers = _read(kept_answers)
+    if answers.get('schema') != ANSWERS_SCHEMA or answers.get('videoId') != video_id:
+        raise SystemExit(f'The answers must have "schema": "{ANSWERS_SCHEMA}" and "videoId": "{video_id}".')
+    plain = plain_sync(results, video_id)
+    patched, report = apply(plain, heard_words(results, video_id), answers)
+    report = {'videoId': video_id, **report, 'problems': problems(report)}
+    report['ok'] = not report['problems']
+    copies = _daf_copies(results, published, video_id)
+    report['files'] = [os.path.relpath(p, results) for p in
+                       [published] + copies + [os.path.join(results, PLAIN, name), kept_answers]]
+    report['written'] = bool(write and report['ok'])
+    if report['written']:
+        _write(os.path.join(results, PLAIN, name), plain)
+        for path in [published] + copies:
+            _write(path, patched)
+        _write(kept_answers, answers)
+    return report
+
+
+def restore(results, video_id, write=False):
+    """Puts a patched shiur's plain sync back where it is published. The kept
+    answers stay, so publish can patch it again."""
+    published = sync_path(results, video_id)
+    if published is None:
+        raise SystemExit(f'No caption sync is published for {video_id}.')
+    if not _read(published).get('captionPatch'):
+        return {'videoId': video_id, 'patched': False, 'files': [], 'written': False}
+    plain = plain_sync(results, video_id)
+    paths = [published] + _daf_copies(results, published, video_id)
+    if write:
+        for path in paths:
+            _write(path, plain)
+    return {'videoId': video_id, 'patched': True, 'files': [os.path.relpath(p, results) for p in paths],
+            'written': bool(write)}
+
+
 def answers_input(answers):
     """An answers file on one line, as the publishing workflow's input takes it.
     The reasons are for a reader and are left out if the line would be long."""
@@ -812,6 +897,13 @@ def main(argv=None):
         if name != 'list':
             s.add_argument('--video-id', required=True)
             s.add_argument('--out', required=True, help='A working folder for this shiur.')
+    for name in ('publish', 'restore'):
+        s = sub.add_parser(name)
+        s.add_argument('--results', required=True, help='A checkout of the results branch.')
+        s.add_argument('--video-id', required=True)
+        s.add_argument('--write', action='store_true', help='Change the files. Without it, only report.')
+        if name == 'publish':
+            s.add_argument('--answers', help='An answers file. Left out: the answers kept for the shiur.')
     s = sub.add_parser('apply')
     s.add_argument('--sync', required=True, help='The plain caption sync (by-video/<id>.json).')
     s.add_argument('--transcript', required=True, help='Its transcript (.json or .json.gz).')
@@ -848,6 +940,14 @@ def main(argv=None):
     if args.command == 'questions':
         print(json.dumps(write_questions(args.results, args.video_id, args.out)))
         return 0
+    if args.command == 'restore':
+        print(json.dumps(restore(args.results, args.video_id, write=args.write), ensure_ascii=False))
+        return 0
+    if args.command == 'publish':
+        report = publish(args.results, args.video_id, answers=_read(args.answers) if args.answers else None,
+                         write=args.write)
+        print(json.dumps(report, ensure_ascii=False))
+        return 0 if report['ok'] else 1
     report = check_answers(args.results, args.video_id, args.out)
     print(json.dumps(report, ensure_ascii=False))
     return 0 if report['ok'] else 1

@@ -377,6 +377,80 @@ class InAResultsCheckout(unittest.TestCase):
         with self.assertRaises(SystemExit):
             CP.plain_sync(self.results, VIDEO)
 
+    def published(self, name):
+        return json.loads(read(os.path.join(self.results, name)))
+
+    def put_daf_copies(self, sync, other):
+        os.makedirs(os.path.join(self.results, 'by-ref'))
+        for name, data in (('Hebrew-Test-2a.json', sync), ('Test-2a.json', other)):
+            with open(os.path.join(self.results, 'by-ref', name), 'w', encoding='utf-8') as f:
+                json.dump(data, f)
+
+    def test_publishing_patches_the_shiurs_own_files_and_keeps_the_plain_sync(self):
+        plain = make_sync(Placements.SKIPPED)
+        other = make_sync(FOUR, video_id='anothervide')     # the English shiur of the same daf
+        self.put(VIDEO, plain, prefix='Hebrew-')
+        self.put_daf_copies(plain, other)
+        mine = answers(starts=[('P003', 248)], placements=[((8, 11), (236, 239))], answeredBy='Claude, in a Claude Code session')
+
+        looked = CP.publish(self.results, VIDEO, answers=mine)
+        self.assertTrue(looked['ok'])
+        self.assertFalse(looked['written'])
+        self.assertEqual(looked['files'], [f'by-video/Hebrew-{VIDEO}.json', 'by-ref/Hebrew-Test-2a.json',
+                                           f'caption-plain/Hebrew-{VIDEO}.json', f'caption-patch-answers/{VIDEO}.json'])
+        self.assertEqual(self.published(f'by-video/Hebrew-{VIDEO}.json'), plain)
+        self.assertFalse(os.path.exists(os.path.join(self.results, CP.PLAIN)))
+
+        done = CP.publish(self.results, VIDEO, answers=mine, write=True)
+        self.assertTrue(done['written'])
+        patched = self.published(f'by-video/Hebrew-{VIDEO}.json')
+        self.assertEqual(patched['captionPatch'], {'schema': CP.PATCH_SCHEMA, 'answeredBy': 'Claude, in a Claude Code session',
+                                                   'starts': 1, 'placements': 1, 'wordsPlaced': 4})
+        self.assertEqual([(r[0], r[3], r[4]) for r in highlight(patched)],
+                         [(100.0, 0, 3), (110.0, 4, 7), (118.0, 8, 11), (124.0, 12, 15), (130.0, 16, 19)])
+        self.assertEqual(self.published('by-ref/Hebrew-Test-2a.json'), patched)
+        self.assertEqual(self.published('by-ref/Test-2a.json'), other)          # another video's sync: left alone
+        self.assertEqual(self.published(f'caption-plain/Hebrew-{VIDEO}.json'), plain)
+        self.assertEqual(self.published(f'caption-patch-answers/{VIDEO}.json'), mine)
+        self.assertEqual(CP.unpatched(self.results), [])
+
+        # Again, from the kept answers and the kept plain sync: the same files.
+        again = CP.publish(self.results, VIDEO, write=True)
+        self.assertTrue(again['written'])
+        self.assertEqual(self.published(f'by-video/Hebrew-{VIDEO}.json'), patched)
+        self.assertEqual(self.published(f'caption-plain/Hebrew-{VIDEO}.json'), plain)
+
+        # And back.
+        self.assertEqual(CP.restore(self.results, VIDEO)['written'], False)
+        self.assertEqual(self.published(f'by-video/Hebrew-{VIDEO}.json'), patched)
+        back = CP.restore(self.results, VIDEO, write=True)
+        self.assertEqual(back['files'], [f'by-video/Hebrew-{VIDEO}.json', 'by-ref/Hebrew-Test-2a.json'])
+        self.assertEqual(self.published(f'by-video/Hebrew-{VIDEO}.json'), plain)
+        self.assertEqual(self.published('by-ref/Hebrew-Test-2a.json'), plain)
+        self.assertEqual(CP.restore(self.results, VIDEO, write=True), {'videoId': VIDEO, 'patched': False, 'files': [], 'written': False})
+
+    def test_a_shiur_synced_again_is_patched_from_its_new_sync(self):
+        self.put(VIDEO, make_sync(FOUR))
+        mine = answers(starts=[('P002', 214)])
+        CP.publish(self.results, VIDEO, answers=mine, write=True)
+        fresh = make_sync([(t + 1.0, a, b) for t, a, b in FOUR])      # the caption job ran again
+        self.put(VIDEO, fresh)
+        CP.publish(self.results, VIDEO, write=True)
+        self.assertEqual(self.published(f'caption-plain/{VIDEO}.json'), fresh)
+        self.assertEqual([r[0] for r in highlight(self.published(f'by-video/{VIDEO}.json'))], [101.0, 107.0, 121.0, 131.0])
+
+    def test_answers_that_do_nothing_are_not_published(self):
+        plain = make_sync(FOUR)
+        self.put(VIDEO, plain)
+        report = CP.publish(self.results, VIDEO, answers=answers(starts=[('P002', 0)]), write=True)
+        self.assertEqual((report['ok'], report['written']), (False, False))
+        self.assertEqual(self.published(f'by-video/{VIDEO}.json'), plain)
+        self.assertFalse(os.path.exists(os.path.join(self.results, CP.ANSWERS)))
+        with self.assertRaises(SystemExit):
+            CP.publish(self.results, VIDEO, write=True)                 # none given, none kept
+        with self.assertRaises(SystemExit):
+            CP.publish(self.results, VIDEO, answers={**answers(), 'videoId': 'someoneelse'}, write=True)
+
     def test_apply_from_the_command_line(self):
         self.put(VIDEO, make_sync(FOUR))
         os.makedirs(self.out)
