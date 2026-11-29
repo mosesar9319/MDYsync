@@ -372,6 +372,59 @@ def score(qs, answers, words, yardstick):
     return out
 
 
+def steadied(captions, frame_seconds=1 / 3):
+    """The caption sync with its word timeline steadied as stage 2 would
+    (steady_highlight.py), rebuilt from the published rows: a row on the screen
+    for two seconds is taken as six frames. Returns (captions, changes before,
+    changes after)."""
+    from types import SimpleNamespace
+    from steady_highlight import steady_events
+    refs, size = [], {}
+    for seg in captions.get('segments') or []:
+        if seg['ref'] not in size:
+            refs.append(seg['ref'])
+        size[seg['ref']] = max(size.get(seg['ref'], 0), int(seg['w1']) + 1)
+    base, total = {}, 0
+    for ref in refs:
+        base[ref] = total
+        total += size[ref]
+    where = [(ref, w) for ref in refs for w in range(size[ref])]
+    readings = []
+    for row in _rows(captions):
+        if row['ref'] not in base:
+            continue
+        a, b = base[row['ref']] + int(row['w0']), base[row['ref']] + int(row['w1'])
+        if readings and readings[-1][0] == row['start'] and readings[-1][1] == row['end']:
+            readings[-1][2], readings[-1][3] = min(readings[-1][2], a), max(readings[-1][3], b)
+        else:
+            readings.append([row['start'], row['end'], a, b])
+    events = []
+    for start, end, a, b in readings:
+        n = max(1, round((end - start) / frame_seconds))
+        events.extend(SimpleNamespace(t=round(start + k * (end - start) / n, 2), start_idx=a, end_idx=b)
+                      for k in range(n))
+    rows = []
+    for ev, (a, b) in zip(events, steady_events(events, frame_seconds)):
+        if rows and rows[-1][1:] == [a, b]:
+            continue
+        rows.append([ev.t, a, b])
+    timeline = []
+    for i, (t, a, b) in enumerate(rows):
+        end = rows[i + 1][0] if i + 1 < len(rows) else t + 2.0
+        by_ref = {}
+        for ref, w in where[a:b + 1]:
+            lo, hi = by_ref.get(ref, (w, w))
+            by_ref[ref] = (min(lo, w), max(hi, w))
+        timeline.extend({'start': t, 'end': end, 'ref': ref, 'w0': lo, 'w1': hi} for ref, (lo, hi) in by_ref.items())
+    return {**captions, 'wordTimeline': timeline}, len(readings), len(rows)
+
+
+def shifted(captions, seconds):
+    """The caption sync with every highlight `seconds` earlier."""
+    earlier = lambda row: {**row, 'start': max(0.0, row['start'] - seconds), 'end': max(0.0, row['end'] - seconds)}
+    return {**captions, 'wordTimeline': [earlier(r) for r in captions.get('wordTimeline') or []]}
+
+
 def _load(path):
     import gzip
     opener = gzip.open if str(path).endswith('.gz') else open
@@ -390,6 +443,9 @@ def main():
     c.add_argument('--voice', required=True, help='A voice alignment of the same video.')
     c.add_argument('--voice-b', help='A second voice alignment, to compare with the first.')
     c.add_argument('--label', default='')
+    c.add_argument('--steady', action='store_true',
+                   help='Also compare the sync as stage 2 would leave it: steadied, and steadied and lit earlier.')
+    c.add_argument('--earlier', type=float, default=1.5, help='With --steady: seconds every highlight is moved earlier.')
     c.add_argument('--out')
     m = sub.add_parser('sample')
     m.add_argument('--captions', required=True)
@@ -437,6 +493,15 @@ def main():
 
     captions = _load(args.captions)
     result = {'label': args.label, 'voice': compare(captions, _load(args.voice))}
+    if args.steady:
+        steady, before, after = steadied(captions)
+        result['changesOfHighlight'] = {'before': before, 'steadied': after}
+        result['steadied'] = compare(steady, _load(args.voice))
+        result['steadiedAndEarlier'] = compare(shifted(steady, args.earlier), _load(args.voice))
+        result['earlierOnly'] = compare(shifted(captions, args.earlier), _load(args.voice))
+        for part in ('steadied', 'steadiedAndEarlier', 'earlierOnly'):
+            result[part]['lag'].pop('latest', None)
+            result[part].pop('neverLit', None)
     if args.voice_b:
         second = _load(args.voice_b)
         result['voiceB'] = compare(captions, second)

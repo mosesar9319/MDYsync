@@ -83,7 +83,9 @@ jobs:
           exit 1
 
       - name: Tests of the comparison
-        run: python3 test_caption_voice_compare.py
+        run: |
+          python3 test_caption_voice_compare.py
+          python3 test_steady_highlight.py
 
       - name: Fetch each caption sync and YouTube's automatic captions
         env:
@@ -318,6 +320,23 @@ jobs:
             else
               python3 caption_voice_compare.py questions --captions "work/$id/captions.json" --transcript "$heard"
             fi
+          done
+
+      # Stage 2 steadies the highlight (steady_highlight.py). On a shiur the
+      # request marks "steady": true this compares the sync as published, as
+      # steadied, and as steadied and lit 1.5 seconds earlier, each against the
+      # earlier run's ElevenLabs alignment. No model is run.
+      - name: The highlight as stage 2 would leave it, against the same transcript
+        run: |
+          set -u
+          n=$(jq length measure-request.json)
+          for i in $(seq 0 $((n - 1))); do
+            [ "$(jq -r ".[$i].steady // false" measure-request.json)" = "true" ] || continue
+            id=$(jq -r ".[$i].videoId" measure-request.json)
+            yard=$(find yardstick -path "*$id/out-el/alignment.json" 2>/dev/null | head -1)
+            [ -n "$yard" ] && [ -s "work/$id/captions.json" ] || { echo "Nothing to compare for $id."; continue; }
+            python3 caption_voice_compare.py compare --captions "work/$id/captions.json" --voice "$yard" \
+              --steady --label "stage 2 on $id" --out "work/$id/compare-steady.json" || echo "The comparison failed."
           done
 
       - name: Summary
