@@ -10,7 +10,7 @@ name: Caption shiur transcript (free speech model)
 #
 #     caption-transcripts/<video id>.json.gz
 #
-# beside the shiur's caption sync (by-video/<video id>.json), which it does not
+# beside the shiur's caption sync (by-video/[Hebrew-][Chazarah-Daf-]<video id>.json), which it does not
 # touch. Nothing on the site reads that file. No ElevenLabs credit and no API
 # credit is spent: no key is given to any step here.
 #
@@ -65,11 +65,24 @@ jobs:
           esac
           if [ "${#VIDEO_ID}" -ne 11 ]; then echo "Not a video id."; exit 1; fi
           git fetch -q origin results
-          if ! git cat-file -e "origin/results:by-video/$VIDEO_ID.json" 2>/dev/null; then
+          # A Hebrew shiur's sync, and a Chazarah one's, is published behind
+          # its own prefix (publish_alignment.py's key_prefix). The voice
+          # engine's "Voice-" files are not caption syncs and are not looked at.
+          found=""
+          for prefix in "" "Hebrew-" "Chazarah-Daf-" "Hebrew-Chazarah-Daf-"; do
+            if git cat-file -e "origin/results:by-video/${prefix}${VIDEO_ID}.json" 2>/dev/null; then
+              found="by-video/${prefix}${VIDEO_ID}.json"
+              case "$prefix" in Hebrew-*) language=he;; *) language=en;; esac
+              case "$prefix" in *Chazarah-Daf-) variant=chazarah;; *) variant=regular;; esac
+              break
+            fi
+          done
+          if [ -z "$found" ]; then
             echo "No caption sync is published for $VIDEO_ID."
             exit 1
           fi
-          git show "origin/results:by-video/$VIDEO_ID.json" > "$RUNNER_TEMP/sync.json"
+          echo "Its caption sync is $found"
+          git show "origin/results:$found" > "$RUNNER_TEMP/sync.json"
           refs=$(python3 - "$RUNNER_TEMP/sync.json" <<'PY'
           import json, sys
           sync = json.load(open(sys.argv[1], encoding='utf-8'))
@@ -84,6 +97,8 @@ jobs:
           echo "The shiur covers $refs"
           { echo "refsJson<<SHIUR_EOF"; echo "$refs"; echo "SHIUR_EOF"; } >> "$GITHUB_OUTPUT"
           echo "videoId=$VIDEO_ID" >> "$GITHUB_OUTPUT"
+          echo "language=$language" >> "$GITHUB_OUTPUT"
+          echo "variant=$variant" >> "$GITHUB_OUTPUT"
           if [ "$AGAIN" != "true" ] && git cat-file -e "origin/results:caption-transcripts/$VIDEO_ID.json.gz" 2>/dev/null; then
             echo "A transcript of $VIDEO_ID is already kept. Nothing to do."
             echo "kept=true" >> "$GITHUB_OUTPUT"
@@ -190,6 +205,8 @@ jobs:
         env:
           VIDEO_ID: ${{ steps.shiur.outputs.videoId }}
           REFS_JSON: ${{ steps.shiur.outputs.refsJson }}
+          LANGUAGE: ${{ steps.shiur.outputs.language }}
+          VARIANT: ${{ steps.shiur.outputs.variant }}
           ENGINE_VERSION: ${{ github.sha }}
         run: |
           set -e
@@ -205,9 +222,11 @@ jobs:
             --folder caption-transcripts \
             --refs-json "$REFS_JSON" \
             --job-id "caption-transcript-${{ github.run_id }}" \
-            --video-id "$VIDEO_ID" \
+            --video-id="$VIDEO_ID" \
             --video-url "https://www.youtube.com/watch?v=$VIDEO_ID" \
             --maggid mdy \
+            --language "$LANGUAGE" \
+            --variant "$VARIANT" \
             --engine-version "${ENGINE_VERSION:0:7}"
           python3 MDYsync/tools/caption-sync/saved_transcripts.py meta \
             --file "/tmp/transcripts-checkout/caption-transcripts/$VIDEO_ID.json.gz"
