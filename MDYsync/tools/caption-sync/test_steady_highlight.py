@@ -168,5 +168,20 @@ class InTheCaptionSync(unittest.TestCase):
         self.assertEqual(lit(plain), lit(steady))
 
 
+class Earlier(unittest.TestCase):
+    def test_everything_moves_by_the_same_amount_and_stays_in_order(self):
+        import caption_ocr_align as engine
+        events = [engine.WordEvent(t, 3, 5, 90.0, "seen") for t in (0.33, 1.0, 1.67, 20.0)]
+        moved = engine.earlier(events, 1.5)
+        self.assertEqual([ev.t for ev in moved], [0.0, 0.0, 0.17, 18.5])
+        self.assertEqual([(ev.start_idx, ev.end_idx, ev.ocr_text) for ev in moved], [(3, 5, "seen")] * 4)
+        self.assertEqual([ev.t for ev in events], [0.33, 1.0, 1.67, 20.0])   # the frames as read are untouched
+
+    def test_no_delay_changes_nothing(self):
+        import caption_ocr_align as engine
+        events = [engine.WordEvent(2.0, 3, 5, 90.0, "seen")]
+        self.assertEqual(engine.earlier(events, 0), events)
+
+
 if __name__ == '__main__':
     unittest.main()

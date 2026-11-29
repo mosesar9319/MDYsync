@@ -433,6 +433,22 @@ def steadied(events, frame_seconds):
     return [replace(ev, start_idx=a, end_idx=b) for ev, (a, b) in zip(events, spans)]
 
 
+# MDY's highlight is set by a person while the Rabbi reads, so it trails him.
+# Against a voice transcript of the English Arachin 11 shiur (128 phrases) it
+# was 1.5 seconds late at the median. Lighting everything that much earlier
+# took the phrases within a second of his voice from 20% to 33%, and those
+# more than five seconds late from 20% to 10% (those more than five seconds
+# early went from 9% to 11%).
+HIGHLIGHT_DELAY_SECONDS = 1.5
+
+
+def earlier(events, seconds):
+    """The events `seconds` earlier, none before the start of the video."""
+    if not seconds:
+        return list(events)
+    return [replace(ev, t=round(max(0.0, ev.t - seconds), 2)) for ev in events]
+
+
 def process_video(path, refs, crop=None, sample_fps=3.0, out_dir="out",
                   cache_dir=None, debug=False, progress=None):
     """crop: where the caption strip is. (x, y, w, h); "bottom" for the
@@ -991,11 +1007,14 @@ def main():
                         "picture, full width (default: auto-detect from the first "
                         "frame with a bright strip in it)")
     p.add_argument("--sample-fps", type=float, default=3.0)
+    p.add_argument("--highlight-delay", type=float, default=HIGHLIGHT_DELAY_SECONDS,
+                   help="Seconds the on-screen highlight trails the voice; everything is "
+                        "published that much earlier (default: %(default)s, 0 to leave the times as read).")
     p.add_argument("--out-dir", default="out")
     p.add_argument("--debug", action="store_true")
     # Finished live recordings only. A normal upload leaves these unset.
     p.add_argument("--expect-duration", type=float, default=None,
-                   help="YouTube lengthSeconds. Refuse to align if the file differs by more than max(30s, 1%).")
+                   help="YouTube lengthSeconds. Refuse to align if the file differs by more than max(30s, 1%%).")
     p.add_argument("--live-caption-gate", action="store_true",
                    help="Refuse a guessed timeline when burned-in captions were barely read.")
     p.add_argument("--outcome", default=None, help="Where to write synced/rejected-length/rejected-captions JSON.")
@@ -1029,7 +1048,7 @@ def main():
         print("No highlight matches found — check the crop region and refs.")
         sys.exit(1)
     alignment, word_map = build_outputs(
-        canon, segments, events, duration, args.video, refs,
+        canon, segments, earlier(events, args.highlight_delay), duration, args.video, refs,
         steady_frame_seconds=1.0 / args.sample_fps)
     if args.live_caption_gate:
         from live_alignment_gate import captions_ok, outcome_document
