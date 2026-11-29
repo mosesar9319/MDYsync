@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   config, parseRoute, shiurimFromCatalog, masechtaPage, dafPage, shiurPage, sitemap, handle,
+  dafYomiDay, givenDay, dateText,
   playerUrl, shiurPath, resetCatalogCache, mdyPoster, shiurPictures,
   mediaObject, isoDuration, withListDetails, homePage, HOME_MARKER,
   maggidPage, maggidMasechtaPage, parsePlayerRef, shiurForPlayer, shiurAddressFor,
@@ -15,6 +16,7 @@ import {
 } from '../../netlify/functions/seo-pages.mjs';
 import { MASECHTOS, MASECHTA_SLUGS, masechtaBySlug, hebrewNumeral, otherSpellings, amudRange } from '../../shared/masechtos.mjs';
 import { MAGGIDIM } from '../../shared/maggidim.mjs';
+import { dayNumber } from '../../shared/daf-yomi.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PLAYER_HTML = fs.readFileSync(path.join(ROOT, 'player/index.html'), 'utf8');
@@ -204,16 +206,18 @@ test('a shiur page is the player under its own address and title', () => {
 });
 
 test('a maggid\u2019s page: his latest shiurim and every masechta he has, by his full name', () => {
-  const dated = SHIURIM.map((s) => (s.videoId === '0n7fE-jS0NE' ? { ...s, published: '2026-11-10T13:00:00+00:00' } : s));
+  const dated = SHIURIM.map((s) => (s.videoId === '0n7fE-jS0NE' ? { ...s, published: '2026-11-15T13:00:00+00:00' } : s));
   const html = maggidPage('stefansky', dated);
   assert.match(html, /<title>Rabbi Eli Stefansky Daf Yomi Shiurim — Mercaz Daf Yomi \| DafSync<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/dafsync.com\/stefansky\/">/);
   assert.match(html, /<h1>Rabbi Eli Stefansky — Daf Yomi Shiurim<\/h1>/);
   const [latest, masechtos] = html.split('<h2>By masechta</h2>');
-  // Newest first: the dated shiur, then the rest from the last daf back. Never another maggid's.
+  // Newest first by the day each was given, dated or not: the shiur before its
+  // chazarah. Never another maggid's.
   assert.deepEqual([...latest.matchAll(/<li><a href="([^"]+)"/g)].map((m) => m[1]),
     ['/bechoros/58/stefansky/', '/bechoros/58/stefansky/chazarah/', '/bechoros/57/stefansky/']);
-  assert.match(latest, /Bechoros 58a–58b<\/strong>.*Nov 10, 2026/);
+  assert.match(latest, /Bechoros 58a–58b<\/strong>.*Nov 15, 2026/);
+  assert.match(latest, /Bechoros 57a–57b<\/strong>.*Nov 14, 2026/, 'an undated shiur gets its Daf Yomi day');
   assert.deepEqual([...masechtos.split('</ul>')[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/stefansky/bechoros/']);
   assert.match(masechtos, /<small>2 dapim<\/small>/);
   const ld = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -314,6 +318,38 @@ test('a shiur page has words and links of its own under the player', () => {
   assert.match(aboutHe, /<h2 id="shiurAboutTitle">על השיעור<\/h2>/);
   assert.ok(aboutHe.includes('href="/he/bechoros/58/bornstein/"') && aboutHe.includes('href="/he/bechoros/58/"'));
   assert.doesNotMatch(aboutHe, /href="\/bechoros\//);
+});
+
+test('the day a shiur was given: its daf\u2019s Daf Yomi day', () => {
+  const today = dayNumber(2026, 11, 29);
+  const eruchin12 = { masechta: masechtaBySlug('eruchin'), daf: 12 };
+  assert.equal(dafYomiDay(eruchin12.masechta, 12, today), today);
+  assert.equal(dafYomiDay(BECHOROS, 58, today), dayNumber(2026, 11, 15));
+  // Tomorrow's daf already counts (a shiur given the night before); the day after does not yet.
+  assert.equal(dafYomiDay(eruchin12.masechta, 13, today), today + 1);
+  assert.equal(dafYomiDay(eruchin12.masechta, 14, today), null, 'not yet learned in this cycle, none before it');
+  assert.equal(givenDay(eruchin12, today), today);
+  // Posted that day or the day after: still the Daf Yomi day.
+  assert.equal(givenDay({ ...eruchin12, published: '2026-11-29T22:30:00+00:00' }, today), today);
+  // Posted well before: an older recording, its own date.
+  assert.equal(givenDay({ ...eruchin12, published: '2026-10-01T10:00:00+00:00' }, today), dayNumber(2026, 10, 1));
+  assert.equal(dateText(today), 'Sunday, November 29, 2026 (19 Kislev 5787)');
+  assert.equal(dateText(today, { lang: 'he' }), 'יום ראשון, 29 בנובמבר 2026 (י״ט בכסלו תשפ״ז)');
+  assert.equal(dateText(today - 1), 'Shabbos, November 28, 2026 (18 Kislev 5787)');
+  assert.equal(dateText(today - 1, { lang: 'he' }), 'שבת, 28 בנובמבר 2026 (י״ח בכסלו תשפ״ז)');
+  // A moment is dated where the maggid is: 22:30 UTC is already the next day in Yerushalayim.
+  assert.equal(dateText('2026-11-28T22:30:00Z', { timeZone: 'Asia/Jerusalem' }), 'Sunday, November 29, 2026 (19 Kislev 5787)');
+  assert.equal(dateText('2026-11-28T22:30:00Z', { timeZone: 'America/New_York' }), 'Shabbos, November 28, 2026 (18 Kislev 5787)');
+  // On the shiur page: when it was posted, and the Daf Yomi day it is for.
+  const shiur = SHIURIM.find((s) => s.videoId === '0n7fE-jS0NE');
+  const posted = { ...shiur, published: '2026-11-15T05:10:00+00:00' };
+  assert.match(shiurPage(PLAYER_HTML, posted, { shiurim: SHIURIM }),
+    /<p class="given"><strong>Posted:<\/strong> <time datetime="2026-11-15">Sunday, November 15, 2026 \(5 Kislev 5787\)<\/time> · <strong>Daf Yomi of<\/strong> <time datetime="2026-11-15">Sunday, November 15, 2026 \(5 Kislev 5787\)<\/time><\/p>/);
+  // No date of its own: YouTube's, when the page was given it.
+  assert.match(shiurPage(PLAYER_HTML, shiur, { shiurim: SHIURIM, details: { '0n7fE-jS0NE': { publishedAt: '2026-11-15T09:00:00Z' } } }), /<strong>Posted:<\/strong> <time datetime="2026-11-15">/);
+  // Neither: only the Daf Yomi day.
+  assert.match(shiurPage(PLAYER_HTML, shiur, { shiurim: SHIURIM }), /<p class="given"><strong>Daf Yomi of<\/strong> <time datetime="2026-11-15">Sunday, November 15, 2026 \(5 Kislev 5787\)<\/time><\/p>/);
+  assert.match(shiurPage(PLAYER_HTML, shiur, { shiurim: SHIURIM, lang: 'he' }), /<strong>הדף היומי של:<\/strong> <time datetime="2026-11-15">יום ראשון, 15 בנובמבר 2026 \(ה׳ בכסלו תשפ״ז\)<\/time>/);
 });
 
 test('the Hebrew shiur page: Hebrew head, and the player told to stay in Hebrew', () => {
