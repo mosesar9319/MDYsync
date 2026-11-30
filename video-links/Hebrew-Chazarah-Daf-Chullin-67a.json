@@ -1,11 +1,8 @@
 {
   "label": "חזרה - חולין דף סז | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=Pm8-PXnJEMs",
-  "videoId": "Pm8-PXnJEMs",
-  "coveredRefs": [
-    "Chullin 66b",
-    "Chullin 67a",
-    "Chullin 67b"
-  ]
+  "videoId": "Pm8-PXnJEMs"
 }
