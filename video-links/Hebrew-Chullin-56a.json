@@ -1,11 +1,8 @@
 {
   "label": "מרכז דף יומי - חולין דף נו. - ר' אלי סטפנסקי שליט\"א",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=nEchPxzamUs",
-  "videoId": "nEchPxzamUs",
-  "coveredRefs": [
-    "Chullin 55b",
-    "Chullin 56a",
-    "Chullin 56b"
-  ]
+  "videoId": "nEchPxzamUs"
 }
