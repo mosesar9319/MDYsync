@@ -1,11 +1,8 @@
 {
   "label": "חזרה - חולין דף יז | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=-t3xsj487zk",
-  "videoId": "-t3xsj487zk",
-  "coveredRefs": [
-    "Chullin 16b",
-    "Chullin 17a",
-    "Chullin 17b"
-  ]
+  "videoId": "-t3xsj487zk"
 }
