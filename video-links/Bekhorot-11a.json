@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=PzctYo4nwz8","videoId":"PzctYo4nwz8","label":"Daf Yomi Bechoros Daf 11 by R' Eli Stefansky","coveredRefs":["Bekhorot 10b","Bekhorot 11a","Bekhorot 11b"],"source":"channel-auto"}
+{
+  "label": "Daf Yomi Bechoros Daf 11 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=PzctYo4nwz8",
+  "videoId": "PzctYo4nwz8"
+}
