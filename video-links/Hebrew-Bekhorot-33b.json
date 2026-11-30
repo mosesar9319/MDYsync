@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=I5QcHddUHVs","videoId":"I5QcHddUHVs","label":"מרכז דף יומי - בכורות דף לג. - ר' אלי סטפנסקי שליט\"א","coveredRefs":["Bekhorot 32b","Bekhorot 33a","Bekhorot 33b"],"source":"channel-auto"}
+{
+  "label": "מרכז דף יומי - בכורות דף לג. - ר' אלי סטפנסקי שליט\"א",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=I5QcHddUHVs",
+  "videoId": "I5QcHddUHVs"
+}
