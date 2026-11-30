@@ -1,11 +1,8 @@
 {
   "label": "חזרה - חולין דף כו | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=78bDpCT8aZY",
-  "videoId": "78bDpCT8aZY",
-  "coveredRefs": [
-    "Chullin 25b",
-    "Chullin 26a",
-    "Chullin 26b"
-  ]
+  "videoId": "78bDpCT8aZY"
 }
