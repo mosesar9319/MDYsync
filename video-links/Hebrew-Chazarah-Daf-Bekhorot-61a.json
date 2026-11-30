@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=uoQ_VZ6uzkw","videoId":"uoQ_VZ6uzkw","label":"חזרה - בכורות דף סא | \"רק הדף\" עם ר' אלי סטפנסקי","coveredRefs":["Bekhorot 60b","Bekhorot 61a"],"source":"channel-auto"}
+{
+  "label": "חזרה - בכורות דף סא | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=uoQ_VZ6uzkw",
+  "videoId": "uoQ_VZ6uzkw"
+}
