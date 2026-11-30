@@ -1,11 +1,8 @@
 {
   "label": "Daf Yomi Chullin Daf 66 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=_YOF0wCA5HI",
-  "videoId": "_YOF0wCA5HI",
-  "coveredRefs": [
-    "Chullin 65b",
-    "Chullin 66a",
-    "Chullin 66b"
-  ]
+  "videoId": "_YOF0wCA5HI"
 }
