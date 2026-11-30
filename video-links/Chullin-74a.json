@@ -1,11 +1,8 @@
 {
   "label": "Daf Yomi Chullin Daf 74 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=xBQbtHg0TBA",
-  "videoId": "xBQbtHg0TBA",
-  "coveredRefs": [
-    "Chullin 73b",
-    "Chullin 74a",
-    "Chullin 74b"
-  ]
+  "videoId": "xBQbtHg0TBA"
 }
