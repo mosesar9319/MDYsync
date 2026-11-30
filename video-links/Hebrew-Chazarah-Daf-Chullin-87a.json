@@ -1,11 +1,8 @@
 {
   "label": "חזרה - חולין דף פז | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=jk9bNCbWXd8",
-  "videoId": "jk9bNCbWXd8",
-  "coveredRefs": [
-    "Chullin 86b",
-    "Chullin 87a",
-    "Chullin 87b"
-  ]
+  "videoId": "jk9bNCbWXd8"
 }
