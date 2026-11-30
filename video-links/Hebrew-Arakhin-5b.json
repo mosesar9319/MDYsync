@@ -1,13 +1,8 @@
 {
+  "label": "מרכז דף יומי - ערכין דף ה. - ר' אלי סטפנסקי שליט\"א",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=AtBGVB1M278",
-  "videoId": "AtBGVB1M278",
-  "label": "מרכז דף יומי - ערכין דף ה. - ר' אלי סטפנסקי שליט\"א",
-  "coveredRefs": [
-    "Arakhin 4b",
-    "Arakhin 5a",
-    "Arakhin 5b"
-  ],
-  "source": "channel-auto",
-  "locked": false
+  "videoId": "AtBGVB1M278"
 }
