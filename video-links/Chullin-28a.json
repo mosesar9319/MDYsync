@@ -1,11 +1,8 @@
 {
   "label": "Daf Yomi Chullin Daf 28 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=787ZJG_jAq0",
-  "videoId": "787ZJG_jAq0",
-  "coveredRefs": [
-    "Chullin 27b",
-    "Chullin 28a",
-    "Chullin 28b"
-  ]
+  "videoId": "787ZJG_jAq0"
 }
