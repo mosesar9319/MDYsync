@@ -1,11 +1,8 @@
 {
   "label": "חזרה - חולין דף מד | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=7tHxihPXqUo",
-  "videoId": "7tHxihPXqUo",
-  "coveredRefs": [
-    "Chullin 43b",
-    "Chullin 44a",
-    "Chullin 44b"
-  ]
+  "videoId": "7tHxihPXqUo"
 }
