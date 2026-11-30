@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=arhADCLKPdA","videoId":"arhADCLKPdA","label":"Daf Yomi Bechoros Daf 4 by R' Eli Stefansky","coveredRefs":["Bekhorot 3b","Bekhorot 4a","Bekhorot 4b"],"source":"channel-auto"}
+{
+  "label": "Daf Yomi Bechoros Daf 4 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=arhADCLKPdA",
+  "videoId": "arhADCLKPdA"
+}
