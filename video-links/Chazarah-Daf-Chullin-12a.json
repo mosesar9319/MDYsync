@@ -1,11 +1,8 @@
 {
   "label": "CHAZARAH - Chullin Daf 12 | \"Nothing but the Daf\" with R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=X07nNRCzKqU",
-  "videoId": "X07nNRCzKqU",
-  "coveredRefs": [
-    "Chullin 11b",
-    "Chullin 12a",
-    "Chullin 12b"
-  ]
+  "videoId": "X07nNRCzKqU"
 }
