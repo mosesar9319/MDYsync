@@ -1,11 +1,8 @@
 {
   "label": "Daf Yomi Chullin Daf 14 by R’ Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=ZYOjM_2ucY0",
-  "videoId": "ZYOjM_2ucY0",
-  "coveredRefs": [
-    "Chullin 13b",
-    "Chullin 14a",
-    "Chullin 14b"
-  ]
+  "videoId": "ZYOjM_2ucY0"
 }
