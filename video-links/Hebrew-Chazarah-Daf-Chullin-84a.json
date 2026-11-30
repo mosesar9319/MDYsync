@@ -1,11 +1,8 @@
 {
   "label": "חזרה - חולין דף פד | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=kET82GUDFNc",
-  "videoId": "kET82GUDFNc",
-  "coveredRefs": [
-    "Chullin 83b",
-    "Chullin 84a",
-    "Chullin 84b"
-  ]
+  "videoId": "kET82GUDFNc"
 }
