@@ -1,11 +1,8 @@
 {
   "label": "Daf Yomi Chullin Daf 88 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=T-xwyBOBGnQ",
-  "videoId": "T-xwyBOBGnQ",
-  "coveredRefs": [
-    "Chullin 87b",
-    "Chullin 88a",
-    "Chullin 88b"
-  ]
+  "videoId": "T-xwyBOBGnQ"
 }
