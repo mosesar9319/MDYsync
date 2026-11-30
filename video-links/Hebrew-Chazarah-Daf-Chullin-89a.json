@@ -1,11 +1,8 @@
 {
+  "label": "חזרה - חולין דף פט | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=d4tUz_ywmP8",
-  "videoId": "d4tUz_ywmP8",
-  "label": "חזרה - חולין דף פט | \"רק הדף\" עם ר' אלי סטפנסקי",
-  "coveredRefs": [
-    "Chullin 88b",
-    "Chullin 89a",
-    "Chullin 89b"
-  ]
+  "videoId": "d4tUz_ywmP8"
 }
