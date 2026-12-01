@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T20:40:16.496Z",
+  "generatedAt": "2026-12-01T04:23:29.237Z",
   "tractates": {
     "Arakhin": [
       {
@@ -152,8 +152,7 @@
         "chazarahEn": {
           "videoId": "moB4ZmbIUk0",
           "label": "CHAZARAH - Arachin Daf 8 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-11-25T15:06:29+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "74qoflqIKPo",
@@ -199,8 +198,7 @@
         "chazarahEn": {
           "videoId": "LMegZEJkFPM",
           "label": "CHAZARAH - Arachin Daf 10 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-11-27T13:15:47+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "lU32_7eUQYk",
@@ -223,8 +221,7 @@
         "chazarahEn": {
           "videoId": "l4OAnWoTj88",
           "label": "CHAZARAH - Arachin Daf 11 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-11-29T12:38:34+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "dJqvdvD1Z18",
@@ -282,8 +279,7 @@
         "chazarahHe": {
           "videoId": "GBG8yFjndA4",
           "label": "חזרה - ערכין דף יג | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-11-30T11:56:20+00:00"
+          "amud": "a"
         }
       },
       {
@@ -5050,6 +5046,17 @@
               "published": "2026-11-30T15:29:39.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQ0fSIfRoglBbuGwJJQdFflXUQD3buJp44sL26_5kxWa1iP-iHpHIiINft_YT7lUAcP-QrsQDmBW6CgAC1RdByYmxBKIVygiCjKh5hdWQvZC9BcmFjaGluIDEzXzIxNDUwMDU4Mi5tcDM/Arachin%2013_214500582.mp3"
+            }
+          },
+          {
+            "daf": 14,
+            "regularEn": {
+              "videoId": "L0214543471",
+              "label": "Eruchin 14",
+              "amud": "a",
+              "published": "2026-12-01T03:24:30.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQ4amjhQEaIIYTbFstHE9gvx39MZBJDZZFygcAVVBteAJgRVN6JwKbIiAYLbkn2C1iiwlcZA3QPxcWgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAxNF8yMTQ1NDM0NzEubXAz/Arachin%2014_214543471.mp3"
             }
           }
         ],
