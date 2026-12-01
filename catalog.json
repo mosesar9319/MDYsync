@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T04:23:29.237Z",
+  "generatedAt": "2026-12-01T05:19:41.385Z",
   "tractates": {
     "Arakhin": [
       {
@@ -291,6 +291,13 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 4910
+        },
+        "regularEn": {
+          "videoId": "53Q-hjQZ0j4",
+          "label": "Daf Yomi Arachin Daf 14 by R’ Eli Stefansky (unedited)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ],
