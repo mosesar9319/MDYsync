@@ -1,33 +1,13 @@
 {
   "type": "youtube",
-  "url": "https://www.youtube.com/watch?v=KEHpoHPvY-4",
-  "videoId": "KEHpoHPvY-4",
-  "label": "Daf Yomi Arachin Daf 15 by R’ Eli Stefansky (unedited)",
+  "url": "https://www.youtube.com/watch?v=meXvotZuZkY",
+  "videoId": "meXvotZuZkY",
+  "label": "Daf Yomi Arachin Daf 15 by R' Eli Stefansky",
   "coveredRefs": [
+    "Arakhin 14b",
     "Arakhin 15a",
     "Arakhin 15b"
   ],
-  "source": "live-auto",
-  "liveBroadcast": true,
-  "liveStatus": "finished",
-  "durationSeconds": 4166,
-  "actualStartTime": "2026-12-02T05:10:09Z",
-  "actualEndTime": "2026-12-02T06:19:36Z",
-  "locked": false,
-  "liveCaptionsDispatchedAt": "2026-12-02T05:15:11.626Z",
-  "lengthCheck": {
-    "seconds": 4166,
-    "firstSeenAt": "2026-12-02T06:25:11.824Z"
-  },
-  "alignmentDispatchedAt": "2026-12-02T06:35:12.733Z",
-  "pendingEdit": {
-    "videoId": "meXvotZuZkY",
-    "label": "Daf Yomi Arachin Daf 15 by R' Eli Stefansky",
-    "coveredRefs": [
-      "Arakhin 14b",
-      "Arakhin 15a",
-      "Arakhin 15b"
-    ],
-    "dispatchedAt": "2026-12-02T11:01:06.325Z"
-  }
+  "source": "channel-auto",
+  "locked": false
 }
