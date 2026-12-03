@@ -1,13 +1,8 @@
 {
+  "label": "Daf Yomi Arachin Daf 16 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=yNtgZMpf9gg",
-  "videoId": "yNtgZMpf9gg",
-  "label": "Daf Yomi Arachin Daf 16 by R' Eli Stefansky",
-  "coveredRefs": [
-    "Arakhin 15b",
-    "Arakhin 16a",
-    "Arakhin 16b"
-  ],
-  "source": "channel-auto",
-  "locked": false
+  "videoId": "yNtgZMpf9gg"
 }
