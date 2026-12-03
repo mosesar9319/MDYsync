@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:51:32.623Z",
+  "generatedAt": "2026-12-03T18:55:28.271Z",
   "tractates": {
     "Arakhin": [
       {
@@ -354,6 +354,16 @@
           "label": "חזרה - ערכין דף טז | \"רק הדף\" עם ר' אלי סטפנסקי",
           "amud": "a",
           "published": "2026-12-03T13:53:07+00:00"
+        }
+      },
+      {
+        "daf": 17,
+        "regularHe": {
+          "videoId": "NP1TTC5Tc9w",
+          "label": "מרכז דף יומי -  ערכין דף יז. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ],
