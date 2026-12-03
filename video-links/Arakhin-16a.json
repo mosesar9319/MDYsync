@@ -1,0 +1,17 @@
+{
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=JWNhNNYr47k",
+  "videoId": "JWNhNNYr47k",
+  "label": "Daf Yomi Arachin Daf 16 by R’ Eli Stefansky (unedited)",
+  "coveredRefs": [
+    "Arakhin 16a",
+    "Arakhin 16b"
+  ],
+  "source": "live-auto",
+  "liveBroadcast": true,
+  "liveStatus": "live",
+  "durationSeconds": null,
+  "actualStartTime": "2026-12-03T05:09:42Z",
+  "actualEndTime": null,
+  "locked": false
+}
