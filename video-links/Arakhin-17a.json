@@ -1,0 +1,18 @@
+{
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=3L91lTPkN8c",
+  "videoId": "3L91lTPkN8c",
+  "label": "Daf Yomi Arachin Daf 17 by R’ Eli Stefansky (unedited)",
+  "coveredRefs": [
+    "Arakhin 17a",
+    "Arakhin 17b"
+  ],
+  "source": "live-auto",
+  "liveBroadcast": true,
+  "liveStatus": "live",
+  "durationSeconds": null,
+  "actualStartTime": "2026-12-04T05:11:08Z",
+  "actualEndTime": null,
+  "locked": false,
+  "liveCaptionsDispatchedAt": "2026-12-04T05:15:10.095Z"
+}
