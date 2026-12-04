@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:45:16.973Z",
+  "generatedAt": "2026-12-04T15:23:26.197Z",
   "tractates": {
     "Arakhin": [
       {
@@ -358,14 +358,14 @@
       },
       {
         "daf": 17,
-        "regularHe": {
-          "videoId": "l63oUVM2M-g",
-          "label": "מרכז דף יומי - ערכין דף יז. - ר' אלי סטפנסקי שליט\"א",
-          "amud": "a"
-        },
         "regularEn": {
           "videoId": "Abl6DZitnHw",
           "label": "Daf Yomi Arachin Daf 17 by R' Eli Stefansky",
+          "amud": "a"
+        },
+        "regularHe": {
+          "videoId": "l63oUVM2M-g",
+          "label": "מרכז דף יומי - ערכין דף יז. - ר' אלי סטפנסקי שליט\"א",
           "amud": "a"
         }
       },
@@ -5177,6 +5177,17 @@
               "published": "2026-12-03T18:25:36.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQoZbNjgEaIMdjrn-EC0aEShud6MVx_LbI-BuhX8Ud3DrSFe1j-FBoIiCzrZmnilT9iKN1n8E8oucigoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAxN18yMTQ3NzAzMzYubXAz/Arachin%2017_214770336.mp3"
+            }
+          },
+          {
+            "daf": 18,
+            "regularEn": {
+              "videoId": "L0214844810",
+              "label": "Eruchin 18",
+              "amud": "a",
+              "published": "2026-12-04T15:06:49.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQgZOyhgEaICf6WnjAwr0QBHP610d4jRRay1tdT3lrdzP6cESTd4Q_IiBlXoZZ8lURVuWNV3QYwc42goAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAxOF8yMTQ4NDQ4MTAubXAz/Arachin%2018_214844810.mp3"
             }
           }
         ],
