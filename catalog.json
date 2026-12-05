@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T20:50:15.846Z",
+  "generatedAt": "2026-12-05T21:01:10.279Z",
   "tractates": {
     "Arakhin": [
       {
@@ -367,6 +367,12 @@
           "videoId": "l63oUVM2M-g",
           "label": "מרכז דף יומי - ערכין דף יז. - ר' אלי סטפנסקי שליט\"א",
           "amud": "a"
+        },
+        "chazarahEn": {
+          "videoId": "cz6jPgdwvCE",
+          "label": "CHAZARAH - Arachin Daf 17 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-05T20:50:45+00:00"
         }
       },
       {
