@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T06:35:14.064Z",
+  "generatedAt": "2026-12-06T11:35:14.315Z",
   "tractates": {
     "Arakhin": [
       {
@@ -410,12 +410,9 @@
           "amud": "a"
         },
         "regularEn": {
-          "videoId": "Dpa-y5Tk44A",
-          "label": "Daf Yomi Arachin Daf 19 by R’ Eli Stefansky (unedited)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 4253
+          "videoId": "oIwIP-zRA20",
+          "label": "Daf Yomi Arachin Daf 19 by R' Eli Stefansky",
+          "amud": "a"
         }
       }
     ],
