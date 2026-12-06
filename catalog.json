@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T23:01:08.012Z",
+  "generatedAt": "2026-12-06T02:01:14.710Z",
   "tractates": {
     "Arakhin": [
       {
@@ -384,20 +384,22 @@
       {
         "daf": 18,
         "regularHe": {
-          "videoId": "XawMZhgSvXw",
-          "label": "מרכז דף יומי -  ערכין דף יח. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "videoId": "z16G2WVlbqk",
+          "label": "מרכז דף יומי - ערכין דף יח. - ר' אלי סטפנסקי שליט\"א",
           "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 4539
+          "published": "2026-12-06T00:09:42+00:00"
         },
         "regularEn": {
-          "videoId": "eZcO0nb4K-4",
-          "label": "Daf Yomi Arachin Daf 18 by R’ Eli Stefansky (unedited)",
+          "videoId": "C_anNEojzkE",
+          "label": "Daf Yomi Arachin Daf 18 by R' Eli Stefansky",
           "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 4761
+          "published": "2026-12-06T00:01:17+00:00"
+        },
+        "chazarahHe": {
+          "videoId": "jFyHmbMTdeA",
+          "label": "חזרה - ערכין דף יח | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a",
+          "published": "2026-12-06T01:07:17+00:00"
         }
       },
       {
