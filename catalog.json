@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:35:15.137Z",
+  "generatedAt": "2026-12-08T07:23:29.320Z",
   "tractates": {
     "Arakhin": [
       {
@@ -267,8 +267,7 @@
         "chazarahEn": {
           "videoId": "5o4YK4rMjFg",
           "label": "CHAZARAH - Arachin Daf 13 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-11-30T12:11:26+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "X1hWVCuzcxQ",
@@ -459,14 +458,6 @@
       },
       {
         "daf": 21,
-        "regularHe": {
-          "videoId": "04Q-m59PH8M",
-          "label": "מרכז דף יומי -  ערכין דף כא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 4806
-        },
         "regularEn": {
           "videoId": "ETk1x0Sizz0",
           "label": "Daf Yomi Arachin Daf 21 by R’ Eli Stefansky (unedited)",
@@ -474,6 +465,14 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 4312
+        },
+        "regularHe": {
+          "videoId": "04Q-m59PH8M",
+          "label": "מרכז דף יומי -  ערכין דף כא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "finished",
+          "durationSeconds": 4806
         }
       }
     ],
@@ -5317,6 +5316,17 @@
               "published": "2026-12-07T16:32:41.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQseTNjgEaIBfbFUjEUxSGFlBuOsS8mhZzO6yFJInrIiZEBSWfaRzXIiBuNNExkF8IkOXv1t7WqMSQgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAyMV8yMTUxMDkxNjYubXAz/Arachin%2021_215109166.mp3"
+            }
+          },
+          {
+            "daf": 22,
+            "regularEn": {
+              "videoId": "L0215160537",
+              "label": "Eruchin 22",
+              "amud": "a",
+              "published": "2026-12-08T06:48:52.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQ8rK9hAEaIACUrgBCUBxB0aTYahnCzlDlrAJi-BUiOUYAHUgAbQg3IiBbMYI9oX7ggyVr64iJLNsggoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAyMl8yMTUxNjA1MzcubXAz/Arachin%2022_215160537.mp3"
             }
           }
         ],
