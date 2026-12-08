@@ -19,5 +19,15 @@
     "seconds": 4806,
     "firstSeenAt": "2026-12-07T20:20:12.686Z"
   },
-  "alignmentDispatchedAt": "2026-12-07T20:30:12.720Z"
+  "alignmentDispatchedAt": "2026-12-07T20:30:12.720Z",
+  "pendingEdit": {
+    "videoId": "fL8sXAtEo64",
+    "label": "מרכז דף יומי - ערכין דף כא. - ר' אלי סטפנסקי שליט\"א",
+    "coveredRefs": [
+      "Arakhin 20b",
+      "Arakhin 21a",
+      "Arakhin 21b"
+    ],
+    "dispatchedAt": "2026-12-08T08:01:06.290Z"
+  }
 }
