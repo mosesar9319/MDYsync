@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=d4AxNdeR9aA","videoId":"d4AxNdeR9aA","label":"CHAZARAH - Arachin Daf 15 | \"Nothing but the Daf\" with R' Eli Stefansky","coveredRefs":["Arakhin 14b","Arakhin 15a","Arakhin 15b"],"source":"channel-auto","published":"2026-12-02T19:35:37+00:00"}
+{
+  "label": "CHAZARAH - Arachin Daf 15 | \"Nothing but the Daf\" with R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=d4AxNdeR9aA",
+  "videoId": "d4AxNdeR9aA"
+}
