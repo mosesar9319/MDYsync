@@ -1,33 +1,13 @@
 {
   "type": "youtube",
-  "url": "https://www.youtube.com/watch?v=04Q-m59PH8M",
-  "videoId": "04Q-m59PH8M",
-  "label": "מרכז דף יומי -  ערכין דף כא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+  "url": "https://www.youtube.com/watch?v=fL8sXAtEo64",
+  "videoId": "fL8sXAtEo64",
+  "label": "מרכז דף יומי - ערכין דף כא. - ר' אלי סטפנסקי שליט\"א",
   "coveredRefs": [
+    "Arakhin 20b",
     "Arakhin 21a",
     "Arakhin 21b"
   ],
-  "source": "live-auto",
-  "liveBroadcast": true,
-  "liveStatus": "finished",
-  "durationSeconds": 4806,
-  "actualStartTime": "2026-12-07T18:55:21Z",
-  "actualEndTime": "2026-12-07T20:15:34Z",
-  "locked": false,
-  "liveCaptionsDispatchedAt": "2026-12-07T20:10:13.642Z",
-  "lengthCheck": {
-    "seconds": 4806,
-    "firstSeenAt": "2026-12-07T20:20:12.686Z"
-  },
-  "alignmentDispatchedAt": "2026-12-07T20:30:12.720Z",
-  "pendingEdit": {
-    "videoId": "fL8sXAtEo64",
-    "label": "מרכז דף יומי - ערכין דף כא. - ר' אלי סטפנסקי שליט\"א",
-    "coveredRefs": [
-      "Arakhin 20b",
-      "Arakhin 21a",
-      "Arakhin 21b"
-    ],
-    "dispatchedAt": "2026-12-08T08:01:04.808Z"
-  }
+  "source": "channel-auto",
+  "locked": false
 }
