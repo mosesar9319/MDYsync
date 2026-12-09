@@ -1,13 +1,8 @@
 {
+  "label": "Daf Yomi Arachin Daf 22 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=VVO83t2UjjQ",
-  "videoId": "VVO83t2UjjQ",
-  "label": "Daf Yomi Arachin Daf 22 by R' Eli Stefansky",
-  "coveredRefs": [
-    "Arakhin 21b",
-    "Arakhin 22a",
-    "Arakhin 22b"
-  ],
-  "source": "channel-auto",
-  "locked": false
+  "videoId": "VVO83t2UjjQ"
 }
