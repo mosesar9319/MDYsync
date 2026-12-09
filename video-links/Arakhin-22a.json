@@ -1,7 +1,7 @@
 {
   "type": "youtube",
-  "url": "https://www.youtube.com/watch?v=7vk7BGaiWSE",
-  "videoId": "7vk7BGaiWSE",
+  "url": "https://www.youtube.com/watch?v=JRVAfQhqfBo",
+  "videoId": "JRVAfQhqfBo",
   "label": "Daf Yomi Arachin Daf 22 by R’ Eli Stefansky (unedited)",
   "coveredRefs": [
     "Arakhin 22a",
@@ -10,13 +10,13 @@
   "source": "live-auto",
   "liveBroadcast": true,
   "liveStatus": "finished",
-  "durationSeconds": 4126,
-  "actualStartTime": "2026-12-09T05:13:35Z",
-  "actualEndTime": "2026-12-09T06:22:22Z",
+  "durationSeconds": 4524,
+  "actualStartTime": "2026-12-08T19:07:02Z",
+  "actualEndTime": "2026-12-08T20:22:26Z",
   "locked": false,
-  "liveCaptionsDispatchedAt": "2026-12-09T05:15:11.646Z",
   "lengthCheck": {
-    "seconds": 4126,
-    "firstSeenAt": "2026-12-09T06:25:11.814Z"
-  }
+    "seconds": 4524,
+    "firstSeenAt": "2026-12-09T06:30:13.992Z"
+  },
+  "alignmentOutcome": "recorded"
 }
