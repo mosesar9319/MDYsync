@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=LSa96gCHAEA","videoId":"LSa96gCHAEA","label":"חזרה - ערכין דף יד | \"רק הדף\" עם ר' אלי סטפנסקי","coveredRefs":["Arakhin 13b","Arakhin 14a","Arakhin 14b"],"source":"channel-auto","published":"2026-12-01T12:45:30+00:00"}
+{
+  "label": "חזרה - ערכין דף יד | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=LSa96gCHAEA",
+  "videoId": "LSa96gCHAEA"
+}
