@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T14:35:14.422Z",
+  "generatedAt": "2026-12-10T19:00:19.959Z",
   "tractates": {
     "Arakhin": [
       {
@@ -512,6 +512,16 @@
           "videoId": "eyBX797oKGo",
           "label": "מרכז דף יומי - ערכין דף כג. - ר' אלי סטפנסקי שליט\"א",
           "amud": "a"
+        }
+      },
+      {
+        "daf": 24,
+        "regularHe": {
+          "videoId": "v5INP1D0SoY",
+          "label": "מרכז דף יומי -  ערכין דף כד. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ],
