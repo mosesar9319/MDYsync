@@ -10,14 +10,15 @@
   "source": "live-auto",
   "liveBroadcast": true,
   "liveStatus": "finished",
-  "durationSeconds": 4388,
+  "durationSeconds": 4380,
   "actualStartTime": "2026-12-11T11:13:06Z",
   "actualEndTime": "2026-12-11T12:26:14Z",
   "locked": false,
   "liveCaptionsDispatchedAt": "2026-12-11T12:25:10.156Z",
   "lengthCheck": {
-    "seconds": 4388,
-    "firstSeenAt": "2026-12-11T12:30:12.886Z"
+    "seconds": 4380,
+    "firstSeenAt": "2026-12-12T00:30:11.566Z"
   },
-  "alignmentDispatchedAt": "2026-12-11T12:45:10.931Z"
+  "alignmentDispatchedAt": "2026-12-11T12:45:10.931Z",
+  "alignmentOutcome": "recorded"
 }
