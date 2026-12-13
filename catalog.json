@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:20:14.062Z",
+  "generatedAt": "2026-12-13T12:01:15.143Z",
   "tractates": {
     "Arakhin": [
       {
@@ -559,6 +559,12 @@
           "label": "Daf Yomi Arachin Daf 25 by R' Eli Stefansky",
           "amud": "a",
           "published": "2026-12-13T00:16:09+00:00"
+        },
+        "chazarahEn": {
+          "videoId": "WECHVXi0fTI",
+          "label": "CHAZARAH - Arachin Daf 25 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-13T11:21:54+00:00"
         }
       },
       {
@@ -572,6 +578,12 @@
           "videoId": "7PQ-tV1NO04",
           "label": "Daf Yomi Arachin Daf 26 by R' Eli Stefansky",
           "amud": "a"
+        },
+        "chazarahEn": {
+          "videoId": "q0Q9-rg30rk",
+          "label": "CHAZARAH - Arachin Daf 26 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-13T11:50:53+00:00"
         }
       }
     ],
