@@ -3,6 +3,15 @@
   "source": "https://app.daf-yomi.net/podcasts/DafYomi.xml",
   "videos": [
     {
+      "videoId": "L0215715400",
+      "title": "Eruchin 27",
+      "published": "2026-12-14T16:56:36.000Z",
+      "tractate": "Arakhin",
+      "daf": 27,
+      "url": "https://lakewoodafyomi.appspot.com/m5/CAEQwZHfjAEaIExY2c2RmT3sI-uMbFK3hFekEJTpnhjO2EKHNt52pBC5IiBl2XXdCp8142MJAIA9PgtLgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAyN18yMTU3MTU0MDAubXAz/Arachin%2027_215715400.mp3",
+      "seconds": 5091
+    },
+    {
       "videoId": "L0215624824",
       "title": "Eruchin 26",
       "published": "2026-12-13T15:46:59.000Z",
