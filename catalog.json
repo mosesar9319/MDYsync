@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T19:01:17.153Z",
+  "generatedAt": "2026-12-14T20:24:57.538Z",
   "tractates": {
     "Arakhin": [
       {
@@ -620,7 +620,8 @@
           "label": "מרכז דף יומי -  ערכין דף כח. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
           "amud": "a",
           "liveBroadcast": true,
-          "liveStatus": "live"
+          "liveStatus": "finished",
+          "durationSeconds": 5251
         }
       }
     ],
