@@ -19,5 +19,15 @@
     "seconds": 4314,
     "firstSeenAt": "2026-12-15T06:25:11.580Z"
   },
-  "alignmentDispatchedAt": "2026-12-15T06:40:12.227Z"
+  "alignmentDispatchedAt": "2026-12-15T06:40:12.227Z",
+  "pendingEdit": {
+    "videoId": "7Y7gr0FR3Xk",
+    "label": "Daf Yomi Arachin Daf 28 by R' Eli Stefansky",
+    "coveredRefs": [
+      "Arakhin 27b",
+      "Arakhin 28a",
+      "Arakhin 28b"
+    ],
+    "dispatchedAt": "2026-12-15T11:01:08.250Z"
+  }
 }
