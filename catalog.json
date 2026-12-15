@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T02:40:17.284Z",
+  "generatedAt": "2026-12-15T03:23:22.196Z",
   "tractates": {
     "Arakhin": [
       {
@@ -369,8 +369,7 @@
         "chazarahHe": {
           "videoId": "YdGsRYWxs_s",
           "label": "חזרה - ערכין דף יז | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-05T22:20:55+00:00"
+          "amud": "a"
         }
       },
       {
@@ -501,8 +500,7 @@
         "chazarahEn": {
           "videoId": "rhWi9sUHEWE",
           "label": "CHAZARAH - Arachin Daf 23 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-10T22:20:02+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "eyBX797oKGo",
@@ -536,8 +534,7 @@
         "chazarahHe": {
           "videoId": "jgVcdAQgo4w",
           "label": "חזרה - ערכין דף כד | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-12T22:05:05+00:00"
+          "amud": "a"
         }
       },
       {
@@ -561,8 +558,7 @@
         "chazarahHe": {
           "videoId": "TBkKc5s5lrI",
           "label": "חזרה - ערכין דף כה | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-13T12:02:15+00:00"
+          "amud": "a"
         }
       },
       {
@@ -596,6 +592,12 @@
           "label": "Daf Yomi Arachin Daf 27 by R' Eli Stefansky",
           "amud": "a"
         },
+        "chazarahEn": {
+          "videoId": "IEYZOxChb34",
+          "label": "CHAZARAH - Arachin Daf 27 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-14T18:59:24+00:00"
+        },
         "regularHe": {
           "videoId": "rzwNk0f9Tic",
           "label": "מרכז דף יומי - ערכין דף כז. - ר' אלי סטפנסקי שליט\"א",
@@ -605,12 +607,6 @@
           "videoId": "KBZuSIVEEd4",
           "label": "חזרה - ערכין דף כז | \"רק הדף\" עם ר' אלי סטפנסקי",
           "amud": "a"
-        },
-        "chazarahEn": {
-          "videoId": "IEYZOxChb34",
-          "label": "CHAZARAH - Arachin Daf 27 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-14T18:59:24+00:00"
         }
       },
       {
@@ -5531,6 +5527,17 @@
               "published": "2026-12-14T16:56:36.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQwZHfjAEaIExY2c2RmT3sI-uMbFK3hFekEJTpnhjO2EKHNt52pBC5IiBl2XXdCp8142MJAIA9PgtLgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAyN18yMTU3MTU0MDAubXAz/Arachin%2027_215715400.mp3"
+            }
+          },
+          {
+            "daf": 28,
+            "regularEn": {
+              "videoId": "L0215752579",
+              "label": "Eruchin 28",
+              "amud": "a",
+              "published": "2026-12-15T03:16:13.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQ4bOOfRogaINMWGOY4TzZDa2sXzCq4fxY_aDRcgvOeb7chCHU5CkiILbvB04zdpXS9xlN04ahFEKCgAC1RdByYmxBKIVygiCjKh5hdWQvZC9BcmFjaGluIDI4XzIxNTc1MjU3OS5tcDM/Arachin%2028_215752579.mp3"
             }
           }
         ],
