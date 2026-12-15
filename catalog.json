@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T16:01:22.146Z",
+  "generatedAt": "2026-12-15T16:23:26.070Z",
   "tractates": {
     "Arakhin": [
       {
@@ -595,8 +595,7 @@
         "chazarahEn": {
           "videoId": "IEYZOxChb34",
           "label": "CHAZARAH - Arachin Daf 27 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-14T18:59:24+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "rzwNk0f9Tic",
@@ -611,14 +610,20 @@
       },
       {
         "daf": 28,
-        "regularHe": {
-          "videoId": "JPPOG3WzjuE",
-          "label": "מרכז דף יומי - ערכין דף כח. - ר' אלי סטפנסקי שליט\"א",
-          "amud": "a"
-        },
         "regularEn": {
           "videoId": "7Y7gr0FR3Xk",
           "label": "Daf Yomi Arachin Daf 28 by R' Eli Stefansky",
+          "amud": "a"
+        },
+        "chazarahEn": {
+          "videoId": "J3LJ15--W_U",
+          "label": "CHAZARAH - Arachin Daf 28 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-15T15:14:13+00:00"
+        },
+        "regularHe": {
+          "videoId": "JPPOG3WzjuE",
+          "label": "מרכז דף יומי - ערכין דף כח. - ר' אלי סטפנסקי שליט\"א",
           "amud": "a"
         },
         "chazarahHe": {
@@ -626,12 +631,6 @@
           "label": "חזרה - ערכין דף כח | \"רק הדף\" עם ר' אלי סטפנסקי",
           "amud": "a",
           "published": "2026-12-15T12:17:05+00:00"
-        },
-        "chazarahEn": {
-          "videoId": "J3LJ15--W_U",
-          "label": "CHAZARAH - Arachin Daf 28 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-15T15:14:13+00:00"
         }
       }
     ],
@@ -5552,6 +5551,17 @@
               "published": "2026-12-15T03:16:13.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQ4bOOfRogaINMWGOY4TzZDa2sXzCq4fxY_aDRcgvOeb7chCHU5CkiILbvB04zdpXS9xlN04ahFEKCgAC1RdByYmxBKIVygiCjKh5hdWQvZC9BcmFjaGluIDI4XzIxNTc1MjU3OS5tcDM/Arachin%2028_215752579.mp3"
+            }
+          },
+          {
+            "daf": 29,
+            "regularEn": {
+              "videoId": "L0215796383",
+              "label": "Eruchin 29",
+              "amud": "a",
+              "published": "2026-12-15T15:26:19.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQgZvogQEaINCg136OM33jEUDlyu7kqCtObH80ByWwwszGM-wX7MaSIiBmSHKX92lMgmsLsk3BLhsqgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAyOV8yMTU3OTYzODMubXAz/Arachin%2029_215796383.mp3"
             }
           }
         ],
