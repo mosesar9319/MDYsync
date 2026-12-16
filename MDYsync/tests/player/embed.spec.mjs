@@ -19,7 +19,8 @@ test.describe('embed mode', () => {
     await preparePage(page);
     await page.goto('/player/?ref=Bekhorot%2041a&embed=1');
     await expect(page.locator('html')).toHaveClass(/\bembed\b/);
-    await expect(page.locator('#viewerModeSelect')).toBeVisible();
+    // Embedded, a shiur opens in Split whatever the suite's usual start.
+    await expect.poll(() => page.evaluate(() => state.viewerMode)).toBe('split');
     await expectNoSiteChrome(page);
 
     const dismiss = page.locator('[aria-label="Dismiss"]');
@@ -30,10 +31,33 @@ test.describe('embed mode', () => {
       ['#viewerModeVideoOnDafButton', 'video-on-daf'],
       ['#viewerModeSplitButton', 'split'],
     ]) {
+      // On a phone in Split the modes live in the divider's drop-down.
+      if (await page.evaluate(() => document.body.classList.contains('split-tools-phone') && state.viewerMode === 'split')) {
+        await page.evaluate(() => setSplitToolsOpen(true));
+      }
       await page.click(button);
       await expect.poll(() => page.evaluate(() => state.viewerMode)).toBe(mode);
       await expectNoSiteChrome(page);
     }
+  });
+
+  test('opens in Split even when this browser saved another view, and a switch inside is not saved', async ({ page }) => {
+    // The site's own default (Split on the player), not the suite's usual standard start.
+    await preparePage(page, { builtInViewerMode: null });
+    // A view chosen earlier on dafsync.com itself.
+    await page.goto('/player/?ref=Bekhorot%2041a');
+    const dismissFirst = page.locator('[aria-label="Dismiss"]');
+    if (await dismissFirst.count()) await dismissFirst.first().click({ timeout: 1000 }).catch(() => {});
+    await page.evaluate(() => setViewerMode('daf-on-video', { persist: true }));
+    const saved = await page.evaluate(() => localStorage.getItem('dafsync-view-choice'));
+    expect(saved).toContain('daf-on-video');
+
+    await page.goto('/player/?ref=Bekhorot%2041a&embed=1');
+    await expect.poll(() => page.evaluate(() => state.viewerMode)).toBe('split');
+
+    await page.evaluate(() => setViewerMode('video-on-daf', { persist: true }));
+    await expect.poll(() => page.evaluate(() => state.viewerMode)).toBe('video-on-daf');
+    expect(await page.evaluate(() => localStorage.getItem('dafsync-view-choice'))).toBe(saved);
   });
 
   test('without ?embed the site is there as always', async ({ page }) => {
