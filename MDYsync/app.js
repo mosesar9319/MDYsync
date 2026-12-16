@@ -7616,6 +7616,11 @@ function consumeUrlMode() {
   return consumedUrlMode;
 }
 
+// The player inside another site's page (?embed=1, player/index.html).
+function isEmbedded() {
+  return document.documentElement.classList.contains('embed');
+}
+
 function decideViewerMode() {
   const migration = migrateLegacyViewStorage();
   const urlMode = consumeUrlMode();
@@ -7624,7 +7629,13 @@ function decideViewerMode() {
   const signedIn = Boolean(window.DafSyncAuth?.getUser?.());
   let mode = '';
   let reason = builtInViewerMode() === 'split' ? 'built-in-split' : 'built-in-standard';
-  if (choice) {
+  // Embedded in another site, a shiur always opens in Split: the visitor
+  // there never chose a view on DafSync, and a view this browser saved on
+  // dafsync.com is not theirs to bring into the other site's page.
+  if (isEmbedded() && !state.browseMode) {
+    mode = 'split';
+    reason = 'embed';
+  } else if (choice) {
     mode = choice;
     reason = 'explicit-choice';
   } else if (profile) {
@@ -7672,6 +7683,9 @@ function rememberViewerMode(mode) {
     return;
   }
   viewerModeExplicit = true;
+  // A switch made inside another site's page stays in that page: it is
+  // not saved as this browser's view for dafsync.com.
+  if (isEmbedded()) return;
   try {
     localStorage.setItem(VIEW_MIGRATION_KEY, '1');
     localStorage.setItem(VIEW_CHOICE_KEY, JSON.stringify({ v: 1, explicit: true, mode, scope: viewerChoiceScope() }));
