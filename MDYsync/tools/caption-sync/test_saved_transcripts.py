@@ -47,6 +47,23 @@ class Stored(unittest.TestCase):
             self.assertEqual(written, 'transcripts/0n7fE-jS0NE.json.gz')
             self.assertEqual(ST.meta(os.path.join(out, written))['videoId'], '0n7fE-jS0NE')
 
+    def test_a_caption_shiurs_transcript_is_kept_apart_from_the_voice_syncs(self):
+        # What the free model heard of an MDY shiur is for caption_patch.py.
+        # In transcripts/ it would be listed as a voice sync waiting for a patch.
+        with tempfile.TemporaryDirectory() as out:
+            written = ST.store(dict(BUNDLE), out, ['Arakhin 11a', 'Arakhin 11b'], video_id='4DFg5PNMlBg',
+                               video_url='https://www.youtube.com/watch?v=4DFg5PNMlBg', maggid='mdy',
+                               folder=ST.CAPTION_FOLDER)
+            self.assertEqual(written, 'caption-transcripts/4DFg5PNMlBg.json.gz')
+            self.assertFalse(os.path.exists(os.path.join(out, 'transcripts')))
+            self.assertEqual(ST.meta(os.path.join(out, written))['refs'], ['Arakhin 11a', 'Arakhin 11b'])
+
+    def test_no_other_folder_is_written(self):
+        with tempfile.TemporaryDirectory() as out:
+            with self.assertRaises(ValueError):
+                ST.store(dict(BUNDLE), out, ['Arakhin 2a'], folder='by-video', **JOB)
+            self.assertEqual(os.listdir(out), [])
+
     def test_an_empty_or_foreign_file_is_refused(self):
         with tempfile.TemporaryDirectory() as out:
             with self.assertRaises(ValueError):

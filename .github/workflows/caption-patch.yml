@@ -1,0 +1,137 @@
+name: Caption patch (smooths one caption sync with Claude's answers)
+
+# An MDY caption sync is as good as the person setting the highlight: a second
+# or two behind the Rabbi, sometimes more, and words read quickly are never
+# lit. Claude reads the shiur's transcript (caption-transcript.yml) in a Claude
+# Code session and answers where each phrase really starts and where the
+# never-lit words are read (.claude/skills/patch-caption-sync). This workflow
+# is that procedure's only outward step: it patches the shiur's published
+# caption sync with those answers (tools/caption-sync/caption_patch.py).
+#
+# On the results branch it writes, for the one shiur:
+#   by-video/<the sync's own name>          the patched sync
+#   by-ref/<daf>.json                       the same, where that file holds this shiur's sync
+#   caption-plain/<the sync's own name>     the sync as the captions alone made it
+#   caption-patch-answers/<video id>.json   the answers
+#
+# The captions stay the base and the answers are a layer over them: "restore"
+# puts the plain sync back, and running again with no answers patches the
+# plain sync afresh from the kept ones (after the caption job has synced the
+# shiur again, say).
+#
+# No transcription, no ElevenLabs credit, no API credit: no key is given to
+# any step. It writes nothing unless "publish" is ticked.
+#
+# Started by hand only. Nothing starts it after a sync.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: 'YouTube id of the shiur (11 characters)'
+        required: true
+        type: string
+      answers:
+        description: 'The answers on one line (answers-input.txt). Blank: the answers already kept for the shiur'
+        required: false
+        type: string
+      publish:
+        description: 'Write the patched sync to the results branch (unticked: only report what it would do)'
+        required: false
+        type: boolean
+        default: false
+      restore:
+        description: 'Put the plain caption sync back instead (with publish ticked)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# One at a time: every run pushes to the results branch.
+concurrency:
+  group: caption-patch
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Tests of the patching
+        working-directory: MDYsync/tools/caption-sync
+        run: python3 test_caption_patch.py
+
+      # Every input goes through env, never into the script's text. The id is
+      # used only if it is a YouTube id; the answers are written to a file and
+      # read as JSON, nothing else.
+      - name: Patch the sync
+        env:
+          VIDEO_ID: ${{ github.event.inputs.video_id }}
+          ANSWERS: ${{ github.event.inputs.answers }}
+          PUBLISH: ${{ github.event.inputs.publish }}
+          RESTORE: ${{ github.event.inputs.restore }}
+        run: |
+          set -euo pipefail
+          case "$VIDEO_ID" in
+            *[!A-Za-z0-9_-]*|"") echo "Not a video id."; exit 1;;
+          esac
+          if [ "${#VIDEO_ID}" -ne 11 ]; then echo "Not a video id."; exit 1; fi
+          git config user.name "dafsync-bot"
+          git config user.email "dafsync-bot@users.noreply.github.com"
+          rm -rf /tmp/results-checkout
+          git worktree prune
+          git fetch -q origin results
+          git worktree add --detach /tmp/results-checkout origin/results
+          tool=MDYsync/tools/caption-sync/caption_patch.py
+          write=()
+          if [ "$PUBLISH" = "true" ]; then write=(--write); fi
+          if [ "$RESTORE" = "true" ]; then
+            python3 "$tool" restore --results /tmp/results-checkout --video-id="$VIDEO_ID" "${write[@]}" | tee "$RUNNER_TEMP/report.json"
+            message="Caption patch: the plain sync of ${VIDEO_ID} put back"
+          else
+            given=()
+            if [ -n "$ANSWERS" ]; then
+              printf '%s' "$ANSWERS" > "$RUNNER_TEMP/answers.json"
+              given=(--answers "$RUNNER_TEMP/answers.json")
+            fi
+            python3 "$tool" publish --results /tmp/results-checkout --video-id="$VIDEO_ID" "${given[@]}" "${write[@]}" | tee "$RUNNER_TEMP/report.json"
+            message="Caption patch of ${VIDEO_ID}"
+          fi
+          {
+            echo "### Caption patch of \`$VIDEO_ID\`"
+            echo '```json'
+            python3 -c "import json,sys; r=json.load(open(sys.argv[1])); r['refused']=r.get('refused',[])[:40]; print(json.dumps(r, ensure_ascii=False, indent=1))" "$RUNNER_TEMP/report.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$PUBLISH" != "true" ]; then
+            echo "Not published: \"publish\" was not ticked."
+            exit 0
+          fi
+          cd /tmp/results-checkout
+          for folder in by-video by-ref caption-plain caption-patch-answers; do
+            if [ -e "$folder" ]; then git add "$folder"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -q -m "$message"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:results; then
+              exit 0
+            fi
+            git fetch origin results
+            git rebase origin/results
+            sleep 2
+          done
+          echo "The patch could not be pushed."
+          exit 1
