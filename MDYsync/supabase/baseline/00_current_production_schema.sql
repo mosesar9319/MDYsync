@@ -43,7 +43,11 @@ grant usage on schema auth to anon, authenticated, service_role;
 create table if not exists auth.users (
   id uuid primary key default gen_random_uuid(),
   email text not null,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  -- Supabase sets this when the address's owner follows the confirmation link
+  -- (my_partner() reads it). Every fixture account is a confirmed one unless a
+  -- test clears it.
+  email_confirmed_at timestamptz default now()
 );
 
 -- Matches Supabase's own definition: the current request's JWT subject.

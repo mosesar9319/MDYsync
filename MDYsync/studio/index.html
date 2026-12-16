@@ -584,6 +584,29 @@
           <p class="field-note">Loading…</p>
         </div>
       </section>
+
+      <!-- Who may open a partner's dashboard (/partners/): the publisher of a
+           maggid's shiurim sees how many people learn them on DafSync. The
+           list is partner_members; see studio-partners.js. -->
+      <section class="card admin-only" id="partnersSection">
+        <div class="editor-heading">
+          <div>
+            <div class="eyebrow">Partners</div>
+            <h2>Partner dashboard access</h2>
+            <p>The email addresses that can open <a href="/partners/">the partner dashboard</a> and see the plays of their own shiurim. An address can be added before its owner has an account.</p>
+          </div>
+        </div>
+        <form class="search-notes-field" id="partnerForm">
+          <input type="email" id="partnerEmail" placeholder="name@example.org" maxlength="254" required aria-label="Email address to add">
+          <select id="partnerChoice" aria-label="Partner">
+            <option value="mdy">Mercaz Daf Yomi</option>
+          </select>
+          <button type="submit" class="button secondary small" id="partnerAdd">Add</button>
+        </form>
+        <div class="note-list" id="partnersList">
+          <p class="field-note">Loading…</p>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -771,6 +794,7 @@
   <script src="../notes.js" defer></script>
   <script src="../studio-profiles.js" defer></script>
   <script src="../studio-new-accounts.js" defer></script>
+  <script src="../studio-partners.js" defer></script>
   <script src="../player-chrome.js" defer></script>
   <script src="../nav.js" defer></script>
   <script src="../collapse.js" defer></script>

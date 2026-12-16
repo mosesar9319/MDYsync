@@ -5014,3 +5014,9 @@ body.split-view-active.switch-back-up .toast { z-index: 521; }
 .switch-back-dismiss { flex: none; width: 34px; height: 38px; border: 0; border-radius: 0 999px 999px 0; background: none; color: rgba(255,255,255,.75); font-size: 20px; line-height: 1; cursor: pointer; }
 html[dir="rtl"] .switch-back-go { padding: 0 14px 0 6px; }
 html[dir="rtl"] .switch-back-dismiss { border-radius: 999px 0 0 999px; }
+
+/* Studio: the partner dashboard's access list (studio-partners.js). */
+#partnerForm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#partnerForm input { flex: 1 1 240px; min-width: 0; }
+#partnersList .note-mod-actions { justify-content: space-between; gap: 12px; }
+#partnersList .field-note { white-space: normal; overflow: visible; text-overflow: clip; }
