@@ -269,3 +269,9 @@
   for = "/browse/*"
   [headers.values]
     Permissions-Policy = "camera=(), microphone=(self), geolocation=()"
+
+# Demo pages made for pitch conversations: shareable by link, never indexed.
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

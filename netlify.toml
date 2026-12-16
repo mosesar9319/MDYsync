@@ -14,9 +14,3 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-
-# Demo pages made for pitch conversations: shareable by link, never indexed.
-[[headers]]
-  for = "/demo/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
