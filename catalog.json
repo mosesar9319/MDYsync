@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T12:30:21.157Z",
+  "generatedAt": "2026-12-17T13:01:33.222Z",
   "tractates": {
     "Arakhin": [
       {
@@ -670,6 +670,12 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 4090
+        },
+        "chazarahHe": {
+          "videoId": "YrKc48SpXsk",
+          "label": "חזרה - ערכין דף ל | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a",
+          "published": "2026-12-17T12:33:44+00:00"
         }
       }
     ],
