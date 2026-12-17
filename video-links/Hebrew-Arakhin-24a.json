@@ -1,13 +1,8 @@
 {
+  "label": "מרכז דף יומי - ערכין דף כד. - ר' אלי סטפנסקי שליט\"א",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=4WK0E05MFxg",
-  "videoId": "4WK0E05MFxg",
-  "label": "מרכז דף יומי - ערכין דף כד. - ר' אלי סטפנסקי שליט\"א",
-  "coveredRefs": [
-    "Arakhin 23b",
-    "Arakhin 24a",
-    "Arakhin 24b"
-  ],
-  "source": "channel-auto",
-  "locked": false
+  "videoId": "4WK0E05MFxg"
 }
