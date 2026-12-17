@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:35:20.027Z",
+  "generatedAt": "2026-12-17T05:10:19.620Z",
   "tractates": {
     "Arakhin": [
       {
@@ -664,6 +664,13 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 4801
+        },
+        "regularEn": {
+          "videoId": "G_8stvbbo78",
+          "label": "Daf Yomi Arachin Daf 30 by R’ Eli Stefansky (unedited)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ],
