@@ -10,7 +10,7 @@
   "source": "live-auto",
   "liveBroadcast": true,
   "liveStatus": "finished",
-  "durationSeconds": 4090,
+  "durationSeconds": 4089,
   "actualStartTime": "2026-12-17T05:09:17Z",
   "actualEndTime": "2026-12-17T06:17:28Z",
   "locked": false,
@@ -19,15 +19,5 @@
     "seconds": 4090,
     "firstSeenAt": "2026-12-17T06:20:16.950Z"
   },
-  "alignmentDispatchedAt": "2026-12-17T12:30:17.773Z",
-  "pendingEdit": {
-    "videoId": "3ZduVpc6npc",
-    "label": "Daf Yomi Arachin Daf 30 by R' Eli Stefansky",
-    "coveredRefs": [
-      "Arakhin 29b",
-      "Arakhin 30a",
-      "Arakhin 30b"
-    ],
-    "dispatchedAt": "2026-12-17T13:01:22.364Z"
-  }
+  "alignmentDispatchedAt": "2026-12-17T12:30:17.773Z"
 }
