@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T18:35:19.837Z",
+  "generatedAt": "2026-12-17T18:55:34.447Z",
   "tractates": {
     "Arakhin": [
       {
@@ -684,6 +684,16 @@
           "label": "CHAZARAH - Arachin Daf 30 | \"Nothing but the Daf\" with R' Eli Stefansky",
           "amud": "a",
           "published": "2026-12-17T17:49:29+00:00"
+        }
+      },
+      {
+        "daf": 31,
+        "regularHe": {
+          "videoId": "ddK1OpeNSMg",
+          "label": "מרכז דף יומי -  ערכין דף לא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ],
