@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:40:23.657Z",
+  "generatedAt": "2026-12-17T16:23:26.396Z",
   "tractates": {
     "Arakhin": [
       {
@@ -578,8 +578,7 @@
         "chazarahHe": {
           "videoId": "wIf84wFFhhE",
           "label": "חזרה - ערכין דף כו | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-13T21:59:49+00:00"
+          "amud": "a"
         }
       },
       {
@@ -615,8 +614,7 @@
         "chazarahEn": {
           "videoId": "J3LJ15--W_U",
           "label": "CHAZARAH - Arachin Daf 28 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-15T15:14:13+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "JPPOG3WzjuE",
@@ -626,8 +624,7 @@
         "chazarahHe": {
           "videoId": "d5T162-i5II",
           "label": "חזרה - ערכין דף כח | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-15T12:17:05+00:00"
+          "amud": "a"
         }
       },
       {
@@ -640,29 +637,26 @@
           "liveStatus": "finished",
           "durationSeconds": 3853
         },
-        "chazarahHe": {
-          "videoId": "90GUJ_CwpEg",
-          "label": "חזרה - ערכין דף כט | \"רק הדף\" עם ר' אלי סטפנסקי",
+        "chazarahEn": {
+          "videoId": "qbNfwsVT0oc",
+          "label": "CHAZARAH - Arachin Daf 29 | \"Nothing but the Daf\" with R' Eli Stefansky",
           "amud": "a",
-          "published": "2026-12-16T16:17:59+00:00"
+          "published": "2026-12-16T12:24:44+00:00"
         },
         "regularHe": {
           "videoId": "wGIg79buVFY",
           "label": "מרכז דף יומי - ערכין דף כט. - ר' אלי סטפנסקי שליט\"א",
           "amud": "a",
           "published": "2026-12-16T06:05:36+00:00"
+        },
+        "chazarahHe": {
+          "videoId": "90GUJ_CwpEg",
+          "label": "חזרה - ערכין דף כט | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a"
         }
       },
       {
         "daf": 30,
-        "regularHe": {
-          "videoId": "QVVKWKj3-Ag",
-          "label": "מרכז דף יומי -  ערכין דף ל. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 4801
-        },
         "regularEn": {
           "videoId": "G_8stvbbo78",
           "label": "Daf Yomi Arachin Daf 30 by R’ Eli Stefansky (unedited)",
@@ -670,6 +664,14 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 4090
+        },
+        "regularHe": {
+          "videoId": "QVVKWKj3-Ag",
+          "label": "מרכז דף יומי -  ערכין דף ל. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "finished",
+          "durationSeconds": 4801
         },
         "chazarahHe": {
           "videoId": "YrKc48SpXsk",
@@ -5618,6 +5620,17 @@
               "published": "2026-12-16T05:03:20.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQwZqGfxogQ92NUWAgFVyVohGCnbTxJO4uO5s2A8d1p2WUQ9PQ6dwiINyBwRrjDIRVqrlbeh9iex-CgAC1RdByYmxBKIVygiCjKh5hdWQvZC9BcmFjaGluIDMwXzIxNTg0NTQwNC5tcDM/Arachin%2030_215845404.mp3"
+            }
+          },
+          {
+            "daf": 31,
+            "regularEn": {
+              "videoId": "L0215970988",
+              "label": "Eruchin 31",
+              "amud": "a",
+              "published": "2026-12-17T15:56:24.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQ4a3gjAEaINH-JgL80Mp_J-Rcuz01nBGNXx_jSNK62Uy7alGyAsBOIiCR17sAfiw3ZBdeFHOSDWTAgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAzMV8yMTU5NzA5ODgubXAz/Arachin%2031_215970988.mp3"
             }
           }
         ],
