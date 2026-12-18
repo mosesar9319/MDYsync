@@ -10,13 +10,13 @@
   "source": "live-auto",
   "liveBroadcast": true,
   "liveStatus": "finished",
-  "durationSeconds": 4595,
+  "durationSeconds": 4592,
   "actualStartTime": "2026-12-18T11:57:08Z",
   "actualEndTime": "2026-12-18T13:13:44Z",
   "locked": false,
   "liveCaptionsDispatchedAt": "2026-12-18T13:10:15.467Z",
   "lengthCheck": {
-    "seconds": 4595,
-    "firstSeenAt": "2026-12-18T13:14:55.248Z"
+    "seconds": 4592,
+    "firstSeenAt": "2026-12-18T13:20:17.080Z"
   }
 }
