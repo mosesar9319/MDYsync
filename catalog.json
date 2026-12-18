@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:55:18.528Z",
+  "generatedAt": "2026-12-18T16:17:34.594Z",
   "tractates": {
     "Arakhin": [
       {
@@ -665,6 +665,12 @@
           "liveStatus": "finished",
           "durationSeconds": 4089
         },
+        "chazarahEn": {
+          "videoId": "LTIv_yJZLqM",
+          "label": "CHAZARAH - Arachin Daf 30 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-17T17:49:29+00:00"
+        },
         "regularHe": {
           "videoId": "QVVKWKj3-Ag",
           "label": "מרכז דף יומי -  ערכין דף ל. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
@@ -678,24 +684,10 @@
           "label": "חזרה - ערכין דף ל | \"רק הדף\" עם ר' אלי סטפנסקי",
           "amud": "a",
           "published": "2026-12-17T12:33:44+00:00"
-        },
-        "chazarahEn": {
-          "videoId": "LTIv_yJZLqM",
-          "label": "CHAZARAH - Arachin Daf 30 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-17T17:49:29+00:00"
         }
       },
       {
         "daf": 31,
-        "regularHe": {
-          "videoId": "ddK1OpeNSMg",
-          "label": "מרכז דף יומי -  ערכין דף לא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 5263
-        },
         "regularEn": {
           "videoId": "5UqV0C8ESMY",
           "label": "Daf Yomi Arachin Daf 31 by R’ Eli Stefansky (unedited)",
@@ -703,6 +695,14 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 3758
+        },
+        "regularHe": {
+          "videoId": "ddK1OpeNSMg",
+          "label": "מרכז דף יומי -  ערכין דף לא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "finished",
+          "durationSeconds": 5263
         }
       },
       {
@@ -5667,6 +5667,17 @@
               "published": "2026-12-17T15:56:24.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQ4a3gjAEaINH-JgL80Mp_J-Rcuz01nBGNXx_jSNK62Uy7alGyAsBOIiCR17sAfiw3ZBdeFHOSDWTAgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAzMV8yMTU5NzA5ODgubXAz/Arachin%2031_215970988.mp3"
+            }
+          },
+          {
+            "daf": 32,
+            "regularEn": {
+              "videoId": "L0216058267",
+              "label": "Eruchin 32",
+              "amud": "a",
+              "published": "2026-12-18T16:11:07.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQ4vGgfhogSXnw7xoqVDG9-8XhmgQTb0HDeBjucKfjG3sg-NgGyPkiIJDYSEVblx4VMdTqT0tt7QWCgAC1RdByYmxBKIVygiCjKh5hdWQvZC9BcmFjaGluIDMyXzIxNjA1ODI2Ny5tcDM/Arachin%2032_216058267.mp3"
             }
           }
         ],
