@@ -1,0 +1,17 @@
+{
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=UYLgrWsOxQY",
+  "videoId": "UYLgrWsOxQY",
+  "label": "מרכז דף יומי -  ערכין דף לג. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+  "coveredRefs": [
+    "Arakhin 33a",
+    "Arakhin 33b"
+  ],
+  "source": "live-auto",
+  "liveBroadcast": true,
+  "liveStatus": "live",
+  "durationSeconds": null,
+  "actualStartTime": "2026-12-19T19:22:37Z",
+  "actualEndTime": null,
+  "locked": false
+}
