@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T16:23:29.760Z",
+  "generatedAt": "2026-12-20T17:01:28.292Z",
   "tractates": {
     "Arakhin": [
       {
@@ -761,6 +761,12 @@
           "label": "חזרה - ערכין דף לג | \"רק הדף\" עם ר' אלי סטפנסקי",
           "amud": "a",
           "published": "2026-12-20T14:06:29+00:00"
+        },
+        "chazarahEn": {
+          "videoId": "3oInGo0vZqk",
+          "label": "CHAZARAH - Arachin Daf 33 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-20T16:02:19+00:00"
         }
       }
     ],
