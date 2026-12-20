@@ -10,24 +10,14 @@
   "source": "live-auto",
   "liveBroadcast": true,
   "liveStatus": "finished",
-  "durationSeconds": 4015,
+  "durationSeconds": 4008,
   "actualStartTime": "2026-12-20T05:12:01Z",
   "actualEndTime": "2026-12-20T06:18:57Z",
   "locked": false,
   "liveCaptionsDispatchedAt": "2026-12-20T06:15:13.858Z",
   "lengthCheck": {
-    "seconds": 4015,
-    "firstSeenAt": "2026-12-20T06:19:46.317Z"
+    "seconds": 4008,
+    "firstSeenAt": "2026-12-20T18:25:13.392Z"
   },
-  "alignmentDispatchedAt": "2026-12-20T12:30:16.945Z",
-  "pendingEdit": {
-    "videoId": "MYiNUD3kJ08",
-    "label": "Daf Yomi Arachin Daf 33 by R' Eli Stefansky",
-    "coveredRefs": [
-      "Arakhin 32b",
-      "Arakhin 33a",
-      "Arakhin 33b"
-    ],
-    "dispatchedAt": "2026-12-20T13:01:17.018Z"
-  }
+  "alignmentDispatchedAt": "2026-12-20T12:30:16.945Z"
 }
