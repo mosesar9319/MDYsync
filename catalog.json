@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T05:55:17.116Z",
+  "generatedAt": "2026-12-20T06:01:52.589Z",
   "tractates": {
     "Arakhin": [
       {
@@ -657,14 +657,6 @@
       },
       {
         "daf": 30,
-        "regularEn": {
-          "videoId": "G_8stvbbo78",
-          "label": "Daf Yomi Arachin Daf 30 by R’ Eli Stefansky (unedited)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 4089
-        },
         "chazarahEn": {
           "videoId": "LTIv_yJZLqM",
           "label": "CHAZARAH - Arachin Daf 30 | \"Nothing but the Daf\" with R' Eli Stefansky",
@@ -686,22 +678,6 @@
       },
       {
         "daf": 31,
-        "regularEn": {
-          "videoId": "5UqV0C8ESMY",
-          "label": "Daf Yomi Arachin Daf 31 by R’ Eli Stefansky (unedited)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 3753
-        },
-        "regularHe": {
-          "videoId": "ddK1OpeNSMg",
-          "label": "מרכז דף יומי -  ערכין דף לא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 5263
-        },
         "chazarahEn": {
           "videoId": "Z0V-3jPAwsE",
           "label": "CHAZARAH - Arachin Daf 31 | \"Nothing but the Daf\" with R' Eli Stefansky",
