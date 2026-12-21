@@ -140,6 +140,9 @@
       words: coverage.words,
       finished,
       finished_at: finished ? shiur.finishedAt : null,
+      // This is the shiur's own row. A hand mark lives on a different one
+      // (shiur_key "manual:<tractate>:<daf>") and is never written here, so
+      // listening cannot clear a status the learner set.
       manual: false,
       updated_at: new Date().toISOString(),
     }).then(({ error }) => {

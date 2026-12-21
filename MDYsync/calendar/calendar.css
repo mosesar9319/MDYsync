@@ -216,6 +216,30 @@ html[lang="he"] .cal-mas { font-size: 13px; letter-spacing: 0; }
 .cal-secondary:hover { background: var(--bg-soft); }
 .cal-secondary:disabled { cursor: default; color: var(--muted); }
 
+/* Completed, partially completed, not completed. Three equal choices, each a
+   full touch target, wrapping onto its own row only on the narrowest phones. */
+.cal-completion-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cal-completion-choice {
+  min-height: 44px; padding: 8px 6px; border-radius: 12px; border: 1px solid var(--line-strong); background: #fff;
+  color: #3d4d63; font-size: 12.5px; font-weight: 700; line-height: 1.25; text-wrap: balance; cursor: pointer;
+}
+.cal-completion-choice:hover { background: var(--bg-soft); }
+.cal-completion-choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cal-completion-choice:disabled { cursor: default; opacity: .7; }
+.cal-completion-choice.is-none[aria-pressed="true"] { background: #fdf6f3; border-color: var(--cal-miss); color: var(--cal-miss-ink); }
+.cal-completion-choice.is-partial[aria-pressed="true"] { background: var(--cal-part-wash); border-color: var(--cal-part); color: var(--cal-part-ink); }
+.cal-completion-choice.is-done[aria-pressed="true"] { background: var(--cal-done-wash); border-color: var(--cal-done); color: var(--cal-done-ink); }
+.cal-completion-auto {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; padding: 6px 0; border: 0; background: none;
+  font-size: 13.5px; font-weight: 700; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.cal-completion-auto:hover { color: var(--accent-strong, var(--accent)); }
+.cal-completion-auto:disabled { cursor: default; opacity: .7; }
+.cal-completion .cal-quiet { margin-top: 8px; }
+@media (max-width: 380px) {
+  .cal-completion-choices { grid-template-columns: 1fr; }
+}
+
 /* --- Narrower screens: the day goes under the month, then becomes a sheet ---------------- */
 @media (max-width: 1240px) {
   .cal-layout { grid-template-columns: minmax(0, 1fr); }

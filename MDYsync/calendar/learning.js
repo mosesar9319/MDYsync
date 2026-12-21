@@ -2,7 +2,7 @@
 //
 // Reads the learner's own rows of the `learning` table (written by
 // learning-tracker.js while a shiur plays), works each daf out from them
-// (shared/daf-progress.mjs), marks a daf as learned by hand, and finds where
+// (shared/daf-progress.mjs), sets a daf's completion by hand, and finds where
 // in which shiur an outstanding stretch is read, and which printed line of
 // the daf it starts on.
 
@@ -71,9 +71,10 @@ export async function trackingSince() {
 //   cycle   the masechtos of the Daf Yomi cycle: [{ name, startDaf, endDaf }]
 //
 // A daf counts once it is done by the rule (shared/daf-progress.mjs): a shiur
-// heard to its end, or marked by hand. A daf part learned does not add to
-// the count; how much of it is learned is kept apart (`part`, in dapim), for
-// a lighter stretch on a bar.
+// heard to its end, or marked completed by hand. A daf part learned does not
+// add to the count; how much of it is learned is kept apart (`part`, in
+// dapim), for a lighter stretch on a bar. A hand mark of "not completed"
+// keeps the daf out of both.
 //
 // Returns { masechtos: [{ done: Set<daf>, part }], done, part }, the
 // masechtos in the order given.
@@ -105,15 +106,43 @@ export async function progressOf(tractate, daf) {
   return { ...dafProgress({ tractate, daf, records }), records };
 }
 
-// Marks a daf as learned by hand, or takes the mark off.
-export async function setMarked(tractate, daf, marked) {
+// Sets what the learner says of a daf, or clears it so the shiurim he heard
+// decide again.
+//
+//   status   'done' | 'partial' | 'none' | null
+//            null deletes the hand mark. The shiur rows are left as they are:
+//            listening writes those, and never this one (learning-tracker.js).
+//
+// The choice is stored on that same manual row, in columns it already has
+// (shared/daf-progress.mjs manualChoice): finished for completed, a position
+// for partially completed, and neither for not completed. No new column.
+export async function setCompletion(tractate, daf, status) {
   const id = forLearner();
   if (!id) return false;
   const key = `manual:${tractate}:${daf}`;
+  if (status == null) {
+    const { error } = await auth().client.from('learning').delete().eq('user_id', id).eq('shiur_key', key);
+    if (error) return false;
+    everything = null;
+    return true;
+  }
+  if (status !== 'done' && status !== 'partial' && status !== 'none') return false;
   const now = new Date().toISOString();
-  const { error } = marked
-    ? await auth().client.from('learning').upsert({ user_id: id, shiur_key: key, tractate, daf, maggid: 'manual', manual: true, finished: true, finished_at: now, updated_at: now })
-    : await auth().client.from('learning').delete().eq('user_id', id).eq('shiur_key', key);
+  const { error } = await auth().client.from('learning').upsert({
+    user_id: id,
+    shiur_key: key,
+    tractate,
+    daf,
+    maggid: 'manual',
+    manual: true,
+    finished: status === 'done',
+    finished_at: status === 'done' ? now : null,
+    // A position with finished false is the "partially completed" choice.
+    // The shiur rows are what actually count words; this number is only the mark.
+    position_seconds: status === 'partial' ? 1 : 0,
+    duration_seconds: status === 'partial' ? 2 : null,
+    updated_at: now,
+  });
   if (error) return false;
   everything = null;
   return true;

@@ -96,6 +96,18 @@ test.describe('The player keeps what was heard', () => {
     await open(page, null);
     expect(await play(page, 95, 216)).toEqual([]);
   });
+
+  test('hearing a shiur does not change a completion the learner set by hand', async ({ page }) => {
+    await open(page, USERS.ordinary, [{
+      user_id: USERS.ordinary.id, shiur_key: 'manual:Chullin:89', tractate: 'Chullin', daf: 89,
+      maggid: 'manual', manual: true, finished: false, position_seconds: 0,
+    }]);
+    const rows = await play(page, 95, 216);
+    const manual = rows.find((row) => row.shiur_key === 'manual:Chullin:89');
+    const shiur = rows.find((row) => row.shiur_key === 'default:en:regular:Chullin:89');
+    expect(manual).toMatchObject({ manual: true, finished: false, position_seconds: 0 });
+    expect(shiur).toMatchObject({ manual: false, finished: true });
+  });
 });
 
 // --- The calendar ----------------------------------------------------------------------
@@ -222,18 +234,58 @@ test.describe('The calendar as a tracker', () => {
     await expect(go).toHaveAttribute('href', '/player/?ref=Arakhin%206a&maggid=bornstein&t=800');
   });
 
-  test('a daf can be marked as learned by hand, and the mark taken off', async ({ page }, info) => {
+  test('a daf can be set completed, partially completed, or not completed by hand', async ({ page }, info) => {
     await openCalendar(page);
     await openDay(page, info, 11, 21);
     const panel = page.locator('#calDay');
-    await panel.getByRole('button', { name: 'Mark as learned' }).click();
+    const choice = (value) => panel.locator(`[data-completion="${value}"]`);
+    await expect(choice('none')).toHaveAttribute('aria-pressed', 'true');
+    await expect(panel.locator('[data-completion]')).toHaveText(['Not completed', 'Partially completed', 'Completed']);
+    // Each choice is a full touch target and stays inside the day, on a phone and on a computer.
+    const panelBox = await panel.boundingBox();
+    for (const value of ['none', 'partial', 'done']) {
+      const box = await choice(value).boundingBox();
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      expect(box.x).toBeGreaterThanOrEqual(panelBox.x - 1);
+      expect(box.x + box.width).toBeLessThanOrEqual(panelBox.x + panelBox.width + 1);
+    }
+
+    await choice('partial').click();
+    await expect(cell(page, 11, 21)).toHaveClass(/is-partial/);
+    await expect(panel.locator('.cal-state')).toContainText('Marked as partially completed.');
+    await expect(choice('partial')).toHaveAttribute('aria-pressed', 'true');
+
+    await choice('done').click();
     await expect(cell(page, 11, 21)).toHaveClass(/is-done/);
-    await expect(panel.locator('.cal-state')).toContainText('Marked as learned.');
+    await expect(panel.locator('.cal-state')).toContainText('Marked as completed.');
     await expect(page.locator('#calSummary .cal-tile').nth(1)).toContainText('1 daf not finished');
-    // A daf marked by hand counts as finished.
+    // A daf marked completed counts as finished.
     await expect(page.locator('#calSummary .cal-tile-you').first()).toHaveText('You: 2 of 33 dapim learned · 2 behind');
-    await panel.getByRole('button', { name: 'Remove my mark' }).click();
+
+    await choice('none').click();
     await expect(cell(page, 11, 21)).toHaveClass(/is-missed/);
+    await expect(panel.locator('.cal-state')).toContainText('Marked as not completed.');
+    await panel.getByRole('button', { name: "Follow what I've heard" }).click();
+    await expect(cell(page, 11, 21)).toHaveClass(/is-missed/);
+    await expect(panel.locator('.cal-state')).toContainText('Not learned yet');
+    await expect(panel.getByRole('button', { name: "Follow what I've heard" })).toHaveCount(0);
+
+    // A daf finished by listening can be set back. The shiur row stays, so
+    // following what was heard brings the day back to done.
+    await openDay(page, info, 11, 20);
+    await choice('none').click();
+    await expect(cell(page, 11, 20)).toHaveClass(/is-missed/);
+    const marked = await page.evaluate(() => window.__DAFSYNC_TEST_DB__.learning.map((row) => ({
+      key: row.shiur_key, manual: Boolean(row.manual), finished: Boolean(row.finished), position_seconds: Number(row.position_seconds) || 0,
+    })));
+    expect(marked).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: 'default:en:regular:Arakhin:3', manual: false, finished: true }),
+      expect.objectContaining({ key: 'manual:Arakhin:3', manual: true, finished: false, position_seconds: 0 }),
+    ]));
+    expect(marked.some((row) => row.key === 'manual:Arakhin:4')).toBe(false);
+    await panel.getByRole('button', { name: "Follow what I've heard" }).click();
+    await expect(cell(page, 11, 20)).toHaveClass(/is-done/);
+    await expect(panel.locator('.cal-state')).toContainText('Learned to the end.');
   });
 
   test('signed out, or with nothing learned yet: the plain calendar', async ({ page }) => {

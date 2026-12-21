@@ -10,7 +10,9 @@
 // For a signed-in learner it is also the tracker: each day shows what he has
 // learned of its daf (learning.js works it out from the shiurim he heard),
 // and the day says which line he is up to, or which words are outstanding,
-// with one button back to that spot in a shiur.
+// with one button back to that spot in a shiur. He can also set the day
+// himself -- completed, partially completed, or not completed -- and that
+// choice is kept over whatever the shiurim say until he lets them decide.
 //
 // The wording is written in English here; i18n.js puts it into Hebrew (i18n-
 // he.js has each sentence). Dates and daf names are made in the reader's
@@ -19,7 +21,7 @@
 import { CYCLE, CYCLE_LENGTH, dafYomiOfDay, dateOfDay, dayNumber, localDayNumber, masechtaDays } from '/shared/daf-yomi.mjs';
 import { hebrewNumeral } from '/shared/masechtos.mjs';
 import { dafNotes, dayNotes, isoOfDate, saveDayNote } from './day-notes.js';
-import { learnedDapim, learnerId, playerUrl, printedLine, progressOf, setMarked, trackingSince, whereToLearn } from './learning.js';
+import { learnedDapim, learnerId, playerUrl, printedLine, progressOf, setCompletion, trackingSince, whereToLearn } from './learning.js';
 
 const $ = (id) => document.getElementById(id);
 const HE = document.documentElement.lang === 'he';
@@ -112,10 +114,10 @@ const dafTitle = (daf) => { const label = dafLabel(daf); return `${label.name} $
 // --- What the learner has learned ---------------------------------------------
 //
 // A day's state, for a signed-in learner:
-//   done     the daf is learned (a shiur heard to its end, or marked by hand)
+//   done     the daf is learned (a shiur heard to its end, or marked completed)
 //   gap      a shiur was finished, and a few words are still outstanding
-//   partial  part of the daf is learned: the line he is up to
-//   missed   the day has passed with nothing learned
+//   partial  part of the daf is learned: the line he is up to, or a hand mark
+//   missed   the day has passed with nothing learned, or he marked it not completed
 //   none     nothing to show (not signed in, a day to come, or before he began)
 const learned = new Map();          // day -> progressOf()'s answer
 let since = null;                   // the day his tracking began
@@ -129,6 +131,9 @@ const hasNotes = (day) => noted.has(isoOfDate(dateOfDay(day))) || Boolean(writte
 function stateOf(day) {
   const progress = learned.get(day);
   if (progress && progress.status !== 'none') return progress.status;
+  // A hand mark of "not completed" shows on a day that has passed, including
+  // one from before tracking began. Today stays unmarked until the day is over.
+  if (progress?.manualChoice === 'none' && day < today) return 'missed';
   if (learnerId() && since !== null && day < today && day >= since) return 'missed';
   return 'none';
 }
@@ -438,10 +443,12 @@ async function renderDay() {
   const gap = progress?.gaps[0] || null;
   let card = '';
   if (state === 'done') {
-    const note = progress.manual ? 'Marked as learned.'
+    const note = progress.manual ? 'Marked as completed.'
       : progress.tail ? `<span translate="no">${either(`The last ${words(progress.tail.count)} of the daf are read at the start of the next shiur.`, `${words(progress.tail.count)} אחרונות של הדף נקראות בתחילת השיעור הבא.`)}</span>`
         : 'Learned to the end.';
     card = `<div class="cal-state is-done"><span class="cal-state-ring">${ring('done', 1, 40)}</span><div><strong>Done</strong><span>${note}</span></div></div>`;
+  } else if (state === 'partial' && progress?.manualOnly) {
+    card = `<div class="cal-state is-partial"><span class="cal-state-ring">${ring('partial', progress.percent, 40)}</span><div><strong>Partially completed</strong><span>Marked as partially completed.</span></div></div>`;
   } else if (state === 'gap' || state === 'partial') {
     const title = state === 'gap' ? either(`${words(progress.outstanding)} still to learn`, `נותרו ${words(progress.outstanding)} ללמוד`)
       : either(`In progress · ${Math.round(progress.percent * 100)}%`, `באמצע · ${Math.round(progress.percent * 100)}%`);
@@ -450,13 +457,28 @@ async function renderDay() {
     card = `<div class="cal-state is-${state}"><span class="cal-state-ring">${ring(state, progress.percent, 40)}</span><div translate="no"><strong>${title}</strong><span id="calWhere">${where}</span></div></div>
       <div id="calGo"></div>`;
   } else if (state === 'missed') {
-    card = `<div class="cal-state is-missed"><span class="cal-state-ring">${ring('missed', 0, 40)}</span><div><strong>Not learned yet</strong><span>${shiurim?.length ? 'Pick a shiur below to learn it.' : 'Mark it below once you have learned it.'}</span></div></div>`;
+    const missedNote = progress?.manualChoice === 'none' ? 'Marked as not completed.'
+      : (shiurim?.length ? 'Pick a shiur below to learn it.' : 'Mark it below once you have learned it.');
+    card = `<div class="cal-state is-missed"><span class="cal-state-ring">${ring('missed', 0, 40)}</span><div><strong>Not learned yet</strong><span>${missedNote}</span></div></div>`;
   }
+
+  // Completed, partially completed, or not completed -- his own choice, kept
+  // on the manual row. Days still to come have nothing to set.
+  const bucket = state === 'done' ? 'done' : (state === 'partial' || state === 'gap' ? 'partial' : 'none');
+  const completion = learnerId() && day <= today ? `<div class="cal-section cal-completion">
+      <h3 id="calCompletionLabel">Mark this daf</h3>
+      <div class="cal-completion-choices" role="group" aria-labelledby="calCompletionLabel">
+        ${[['none', 'Not completed'], ['partial', 'Partially completed'], ['done', 'Completed']].map(([value, label]) =>
+          `<button type="button" class="cal-completion-choice is-${value}" data-completion="${value}" aria-pressed="${bucket === value}">${label}</button>`).join('')}
+      </div>
+      ${progress?.manual ? '<p class="cal-quiet">Marked by hand. What you have heard is kept.</p><button type="button" class="cal-completion-auto" id="calFollow">Follow what I\'ve heard</button>' : ''}
+      <span class="cal-note-status" id="calCompletionStatus" role="status"></span>
+    </div>` : '';
 
   // The daf as two strips, amud a and amud b: learned, outstanding, and the
   // end a finished shiur left for the next one.
   let map = '';
-  if (progress?.known && (state === 'gap' || state === 'partial' || (state === 'done' && progress.tail))) {
+  if (progress?.known && !progress.manualOnly && (state === 'gap' || state === 'partial' || (state === 'done' && progress.tail))) {
     const sizeOf = (amud) => progress.records.reduce((best, record) => Math.max(best, (record.words?.[amud] || []).reduce((sum, n) => sum + n, 0)), 0);
     const strip = (letter) => {
       const amud = `${daf.masechta.name} ${daf.daf}${letter}`;
@@ -493,13 +515,11 @@ async function renderDay() {
   }
 
   const ref = encodeURIComponent(`${daf.masechta.name} ${daf.daf}a`);
-  const canMark = Boolean(learnerId()) && day <= today && (state !== 'done' || progress?.manual);
   const actions = `<div class="cal-actions">
       ${daf.masechta.onSite ? `<a class="cal-secondary" href="/browse/?ref=${ref}">Open the daf</a>` : ''}
       ${shiurim?.length ? `<a class="cal-secondary" href="/${daf.masechta.slug}/${daf.daf}/">About this daf</a>` : ''}
-      ${canMark ? `<button type="button" class="cal-secondary" id="calMark">${progress?.manual ? 'Remove my mark' : 'Mark as learned'}</button>` : ''}
     </div>`;
-  panel.querySelector('.cal-day-body').innerHTML = `${card}${map}${list}${notes}${actions}`;
+  panel.querySelector('.cal-day-body').innerHTML = `${card}${completion}${map}${list}${notes}${actions}`;
   $('calNoteSignIn')?.addEventListener('click', () => document.getElementById('signInButton')?.click());
 
   // The day's note keeps itself: a moment after the typing stops, and when
@@ -524,11 +544,29 @@ async function renderDay() {
   }
   panel.classList.add(`is-${state}`);
 
-  $('calMark')?.addEventListener('click', async (event) => {
-    event.currentTarget.disabled = true;
-    await setMarked(daf.masechta.name, daf.daf, !progress?.manual);
+  // A choice that is already showing does nothing. Another choice is kept
+  // on the manual row; "Follow what I've heard" takes that row away, and the
+  // shiurim he actually heard decide the day again.
+  const chooseCompletion = async (status) => {
+    const buttons = [...panel.querySelectorAll('[data-completion], #calFollow')];
+    buttons.forEach((button) => { button.disabled = true; });
+    const saved = await setCompletion(daf.masechta.name, daf.daf, status);
+    if (view.selected !== day) return;
+    if (!saved) {
+      buttons.forEach((button) => { button.disabled = false; });
+      const statusLine = $('calCompletionStatus');
+      if (statusLine) statusLine.textContent = say('Could not save. Try again.');
+      return;
+    }
     loadLearning();
+  };
+  panel.querySelectorAll('[data-completion]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      chooseCompletion(button.dataset.completion);
+    });
   });
+  $('calFollow')?.addEventListener('click', () => chooseCompletion(null));
 
   // The way back in: the printed line the outstanding stretch starts on, and
   // the shiur that reads it, at that moment.

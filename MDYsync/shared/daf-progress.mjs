@@ -12,6 +12,10 @@
 //     done -- even when that shiur stopped twenty words short of the end of
 //     amud b, as a maggid shiur who runs out of time does. He will read those
 //     words at the start of tomorrow's shiur.
+//   * A hand mark stands over the shiur. The learner can set a daf completed,
+//     partly completed, or not completed (manualChoice). What he heard stays
+//     on the shiur's own rows; the mark is a separate row and is not rewritten
+//     when a shiur plays.
 //   * Tomorrow settles it. Once anything past that point has been heard, the
 //     words nobody read to him are owed: a learner who goes on with another
 //     maggid, whose shiur opens at the last twelve words, has eight words of
@@ -204,6 +208,42 @@ export function heardMostOf(ranges, duration) {
 const FEW_WORDS = 60;
 const FEW_SHARE = 0.15;
 
+// The choice a hand mark records, or null when the row is not one.
+//
+// Kept in columns the learning table already has, so nothing new is added:
+//   finished true          completed
+//   finished false, and a position   partially completed
+//   finished false, no position      not completed
+// A mark written before the choice existed set finished and means completed:
+// that was the only choice there was.
+export function manualChoice(record) {
+  if (!record || !record.manual) return null;
+  if (record.finished === false) return Number(record.position_seconds) > 0 ? 'partial' : 'none';
+  return 'done';
+}
+
+// The hand mark wins over what the shiurim add up to. A 'partial' mark keeps
+// a real in-progress or few-words picture when there is one; otherwise it
+// stands on its own as half the daf.
+function withChoice(auto, choice) {
+  if (choice === 'done') {
+    return { ...auto, status: 'done', manual: true, manualChoice: 'done', learned: auto.total || 0, outstanding: 0, percent: 1, gaps: [], tail: null };
+  }
+  if (choice === 'none') {
+    return { ...auto, status: 'none', manual: true, manualChoice: 'none', started: false, learned: 0, outstanding: 0, percent: 0, gaps: [], tail: null };
+  }
+  if (choice === 'partial') {
+    const real = (auto.status === 'partial' || auto.status === 'gap') && auto.percent > 0 && auto.percent < 1;
+    if (real) return { ...auto, manual: true, manualChoice: 'partial' };
+    return {
+      ...auto,
+      status: 'partial', manual: true, manualChoice: 'partial', manualOnly: true,
+      learned: auto.total ? auto.total / 2 : 0, outstanding: 0, percent: 0.5, gaps: [], tail: null,
+    };
+  }
+  return auto;
+}
+
 // What a learner has learned of a daf.
 //
 //   tractate, daf   the daf ("Arakhin", 6)
@@ -216,7 +256,10 @@ const FEW_SHARE = 0.15;
 //
 // Returns {
 //   status        'none' | 'partial' | 'gap' | 'done'
-//   manual        marked as learned by hand
+//   manual        a hand mark is set, whichever choice it records
+//   manualChoice  'done' | 'partial' | 'none' | null  (null: no hand mark)
+//   manualOnly    a 'partial' mark with nothing partly heard underneath, so
+//                 the half shown is the mark's own and not a count of words
 //   started       he heard some of this daf in a shiur on this daf
 //   known         the daf's words are known (a synced shiur was heard)
 //   total         words on the daf (0 when not known)
@@ -235,7 +278,8 @@ export function dafProgress({ tractate, daf, records }) {
   const next = [amudKey(tractate, daf + 1, 'a'), amudKey(tractate, daf + 1, 'b')];
   const all = (records || []).filter((record) => record && record.tractate === tractate);
   const own = all.filter((record) => Number(record.daf) === Number(daf));
-  const manual = own.some((record) => record.manual);
+  const choice = manualChoice(own.find((record) => record.manual));
+  const manual = choice != null;
   const shiurim = own.filter((record) => !record.manual);
 
   // The daf's words: the fullest account any shiur gives of each amud.
@@ -264,7 +308,10 @@ export function dafProgress({ tractate, daf, records }) {
 
   const heardOwn = shiurim.some((record) => keys.some((key) => record.heard?.[key]?.length));
   const heardUnsynced = shiurim.some((record) => !Object.keys(record.reads || {}).length && Number(record.position_seconds) > 0);
-  const started = manual || heardOwn || heardUnsynced;
+  // A 'partial' mark with nothing heard still has to be worked out, so the
+  // half it shows is the mark's own. 'done' and 'none' are applied at the end
+  // and do not pretend a shiur was started.
+  const started = choice === 'partial' || heardOwn || heardUnsynced;
   const finished = shiurim.filter((record) => record.finished);
   const describe = (record) => ({
     key: record.shiur_key, maggid: record.maggid || 'default', variant: record.variant || 'regular', language: record.language || 'en',
@@ -272,17 +319,16 @@ export function dafProgress({ tractate, daf, records }) {
     words: countWords(mergeWords(onDaf(record, 'heard'))),
   });
   const result = {
-    status: 'none', manual, started, known, total: known ? size : 0, learned: 0, outstanding: 0, percent: 0, gaps: [], tail: null,
+    status: 'none', manual, manualChoice: choice, started, known, total: known ? size : 0, learned: 0, outstanding: 0, percent: 0, gaps: [], tail: null,
     shiurim: shiurim.map(describe).sort((a, b) => Number(b.finished) - Number(a.finished) || b.words - a.words || b.position - a.position),
   };
-  if (manual) return { ...result, status: 'done', learned: result.total, percent: 1 };
-  if (!started) return result;
+  if (!started) return withChoice(result, choice);
 
   if (!known) {
     // No synced shiur to count words by: go by the shiur itself.
-    if (finished.length) return { ...result, status: 'done', percent: 1 };
+    if (finished.length) return withChoice({ ...result, status: 'done', percent: 1 }, choice);
     const share = Math.max(0, ...shiurim.map((record) => (record.duration_seconds > 0 ? Math.min(1, record.position_seconds / record.duration_seconds) : 0)));
-    return { ...result, status: 'partial', percent: share };
+    return withChoice({ ...result, status: 'partial', percent: share }, choice);
   }
 
   const heard = mergeWords(all.flatMap((record) => onDaf(record, 'heard')));
@@ -332,7 +378,7 @@ export function dafProgress({ tractate, daf, records }) {
   }
   const outstanding = countWords(missing);
   const few = outstanding <= Math.max(FEW_WORDS, size * FEW_SHARE);
-  return {
+  return withChoice({
     ...result,
     status: !outstanding ? 'done' : (finished.length && few ? 'gap' : 'partial'),
     learned: size - outstanding,
@@ -340,5 +386,5 @@ export function dafProgress({ tractate, daf, records }) {
     percent: (size - outstanding) / size,
     gaps,
     tail,
-  };
+  }, choice);
 }

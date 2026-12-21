@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dafProgress, heardMostOf, mergeRanges, placeOf, shiurCoverage, wordCounts } from '../../shared/daf-progress.mjs';
+import { dafProgress, heardMostOf, manualChoice, mergeRanges, placeOf, shiurCoverage, wordCounts } from '../../shared/daf-progress.mjs';
 
 // A made-up masechta with small dapim: every amud is 5 paragraphs of 20
 // words (100 words), and a maggid reads one paragraph every 10 seconds, each
@@ -188,6 +188,8 @@ test('a daf marked by hand is done; a shiur with no sync goes by the shiur itsel
   const marked = dafProgress({ tractate: 'Tester', daf: 6, records: [{ shiur_key: 'manual:Tester:6', tractate: 'Tester', daf: 6, manual: true }] });
   assert.equal(marked.status, 'done');
   assert.equal(marked.manual, true);
+  assert.equal(marked.manualChoice, 'done');
+  assert.equal(manualChoice({ manual: true, finished: true }), 'done');
   const plain = { shiur_key: 'default:en:regular:Tester:6', tractate: 'Tester', daf: 6, heard: {}, reads: {}, words: {}, position_seconds: 900, duration_seconds: 3600 };
   const part = dafProgress({ tractate: 'Tester', daf: 6, records: [plain] });
   assert.equal(part.status, 'partial');
@@ -197,4 +199,43 @@ test('a daf marked by hand is done; a shiur with no sync goes by the shiur itsel
   assert.equal(dafProgress({ tractate: 'Tester', daf: 6, records: [] }).status, 'none');
   // Another masechta's records do not count.
   assert.equal(dafProgress({ tractate: 'Other', daf: 6, records: [plain] }).status, 'none');
+});
+
+test('a hand mark chooses completed, partly completed, or not completed, over what was heard', () => {
+  const sixth = shiur({ from: [6, 'a', 0], to: [6, 'b', 99] });
+  const heard = record(6, sixth, whole(sixth));
+  const part = record(6, sixth, [[0, sixth.reading[0] + 13 * 5]]);
+  const mark = (choice) => ({
+    shiur_key: 'manual:Tester:6', tractate: 'Tester', daf: 6, maggid: 'manual', manual: true,
+    finished: choice === 'done', position_seconds: choice === 'partial' ? 1 : 0, duration_seconds: choice === 'partial' ? 2 : null,
+  });
+
+  const undone = dafProgress({ tractate: 'Tester', daf: 6, records: [heard, mark('none')] });
+  assert.equal(undone.status, 'none');
+  assert.equal(undone.percent, 0);
+  assert.equal(undone.manual, true);
+  assert.equal(undone.started, false);
+  assert.equal(undone.gaps.length, 0);
+
+  const overDone = dafProgress({ tractate: 'Tester', daf: 6, records: [heard, mark('partial')] });
+  assert.equal(overDone.status, 'partial');
+  assert.equal(overDone.manualOnly, true);
+  assert.equal(overDone.percent, 0.5);
+  assert.equal(overDone.gaps.length, 0);
+
+  const kept = dafProgress({ tractate: 'Tester', daf: 6, records: [part, mark('partial')] });
+  assert.equal(kept.status, 'partial');
+  assert.equal(kept.manualOnly, undefined);
+  assert.equal(kept.percent, 0.65);
+  assert.ok(kept.gaps.length > 0);
+
+  const forced = dafProgress({ tractate: 'Tester', daf: 6, records: [part, mark('done')] });
+  assert.equal(forced.status, 'done');
+  assert.equal(forced.percent, 1);
+  assert.equal(forced.gaps.length, 0);
+
+  const alone = dafProgress({ tractate: 'Tester', daf: 6, records: [mark('partial')] });
+  assert.equal(alone.status, 'partial');
+  assert.equal(alone.manualOnly, true);
+  assert.equal(alone.percent, 0.5);
 });
