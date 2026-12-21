@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:23:34.098Z",
+  "generatedAt": "2026-12-21T18:55:17.342Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5407,6 +5407,18 @@
           "videoId": "2s3d2_CEw58",
           "label": "Daf Yomi Chullin Daf 2 by R' Eli Stefansky",
           "amud": "a"
+        }
+      }
+    ],
+    "Temurah": [
+      {
+        "daf": 2,
+        "regularHe": {
+          "videoId": "lRYAx4sAgm4",
+          "label": "מרכז דף יומי -  תמורה דף ב. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ]
