@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T06:40:18.042Z",
+  "generatedAt": "2026-12-21T08:01:28.931Z",
   "tractates": {
     "Arakhin": [
       {
@@ -728,6 +728,12 @@
           "label": "חזרה - ערכין דף לב | \"רק הדף\" עם ר' אלי סטפנסקי",
           "amud": "a",
           "published": "2026-12-20T12:17:54+00:00"
+        },
+        "regularHe": {
+          "videoId": "oBwPZLgh8Eo",
+          "label": "מרכז דף יומי - ערכין דף לב. - ר' אלי סטפנסקי שליט\"א",
+          "amud": "a",
+          "published": "2026-12-19T21:37:02+00:00"
         }
       },
       {
@@ -751,6 +757,12 @@
           "label": "CHAZARAH - Arachin Daf 33 | \"Nothing but the Daf\" with R' Eli Stefansky",
           "amud": "a",
           "published": "2026-12-20T16:02:19+00:00"
+        },
+        "regularHe": {
+          "videoId": "YgsmyZXWU70",
+          "label": "מרכז דף יומי - ערכין דף לג. - ר' אלי סטפנסקי שליט\"א",
+          "amud": "a",
+          "published": "2026-12-20T05:07:58+00:00"
         }
       },
       {
