@@ -1,0 +1,17 @@
+{
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=zlJiXZ51cOQ",
+  "videoId": "zlJiXZ51cOQ",
+  "label": "Daf Yomi Arachin Daf 34 by R’ Eli Stefansky (unedited)",
+  "coveredRefs": [
+    "Arakhin 34a"
+  ],
+  "source": "live-auto",
+  "liveBroadcast": true,
+  "liveStatus": "live",
+  "durationSeconds": null,
+  "actualStartTime": "2026-12-21T05:13:32Z",
+  "actualEndTime": null,
+  "locked": false,
+  "liveCaptionsDispatchedAt": "2026-12-21T05:15:14.445Z"
+}
