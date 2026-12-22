@@ -154,6 +154,7 @@ function githubFetch({ files, puts, calls }) {
     if (url.includes('playlist_id=UULV')) {
       return new Response(`<feed><entry><yt:videoId>aK6dGXjrTDw</yt:videoId><title>${ENGLISH_LIVE.snippet.title}</title><published>${ENGLISH_LIVE.snippet.publishedAt}</published></entry><entry><yt:videoId>old00000001</yt:videoId><title>Daf Yomi Menachos daf 10</title><published>2018-01-01T00:00:00Z</published></entry></feed>`);
     }
+    if (url.includes('googleapis.com/youtube/v3/playlistItems')) return json({ items: [] });
     if (url.includes('googleapis.com/youtube/v3/videos')) {
       assert.match(url, /part=snippet,contentDetails,liveStreamingDetails,status/);
       assert.match(url, /aK6dGXjrTDw/);
@@ -489,6 +490,36 @@ test('a finished live id still gets aligned after it leaves the Live-tab feed', 
   const written = puts.find((put) => put.path === 'video-links/Bekhorot-58a.json');
   assert.equal(written.decoded.alignmentDispatchedAt, now.toISOString());
   assert.equal(written.decoded.videoId, 'T70KGQVCsCw');
+});
+
+test('a stream is found through the uploads list while the feed is down', async () => {
+  const puts = [];
+  const calls = [];
+  const base = githubFetch({ files: {}, puts, calls });
+  const uploads = { items: [
+    { contentDetails: { videoId: 'aK6dGXjrTDw', videoPublishedAt: ENGLISH_LIVE.snippet.publishedAt }, snippet: { title: ENGLISH_LIVE.snippet.title } },
+    { contentDetails: { videoId: 'old00000001', videoPublishedAt: '2018-01-01T00:00:00Z' }, snippet: { title: 'Daf Yomi Menachos daf 10' } },
+  ] };
+  const poll = (listing) => pollLive({
+    fetchImpl: async (input, init) => {
+      if (String(input).includes('playlist_id=UULV')) return new Response('down', { status: 503 });
+      if (String(input).includes('/playlistItems')) return listing(String(input));
+      return base(input, init);
+    },
+    token: 'token', apiKey: 'test-key', now: NOW,
+  });
+  const found = await poll((url) => {
+    assert.match(url, /playlistId=UUKwQa5DB_VR98ac_r-Wyl-g&/);
+    return Response.json(uploads);
+  });
+  assert.equal(found.feedError, 'YouTube live feed returned 503');
+  assert.deepEqual(found.checked, ['aK6dGXjrTDw']);
+  assert.ok(puts.some((put) => put.path === 'video-links/Bekhorot-57a.json' && put.decoded.liveStatus === 'live'));
+
+  // Both roads down: nothing is found, and the poll says why.
+  const nothing = await poll(() => new Response('no', { status: 403 }));
+  assert.equal(nothing.uploadsError, 'YouTube uploads list returned 403');
+  assert.deepEqual(nothing.checked, []);
 });
 
 test('the webhook repeats the hub challenge as plain text', async () => {

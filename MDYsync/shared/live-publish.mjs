@@ -26,6 +26,8 @@ import {
   parseFeedEntries,
   liveTabFeed,
   linkedLiveEntries,
+  newestUploadsUrl,
+  uploadEntries,
   WEBSUB_HUB,
   WEBSUB_TOPIC,
   leaseRenewalDue,
@@ -528,6 +530,20 @@ async function fetchFeed(fetchImpl) {
   return last;
 }
 
+// The same channel by a road that does not go down with the RSS. On
+// 22 December 2026 the feed failed for a whole shiur, and the stream was only
+// linked after it was over. Never throws: without it the feed still serves.
+async function fetchNewestUploads(fetchImpl, apiKey) {
+  if (!apiKey) return { entries: [], error: null };
+  try {
+    const response = await fetchImpl(newestUploadsUrl(apiKey));
+    if (!response.ok) return { entries: [], error: `YouTube uploads list returned ${response.status}` };
+    return { entries: uploadEntries(await response.json()), error: null };
+  } catch (error) {
+    return { entries: [], error: `YouTube uploads list: ${error.message}` };
+  }
+}
+
 export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken = '', now = new Date(), liveReaderHeardAt = null }) {
   const renewed = await maybeRenewLease({ fetchImpl, callback, verifyToken, now });
   const feedResponse = await fetchFeed(fetchImpl);
@@ -539,6 +555,10 @@ export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken
     const feedText = await feedResponse.text();
     recentEntries = parseFeedEntries(feedText).filter((entry) => feedEntryIsRecent(entry, now));
   }
+  const uploads = await fetchNewestUploads(fetchImpl, apiKey);
+  const uploadsError = uploads.error;
+  const inFeed = new Set(recentEntries.map((entry) => entry.videoId));
+  recentEntries.push(...uploads.entries.filter((entry) => feedEntryIsRecent(entry, now) && !inFeed.has(entry.videoId)));
   let linked = [];
   if (token) {
     try {
@@ -555,17 +575,17 @@ export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken
   }
   const checked = entries.map((entry) => entry.videoId);
   if (!checked.length) {
-    return { renewed, published: [], skipped: [], dispatched: [], unavailable: [], checked, error: feedError };
+    return { renewed, published: [], skipped: [], dispatched: [], unavailable: [], checked, error: feedError, uploadsError };
   }
   const verified = await verifyVideoIds(checked, { fetchImpl, apiKey });
   if (verified.error && !verified.videos.length) {
-    return { renewed, published: [], skipped: [], error: verified.error, dispatched: [], unavailable: [], checked, feedError };
+    return { renewed, published: [], skipped: [], error: verified.error, dispatched: [], unavailable: [], checked, feedError, uploadsError };
   }
   const lookup = await loadLookup(fetchImpl);
   const unavailable = await noteUnavailableLives(verified.unavailableIds, entries, { fetchImpl, token, lookup });
   const autoSync = await readAutoSync(fetchImpl);
   const result = await ingestDescribed(verified.videos, { fetchImpl, token, lookup, autoSync, now, liveReaderHeardAt });
-  return { renewed, autoSync, unavailable, ...result, checked, feedError };
+  return { renewed, autoSync, unavailable, ...result, checked, feedError, uploadsError };
 }
 
 async function maybeRenewLease({ fetchImpl, callback, verifyToken, now }) {
