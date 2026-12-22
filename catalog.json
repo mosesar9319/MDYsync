@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T18:45:25.940Z",
+  "generatedAt": "2026-12-22T19:00:25.774Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5433,6 +5433,16 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 3816
+        }
+      },
+      {
+        "daf": 3,
+        "regularHe": {
+          "videoId": "U0i8IbOtqog",
+          "label": "מרכז דף יומי -  תמורה דף ג. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ]
