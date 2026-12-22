@@ -251,6 +251,17 @@ test('an edit that left every feed is still swapped in by the poll, even while Y
   assert.equal(row.liveBroadcast, undefined);
 });
 
+test('the poll swaps before it asks YouTube, so an unreachable YouTube cannot stop it', async () => {
+  const files = heldArakhin29();
+  const { fetchImpl } = resultsBranch(files);
+  const down = async (input, init) => {
+    if (String(input).includes('youtube.com/feeds')) throw new TypeError('fetch failed');
+    return fetchImpl(input, init);
+  };
+  await assert.rejects(pollLive({ fetchImpl: down, token: 'token', apiKey: 'key', callback: '', now: new Date('2026-12-22T08:00:00Z') }));
+  assert.equal(files['catalog.json'].tractates.Arakhin[0].regularEn.videoId, 'VYkiOPpzIL0');
+});
+
 test('a live recording stays when no edit of that shiur is known', async () => {
   const files = heldArakhin29();
   for (const amud of ['a', 'b']) delete files[`video-links/Arakhin-29${amud}.json`].pendingEdit;

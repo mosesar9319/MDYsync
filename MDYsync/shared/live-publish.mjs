@@ -585,16 +585,6 @@ async function fetchFeed(fetchImpl) {
 }
 
 export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken = '', now = new Date(), liveReaderHeardAt = null }) {
-  const renewed = await maybeRenewLease({ fetchImpl, callback, verifyToken, now });
-  const feedResponse = await fetchFeed(fetchImpl);
-  let feedError = null;
-  let recentEntries = [];
-  if (!feedResponse.ok) {
-    feedError = `YouTube live feed returned ${feedResponse.status}`;
-  } else {
-    const feedText = await feedResponse.text();
-    recentEntries = parseFeedEntries(feedText).filter((entry) => feedEntryIsRecent(entry, now));
-  }
   let linked = [];
   if (token) {
     try {
@@ -604,15 +594,26 @@ export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken
       linked = [];
     }
   }
-  // Before anything that needs YouTube to answer.
+  // First, before anything that needs YouTube to answer.
   let lookup = null;
+  const swappedOut = new Set();
   let swaps = { swapped: [], problems: [] };
   if (linked.length) {
     lookup = await loadLookup(fetchImpl);
     swaps = await swapPendingEdits(linked, { fetchImpl, token, lookup, now });
-    const done = new Set(swaps.swapped.map((item) => item.videoId));
-    linked = linked.filter((entry) => !done.has(entry.videoId));
-    recentEntries = recentEntries.filter((entry) => !done.has(entry.videoId));
+    for (const item of swaps.swapped) swappedOut.add(item.videoId);
+    linked = linked.filter((entry) => !swappedOut.has(entry.videoId));
+  }
+  const renewed = await maybeRenewLease({ fetchImpl, callback, verifyToken, now });
+  const feedResponse = await fetchFeed(fetchImpl);
+  let feedError = null;
+  let recentEntries = [];
+  if (!feedResponse.ok) {
+    feedError = `YouTube live feed returned ${feedResponse.status}`;
+  } else {
+    const feedText = await feedResponse.text();
+    recentEntries = parseFeedEntries(feedText)
+      .filter((entry) => feedEntryIsRecent(entry, now) && !swappedOut.has(entry.videoId));
   }
   const recentIds = new Set(recentEntries.map((entry) => entry.videoId));
   const entries = [...recentEntries];
