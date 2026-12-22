@@ -4,7 +4,7 @@ When a Mercaz Daf Yomi English or Hebrew shiur goes live, DafSync links that vid
 
 Chazarah is not part of this. Other maggidim are not part of this. Nothing here starts the caption or voice alignment jobs. That wait — until YouTube's processed file has a stable length — is phase 2 (`shouldDispatchLiveAlignment` in `shared/live-broadcast.mjs` is the hook, and it returns false).
 
-The hourly Videos-tab sync is unchanged. When the edited upload appears there, it still replaces this unlocked live link. That is the swap phase 3 will make wait until the edit's own alignment exists.
+The hourly Videos-tab sync is unchanged. When the edited upload appears there, it replaces this unlocked live link (phase 3 below).
 
 ## What has to be set
 
@@ -56,13 +56,19 @@ Each job writes `results/live-outcomes/<videoId>.json` with `outcome` of `synced
 
 ### When the edited shiur is posted (phase 3)
 
-The hourly Videos-tab sync is what sees the edited upload. It matches the live recording by tractate, daf, language, and variant (and maggid, for a channel other than Mercaz). It does not change the link yet. It stores `pendingEdit` on the live link and starts the normal caption job (`autoSyncNewUploads`, the same switch). The player keeps the live video and, if phase 2 synced it, that recording's own timestamps.
+The hourly Videos-tab sync is what sees the edited upload. It matches the live recording by tractate, daf, language, and variant (and maggid, for a channel other than Mercaz). If the live recording has no alignment of its own, the edit takes its place right there: there is no highlight to lose. The normal caption job is started for the edit (`autoSyncNewUploads`, the same switch), and until it is done the edit plays without a highlight.
 
-The next poll (about five minutes) or the next hourly sync, whichever runs after `results/by-video/<edited id>.json` exists, writes the edited video into the video link and the catalog together. The link no longer has `liveBroadcast`, so a live id cannot take the daf back. The edit's job also writes `by-ref/`, in the same commit as `by-video/`, so the player loads the edit against the edit's timestamps.
+If phase 2 did sync the live recording, the edit waits for its own alignment first. The sync stores it as `pendingEdit` on the live link and starts its caption job, and the player keeps the live video with that recording's own timestamps. The wait ends when `results/by-video/<edited id>.json` exists, or three hours after the edit was first seen (`EDIT_HOLD_LIMIT_MS`), whichever is first. It used to have no end. In December 2026 YouTube refused the caption job's sign-in for a week, no alignment could appear, and unedited recordings stayed up in place of their edits.
+
+The poll (every five minutes) looks at every daf the catalog still shows as a livestream, however old and whether or not any YouTube feed still lists it, and once the wait is over writes the edited video into the video link and the catalog together. The hourly sync does the same for what it sees. The link no longer has `liveBroadcast`, so a live id cannot take the daf back. The edit's job also writes `by-ref/`, in the same commit as `by-video/`, so the player loads the edit against the edit's timestamps.
 
 A shiur's opening on the previous amud is still sent to the caption job, so that opening can be matched. It is not written as the previous daf's video link. That daf keeps its own recording.
 
-If Mercaz makes the live video private before the edit's alignment is ready, the poll marks the link `liveUnavailable`. The player leaves the embed blank, keeps the daf, and says the edited shiur will show up when its sync is ready. A private id is not linked again. If the edit's alignment is already there when the live video disappears, the poll swaps straight to the edit.
+If Mercaz makes the live video private and no edit is known yet, the poll marks the link `liveUnavailable`. The player leaves the embed blank, keeps the daf, and says the edited shiur will show up when its sync is ready. A private id is not linked again. If the edit is known when the live video disappears, the poll swaps straight to it.
+
+### When a caption job fails
+
+A caption job is started once, when an upload is linked. `netlify/functions/retry-missed-syncs.mjs` (hourly) starts it again for uploads of recent dapim, 21 days back to 10 ahead by the Daf Yomi calendar, that still have no `by-video` file. It sends up to three an hour, each video at most every 12 hours and 12 times in all. While none of the recent ones got through it sends one an hour, so a broken job is noticed as fixed within the hour without filling the Actions log. What was tried is in `results/missed-syncs.json`. It covers finished uploads only, and only while `autoSyncNewUploads` is on.
 
 ## While the stream is on the air (live captions)
 
@@ -92,5 +98,5 @@ Until the stream is over there is no alignment for it, because the caption job n
 2. When the stream ends, wait about 15 minutes. The link's `lengthCheck.firstSeenAt` should be at least 10 minutes old and the next poll should dispatch `run-ocr-job` with `liveRecording: true`.
 3. The Actions log for that job should download without `--live-from-start`, then either publish `by-video/<id>.json` or write `live-outcomes/<id>.json` with `rejected-length` or `rejected-captions`.
 4. Open that daf. The highlight should follow this recording. It should not follow any other video's timestamps. If the outcome is a rejection, the daf is on screen and nothing is highlighted.
-5. When the edited upload appears, the link should gain `pendingEdit` and stay on the live video. A normal (not `liveRecording`) caption job should start for the edit. The previous daf's link should not change.
+5. When the edited upload appears, the link should gain `pendingEdit` and stay on the live video (if step 3 was a rejection, it should change to the edit at once). A normal (not `liveRecording`) caption job should start for the edit. The previous daf's link should not change.
 6. After that job publishes `by-video/<edited id>.json`, the next poll should point the link and the catalog at the edit, with no `liveBroadcast` flag. Opening the daf then plays the edit, highlighted from the edit's own timestamps. The live id should not come back, including after Mercaz makes it private. If the live video is taken down first, the page should show the daf and a short note instead of a broken player.
