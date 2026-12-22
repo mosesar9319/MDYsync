@@ -2,8 +2,8 @@
 //
 // Reads the learner's own rows of the `learning` table (written by
 // learning-tracker.js while a shiur plays), works each daf out from them
-// (shared/daf-progress.mjs), marks a daf as learned by hand, and finds where
-// in which shiur an outstanding stretch is read, and which printed line of
+// (shared/daf-progress.mjs), checks a daf off by hand, and finds where in
+// which shiur an outstanding stretch is read, and which printed line of
 // the daf it starts on.
 
 import { dafProgress, parseAmud, placeOf } from '/shared/daf-progress.mjs';
@@ -71,9 +71,10 @@ export async function trackingSince() {
 //   cycle   the masechtos of the Daf Yomi cycle: [{ name, startDaf, endDaf }]
 //
 // A daf counts once it is done by the rule (shared/daf-progress.mjs): a shiur
-// heard to its end, or marked by hand. A daf part learned does not add to
-// the count; how much of it is learned is kept apart (`part`, in dapim), for
-// a lighter stretch on a bar.
+// heard to its end, or checked off as completed. A daf part learned does not
+// add to the count; how much of it is learned is kept apart (`part`, in
+// dapim), for a lighter stretch on a bar. One only checked off as partially
+// completed is taken as half a daf there.
 //
 // Returns { masechtos: [{ done: Set<daf>, part }], done, part }, the
 // masechtos in the order given.
@@ -105,14 +106,16 @@ export async function progressOf(tractate, daf) {
   return { ...dafProgress({ tractate, daf, records }), records };
 }
 
-// Marks a daf as learned by hand, or takes the mark off.
-export async function setMarked(tractate, daf, marked) {
+// Checks a daf off by hand: mark is 'done' (completed), 'partial' (partially
+// completed), or null to take the mark off. True when it was saved.
+export async function setMark(tractate, daf, mark) {
   const id = forLearner();
   if (!id) return false;
   const key = `manual:${tractate}:${daf}`;
   const now = new Date().toISOString();
-  const { error } = marked
-    ? await auth().client.from('learning').upsert({ user_id: id, shiur_key: key, tractate, daf, maggid: 'manual', manual: true, finished: true, finished_at: now, updated_at: now })
+  const done = mark === 'done';
+  const { error } = mark
+    ? await auth().client.from('learning').upsert({ user_id: id, shiur_key: key, tractate, daf, maggid: 'manual', manual: true, finished: done, finished_at: done ? now : null, updated_at: now })
     : await auth().client.from('learning').delete().eq('user_id', id).eq('shiur_key', key);
   if (error) return false;
   everything = null;

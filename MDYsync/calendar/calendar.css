@@ -216,6 +216,22 @@ html[lang="he"] .cal-mas { font-size: 13px; letter-spacing: 0; }
 .cal-secondary:hover { background: var(--bg-soft); }
 .cal-secondary:disabled { cursor: default; color: var(--muted); }
 
+/* Checking the daf off by hand. The one that is on wears its state's colour. */
+.cal-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.cal-check {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: 14px; background: #fff; cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.cal .cal-check { font-size: 13.5px; font-weight: 700; }
+#calCheckStatus:empty { min-height: 0; margin: 0; }
+.cal-check:hover { background: var(--bg-soft); }
+.cal-check:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cal-check:disabled { cursor: default; opacity: .6; }
+.cal-check .cal-ring { color: var(--state); }
+.cal-check[aria-pressed="false"] .cal-ring-track { fill: none; stroke: #b9c5d4; }
+.cal .cal-check[aria-pressed="true"] { background: color-mix(in srgb, var(--state) 12%, #fff); border-color: var(--state); color: var(--state-ink); box-shadow: inset 0 0 0 1px var(--state); }
+
 /* --- Narrower screens: the day goes under the month, then becomes a sheet ---------------- */
 @media (max-width: 1240px) {
   .cal-layout { grid-template-columns: minmax(0, 1fr); }
