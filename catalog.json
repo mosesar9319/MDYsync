@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:45:21.129Z",
+  "generatedAt": "2026-12-22T16:23:29.931Z",
   "tractates": {
     "Arakhin": [
       {
@@ -691,8 +691,7 @@
         "chazarahEn": {
           "videoId": "Z0V-3jPAwsE",
           "label": "CHAZARAH - Arachin Daf 31 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-19T17:41:06+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "yWIrfhoBII8",
@@ -729,8 +728,7 @@
         "chazarahHe": {
           "videoId": "zjMfgNVvQPI",
           "label": "חזרה - ערכין דף לב | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-20T12:17:54+00:00"
+          "amud": "a"
         }
       },
       {
@@ -751,18 +749,22 @@
         "regularHe": {
           "videoId": "YgsmyZXWU70",
           "label": "מרכז דף יומי - ערכין דף לג. - ר' אלי סטפנסקי שליט\"א",
-          "amud": "a",
-          "published": "2026-12-20T05:07:58+00:00"
+          "amud": "a"
         },
         "chazarahHe": {
           "videoId": "M42GkEKzljY",
           "label": "חזרה - ערכין דף לג | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-20T14:06:29+00:00"
+          "amud": "a"
         }
       },
       {
         "daf": 34,
+        "regularEn": {
+          "videoId": "11xu895hrXU",
+          "label": "Daf Yomi Arachin Daf 34 by R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-21T11:52:29+00:00"
+        },
         "chazarahEn": {
           "videoId": "ueOpNEA2TAU",
           "label": "CHAZARAH - Arachin Daf 34 | \"Nothing but the Daf\" with R' Eli Stefansky",
@@ -780,14 +782,7 @@
         "chazarahHe": {
           "videoId": "4a1UzsDpaFA",
           "label": "חזרה - ערכין דף לד | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-21T13:48:47+00:00"
-        },
-        "regularEn": {
-          "videoId": "11xu895hrXU",
-          "label": "Daf Yomi Arachin Daf 34 by R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-21T11:52:29+00:00"
+          "amud": "a"
         }
       }
     ],
@@ -5411,6 +5406,18 @@
     "Temurah": [
       {
         "daf": 2,
+        "chazarahEn": {
+          "videoId": "oOjelbkcixI",
+          "label": "CHAZARAH - Temurah Daf 2 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-22T12:57:01+00:00"
+        },
+        "chazarahHe": {
+          "videoId": "LDH2ye4RTaY",
+          "label": "חזרה - תמורה דף ב | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a",
+          "published": "2026-12-22T12:52:16+00:00"
+        },
         "regularHe": {
           "videoId": "lRYAx4sAgm4",
           "label": "מרכז דף יומי -  תמורה דף ב. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
@@ -8553,6 +8560,17 @@
               "published": "2026-12-21T15:59:37.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQwZrZjQEaIPhVAtOSMMwo1vKTxgzrEOmv6pdIcgLkErFAdz1yyFlyIiBObhWXtsFISxYJOoEAAotQgoAAtUXQcmJsQSiFcoIgoyodYXVkL2QvVGVtdXJhaCAyXzIxNjMxNzQ5Mi5tcDM/Temurah%202_216317492.mp3"
+            }
+          },
+          {
+            "daf": 3,
+            "regularEn": {
+              "videoId": "L0216404295",
+              "label": "Temurah 3",
+              "amud": "a",
+              "published": "2026-12-22T16:18:11.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQ0YTIggEaIKOXn5HLwyeRiAWqpKtQ-kQeHez6xWhCzNgcxR6op4TYIiDkov_5InraxeAi5kjiqIjQgoAAtUXQcmJsQSiFcoIgoyodYXVkL2QvVGVtdXJhaCAzXzIxNjQwNDI5NS5tcDM/Temurah%203_216404295.mp3"
             }
           }
         ]
