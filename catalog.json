@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T20:20:21.951Z",
+  "generatedAt": "2026-12-22T20:23:59.806Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5442,7 +5442,8 @@
           "label": "מרכז דף יומי -  תמורה דף ג. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
           "amud": "a",
           "liveBroadcast": true,
-          "liveStatus": "live"
+          "liveStatus": "live",
+          "durationSeconds": 5168
         }
       }
     ]
