@@ -222,18 +222,60 @@ test.describe('The calendar as a tracker', () => {
     await expect(go).toHaveAttribute('href', '/player/?ref=Arakhin%206a&maggid=bornstein&t=800');
   });
 
-  test('a daf can be marked as learned by hand, and the mark taken off', async ({ page }, info) => {
+  test('a daf can be checked off by hand as completed, and the mark taken off', async ({ page }, info) => {
     await openCalendar(page);
     await openDay(page, info, 11, 21);
     const panel = page.locator('#calDay');
-    await panel.getByRole('button', { name: 'Mark as learned' }).click();
+    const completed = panel.getByRole('button', { name: 'Completed', exact: true });
+    await expect(completed).toHaveAttribute('aria-pressed', 'false');
+    await completed.click();
     await expect(cell(page, 11, 21)).toHaveClass(/is-done/);
-    await expect(panel.locator('.cal-state')).toContainText('Marked as learned.');
+    await expect(panel.locator('.cal-state')).toContainText('Marked by you.');
+    await expect(completed).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#calSummary .cal-tile').nth(1)).toContainText('1 daf not finished');
-    // A daf marked by hand counts as finished.
+    // A daf checked off by hand counts as finished.
     await expect(page.locator('#calSummary .cal-tile-you').first()).toHaveText('You: 2 of 33 dapim learned · 2 behind');
-    await panel.getByRole('button', { name: 'Remove my mark' }).click();
+    await completed.click();
     await expect(cell(page, 11, 21)).toHaveClass(/is-missed/);
+    await expect(completed).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('a daf can be checked off as partially completed, and then as completed', async ({ page }, info) => {
+    await openCalendar(page);
+    await openDay(page, info, 11, 21);
+    const panel = page.locator('#calDay');
+    const partial = panel.getByRole('button', { name: 'Partially completed' });
+    await partial.click();
+    await expect(cell(page, 11, 21)).toHaveClass(/is-partial/);
+    // No made-up percentage: how much of it he learned is not known.
+    await expect(cell(page, 11, 21).locator('.cal-status-word')).toHaveText('Partial');
+    await expect(cell(page, 11, 21)).toHaveAttribute('aria-label', /Partially completed/);
+    await expect(panel.locator('.cal-state')).toContainText('Partially completed');
+    await expect(panel.locator('.cal-map')).toHaveCount(0);
+    await expect(partial).toHaveAttribute('aria-pressed', 'true');
+    // It is not a finished daf: still to catch up, and not in his count.
+    await expect(page.locator('#calSummary .cal-tile').nth(1)).toContainText('2 dapim not finished');
+    await expect(page.locator('#calSummary .cal-tile-you').first()).toHaveText('You: 1 of 33 dapim learned · 3 behind');
+    const marks = () => page.evaluate(() => window.__DAFSYNC_TEST_DB__.learning.filter((r) => r.manual).map((r) => [r.shiur_key, r.finished]));
+    expect(await marks()).toEqual([['manual:Arakhin:4', false]]);
+    await panel.getByRole('button', { name: 'Completed', exact: true }).click();
+    await expect(cell(page, 11, 21)).toHaveClass(/is-done/);
+    expect(await marks()).toEqual([['manual:Arakhin:4', true]]);
+  });
+
+  test('what a shiur already shows is not asked: a finished daf has no check-off, a begun one only "Completed"', async ({ page }, info) => {
+    await openCalendar(page);
+    await openDay(page, info, 11, 20);
+    const panel = page.locator('#calDay');
+    await expect(panel.locator('.cal-state')).toContainText('Done');
+    await expect(panel.locator('[data-mark]')).toHaveCount(0);
+    await openDay(page, info, 11, 23);
+    await expect(panel.locator('.cal-state')).toContainText('In progress');
+    await expect(panel.locator('[data-mark]')).toHaveText(['Completed']);
+    // A day to come is not checked off.
+    await openDay(page, info, 11, 24);
+    await expect(panel.locator('.cal-actions')).toBeVisible();
+    await expect(panel.locator('[data-mark]')).toHaveCount(0);
   });
 
   test('signed out, or with nothing learned yet: the plain calendar', async ({ page }) => {
