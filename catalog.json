@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T03:00:20.928Z",
+  "generatedAt": "2026-12-22T06:01:53.292Z",
   "tractates": {
     "Arakhin": [
       {
@@ -763,14 +763,6 @@
       },
       {
         "daf": 34,
-        "regularEn": {
-          "videoId": "zlJiXZ51cOQ",
-          "label": "Daf Yomi Arachin Daf 34 by R’ Eli Stefansky (unedited)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 3862
-        },
         "chazarahEn": {
           "videoId": "ueOpNEA2TAU",
           "label": "CHAZARAH - Arachin Daf 34 | \"Nothing but the Daf\" with R' Eli Stefansky",
