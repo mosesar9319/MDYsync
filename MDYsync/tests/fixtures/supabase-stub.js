@@ -519,7 +519,13 @@
         return Promise.resolve(result || { data: null, error: null });
       },
       auth: {
-        getSession() { return Promise.resolve({ data: { session }, error: null }); },
+        // control.sessionDelayMs: how long the session takes to be read. After
+        // hours away the real client first trades its expired token for a new one.
+        getSession() {
+          const answer = () => ({ data: { session }, error: null });
+          const wait = Number(control.sessionDelayMs) || 0;
+          return wait ? new Promise((resolve) => setTimeout(() => resolve(answer()), wait)) : Promise.resolve(answer());
+        },
         getUser() { return Promise.resolve({ data: { user: session ? session.user : null }, error: null }); },
         onAuthStateChange(callback) {
           authListeners.add(callback);
