@@ -113,7 +113,7 @@ const dafTitle = (daf) => { const label = dafLabel(daf); return `${label.name} $
 // --- What the learner has learned ---------------------------------------------
 //
 // A day's state, for a signed-in learner:
-//   done     the daf is learned (a shiur heard to its end, or marked by hand)
+//   done     the daf is learned (a shiur heard to its end, or checked off as completed)
 //   gap      a shiur was finished, and a few words are still outstanding
 //   partial  part of the daf is learned: the line he is up to, or only that he
 //            checked it off as partially completed

@@ -71,9 +71,10 @@ export async function trackingSince() {
 //   cycle   the masechtos of the Daf Yomi cycle: [{ name, startDaf, endDaf }]
 //
 // A daf counts once it is done by the rule (shared/daf-progress.mjs): a shiur
-// heard to its end, or marked by hand. A daf part learned does not add to
-// the count; how much of it is learned is kept apart (`part`, in dapim), for
-// a lighter stretch on a bar.
+// heard to its end, or checked off as completed. A daf part learned does not
+// add to the count; how much of it is learned is kept apart (`part`, in
+// dapim), for a lighter stretch on a bar. One only checked off as partially
+// completed is taken as half a daf there.
 //
 // Returns { masechtos: [{ done: Set<daf>, part }], done, part }, the
 // masechtos in the order given.
