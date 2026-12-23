@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:45:22.930Z",
+  "generatedAt": "2026-12-23T16:01:47.203Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5444,6 +5444,18 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 3825
+        },
+        "chazarahEn": {
+          "videoId": "eFf1X-MhJSc",
+          "label": "CHAZARAH - Temurah Daf 3 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-23T15:56:03+00:00"
+        },
+        "chazarahHe": {
+          "videoId": "x_y_8z5VDis",
+          "label": "חזרה - תמורה דף ג | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a",
+          "published": "2026-12-23T15:33:01+00:00"
         }
       }
     ]
