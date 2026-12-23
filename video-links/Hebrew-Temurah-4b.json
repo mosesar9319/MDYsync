@@ -13,5 +13,6 @@
   "durationSeconds": null,
   "actualStartTime": "2026-12-23T19:01:38Z",
   "actualEndTime": null,
-  "locked": false
+  "locked": false,
+  "liveCaptionsDispatchedAt": "2026-12-23T19:05:14.569Z"
 }
