@@ -18,15 +18,5 @@
     "seconds": 3816,
     "firstSeenAt": "2026-12-22T18:20:20.241Z"
   },
-  "alignmentDispatchedAt": "2026-12-23T06:55:16.386Z",
-  "pendingEdit": {
-    "videoId": "OoZ-zslo4Ps",
-    "label": "Daf Yomi Temurah Daf 2 by R' Eli Stefansky",
-    "coveredRefs": [
-      "Arakhin 34a",
-      "Temurah 2a",
-      "Temurah 2b"
-    ],
-    "dispatchedAt": "2026-12-23T08:01:24.714Z"
-  }
+  "alignmentDispatchedAt": "2026-12-23T12:55:16.630Z"
 }
