@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:55:20.983Z",
+  "generatedAt": "2026-12-23T19:01:54.575Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5456,6 +5456,16 @@
           "label": "חזרה - תמורה דף ג | \"רק הדף\" עם ר' אלי סטפנסקי",
           "amud": "a",
           "published": "2026-12-23T15:33:01+00:00"
+        }
+      },
+      {
+        "daf": 4,
+        "regularHe": {
+          "videoId": "i1faUwOFL_U",
+          "label": "מרכז דף יומי -  תמורה דף ד. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ]
