@@ -19,5 +19,15 @@
     "seconds": 5172,
     "firstSeenAt": "2026-12-21T20:25:14.055Z"
   },
-  "alignmentDispatchedAt": "2026-12-23T02:50:19.288Z"
+  "alignmentDispatchedAt": "2026-12-23T02:50:19.288Z",
+  "pendingEdit": {
+    "videoId": "ZwkLSufkd-w",
+    "label": "מרכז דף יומי - תמורה דף ב. - ר' אלי סטפנסקי שליט\"א",
+    "coveredRefs": [
+      "Arakhin 34a",
+      "Temurah 2a",
+      "Temurah 2b"
+    ],
+    "dispatchedAt": "2026-12-23T03:01:20.183Z"
+  }
 }
