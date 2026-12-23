@@ -10,24 +10,14 @@
   "source": "live-auto",
   "liveBroadcast": true,
   "liveStatus": "finished",
-  "durationSeconds": 3825,
+  "durationSeconds": 3819,
   "actualStartTime": "2026-12-23T05:10:48Z",
   "actualEndTime": "2026-12-23T06:14:33Z",
   "locked": false,
   "liveCaptionsDispatchedAt": "2026-12-23T06:15:17.863Z",
   "lengthCheck": {
-    "seconds": 3825,
-    "firstSeenAt": "2026-12-23T06:20:17.336Z"
+    "seconds": 3819,
+    "firstSeenAt": "2026-12-23T18:15:16.044Z"
   },
-  "alignmentDispatchedAt": "2026-12-23T12:30:18.605Z",
-  "pendingEdit": {
-    "videoId": "OFg3ZJccx-o",
-    "label": "Daf Yomi Temurah Daf 3 by R' Eli Stefansky",
-    "coveredRefs": [
-      "Temurah 2b",
-      "Temurah 3a",
-      "Temurah 3b"
-    ],
-    "dispatchedAt": "2026-12-23T13:01:20.813Z"
-  }
+  "alignmentDispatchedAt": "2026-12-23T12:30:18.605Z"
 }
