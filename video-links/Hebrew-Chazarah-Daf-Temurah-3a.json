@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=x_y_8z5VDis","videoId":"x_y_8z5VDis","label":"חזרה - תמורה דף ג | \"רק הדף\" עם ר' אלי סטפנסקי","coveredRefs":["Temurah 2b","Temurah 3a","Temurah 3b"],"source":"channel-auto","published":"2026-12-23T15:33:01+00:00"}
+{
+  "label": "חזרה - תמורה דף ג | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=x_y_8z5VDis",
+  "videoId": "x_y_8z5VDis"
+}
