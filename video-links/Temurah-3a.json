@@ -10,7 +10,7 @@
   "source": "live-auto",
   "liveBroadcast": true,
   "liveStatus": "live",
-  "durationSeconds": null,
+  "durationSeconds": 3825,
   "actualStartTime": "2026-12-23T05:10:48Z",
   "actualEndTime": null,
   "locked": false,
