@@ -94,7 +94,7 @@ Until the stream is over there is no alignment for it, because the caption job n
 
 **When yt-dlp cannot read a stream.** The workflow installs the newest yt-dlp, and release 2026.12.6 found no video in live streams for a week. After two "No video formats found" answers in a row the reader installs another one (`SPARE_YTDLP`: the nightly, then a release known to work) and goes on with that.
 
-**When the YouTube sign-in expires.** The reader and the caption job both need the `YOUTUBE_COOKIES` secret. When YouTube stops accepting it, `.github/scripts/youtube-signin-alarm.sh` opens one GitHub issue assigned to the owner, with the steps to renew it, and closes it when a job gets through again.
+**When the YouTube sign-in expires.** The reader needs the `YOUTUBE_COOKIES` secret, and so does the caption job for a live recording. (An edited MDY shiur is read from MDY's own server, `.github/scripts/mdy-video.sh`, and needs it only when that copy cannot be used.) When YouTube stops accepting it, `.github/scripts/youtube-signin-alarm.sh` opens one GitHub issue assigned to the owner, with the steps to renew it, and closes it when a job gets through again.
 
 **To try it on a stream by hand:** Actions, "Live caption sync (reads a stream as it airs)", Run workflow, with the video id and the amudim as a JSON list (`["Arakhin 11b","Arakhin 12a","Arakhin 12b"]`). Leave "preview" empty to send to the site, or give a pull request number to send to that pull request's deploy preview. The run's summary says how many frames were placed and how long after the broadcast.
 

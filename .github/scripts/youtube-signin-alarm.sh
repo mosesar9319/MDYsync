@@ -13,7 +13,7 @@
 set -euo pipefail
 
 state="${1:-}"
-title="YouTube sign-in expired: shiurim are not being synced"
+title="YouTube sign-in expired: live shiurim are not being synced"
 
 open_notices() {
   gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 200 \
@@ -29,7 +29,7 @@ case "$state" in
     run="${GITHUB_SERVER_URL:-https://github.com}/$GITHUB_REPOSITORY/actions/runs/${GITHUB_RUN_ID:-}"
     body="YouTube turned a sync job away ([this run]($run)): the cookies in the \`YOUTUBE_COOKIES\` secret no longer work.
 
-Until they are renewed, live shiurim are not highlighted and new uploads are not synced.
+Until they are renewed, live shiurim are not highlighted. Edited shiurim are still synced from MDY's own server, except one it does not have.
 
 To renew them, on a computer:
 
