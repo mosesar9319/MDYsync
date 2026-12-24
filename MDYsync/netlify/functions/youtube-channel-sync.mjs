@@ -17,9 +17,11 @@
 // the previous daf keeps the recording that is actually about it.
 //
 // When the link already there is a livestream of this same daf, the edited
-// upload is remembered and aligned, and the link stays on the live video
-// until results/by-video/<edited id>.json exists. Then the link and the
-// catalog move to the edit together. A live id never replaces that edit.
+// upload takes its place. The one wait: while the live recording is
+// highlighted (it has its own alignment) and the edit is not yet, the edit is
+// remembered and aligned first, for three hours at most (decideUpload in
+// shared/live-edit-swap.mjs). The link and the catalog move to the edit
+// together. A live id never replaces that edit.
 //
 // This job only ever sees the 15 newest items the RSS feed carries --
 // backfilling anything older is what the manually-dispatched
@@ -30,8 +32,7 @@
 // livestream is skipped and never replaces a finished upload.
 //
 // A finished upload replaces another finished upload for the same daf.
-// It does not replace a livestream of that daf until the new upload's
-// own alignment is in results/by-video/. The one
+// How it replaces a livestream of that daf is described above. The one
 // exception is a link explicitly marked `locked: true` (see
 // save-video-link.mjs) -- a reader/admin can tick "Lock this video" when
 // saving one to keep this job from ever touching it, but that's opt-in,
@@ -173,7 +174,7 @@ export default async (request) => {
   const skipped = [...feedProblems];
   const catalogUpdates = []; // { tractate, daf, amud, comboKey, videoId, label, published }
   const alignmentReady = new Map();
-  async function editIsAligned(videoId, parsed) {
+  async function isAligned(videoId, parsed) {
     const path = byVideoAlignmentPath(videoId, parsed);
     if (alignmentReady.has(path)) return alignmentReady.get(path);
     const response = await fetch(
@@ -284,23 +285,28 @@ export default async (request) => {
         if (!existingLink) continue; // unreadable — leave it alone
         if (existingLink.videoId === entry.videoId && !existingLink.liveBroadcast) continue;
         const aligned = existingLink.liveBroadcast
-          ? await editIsAligned(entry.videoId, { ...parsed, maggid: maggid.id })
+          ? await isAligned(entry.videoId, { ...parsed, maggid: maggid.id })
+          : false;
+        const liveAligned = existingLink.liveBroadcast && !aligned
+          ? await isAligned(existingLink.videoId, { ...parsed, maggid: maggid.id })
           : false;
         const decision = decideUpload({
           existing: existingLink,
           videoId: entry.videoId,
           aligned,
+          liveAligned,
           now: new Date(),
         });
         if (decision.action === 'keep' || decision.action === 'same') continue;
         if (decision.action === 'hold') {
-          // The player keeps the live video until the edit's own alignment
-          // file exists. Remember the edit and align it; do not swap yet.
+          // Remember the edit and align it; the live poll or a later run of
+          // this job swaps it in. Already remembered, nothing to write.
+          if (!decision.dispatch) continue;
           const held = {
             ...existingLink,
-            pendingEdit: decision.dispatch
-              ? pendingEditRecord(entry.videoId, videoSource.label, videoSource.coveredRefs)
-              : { ...existingLink.pendingEdit },
+            pendingEdit: pendingEditRecord(entry.videoId, videoSource.label, videoSource.coveredRefs, {
+              published: videoSource.published, previous: existingLink.pendingEdit,
+            }),
           };
           const holdResponse = await fetch(
             `https://api.github.com/repos/${OWNER}/${REPO}/contents/video-links/${key}.json`,
@@ -315,13 +321,13 @@ export default async (request) => {
               }),
             }
           );
-          if (holdResponse.ok && decision.dispatch) alignThisVideo = true;
-          else if (!holdResponse.ok) skipped.push({ ref: refDisplay(reading), videoId: entry.videoId, reason: `hold failed (${holdResponse.status})` });
+          if (holdResponse.ok) alignThisVideo = true;
+          else skipped.push({ ref: refDisplay(reading), videoId: entry.videoId, reason: `hold failed (${holdResponse.status})` });
           continue;
         }
-        // 'swap' writes the edit below and does not start another job:
-        // the alignment file is what made the swap allowed.
-        reading.suppressDispatch = decision.action === 'swap';
+        // A swap starts a caption job only if the edit has no alignment and
+        // none was started for it lately.
+        reading.suppressDispatch = !decision.dispatch;
       }
       try {
         const putResponse = await fetch(
