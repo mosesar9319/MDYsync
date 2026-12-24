@@ -1,0 +1,333 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0214500582",
+ "shiur": "R' Sruly Bornstein, Eruchin 13",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    34,
+    38
+   ],
+   "heard": [
+    1033,
+    1039
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "\"going according to Rabbi Yehuda\" explains הא מני רבי יהודה היא"
+  },
+  {
+   "daf": [
+    40,
+    41
+   ],
+   "heard": [
+    1048,
+    1054
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "\"the year of Yovel, the 50th year\" explains שנת חמשים"
+  },
+  {
+   "daf": [
+    53,
+    56
+   ],
+   "heard": [
+    1070,
+    1079
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "the Churban year was the year after שמיטה"
+  },
+  {
+   "daf": [
+    81,
+    81
+   ],
+   "heard": [
+    1762,
+    1762
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"שמא אתה אומר\" is שאם אתה אומר"
+  },
+  {
+   "daf": [
+    98,
+    99
+   ],
+   "heard": [
+    1832,
+    1833
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"אחר אשר הוקם יובל\" is אחר אשר הכתה העיר"
+  },
+  {
+   "daf": [
+    100,
+    102
+   ],
+   "heard": [
+    1985,
+    2001
+   ],
+   "kind": "explained",
+   "confidence": 0.82,
+   "why": "the first fourteen years did not count: צא מהם"
+  },
+  {
+   "daf": [
+    107,
+    115
+   ],
+   "heard": [
+    2047,
+    2056
+   ],
+   "kind": "explained",
+   "confidence": 0.82,
+   "why": "Yichezkel says fourteen years later it is Yovel"
+  },
+  {
+   "daf": [
+    337,
+    338
+   ],
+   "heard": [
+    2518,
+    2520
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"Oh, my, my\" is ואמר מר"
+  },
+  {
+   "daf": [
+    341,
+    341
+   ],
+   "heard": [
+    2536,
+    2536
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"עשו משה משכן\" is עשה משה משכן"
+  },
+  {
+   "daf": [
+    375,
+    375
+   ],
+   "heard": [
+    2963,
+    2964
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"מן העולם\" is מנלן"
+  },
+  {
+   "daf": [
+    392,
+    393
+   ],
+   "heard": [
+    3064,
+    3065
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"אחר אשר חלקו הארץ\" is אחר אשר הכתה העיר"
+  },
+  {
+   "daf": [
+    417,
+    417
+   ],
+   "heard": [
+    4066,
+    4066
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "he reads kinorot"
+  },
+  {
+   "daf": [
+    473,
+    473
+   ],
+   "heard": [
+    5199,
+    5199
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"תלמוד למידה\" is תלמוד לומר"
+  },
+  {
+   "daf": [
+    489,
+    489
+   ],
+   "heard": [
+    5323,
+    5323
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"l'chodesh hazeh\" is לחדש הראשון"
+  },
+  {
+   "daf": [
+    490,
+    490
+   ],
+   "heard": [
+    5395,
+    5395
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"ma, lehala hon\" is מה להלן"
+  },
+  {
+   "daf": [
+    502,
+    503
+   ],
+   "heard": [
+    5433,
+    5434
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"ba yomin\" is ארבעה ימים"
+  },
+  {
+   "daf": [
+    516,
+    516
+   ],
+   "heard": [
+    7137,
+    7139
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "\"less than two\" chatzotzrot explains משתי"
+  },
+  {
+   "daf": [
+    525,
+    526
+   ],
+   "heard": [
+    7331,
+    7332
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "\"Amri la\" is ואמרי לה"
+  },
+  {
+   "daf": [
+    647,
+    648
+   ],
+   "heard": [
+    8344,
+    8345
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"ובנו שני מאות\" is ובניו שנים עשר"
+  },
+  {
+   "daf": [
+    658,
+    659
+   ],
+   "heard": [
+    8484,
+    8485
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"מנין הליא\" is מנא הני מילי"
+  },
+  {
+   "daf": [
+    757,
+    758
+   ],
+   "heard": [
+    9355,
+    9356
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "\"לא פליג רבי יהודה\" is אפילו תימא רבי יהודה"
+  },
+  {
+   "daf": [
+    771,
+    772
+   ],
+   "heard": [
+    9435,
+    9436
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "\"It's called nevel\" explains קרי ליה נבל"
+  },
+  {
+   "daf": [
+    783,
+    783
+   ],
+   "heard": [
+    9564,
+    9564
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "he reads וכולו"
+  },
+  {
+   "daf": [
+    805,
+    805
+   ],
+   "heard": [
+    9796,
+    9796
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"קרו להו סייעי\" is קרי להו צוערי"
+  },
+  {
+   "daf": [
+    809,
+    809
+   ],
+   "heard": [
+    9841,
+    9841
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"אין הראך\" is אין נערכין"
+  }
+ ]
+}
