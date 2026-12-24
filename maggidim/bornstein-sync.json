@@ -137,6 +137,24 @@
       "attempts": 1,
       "lastStartedAt": "2026-12-24T14:23:36.390Z",
       "jobId": "dbfa353a20d8494d8a62871370f889f3"
+    },
+    "L0215752579": {
+      "title": "Eruchin 28",
+      "attempts": 1,
+      "lastStartedAt": "2026-12-24T15:23:32.397Z",
+      "jobId": "70ca08b6d2f04e45ae86474e58d136fb"
+    },
+    "L0215715400": {
+      "title": "Eruchin 27",
+      "attempts": 1,
+      "lastStartedAt": "2026-12-24T15:23:32.598Z",
+      "jobId": "3d547d4738b344ccb9764fa293916498"
+    },
+    "L0215624824": {
+      "title": "Eruchin 26",
+      "attempts": 1,
+      "lastStartedAt": "2026-12-24T15:23:32.802Z",
+      "jobId": "2d793f94a7144593bdf3cd83d46f8b99"
     }
   }
 }
