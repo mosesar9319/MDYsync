@@ -1,0 +1,359 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215845404",
+ "shiur": "R' Sruly Bornstein, Eruchin 30",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    218,
+    218
+   ],
+   "heard": [
+    3085,
+    3085
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"Ubas yovel\" is ובתר יובל"
+  },
+  {
+   "daf": [
+    223,
+    223
+   ],
+   "heard": [
+    3099,
+    3100
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"a hanchra\" is וניהדרה, then \"let it be unwound\""
+  },
+  {
+   "daf": [
+    238,
+    238
+   ],
+   "heard": [
+    3354,
+    3354
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"Chasa nachas achila\" is התם נחית לאכילה"
+  },
+  {
+   "daf": [
+    275,
+    275
+   ],
+   "heard": [
+    3878,
+    3879
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "\"איזה אחד\" translates הי מינייהו"
+  },
+  {
+   "daf": [
+    345,
+    345
+   ],
+   "heard": [
+    4520,
+    4520
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "\"הוי אביי לרב יוסף\" is אמר ליה אביי לרב יוסף"
+  },
+  {
+   "daf": [
+    402,
+    402
+   ],
+   "heard": [
+    5349,
+    5349
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"lezeh oimer\" is רבי אליעזר אומר"
+  },
+  {
+   "daf": [
+    490,
+    490
+   ],
+   "heard": [
+    6427,
+    6427
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"ברב ויגאל ביפה\" is ברעה ויגאל ביפה"
+  },
+  {
+   "daf": [
+    502,
+    502
+   ],
+   "heard": [
+    6557,
+    6557
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "\"זכאים היא בהקדש ובהקדש\" is זה חומר בהדיוט מבהקדש"
+  },
+  {
+   "daf": [
+    505,
+    505
+   ],
+   "heard": [
+    6578,
+    6579
+   ],
+   "kind": "explained",
+   "confidence": 0.82,
+   "why": "\"more חומר than הקדש\" explains מבהקדש"
+  },
+  {
+   "daf": [
+    506,
+    506
+   ],
+   "heard": [
+    6744,
+    6744
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "\"זכתא הגמרא\", announcing the Gemara before תנו רבנן"
+  },
+  {
+   "daf": [
+    571,
+    571
+   ],
+   "heard": [
+    6937,
+    6938
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"העודף שנישב לידו\" is העודף שבידו"
+  },
+  {
+   "daf": [
+    607,
+    608
+   ],
+   "heard": [
+    7793,
+    7794
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"והא סמינא\" is והתם מנלן"
+  },
+  {
+   "daf": [
+    609,
+    609
+   ],
+   "heard": [
+    7806,
+    7806
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"תניא\" is דתניא"
+  },
+  {
+   "daf": [
+    613,
+    614
+   ],
+   "heard": [
+    7814,
+    7814
+   ],
+   "kind": "read",
+   "confidence": 0.74,
+   "why": "\"ושביח בממון\" is והשביח ועמד על"
+  },
+  {
+   "daf": [
+    665,
+    667
+   ],
+   "heard": [
+    8304,
+    8305
+   ],
+   "kind": "read",
+   "confidence": 0.86,
+   "why": "\"אבל האי בריס\" is אמר ליה ההוא מרבנן"
+  },
+  {
+   "daf": [
+    686,
+    686
+   ],
+   "heard": [
+    8444,
+    8444
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"תניא\" is דתניא"
+  },
+  {
+   "daf": [
+    791,
+    791
+   ],
+   "heard": [
+    9108,
+    9108
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"לא יבס ליודע\" is לא באת לידו"
+  },
+  {
+   "daf": [
+    804,
+    805
+   ],
+   "heard": [
+    9129,
+    9130
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "\"בית משה בירך עמו\" is בית מושב עיר חומה"
+  },
+  {
+   "daf": [
+    812,
+    812
+   ],
+   "heard": [
+    9190,
+    9190
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "\"משנה אחרת דקמא\" is ומאי שנא הכא דקאמר"
+  },
+  {
+   "daf": [
+    835,
+    835
+   ],
+   "heard": [
+    9336,
+    9336
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "\"סלקה דאיתחמינה\" is סלקא דעתך"
+  },
+  {
+   "daf": [
+    836,
+    837
+   ],
+   "heard": [
+    9337,
+    9337
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"אלמא\" is אלא אימא"
+  },
+  {
+   "daf": [
+    838,
+    839
+   ],
+   "heard": [
+    9338,
+    9338
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "\"נאסר\" is נעשית לו"
+  },
+  {
+   "daf": [
+    861,
+    861
+   ],
+   "heard": [
+    9508,
+    9508
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "\"אשריו מכר את ביתו\" is עד שמוכר את בתו"
+  },
+  {
+   "daf": [
+    874,
+    876
+   ],
+   "heard": [
+    9753,
+    9755
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"ואף על פי הבת הבחיין\" is ואף על גב דבתו בהאי"
+  },
+  {
+   "daf": [
+    878,
+    878
+   ],
+   "heard": [
+    9815,
+    9818
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "\"Doesn't say anything about\" selling a daughter explains ליתה"
+  },
+  {
+   "daf": [
+    941,
+    942
+   ],
+   "heard": [
+    10293,
+    10293
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "\"אמלא\", then \"Told him back\", is אמר ליה"
+  },
+  {
+   "daf": [
+    945,
+    945
+   ],
+   "heard": [
+    10299,
+    10299
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"להדרי פרה\" is אהדריה קרא"
+  }
+ ]
+}
