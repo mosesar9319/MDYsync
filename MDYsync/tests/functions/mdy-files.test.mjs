@@ -90,6 +90,9 @@ test('the voice job\u2019s audio: the daf most of the readings are on, or the ti
     'https://cdn.mdydaf.com/shiur/english/bechoros/mp3/58.mp3');
   assert.equal(mdyAudioUrl({ refs: ['Chullin 93b'], variant: 'chazarah', language: 'he', title: "Daf Yomi Chullin Daf 94 by R' Eli Stefansky" }),
     'https://cdn.mdydaf.com/nbtd/hebrew/chullin/mp3/94.mp3');
+  // The caption job asks for the video of the same shiur.
+  assert.equal(mdyAudioUrl({ refs: ['Temurah 3b', 'Temurah 4a', 'Temurah 4b'], language: 'he', quality: '720' }),
+    'https://cdn.mdydaf.com/shiur/hebrew/temurah/720/4.mp4');
   // Another maggid's shiur is not on MDY's server.
   assert.equal(mdyAudioUrl({ refs: ['Bekhorot 2a', 'Bekhorot 2b'], maggid: 'bornstein' }), null);
 });
