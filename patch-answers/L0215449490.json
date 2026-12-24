@@ -1,0 +1,359 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215449490",
+ "shiur": "R' Sruly Bornstein, Eruchin 25",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    345,
+    346
+   ],
+   "heard": [
+    2830,
+    2830
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "אמרי, right before נותנין דבו שנה, is his ואם אמר"
+  },
+  {
+   "daf": [
+    417,
+    417
+   ],
+   "heard": [
+    3733,
+    3733
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "בתניא = והתניא, before the baraita"
+  },
+  {
+   "daf": [
+    509,
+    509
+   ],
+   "heard": [
+    4498,
+    4498
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "לשון after סלע פונדיון = לשנה"
+  },
+  {
+   "daf": [
+    559,
+    559
+   ],
+   "heard": [
+    4934,
+    4934
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "משנה announces the new Mishnah, before הקדישה"
+  },
+  {
+   "daf": [
+    635,
+    636
+   ],
+   "heard": [
+    5600,
+    5603
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'Oh, yeah, you know' = או אינו, right before elu acher v'lo lach"
+  },
+  {
+   "daf": [
+    656,
+    661
+   ],
+   "heard": [
+    5795,
+    5816
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "asks how you know the son is included and the brother is not"
+  },
+  {
+   "daf": [
+    694,
+    694
+   ],
+   "heard": [
+    6332,
+    6332
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "V'teivei = ותיפוק, before leih d'hachah tarti"
+  },
+  {
+   "daf": [
+    723,
+    723
+   ],
+   "heard": [
+    6691,
+    6691
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "סודר = שדה, in בת מהו שתעמיד שדה לאביה"
+  },
+  {
+   "daf": [
+    735,
+    735
+   ],
+   "heard": [
+    6786,
+    6788
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "כי לא אייתינה = או דילמא, right before כיון דלענין נחלה"
+  },
+  {
+   "daf": [
+    772,
+    772
+   ],
+   "heard": [
+    6938,
+    6938
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "בסודה = שדה, after אשה מי מעמיד לה"
+  },
+  {
+   "daf": [
+    810,
+    813
+   ],
+   "heard": [
+    7397,
+    7400
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "בעי הסבר בשיטת ביובל = והיה השדה בצאתו ביובל"
+  },
+  {
+   "daf": [
+    814,
+    816
+   ],
+   "heard": [
+    7401,
+    7403
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "דבסקי רועי נגלה = דבת גירעון אין"
+  },
+  {
+   "daf": [
+    817,
+    820
+   ],
+   "heard": [
+    7404,
+    7406
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "ובסקי רועין לא = דלאו בת גירעון לא"
+  },
+  {
+   "daf": [
+    821,
+    821
+   ],
+   "heard": [
+    7446,
+    7446
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "אדרבה"
+  },
+  {
+   "daf": [
+    822,
+    825
+   ],
+   "heard": [
+    7455,
+    7457
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "ולא יגאל הסודה = אם לא יגאל השדה"
+  },
+  {
+   "daf": [
+    830,
+    834
+   ],
+   "heard": [
+    7489,
+    7491
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "דהאי נמי בסקולי = והאי נמי בת גאולה היא"
+  },
+  {
+   "daf": [
+    835,
+    838
+   ],
+   "heard": [
+    7539,
+    7542
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "גאלה אחד מן הכהנים"
+  },
+  {
+   "daf": [
+    840,
+    844
+   ],
+   "heard": [
+    7543,
+    7547
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "תנו רבנן לכהן תהיה אחוזתו"
+  },
+  {
+   "daf": [
+    845,
+    847
+   ],
+   "heard": [
+    7548,
+    7550
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "מתאמרי לוי מר = מה תלמוד לומר"
+  },
+  {
+   "daf": [
+    848,
+    851
+   ],
+   "heard": [
+    7555,
+    7559
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "מניין שלוש השלישים של הכהנים = מנין לשדה שיוצאה לכהנים"
+  },
+  {
+   "daf": [
+    853,
+    856
+   ],
+   "heard": [
+    7579,
+    7582
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "מגאלה אחד מן הכהנים = וגאלה אחד מן הכהנים"
+  },
+  {
+   "daf": [
+    858,
+    862
+   ],
+   "heard": [
+    7583,
+    7588
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "זה לא ימי הוי, זה לכהנים = שלא יאמר הואיל ויוצאה לכהן"
+  },
+  {
+   "daf": [
+    863,
+    865
+   ],
+   "heard": [
+    7596,
+    7598
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "ריתח אז ידו = הרי תחת ידי"
+  },
+  {
+   "daf": [
+    866,
+    867
+   ],
+   "heard": [
+    7602,
+    7608
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "I have it now, let me keep it = ותהא שלי"
+  },
+  {
+   "daf": [
+    868,
+    869
+   ],
+   "heard": [
+    7609,
+    7609
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "ודינא = ודין הוא"
+  },
+  {
+   "daf": [
+    870,
+    873
+   ],
+   "heard": [
+    7610,
+    7613
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "בשל אחר מני זוכה = בשל אחרים אני זוכה"
+  },
+  {
+   "daf": [
+    874,
+    878
+   ],
+   "heard": [
+    7614,
+    7617
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "בשל עצמי כל שכן = בשל עצמי לא כל שכן"
+  }
+ ]
+}
