@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T12:00:42.868Z",
+  "generatedAt": "2026-12-24T12:00:46.736Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5433,12 +5433,9 @@
           "published": "2026-12-23T15:33:01+00:00"
         },
         "regularEn": {
-          "videoId": "teoK_SdXtzI",
-          "label": "Daf Yomi Temurah Daf 03 by R’ Eli Stefansky (unedited)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 3819
+          "videoId": "OFg3ZJccx-o",
+          "label": "Daf Yomi Temurah Daf 3 by R' Eli Stefansky",
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "icKJz4CETL8",
