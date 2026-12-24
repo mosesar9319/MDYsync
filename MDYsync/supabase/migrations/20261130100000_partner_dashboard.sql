@@ -1,7 +1,7 @@
 -- The partner dashboard: a maggid's publisher signs in to dafsync.com and sees
 -- how many people learn their shiurim here (dafsync.com/partners/).
 --
--- NOT YET APPLIED TO PRODUCTION. Rollback: 20261130100000_partner_dashboard.down.sql
+-- APPLIED TO PRODUCTION 2026-12-24. Rollback: 20261130100000_partner_dashboard.down.sql
 --
 -- Why this exists: Mercaz Daf Yomi asked for a login where their team can see
 -- the views their shiurim get on DafSync. The play counter
