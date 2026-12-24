@@ -1,0 +1,164 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215752579",
+ "shiur": "R' Sruly Bornstein, Eruchin 28",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    516,
+    517
+   ],
+   "heard": [
+    996,
+    1000
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'the cherem should be chaltam' (chal): his English for 'would they be mucharamin'"
+  },
+  {
+   "daf": [
+    529,
+    529
+   ],
+   "heard": [
+    1099,
+    1099
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'Maam l'gavo' is mah im lagavoah"
+  },
+  {
+   "daf": [
+    586,
+    586
+   ],
+   "heard": [
+    1450,
+    1450
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "'Yes, min hara tarte' is v'i ashme'inan hani tartei; 'Yes' is v'i"
+  },
+  {
+   "daf": [
+    636,
+    637
+   ],
+   "heard": [
+    1814,
+    1826
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'maybe ... a person could be machrim his daughter as well', just before Talmud lomar behema"
+  },
+  {
+   "daf": [
+    707,
+    707
+   ],
+   "heard": [
+    3053,
+    3053
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "announces the Mishnah (garbled 'gemarishnah') before hamachrim beno u'vito"
+  },
+  {
+   "daf": [
+    738,
+    738
+   ],
+   "heard": [
+    3285,
+    3285
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'shehacherem hu shelahem' is shehacharamin shelahen"
+  },
+  {
+   "daf": [
+    764,
+    764
+   ],
+   "heard": [
+    3773,
+    3773
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'Zot de'amar' is 'zogt the Gemara', starting the Gemara"
+  },
+  {
+   "daf": [
+    803,
+    803
+   ],
+   "heard": [
+    4013,
+    4013
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'Elavim' is ela leviyim run together"
+  },
+  {
+   "daf": [
+    818,
+    818
+   ],
+   "heard": [
+    4204,
+    4204
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'I'm Machrina nami deKamar' is mai machrimin nami d'ka'amar"
+  },
+  {
+   "daf": [
+    837,
+    837
+   ],
+   "heard": [
+    4369,
+    4369
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Mikra Rab Shimon beKarkei nami' is michlal d'Rabbi Shimon"
+  },
+  {
+   "daf": [
+    899,
+    900
+   ],
+   "heard": [
+    6096,
+    6106
+   ],
+   "kind": "explained",
+   "confidence": 0.93,
+   "why": "'But how do you know? How do you know Gezel HaGer?', just before d'tanya"
+  },
+  {
+   "daf": [
+    989,
+    989
+   ],
+   "heard": [
+    7275,
+    7275
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'bishna shevi'is besofa' is bishlama shevi'is besofah"
+  }
+ ]
+}

@@ -758,19 +758,10 @@
     },
     {
       "ref": "Arakhin 28a:4",
-      "start": 326.42,
-      "end": 326.44,
-      "he": "יְהוּ מוּחְרָמִין?",
-      "w0": 5,
-      "w1": 6,
-      "estimated": true
-    },
-    {
-      "ref": "Arakhin 28a:4",
-      "start": 326.42,
+      "start": 325.44,
       "end": 326.68,
-      "he": "תַּלְמוּד לוֹמַר: ״אַךְ״,",
-      "w0": 7,
+      "he": "יְהוּ מוּחְרָמִין? תַּלְמוּד לוֹמַר: ״אַךְ״,",
+      "w0": 5,
       "w1": 9
     },
     {
@@ -864,19 +855,10 @@
     },
     {
       "ref": "Arakhin 28a:6",
-      "start": 458.59,
-      "end": 458.6,
-      "he": "וְאִי",
-      "w0": 15,
-      "w1": 15,
-      "estimated": true
-    },
-    {
-      "ref": "Arakhin 28a:6",
-      "start": 458.59,
+      "start": 458.41,
       "end": 459.05,
-      "he": "אַשְׁמְעִינַן הָנֵי תַּרְתֵּי,",
-      "w0": 16,
+      "he": "וְאִי אַשְׁמְעִינַן הָנֵי תַּרְתֵּי,",
+      "w0": 15,
       "w1": 18
     },
     {
@@ -945,12 +927,11 @@
     },
     {
       "ref": "Arakhin 28a:8",
-      "start": 561.97,
-      "end": 561.99,
+      "start": 558.85,
+      "end": 558.85,
       "he": "יָכוֹל יַחְרִימֶנָּה?",
       "w0": 7,
-      "w1": 8,
-      "estimated": true
+      "w1": 8
     },
     {
       "ref": "Arakhin 28a:8",
@@ -1085,12 +1066,11 @@
     },
     {
       "ref": "Arakhin 28a:12",
-      "start": 894.47,
-      "end": 894.48,
+      "start": 892.41,
+      "end": 892.41,
       "he": "מַתְנִי׳",
       "w0": 0,
-      "w1": 0,
-      "estimated": true
+      "w1": 0
     },
     {
       "ref": "Arakhin 28a:12",
@@ -1340,19 +1320,10 @@
     },
     {
       "ref": "Arakhin 28a:15",
-      "start": 1164.66,
-      "end": 1164.67,
-      "he": "אֶלָּא",
-      "w0": 6,
-      "w1": 6,
-      "estimated": true
-    },
-    {
-      "ref": "Arakhin 28a:15",
-      "start": 1164.66,
+      "start": 1163.44,
       "end": 1165.2,
-      "he": "לְוִיִּם, בִּשְׁלָמָא מְטַלְטְלִים לַחְרֵים",
-      "w0": 7,
+      "he": "אֶלָּא לְוִיִּם, בִּשְׁלָמָא מְטַלְטְלִים לַחְרֵים",
+      "w0": 6,
       "w1": 10
     },
     {
@@ -1382,19 +1353,10 @@
     },
     {
       "ref": "Arakhin 28a:15",
-      "start": 1212.4,
-      "end": 1212.41,
-      "he": "מַאי",
-      "w0": 22,
-      "w1": 22,
-      "estimated": true
-    },
-    {
-      "ref": "Arakhin 28a:15",
-      "start": 1212.4,
+      "start": 1212.22,
       "end": 1212.4,
-      "he": "״מַחְרִימִין״ נָמֵי דְּקָאָמַר? מִטַּלְטְלֵי.",
-      "w0": 23,
+      "he": "מַאי ״מַחְרִימִין״ נָמֵי דְּקָאָמַר? מִטַּלְטְלֵי.",
+      "w0": 22,
       "w1": 26
     },
     {
@@ -1520,12 +1482,11 @@
     },
     {
       "ref": "Arakhin 28b:2",
-      "start": 1749.08,
-      "end": 1749.1,
+      "start": 1742.2,
+      "end": 1742.2,
       "he": "וְהָתָם מְנָלַן?",
       "w0": 0,
-      "w1": 1,
-      "estimated": true
+      "w1": 1
     },
     {
       "ref": "Arakhin 28b:2",
@@ -1666,19 +1627,10 @@
     },
     {
       "ref": "Arakhin 28b:7",
-      "start": 2057.99,
-      "end": 2058.0,
-      "he": "בִּשְׁלָמָא",
-      "w0": 0,
-      "w1": 0,
-      "estimated": true
-    },
-    {
-      "ref": "Arakhin 28b:7",
-      "start": 2057.99,
+      "start": 2057.65,
       "end": 2057.99,
-      "he": "שְׁבִיעִית בְּסוֹפָהּ,",
-      "w0": 1,
+      "he": "בִּשְׁלָמָא שְׁבִיעִית בְּסוֹפָהּ,",
+      "w0": 0,
       "w1": 2
     },
     {
@@ -2789,12 +2741,21 @@
     },
     {
       "start": 319.52,
-      "end": 326.42,
+      "end": 325.44,
       "ref": "Arakhin 28a:4",
       "w0": 3,
       "w1": 4,
       "heardText": "יום חרום.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 325.44,
+      "end": 326.42,
+      "ref": "Arakhin 28a:4",
+      "w0": 5,
+      "w1": 6,
+      "heardText": "the cherem should be chaltam.",
+      "source": "claude-explained"
     },
     {
       "start": 326.42,
@@ -3077,12 +3038,21 @@
     },
     {
       "start": 434.89,
-      "end": 458.59,
+      "end": 458.41,
       "ref": "Arakhin 28a:6",
       "w0": 13,
       "w1": 14,
       "heardText": "ליה בדיסתורן.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 458.41,
+      "end": 458.59,
+      "ref": "Arakhin 28a:6",
+      "w0": 15,
+      "w1": 15,
+      "heardText": "Yes,",
+      "source": "claude-read"
     },
     {
       "start": 458.59,
@@ -3230,12 +3200,21 @@
     },
     {
       "start": 537.59,
-      "end": 561.97,
+      "end": 558.85,
       "ref": "Arakhin 28a:8",
       "w0": 3,
       "w1": 6,
       "heardText": "יש לי רשות למוכרה.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 558.85,
+      "end": 561.97,
+      "ref": "Arakhin 28a:8",
+      "w0": 7,
+      "w1": 8,
+      "heardText": "maybe dumi de behema, a person could be machrim his daughter as well.",
+      "source": "claude-explained"
     },
     {
       "start": 561.97,
@@ -3428,12 +3407,21 @@
     },
     {
       "start": 781.73,
-      "end": 894.47,
+      "end": 892.41,
       "ref": "Arakhin 28a:11",
       "w0": 22,
       "w1": 23,
       "heardText": "Rabbi Akiva.",
       "source": "path-latin"
+    },
+    {
+      "start": 892.41,
+      "end": 894.47,
+      "ref": "Arakhin 28a:12",
+      "w0": 0,
+      "w1": 0,
+      "heardText": "גמרישנה",
+      "source": "claude-read"
     },
     {
       "start": 894.47,
@@ -3887,12 +3875,21 @@
     },
     {
       "start": 1157.14,
-      "end": 1164.66,
+      "end": 1163.44,
       "ref": "Arakhin 28a:15",
       "w0": 5,
       "w1": 5,
       "heardText": "כדאמרן,",
       "source": "path-hebrew"
+    },
+    {
+      "start": 1163.44,
+      "end": 1164.66,
+      "ref": "Arakhin 28a:15",
+      "w0": 6,
+      "w1": 6,
+      "heardText": "Elavim,",
+      "source": "claude-read"
     },
     {
       "start": 1164.66,
@@ -3932,12 +3929,21 @@
     },
     {
       "start": 1173.5,
-      "end": 1212.4,
+      "end": 1212.22,
       "ref": "Arakhin 28a:15",
       "w0": 18,
       "w1": 21,
       "heardText": "Achuzas Olam hi lahem.",
       "source": "path-latin"
+    },
+    {
+      "start": 1212.22,
+      "end": 1212.4,
+      "ref": "Arakhin 28a:15",
+      "w0": 22,
+      "w1": 22,
+      "heardText": "I'm",
+      "source": "claude-read"
     },
     {
       "start": 1212.4,
@@ -4247,12 +4253,21 @@
     },
     {
       "start": 1556.9,
-      "end": 1749.08,
+      "end": 1742.2,
       "ref": "Arakhin 28b:1",
       "w0": 14,
       "w1": 19,
       "heardText": "כי שדה החרם לכהן תהיה אחוזתו. וגמר לכהן לכהן מגזל הגר.",
       "source": "deterministic-local"
+    },
+    {
+      "start": 1742.2,
+      "end": 1749.08,
+      "ref": "Arakhin 28b:2",
+      "w0": 0,
+      "w1": 1,
+      "heardText": "But how do you know? How do you know Gezel HaGer?",
+      "source": "claude-explained"
     },
     {
       "start": 1749.08,
@@ -4571,12 +4586,21 @@
     },
     {
       "start": 2037.95,
-      "end": 2057.99,
+      "end": 2057.65,
       "ref": "Arakhin 28b:6",
       "w0": 6,
       "w1": 6,
       "heardText": "שההיובל.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 2057.65,
+      "end": 2057.99,
+      "ref": "Arakhin 28b:7",
+      "w0": 0,
+      "w1": 0,
+      "heardText": "בישנה",
+      "source": "claude-read"
     },
     {
       "start": 2057.99,
@@ -4808,8 +4832,8 @@
     "aligner": "path",
     "totalRuns": 457,
     "totalWords": 754,
-    "matchedWords": 590,
-    "unmatchedWords": 164,
+    "matchedWords": 596,
+    "unmatchedWords": 158,
     "excludedWords": 0,
     "bySource": {
       "path-latin": {
@@ -4847,10 +4871,15 @@
         "runs": 1,
         "words": 2
       },
+      "claude-explained": {
+        "label": "Explained without being read (highlighted, not counted as matched)",
+        "runs": 3,
+        "words": 6
+      },
       "claude-read": {
         "label": "Placed by Claude between two placed phrases (said, but garbled in the transcript)",
-        "runs": 3,
-        "words": 3
+        "runs": 9,
+        "words": 9
       }
     },
     "unmatched": [
@@ -6057,7 +6086,7 @@
     ],
     "excluded": [],
     "passes": 2,
-    "llmCalls": 2,
+    "llmCalls": 0,
     "witnesses": 2,
     "transcriptWords": 13327,
     "dafWords": 754,
@@ -6068,21 +6097,17 @@
     "readingEndsAt": 2175.35,
     "droppedAfterReading": 2,
     "straightPath": true,
-    "relisten": {
-      "words": 3037,
-      "matchedBefore": 563
-    },
-    "dafWordsPatched": 3,
-    "dafWordsExplained": 0,
+    "dafWordsPatched": 9,
+    "dafWordsExplained": 6,
     "claude": {
-      "model": "claude-opus-5-5",
+      "model": "claude (in a Claude Code session)",
       "holes": 23,
       "holeWords": 167,
-      "calls": 2,
-      "inputTokens": 29667,
-      "outputTokens": 2488,
-      "readWords": 3,
-      "explainedWords": 0
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "readWords": 9,
+      "explainedWords": 6
     },
     "phraseMatcher": {
       "matchedWords": 448,
@@ -6092,9 +6117,10 @@
   },
   "transcription": {
     "engine": "elevenlabs",
-    "model": "scribe_v2"
+    "model": "scribe_v2",
+    "placedAgain": true
   },
-  "jobId": "70ca08b6d2f04e45ae86474e58d136fb",
+  "jobId": "realign-51614951686",
   "videoId": "L0215752579",
   "videoUrl": "https://lakewoodafyomi.appspot.com/m5/CAEQ4bOOfRogaINMWGOY4TzZDa2sXzCq4fxY_aDRcgvOeb7chCHU5CkiILbvB04zdpXS9xlN04ahFEKCgAC1RdByYmxBKIVygiCjKh5hdWQvZC9BcmFjaGluIDI4XzIxNTc1MjU3OS5tcDM/Arachin%2028_215752579.mp3",
   "coveredRefs": [
