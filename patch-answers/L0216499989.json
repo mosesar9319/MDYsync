@@ -1,0 +1,307 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216499989",
+ "shiur": "R' Sruly Bornstein, Temurah 4",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    384,
+    384
+   ],
+   "heard": [
+    2122,
+    2122
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'אם אפילו שבועת אמת' is אימר אפילו שבועת אמת"
+  },
+  {
+   "daf": [
+    408,
+    409
+   ],
+   "heard": [
+    2527,
+    2536
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "another verse says you're allowed to swear"
+  },
+  {
+   "daf": [
+    420,
+    422
+   ],
+   "heard": [
+    2549,
+    2560
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "an inyan for a person to swear that he will fulfil"
+  },
+  {
+   "daf": [
+    437,
+    439
+   ],
+   "heard": [
+    2696,
+    2703
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "so when it says it, what's it talking about?"
+  },
+  {
+   "daf": [
+    464,
+    464
+   ],
+   "heard": [
+    2900,
+    2902
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'You should say' translates אימא"
+  },
+  {
+   "daf": [
+    472,
+    472
+   ],
+   "heard": [
+    3056,
+    3056
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'But' translates אבל"
+  },
+  {
+   "daf": [
+    476,
+    478
+   ],
+   "heard": [
+    3101,
+    3107
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "being that he did two things wrong"
+  },
+  {
+   "daf": [
+    520,
+    520
+   ],
+   "heard": [
+    3800,
+    3800
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'אלמה לי' is אלמה לא"
+  },
+  {
+   "daf": [
+    527,
+    527
+   ],
+   "heard": [
+    3828,
+    3829
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'ועושה es אביו' is ואותו תעבוד"
+  },
+  {
+   "daf": [
+    561,
+    562
+   ],
+   "heard": [
+    5197,
+    5198
+   ],
+   "kind": "read",
+   "confidence": 0.96,
+   "why": "lo sa'acheh"
+  },
+  {
+   "daf": [
+    605,
+    605
+   ],
+   "heard": [
+    5628,
+    5629
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'That time' is דתנן, then translated 'we learned in a Mishnah'"
+  },
+  {
+   "daf": [
+    716,
+    716
+   ],
+   "heard": [
+    7290,
+    7290
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'שאני חסם' is שאני התם"
+  },
+  {
+   "daf": [
+    725,
+    725
+   ],
+   "heard": [
+    7768,
+    7768
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'יוסף רב דימי' is יתיב רב דימי"
+  },
+  {
+   "daf": [
+    740,
+    740
+   ],
+   "heard": [
+    7823,
+    7823
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'לא ילקיה' is לא לקי"
+  },
+  {
+   "daf": [
+    748,
+    748
+   ],
+   "heard": [
+    7865,
+    7866
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'It's a תנא' stands where דתנן is read"
+  },
+  {
+   "daf": [
+    758,
+    759
+   ],
+   "heard": [
+    7875,
+    7876
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'וסופג עשר בהן' is וסופג את הארבעים"
+  },
+  {
+   "daf": [
+    762,
+    762
+   ],
+   "heard": [
+    8783,
+    8783
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'they three לאוי וחד עשה' is להו תרי לאוי וחד עשה"
+  },
+  {
+   "daf": [
+    773,
+    773
+   ],
+   "heard": [
+    9240,
+    9240
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "'Very owners' is והרי אונס"
+  },
+  {
+   "daf": [
+    817,
+    817
+   ],
+   "heard": [
+    11092,
+    11092
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'בא קסו ליתי' is בא הכתוב ליתן"
+  },
+  {
+   "daf": [
+    852,
+    852
+   ],
+   "heard": [
+    11239,
+    11239
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'אין לוקין הולך' is אין לוקין עליו"
+  },
+  {
+   "daf": [
+    858,
+    858
+   ],
+   "heard": [
+    11290,
+    11290
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'סבר לוקין הולך' is סבר לוקין עליו"
+  },
+  {
+   "daf": [
+    869,
+    869
+   ],
+   "heard": [
+    11374,
+    11374
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'למאי עשה' is למאי אתא"
+  },
+  {
+   "daf": [
+    917,
+    917
+   ],
+   "heard": [
+    11604,
+    11604
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'בקר שאין לו שריפה' is בוקר שני לשריפתו"
+  }
+ ]
+}
