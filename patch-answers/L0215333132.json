@@ -1,0 +1,294 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215333132",
+ "shiur": "R' Sruly Bornstein, Eruchin 24",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    182,
+    182
+   ],
+   "heard": [
+    302,
+    302
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Says the Mishnah' announces the mishnah just before he reads it"
+  },
+  {
+   "daf": [
+    291,
+    291
+   ],
+   "heard": [
+    1626,
+    1626
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'So says the Mishnah' just before he reads its first words"
+  },
+  {
+   "daf": [
+    301,
+    303
+   ],
+   "heard": [
+    1828,
+    1829
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'נושלין בשלשים' is his נותנין לו מזון, right before שלשים יום"
+  },
+  {
+   "daf": [
+    383,
+    383
+   ],
+   "heard": [
+    2310,
+    2310
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'So says the Gemara' just before מאי טעמא"
+  },
+  {
+   "daf": [
+    425,
+    425
+   ],
+   "heard": [
+    2678,
+    2678
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'הוי לו מן אחד' is היה לו מין אחד"
+  },
+  {
+   "daf": [
+    468,
+    468
+   ],
+   "heard": [
+    3219,
+    3219
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'אז הוי קמי דרבי יאמר' is אתא לקמיה דרב יימר"
+  },
+  {
+   "daf": [
+    554,
+    554
+   ],
+   "heard": [
+    3940,
+    3940
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'משבחא sie' is משובחת היא"
+  },
+  {
+   "daf": [
+    590,
+    590
+   ],
+   "heard": [
+    6067,
+    6067
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'says the Mishnah' just before אין מקדישין"
+  },
+  {
+   "daf": [
+    677,
+    677
+   ],
+   "heard": [
+    7555,
+    7555
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'מסקא פלוגי רב יוסף' is מתקיף לה רב יוסף"
+  },
+  {
+   "daf": [
+    681,
+    682
+   ],
+   "heard": [
+    7703,
+    7707
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'I understand the מחלוקת by' translates בשלמא לענין, before מכירה"
+  },
+  {
+   "daf": [
+    710,
+    710
+   ],
+   "heard": [
+    7943,
+    7943
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'But' translates והא, before 'we learned in the Mishnah' (תנן)"
+  },
+  {
+   "daf": [
+    722,
+    722
+   ],
+   "heard": [
+    8331,
+    8331
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'מרב יהודה' holds the רבי of רבי יהודה"
+  },
+  {
+   "daf": [
+    728,
+    728
+   ],
+   "heard": [
+    8337,
+    8337
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'סביר לה' is סבירא ליה"
+  },
+  {
+   "daf": [
+    788,
+    788
+   ],
+   "heard": [
+    8989,
+    8989
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'ויתמיישבי' is מיתיבי, before the kasha from the baraisa"
+  },
+  {
+   "daf": [
+    815,
+    815
+   ],
+   "heard": [
+    9223,
+    9223
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'מחלה' is מכלל, right before דלפני היובל"
+  },
+  {
+   "daf": [
+    821,
+    821
+   ],
+   "heard": [
+    9287,
+    9287
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'אבל' (but) translates והא, right before רב ושמואל דאמרי תרוייהו"
+  },
+  {
+   "daf": [
+    840,
+    840
+   ],
+   "heard": [
+    9632,
+    9633
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'But I'm' translates ואנא, before דאמרי כרבי"
+  },
+  {
+   "daf": [
+    864,
+    864
+   ],
+   "heard": [
+    10451,
+    10451
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'תכי תאמה להו סליק' is וכי תימא לית ליה"
+  },
+  {
+   "daf": [
+    865,
+    865
+   ],
+   "heard": [
+    10492,
+    10493
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'what תנן' is והתנן"
+  },
+  {
+   "daf": [
+    866,
+    866
+   ],
+   "heard": [
+    10499,
+    10500
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'היכ ti' is הקדיש, right before שתים ושלש שנים"
+  },
+  {
+   "daf": [
+    927,
+    927
+   ],
+   "heard": [
+    11434,
+    11434
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'אלול לרב מאי' is אלא לרב מאי"
+  },
+  {
+   "daf": [
+    986,
+    986
+   ],
+   "heard": [
+    12145,
+    12145
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'Im Mechashvin chadashim' is אין מחשבין חדשים"
+  }
+ ]
+}
