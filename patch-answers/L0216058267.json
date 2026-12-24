@@ -1,0 +1,190 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216058267",
+ "shiur": "R' Sruly Bornstein, Eruchin 32",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    498,
+    498
+   ],
+   "heard": [
+    353,
+    353
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'Zot hamishnah': he announces the Mishnah"
+  },
+  {
+   "daf": [
+    500,
+    500
+   ],
+   "heard": [
+    359,
+    359
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'haya' in 'haya nitman yom'"
+  },
+  {
+   "daf": [
+    545,
+    545
+   ],
+   "heard": [
+    1058,
+    1058
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'midai' in 'venasnah lo midai'"
+  },
+  {
+   "daf": [
+    675,
+    675
+   ],
+   "heard": [
+    2319,
+    2319
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Af' in 'Af Nasadis' (af hasados)"
+  },
+  {
+   "daf": [
+    704,
+    705
+   ],
+   "heard": [
+    2856,
+    2857
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Batei badin' is batei badim"
+  },
+  {
+   "daf": [
+    885,
+    886
+   ],
+   "heard": [
+    4860,
+    4861
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Rab Yosei' after 'Rab Elazar' is bar Yosei"
+  },
+  {
+   "daf": [
+    907,
+    907
+   ],
+   "heard": [
+    5288,
+    5288
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Tana, we learned in a braisa'"
+  },
+  {
+   "daf": [
+    919,
+    919
+   ],
+   "heard": [
+    5687,
+    5687
+   ],
+   "kind": "read",
+   "confidence": 0.72,
+   "why": "'Rabba Yo' is amar Abaye run together"
+  },
+  {
+   "daf": [
+    926,
+    926
+   ],
+   "heard": [
+    5802,
+    5802
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Ad' in 'Ad Gedud b'eiver haYarden'"
+  },
+  {
+   "daf": [
+    960,
+    960
+   ],
+   "heard": [
+    6786,
+    6787
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'But tanya' is vehatanya"
+  },
+  {
+   "daf": [
+    1030,
+    1030
+   ],
+   "heard": [
+    7751,
+    7751
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'kasava' is kasavar"
+  },
+  {
+   "daf": [
+    1044,
+    1044
+   ],
+   "heard": [
+    7834,
+    7834
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Yosef' in 'Rabbi Shmuel bar Rabbi Yosef' is Yosei"
+  },
+  {
+   "daf": [
+    1129,
+    1129
+   ],
+   "heard": [
+    8771,
+    8771
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'rabbi' between Elazar and Yosei is bar"
+  },
+  {
+   "daf": [
+    1151,
+    1156
+   ],
+   "heard": [
+    8846,
+    8851
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "garbled 'kidsha lish'ata velo kidsha le'asid lavo'"
+  }
+ ]
+}
