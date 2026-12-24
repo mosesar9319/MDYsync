@@ -1,13 +1,8 @@
 {
+  "label": "Daf Yomi Temurah Daf 3 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=OFg3ZJccx-o",
-  "videoId": "OFg3ZJccx-o",
-  "label": "Daf Yomi Temurah Daf 3 by R' Eli Stefansky",
-  "coveredRefs": [
-    "Temurah 2b",
-    "Temurah 3a",
-    "Temurah 3b"
-  ],
-  "source": "channel-auto",
-  "locked": false
+  "videoId": "OFg3ZJccx-o"
 }
