@@ -1,0 +1,56 @@
+{
+  "model": "scribe_v2",
+  "requests": 26,
+  "audioMinutes": 91.9,
+  "keytermMinutes": 91.9,
+  "before": {
+    "used": 0,
+    "limit": 30900,
+    "left": 30900,
+    "resetsAt": 1800314700,
+    "tier": "starter"
+  },
+  "after": {
+    "used": 6349,
+    "limit": 30900,
+    "left": 24551,
+    "resetsAt": 1800314700,
+    "tier": "starter"
+  },
+  "creditsUsed": 6349,
+  "creditsLeft": 24551,
+  "creditLimit": 30900,
+  "passes": [
+    {
+      "pass": "hints",
+      "requests": 1,
+      "audioMinutes": 72.6,
+      "creditsUsed": 5343,
+      "creditsPerAudioMinute": 73.6
+    },
+    {
+      "pass": "skipped",
+      "requests": 5,
+      "audioMinutes": 4.6,
+      "creditsUsed": 0,
+      "creditsPerAudioMinute": 0.0
+    },
+    {
+      "pass": "relisten",
+      "requests": 20,
+      "audioMinutes": 14.7,
+      "creditsUsed": 425,
+      "creditsPerAudioMinute": 28.9
+    }
+  ],
+  "at": "2026-12-24T125602Z",
+  "jobId": "76b224eb049b40daacecdb5059ed670c",
+  "videoUrl": "https://lakewoodafyomi.appspot.com/m5/CAEQwZrZjQEaIPhVAtOSMMwo1vKTxgzrEOmv6pdIcgLkErFAdz1yyFlyIiBObhWXtsFISxYJOoEAAotQgoAAtUXQcmJsQSiFcoIgoyodYXVkL2QvVGVtdXJhaCAyXzIxNjMxNzQ5Mi5tcDM/Temurah%202_216317492.mp3",
+  "maggid": "bornstein",
+  "testRun": false,
+  "refs": [
+    "Temurah 2a",
+    "Temurah 2b",
+    "Temurah 3a"
+  ]
+}
