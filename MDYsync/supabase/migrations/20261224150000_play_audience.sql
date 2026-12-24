@@ -2,7 +2,7 @@
 -- the day, by kind of device and by country, for the partner dashboard
 -- (dafsync.com/partners/).
 --
--- NOT YET APPLIED TO PRODUCTION. Rollback: 20261224150000_play_audience.down.sql
+-- APPLIED TO PRODUCTION 2026-12-24. Rollback: 20261224150000_play_audience.down.sql
 --
 -- Why this exists: Mercaz Daf Yomi's dashboard (20261130100000_partner_dashboard)
 -- showed how much was played and of which shiur. Moshe asked for three more
