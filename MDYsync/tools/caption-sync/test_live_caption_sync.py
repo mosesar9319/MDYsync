@@ -205,7 +205,8 @@ class FindingTheCaptionStrip(unittest.TestCase):
     """With the caption engine's real detector (auto_detect_box)."""
 
     CAPTIONS = (271, 601, 810, 112)       # where a Mercaz live stream shows them
-    CLIP = (499, 620, 449, 76)            # the bright patch of a clip shown before the shiur
+    SEFER = (499, 620, 449, 76)           # the open sefer on the desk, as low and as flat
+    USUAL = (264, 594, 823, 122)          # what is read until a strip has been seen
 
     def finder(self):
         return live.StripFinder(engine)
@@ -213,29 +214,46 @@ class FindingTheCaptionStrip(unittest.TestCase):
     def close(self, box, expected):
         self.assertTrue(all(abs(a - b) <= 3 for a, b in zip(box, expected)), f"{box} is not {expected}")
 
-    def test_the_whole_bottom_is_read_until_a_strip_is_found(self):
-        finder = self.finder()
-        self.assertEqual(finder.box_for(picture()), (0, 432, 1280, 288))
-        self.assertEqual(live.bottom_region(picture()), (0, 432, 1280, 288))
+    def test_the_usual_place_is_read_until_a_strip_is_found(self):
+        self.assertEqual(self.finder().box_for(picture()), self.USUAL)
+        self.assertEqual(live.usual_strip(picture(size=(360, 640))), (132, 297, 411, 61))
+
+    def test_the_usual_place_holds_the_strips_that_were_measured(self):
+        x, y, w, h = self.USUAL
+        for sx, sy, sw, sh in (self.CAPTIONS, (268, 596, 816, 118)):
+            self.assertTrue(x <= sx and y <= sy and sx + sw <= x + w and sy + sh <= y + h)
 
     def test_a_strip_seen_a_few_times_running_is_believed(self):
         finder = self.finder()
         with mock.patch("builtins.print"):
             boxes = [finder.box_for(picture(strip=self.CAPTIONS)) for _ in range(3)]
-        self.assertEqual(boxes[0], (0, 432, 1280, 288))
-        self.assertEqual(boxes[1], (0, 432, 1280, 288))
+        self.assertEqual(boxes[:2], [self.USUAL, self.USUAL])
         self.close(boxes[2], self.CAPTIONS)
 
-    def test_the_clip_before_the_shiur_does_not_keep_the_box(self):
-        # What went wrong in the live test: the first bright patch was kept.
+    def test_the_open_sefer_on_the_desk_is_not_the_strip(self):
+        # 24 December 2026: the reader sat on the sefer while the first lines
+        # of the Gemara were read.
         finder = self.finder()
         with mock.patch("builtins.print"):
             for _ in range(30):
-                finder.box_for(picture(strip=self.CLIP))
-            self.close(finder.strip, self.CLIP)
+                self.assertEqual(finder.box_for(picture(strip=self.SEFER)), self.USUAL)
             for _ in range(3):
-                box = finder.box_for(picture(strip=self.CAPTIONS))
+                finder.box_for(picture(strip=self.CAPTIONS))
+            for _ in range(30):
+                box = finder.box_for(picture(strip=self.SEFER))
+            for _ in range(30):
+                box = finder.box_for(picture(slide=(72, 506, 644, 78)))  # a slide of the same shiur
         self.close(box, self.CAPTIONS)
+        self.assertEqual(finder.changes, 1)
+
+    def test_a_strip_that_moves_is_followed(self):
+        finder = self.finder()
+        moved = (200, 580, 900, 112)
+        with mock.patch("builtins.print"):
+            for strip in (self.CAPTIONS, moved):
+                for _ in range(3):
+                    box = finder.box_for(picture(strip=strip))
+        self.close(box, moved)
         self.assertEqual(finder.changes, 2)
 
     def test_a_bright_slide_running_into_the_captions_changes_nothing(self):
@@ -268,12 +286,12 @@ class FindingTheCaptionStrip(unittest.TestCase):
         with mock.patch("builtins.print"):
             for _ in range(2):
                 tracker.feed(picture(), 0.0)
-            self.assertEqual(tracker.crop, (0, 432, 1280, 288))
+            self.assertEqual(tracker.crop, self.USUAL)
             for _ in range(3):
                 tracker.feed(picture(strip=self.CAPTIONS), 0.0)
         self.close(tracker.crop, self.CAPTIONS)
         # Two empty frames and the two sightings before the strip was believed.
-        self.assertEqual(tracker.counts["wholeBottomRead"], 4)
+        self.assertEqual(tracker.counts["stripNotSeenYet"], 4)
         self.assertEqual(tracker.counts["boxHidden"], 5)
 
 
