@@ -14,6 +14,9 @@
 // The recording's daf comes from its YouTube title when one is given ("... Daf 58
 // by R' Eli Stefansky"); otherwise from the readings, the daf most of them are on
 // (a shiur's readings run from the end of the daf before to the start of the next).
+// --quality 720 prints the video's address instead, for the caption job
+// (.github/scripts/mdy-video.sh).
+//
 // Prints nothing, and exits 0, for another maggid's shiur or anything it cannot
 // place. Dependency-free.
 
@@ -43,12 +46,13 @@ export function dafOfReadings(refs) {
   return best === null ? null : { tractate, daf: best };
 }
 
-export function mdyAudioUrl({ refs, variant = 'regular', language = 'en', maggid = '', title = '' }) {
+// quality: 'audio', or '360' | '720' | '1080' for the video (ocr-job.yml).
+export function mdyAudioUrl({ refs, variant = 'regular', language = 'en', maggid = '', title = '', quality = 'audio' }) {
   const found = dafOfReadings(refs);
   if (!found) return null;
   return MdyFiles.fileUrl(
     { tractate: found.tractate, daf: found.daf, variant, language, maggid: maggid || null },
-    { title, quality: 'audio' },
+    { title, quality },
   );
 }
 
@@ -67,6 +71,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     language: argValue(args, 'language') || 'en',
     maggid: argValue(args, 'maggid') || '',
     title: argValue(args, 'title') || '',
+    quality: argValue(args, 'quality') || 'audio',
   });
   if (url) process.stdout.write(`${url}\n`);
 }

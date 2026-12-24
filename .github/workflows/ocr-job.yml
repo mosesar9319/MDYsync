@@ -7,7 +7,9 @@ name: Server-side caption OCR job
 # download step below runs. (YouTube sync is restricted to one specific
 # channel; that check happens in trigger-ocr-job.mjs before dispatch, not
 # here -- this workflow trusts whatever dispatched it, same as the Drive
-# path always has.) Downloads the video, runs the same OCR engine used by
+# path always has.) A Mercaz Daf Yomi upload's video comes from MDY's own file
+# server when that is the same recording, and from YouTube otherwise.
+# Downloads the video, runs the same OCR engine used by
 # the desktop app and CLI unchanged, and publishes the alignment JSON to
 # the `results` branch,
 # once per daf reference it covers (results/by-ref/<ref>.json), which the
@@ -157,34 +159,6 @@ jobs:
         with:
           deno-version: v2.x
 
-      # Even with valid cookies and a working JS-challenge solver, YouTube
-      # gates the actual media URLs behind a "PO token" tied to the session
-      # -- without one they return 403 (confirmed here on both the web and
-      # tv clients). yt-dlp can't mint these itself; it delegates to a
-      # provider. bgutil is the standard one: a small HTTP service the
-      # companion yt-dlp plugin queries on demand, both from the same
-      # project and released in lockstep (hence unpinned -- a plugin newer
-      # than its provider is the usual mismatch failure).
-      - name: Start the PO token provider
-        if: ${{ steps.job_input.outputs.youtubeUrl }}
-        run: |
-          pip install bgutil-ytdlp-pot-provider
-          docker run --name bgutil-provider -d -p 4416:4416 \
-            brainicism/bgutil-ytdlp-pot-provider
-          # The plugin auto-discovers the provider on 127.0.0.1:4416, but
-          # only once it's actually listening -- yt-dlp would otherwise
-          # silently fall back to token-less (403-ing) extraction.
-          for _ in $(seq 1 30); do
-            if curl -sf http://127.0.0.1:4416/ping >/dev/null 2>&1; then
-              echo "PO token provider is up."
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "PO token provider never became ready:"
-          docker logs bgutil-provider || true
-          exit 1
-
       - name: Download the video from Google Drive
         if: ${{ steps.job_input.outputs.driveUrl }}
         working-directory: MDYsync/tools/caption-sync
@@ -206,9 +180,54 @@ jobs:
           "
           ls -la job-video.mp4
 
+      # An edited MDY shiur is read from the file on MDY's own server, which is
+      # what the player plays and which needs no sign-in (.github/scripts/
+      # mdy-video.sh says when it is used). A live recording is only on
+      # YouTube. This step never fails the job: anything else is left to the
+      # YouTube download below.
+      - name: Get the video from MDY's server
+        id: mdy_video
+        if: ${{ steps.job_input.outputs.youtubeUrl && steps.job_input.outputs.liveRecording != 'true' }}
+        continue-on-error: true
+        env:
+          YOUTUBE_URL: ${{ steps.job_input.outputs.youtubeUrl }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          REFS_JSON: ${{ steps.job_input.outputs.refsJson }}
+          VARIANT: ${{ steps.job_input.outputs.variant }}
+          LANGUAGE: ${{ steps.job_input.outputs.language }}
+        run: .github/scripts/mdy-video.sh MDYsync/tools/caption-sync/job-video.mp4
+
+      # Even with valid cookies and a working JS-challenge solver, YouTube
+      # gates the actual media URLs behind a "PO token" tied to the session
+      # -- without one they return 403 (confirmed here on both the web and
+      # tv clients). yt-dlp can't mint these itself; it delegates to a
+      # provider. bgutil is the standard one: a small HTTP service the
+      # companion yt-dlp plugin queries on demand, both from the same
+      # project and released in lockstep (hence unpinned -- a plugin newer
+      # than its provider is the usual mismatch failure).
+      - name: Start the PO token provider
+        if: ${{ steps.job_input.outputs.youtubeUrl && steps.mdy_video.outputs.source != 'mdy' }}
+        run: |
+          pip install bgutil-ytdlp-pot-provider
+          docker run --name bgutil-provider -d -p 4416:4416 \
+            brainicism/bgutil-ytdlp-pot-provider
+          # The plugin auto-discovers the provider on 127.0.0.1:4416, but
+          # only once it's actually listening -- yt-dlp would otherwise
+          # silently fall back to token-less (403-ing) extraction.
+          for _ in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null 2>&1; then
+              echo "PO token provider is up."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "PO token provider never became ready:"
+          docker logs bgutil-provider || true
+          exit 1
+
       - name: Download the video from YouTube
         id: youtube_download
-        if: ${{ steps.job_input.outputs.youtubeUrl }}
+        if: ${{ steps.job_input.outputs.youtubeUrl && steps.mdy_video.outputs.source != 'mdy' }}
         working-directory: MDYsync/tools/caption-sync
         env:
           YOUTUBE_URL: ${{ steps.job_input.outputs.youtubeUrl }}
@@ -291,12 +310,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DOWNLOAD: ${{ steps.youtube_download.outcome }}
         run: |
+          # The download's own log, and what YouTube answered when it was only
+          # asked for the length: a shiur read from MDY's server is synced
+          # with an expired sign-in too, but live shiurim are not.
           log="$RUNNER_TEMP/yt-dlp.log"
-          if [ ! -f "$log" ]; then exit 0; fi
-          if grep -q "cookies are no longer valid" "$log" \
-              || { [ "$DOWNLOAD" = "failure" ] && grep -q "Sign in to confirm you" "$log"; }; then
+          asked="$RUNNER_TEMP/yt-dlp-length.log"
+          if grep -qs "cookies are no longer valid" "$log" "$asked" \
+              || { [ "$DOWNLOAD" = "failure" ] && grep -qs "Sign in to confirm you" "$log"; } \
+              || { [ "$DOWNLOAD" = "skipped" ] && grep -qs "Sign in to confirm you" "$asked"; }; then
             .github/scripts/youtube-signin-alarm.sh expired
-          elif [ "$DOWNLOAD" = "success" ]; then
+          elif [ "$DOWNLOAD" = "success" ] \
+              || { [ "$DOWNLOAD" = "skipped" ] && [ -s "$RUNNER_TEMP/youtube-length.txt" ]; }; then
             .github/scripts/youtube-signin-alarm.sh ok
           fi
 
