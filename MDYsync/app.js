@@ -32,6 +32,10 @@ const maggidMarkerSuffix = (id) => {
 
 const state = {
   dafRef: '',
+  dafLoads: 0,
+  // Every seek(), and those that are not a load's own seek(0).
+  seekCount: 0,
+  deliberateSeeks: 0,
   segments: [],
   activeIndex: 0,
   // Holds the time a seek asked for until the player reports it. YouTube's
@@ -9188,6 +9192,8 @@ function paintSeekUi(time) {
 }
 
 function seek(time, allowSeekAhead = true) {
+  state.seekCount += 1;
+  if (time > 0) state.deliberateSeeks += 1;
   // A scrub or a word tap is a new landing. Vaater puts its chain back
   // after this returns, so a rapid second press still sees the phrase end.
   state.vaaterChain = null;
@@ -9816,7 +9822,18 @@ async function fillLoadedDafText(ref) {
   renderDaf({ forceActiveSegment: preservedIndex === -1 });
 }
 
+// state.dafLoads: loads still under way. account-features.js waits for them
+// before it sends a shiur back to the reader's place.
 async function loadDaf(refOverride = null, options = {}) {
+  state.dafLoads += 1;
+  try {
+    return await loadDafNow(refOverride, options);
+  } finally {
+    state.dafLoads -= 1;
+  }
+}
+
+async function loadDafNow(refOverride = null, options = {}) {
   const ref = canonicalDafRef(String(refOverride || $('dafRef').value).trim());
   state.maggid = parseDafRef(ref)?.maggid || null;
   $('dafRef').value = ref;
@@ -15343,6 +15360,7 @@ if (!state.browseMode && bootParams.get('view') !== 'scan') {
     loadDaf(bootRef).then(() => {
       if (seekWord !== null && !Number.isNaN(Number(seekWord))) {
         seekToVilnaWord(realDafRef(bootRef), Number(seekWord));
+        forgetOpeningMoment();
       } else {
         resumeFromSearch(bootParams);
       }
@@ -15413,6 +15431,7 @@ loadTalmudIndex().then(() => {
     const seekWord = params.get('seekWord');
     if (seekWord !== null && !Number.isNaN(Number(seekWord))) {
       seekToVilnaWord(realDafRef(fullRef), Number(seekWord));
+      forgetOpeningMoment();
     } else {
       resumeFromSearch(params);
     }
@@ -15471,6 +15490,8 @@ function recordWatchProgress() {
   if (!['youtube', 'lakewood'].includes(source?.type) || !source.videoId) return;
   const time = getCurrentTime();
   if (!(time > 5)) return;
+  // Not over a place that has not been read yet (account-features.js).
+  if (window.dafPlaceAtRisk?.(time)) return;
   const search = new URLSearchParams(location.search);
   const link = new URLSearchParams();
   for (const name of WATCH_HISTORY_PARAMS) if (search.get(name)) link.set(name, search.get(name));
@@ -15491,9 +15512,34 @@ function recordWatchProgress() {
   } catch { /* not remembered */ }
 }
 
+// The place reached in the recording on screen, as this device last kept it.
+function readWatchPlace() {
+  if (!/^\/(player|watch)\//.test(location.pathname) || !state.videoSource?.videoId) return null;
+  try {
+    const list = JSON.parse(localStorage.getItem(WATCH_HISTORY_KEY) || '[]');
+    const entry = Array.isArray(list) ? list.find((item) => item?.videoId === state.videoSource.videoId) : null;
+    return entry ? { time: Number(entry.time) || 0, duration: Number(entry.duration) || 0, updatedAt: Number(entry.updatedAt) || 0 } : null;
+  } catch {
+    return null;
+  }
+}
+
 function resumeFromSearch(params) {
   const at = Number(params.get('t'));
   if (Number.isFinite(at) && at > 0) seek(at);
+  forgetOpeningMoment();
+}
+
+// ?t= and ?seekWord= say where the shiur opens, once. Left in the address,
+// they sent a page the phone had dropped and loaded again back to that moment
+// instead of to where the reader had got to since.
+function forgetOpeningMoment() {
+  if (!onPlayerPage()) return;
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has('t') && !url.searchParams.has('seekWord')) return;
+  url.searchParams.delete('t');
+  url.searchParams.delete('seekWord');
+  try { history.replaceState(history.state, '', url.pathname + url.search + url.hash); } catch { /* keep the address */ }
 }
 
 setInterval(() => {

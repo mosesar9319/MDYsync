@@ -1,8 +1,8 @@
 // Turns verified livestreams into video-links and a catalog row.
 // Writes only the daf the title names (not the previous daf's tail).
 // Never dispatches OCR. Never overwrites a link that is not itself a
-// livestream — that replacement belongs to the edited upload, which the
-// hourly Videos-tab sync already performs.
+// livestream. An edited upload the hourly Videos-tab sync has seen but not
+// yet swapped in is swapped in from here (swapPendingEdits).
 
 import {
   buildTalmudLookup,
@@ -35,6 +35,8 @@ import {
 import {
   byVideoAlignmentPath,
   editedLinkFrom,
+  editMayReplaceLive,
+  pendingSince,
   unavailableVideoIds,
   videoIsPrivate,
 } from './live-edit-swap.mjs';
@@ -167,7 +169,7 @@ async function applyCatalog(fetchImpl, token, reading, video, label) {
 
 // The edited upload's catalog row. liveBroadcast is omitted on purpose:
 // once this is written, a later live id must not be what the home page offers.
-async function applyEditedCatalog(fetchImpl, token, reading, videoId, label) {
+async function applyEditedCatalog(fetchImpl, token, reading, { videoId, label, published }) {
   const path = 'catalog.json';
   const { file, sha } = await readJsonFile(fetchImpl, token, path);
   const catalog = file && typeof file === 'object' ? file : { tractates: {} };
@@ -183,6 +185,7 @@ async function applyEditedCatalog(fetchImpl, token, reading, videoId, label) {
     videoId,
     label: String(label || '').slice(0, 100),
     amud: reading.amud,
+    ...(published ? { published } : {}),
   };
   catalog.generatedAt = new Date().toISOString();
   await writeJsonFile(fetchImpl, token, path, catalog, `Swap catalog to edited ${videoId}`, sha);
@@ -200,6 +203,69 @@ async function existsOnResults(fetchImpl, token, path) {
   if (response.status === 404) return false;
   if (!response.ok) throw new Error(`GitHub contents ${path} returned ${response.status}`);
   return true;
+}
+
+// May the edit remembered on this live link take its place now?
+async function pendingEditMayReplace(fetchImpl, token, link, language, now) {
+  const aligned = await existsOnResults(fetchImpl, token, byVideoPath(language, link.pendingEdit.videoId));
+  const liveAligned = !aligned && await existsOnResults(fetchImpl, token, byVideoPath(language, link.videoId));
+  return editMayReplaceLive({ link, aligned, liveAligned, waitingSince: pendingSince(link.pendingEdit), now });
+}
+
+// Points a daf's links and its catalog row at the edited upload. Links that
+// are not a livestream (any more) are left as they are.
+async function writeSwap(fetchImpl, token, { anchor, items, source }) {
+  for (const item of items) {
+    if (item.file?.videoId && !item.file.liveBroadcast) continue;
+    await writeJsonFile(
+      fetchImpl, token, item.path, source,
+      `Swap ${refDisplay(item.reading)} to edited ${source.videoId}`,
+      item.sha,
+    );
+  }
+  await applyEditedCatalog(fetchImpl, token, anchor, source);
+}
+
+// Every daf the catalog still shows as a livestream, however old: once its
+// edit is known and may take over, swap it in. Not limited to what is in a
+// YouTube feed. The hourly sync only sees the newest 15 uploads and the
+// recordings below only the last day and a half, so a daf that was still
+// waiting when it left both used to stay on its live recording for good.
+export async function swapPendingEdits(entries, { fetchImpl, token, lookup, now = new Date() }) {
+  const swapped = [];
+  const problems = [];
+  if (!token) return { swapped, problems };
+  for (const entry of entries) {
+    const parsed = parseChannelTitle(entry.title, lookup);
+    const readings = primaryReadings(parsed, lookup);
+    const anchor = readings.find((reading) => reading.amud === 'a') || readings[0];
+    if (!anchor) continue;
+    try {
+      const path = (reading) => `video-links/${refKeyFor(reading)}.json`;
+      const first = { reading: anchor, path: path(anchor), ...await readJsonFile(fetchImpl, token, path(anchor)) };
+      const link = first.file;
+      let source;
+      if (link?.videoId && !link.liveBroadcast) {
+        // The link has moved on but the catalog has not: an earlier swap
+        // stopped half way. Finish it.
+        source = link;
+      } else {
+        if (!link?.pendingEdit?.videoId || link.locked) continue;
+        if (!await pendingEditMayReplace(fetchImpl, token, link, anchor.language, now)) continue;
+        source = editedLinkFrom(link);
+      }
+      const items = [first];
+      for (const reading of readings) {
+        if (reading === anchor) continue;
+        items.push({ reading, path: path(reading), ...await readJsonFile(fetchImpl, token, path(reading)) });
+      }
+      await writeSwap(fetchImpl, token, { anchor, items, source });
+      swapped.push({ ref: refDisplay(anchor), videoId: entry.videoId, editId: source.videoId });
+    } catch (error) {
+      problems.push({ ref: refDisplay(anchor), videoId: entry.videoId, reason: error.message });
+    }
+  }
+  return { swapped, problems };
 }
 
 async function dispatchLiveOcr(fetchImpl, token, { video, refs, expectedDurationSeconds }) {
@@ -289,7 +355,7 @@ export async function publishGroups({ groups, fetchImpl, token, lookup, autoSync
       const editId = anchor.file.pendingEdit.videoId;
       let ready = false;
       try {
-        ready = await existsOnResults(fetchImpl, token, byVideoPath(amudA.language, editId));
+        ready = await pendingEditMayReplace(fetchImpl, token, anchor.file, amudA.language, now);
       } catch (error) {
         skipped.push({ ref: refDisplay(amudA), videoId: editId, reason: error.message });
         continue;
@@ -297,15 +363,8 @@ export async function publishGroups({ groups, fetchImpl, token, lookup, autoSync
       if (ready) {
         const source = editedLinkFrom(anchor.file);
         try {
-          for (const item of reads) {
-            await writeJsonFile(
-              fetchImpl, token, item.path, source,
-              `Swap ${refDisplay(item.reading)} to edited ${editId}`,
-              item.sha,
-            );
-            published.push({ ref: refDisplay(item.reading), videoId: editId, action: 'swap' });
-          }
-          await applyEditedCatalog(fetchImpl, token, anchor.reading, editId, source.label);
+          await writeSwap(fetchImpl, token, { anchor: anchor.reading, items: reads, source });
+          for (const item of reads) published.push({ ref: refDisplay(item.reading), videoId: editId, action: 'swap' });
         } catch (error) {
           skipped.push({ ref: refDisplay(amudA), videoId: editId, reason: error.message });
         }
@@ -366,6 +425,9 @@ export async function publishGroups({ groups, fetchImpl, token, lookup, autoSync
       ...(lengthCheck ? { lengthCheck } : {}),
       ...(dispatchedAt ? { alignmentDispatchedAt: dispatchedAt } : {}),
       ...(outcome ? { alignmentOutcome: outcome } : {}),
+      // The edit the hourly sync is waiting on belongs to the daf, not to this
+      // recording: rewriting the link must not forget it.
+      ...(anchor.file?.pendingEdit ? { pendingEdit: anchor.file.pendingEdit } : {}),
     };
     const trackingChanged = JSON.stringify(lengthCheck || null) !== JSON.stringify(priorCheck || null)
       || (dispatch && dispatchedAt !== anchor.file?.alignmentDispatchedAt)
@@ -451,7 +513,7 @@ export async function ingestDescribed(videos, { fetchImpl, token, lookup, autoSy
 }
 
 // A live id YouTube no longer returns (Mercaz makes the recording private
-// once the edit is up). If the edit's alignment is already in, swap to it.
+// once the edit is up). If the edit is known, swap to it, aligned or not.
 // Otherwise mark the link unavailable so the player does not embed a dead
 // video, and do not create a new link for this id.
 async function noteUnavailableLives(ids, entries, { fetchImpl, token, lookup }) {
@@ -474,21 +536,15 @@ async function noteUnavailableLives(ids, entries, { fetchImpl, token, lookup }) 
     const link = current.file;
     if (!link?.liveBroadcast || link.videoId !== videoId) continue;
     if (link.pendingEdit?.videoId) {
-      const ready = await existsOnResults(fetchImpl, token, byVideoPath(anchor.language, link.pendingEdit.videoId));
-      if (ready) {
-        const source = editedLinkFrom(link);
-        for (const reading of readings) {
-          const path = `video-links/${refKeyFor(reading)}.json`;
-          const file = path.endsWith(`${refKeyFor(anchor)}.json`)
-            ? current
-            : await readJsonFile(fetchImpl, token, path);
-          if (file.file?.videoId && !file.file.liveBroadcast) continue;
-          await writeJsonFile(fetchImpl, token, path, source, `Swap ${refDisplay(reading)} to edited ${source.videoId}`, file.sha);
-        }
-        await applyEditedCatalog(fetchImpl, token, anchor, source.videoId, source.label);
-        noted.push({ videoId, action: 'swap', editId: source.videoId });
-        continue;
+      const source = editedLinkFrom(link);
+      const items = [];
+      for (const reading of readings) {
+        const path = `video-links/${refKeyFor(reading)}.json`;
+        items.push({ reading, path, ...(reading === anchor ? current : await readJsonFile(fetchImpl, token, path)) });
       }
+      await writeSwap(fetchImpl, token, { anchor, items, source });
+      noted.push({ videoId, action: 'swap', editId: source.videoId });
+      continue;
     }
     if (link.liveUnavailable) continue;
     for (const reading of readings) {
@@ -545,20 +601,6 @@ async function fetchNewestUploads(fetchImpl, apiKey) {
 }
 
 export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken = '', now = new Date(), liveReaderHeardAt = null }) {
-  const renewed = await maybeRenewLease({ fetchImpl, callback, verifyToken, now });
-  const feedResponse = await fetchFeed(fetchImpl);
-  let feedError = null;
-  let recentEntries = [];
-  if (!feedResponse.ok) {
-    feedError = `YouTube live feed returned ${feedResponse.status}`;
-  } else {
-    const feedText = await feedResponse.text();
-    recentEntries = parseFeedEntries(feedText).filter((entry) => feedEntryIsRecent(entry, now));
-  }
-  const uploads = await fetchNewestUploads(fetchImpl, apiKey);
-  const uploadsError = uploads.error;
-  const inFeed = new Set(recentEntries.map((entry) => entry.videoId));
-  recentEntries.push(...uploads.entries.filter((entry) => feedEntryIsRecent(entry, now) && !inFeed.has(entry.videoId)));
   let linked = [];
   if (token) {
     try {
@@ -568,6 +610,32 @@ export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken
       linked = [];
     }
   }
+  // First, before anything that needs YouTube to answer.
+  let lookup = null;
+  const swappedOut = new Set();
+  let swaps = { swapped: [], problems: [] };
+  if (linked.length) {
+    lookup = await loadLookup(fetchImpl);
+    swaps = await swapPendingEdits(linked, { fetchImpl, token, lookup, now });
+    for (const item of swaps.swapped) swappedOut.add(item.videoId);
+    linked = linked.filter((entry) => !swappedOut.has(entry.videoId));
+  }
+  const renewed = await maybeRenewLease({ fetchImpl, callback, verifyToken, now });
+  const feedResponse = await fetchFeed(fetchImpl);
+  let feedError = null;
+  let recentEntries = [];
+  if (!feedResponse.ok) {
+    feedError = `YouTube live feed returned ${feedResponse.status}`;
+  } else {
+    const feedText = await feedResponse.text();
+    recentEntries = parseFeedEntries(feedText)
+      .filter((entry) => feedEntryIsRecent(entry, now) && !swappedOut.has(entry.videoId));
+  }
+  const uploads = await fetchNewestUploads(fetchImpl, apiKey);
+  const uploadsError = uploads.error;
+  const inFeed = new Set(recentEntries.map((entry) => entry.videoId));
+  recentEntries.push(...uploads.entries.filter((entry) => feedEntryIsRecent(entry, now)
+    && !inFeed.has(entry.videoId) && !swappedOut.has(entry.videoId)));
   const recentIds = new Set(recentEntries.map((entry) => entry.videoId));
   const entries = [...recentEntries];
   for (const entry of linked) {
@@ -575,17 +643,17 @@ export async function pollLive({ fetchImpl, token, apiKey, callback, verifyToken
   }
   const checked = entries.map((entry) => entry.videoId);
   if (!checked.length) {
-    return { renewed, published: [], skipped: [], dispatched: [], unavailable: [], checked, error: feedError, uploadsError };
+    return { renewed, swaps, published: [], skipped: [], dispatched: [], unavailable: [], checked, error: feedError, uploadsError };
   }
   const verified = await verifyVideoIds(checked, { fetchImpl, apiKey });
   if (verified.error && !verified.videos.length) {
-    return { renewed, published: [], skipped: [], error: verified.error, dispatched: [], unavailable: [], checked, feedError, uploadsError };
+    return { renewed, swaps, published: [], skipped: [], error: verified.error, dispatched: [], unavailable: [], checked, feedError, uploadsError };
   }
-  const lookup = await loadLookup(fetchImpl);
+  lookup = lookup || await loadLookup(fetchImpl);
   const unavailable = await noteUnavailableLives(verified.unavailableIds, entries, { fetchImpl, token, lookup });
   const autoSync = await readAutoSync(fetchImpl);
   const result = await ingestDescribed(verified.videos, { fetchImpl, token, lookup, autoSync, now, liveReaderHeardAt });
-  return { renewed, autoSync, unavailable, ...result, checked, feedError, uploadsError };
+  return { renewed, swaps, autoSync, unavailable, ...result, checked, feedError, uploadsError };
 }
 
 async function maybeRenewLease({ fetchImpl, callback, verifyToken, now }) {
