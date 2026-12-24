@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=icKJz4CETL8","videoId":"icKJz4CETL8","label":"מרכז דף יומי - תמורה דף ג. - ר' אלי סטפנסקי שליט\"א","coveredRefs":["Temurah 2b","Temurah 3a","Temurah 3b"],"source":"channel-auto","published":"2026-12-23T06:07:08+00:00"}
+{
+  "label": "מרכז דף יומי - תמורה דף ג. - ר' אלי סטפנסקי שליט\"א",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=icKJz4CETL8",
+  "videoId": "icKJz4CETL8"
+}
