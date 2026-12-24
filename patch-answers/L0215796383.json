@@ -1,0 +1,333 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215796383",
+ "shiur": "R' Sruly Bornstein, Eruchin 29",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    172,
+    172
+   ],
+   "heard": [
+    565,
+    565
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Mishnah', announcing the Mishnah just before he reads it"
+  },
+  {
+   "daf": [
+    197,
+    197
+   ],
+   "heard": [
+    749,
+    749
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'LaHashem' ending the pasuk"
+  },
+  {
+   "daf": [
+    202,
+    202
+   ],
+   "heard": [
+    776,
+    776
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'לכהן' after סתם חרמים"
+  },
+  {
+   "daf": [
+    239,
+    239
+   ],
+   "heard": [
+    1432,
+    1432
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'Nosen DeMeir' is נותן דמיהן"
+  },
+  {
+   "daf": [
+    286,
+    286
+   ],
+   "heard": [
+    2355,
+    2355
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'הגמרא', announcing the Gemara just before תנו רבנן"
+  },
+  {
+   "daf": [
+    338,
+    338
+   ],
+   "heard": [
+    2896,
+    2896
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'מישלן רבנן' is בשלמא רבנן"
+  },
+  {
+   "daf": [
+    382,
+    382
+   ],
+   "heard": [
+    3012,
+    3012
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'טחס יודי' is תחת ידי, first reading"
+  },
+  {
+   "daf": [
+    409,
+    409
+   ],
+   "heard": [
+    3492,
+    3492
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'נייתו' after וכי מה למדנו משדה חרם is מעתה"
+  },
+  {
+   "daf": [
+    414,
+    415
+   ],
+   "heard": [
+    3542,
+    3543
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'ונם צולת' after הרי זה בא ללמד is ונמצא למד"
+  },
+  {
+   "daf": [
+    462,
+    463
+   ],
+   "heard": [
+    3817,
+    3823
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'How does he know the chachamim's halacha?' translates מנא ליה"
+  },
+  {
+   "daf": [
+    478,
+    478
+   ],
+   "heard": [
+    3901,
+    3901
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'שובק לרבנן ואמר כרבי יהודה': his word for ועביד"
+  },
+  {
+   "daf": [
+    515,
+    516
+   ],
+   "heard": [
+    4323,
+    4323
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'כרבנן ביולי' is כרבנן מיבעי ליה"
+  },
+  {
+   "daf": [
+    532,
+    532
+   ],
+   "heard": [
+    4521,
+    4522
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'he came' in front of Rav Yehuda translates אתא"
+  },
+  {
+   "daf": [
+    590,
+    590
+   ],
+   "heard": [
+    5036,
+    5036
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'פרסומי נדלה' is פרסומי מילתא"
+  },
+  {
+   "daf": [
+    606,
+    606
+   ],
+   "heard": [
+    5144,
+    5144
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'פייתי' before the baraisa is מיתיבי"
+  },
+  {
+   "daf": [
+    619,
+    620
+   ],
+   "heard": [
+    5186,
+    5188
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'to serve his master' until yovel translates יעבד עמך"
+  },
+  {
+   "daf": [
+    704,
+    704
+   ],
+   "heard": [
+    5418,
+    5418
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'הו be מקרקעי' is הא במקרקעי"
+  },
+  {
+   "daf": [
+    713,
+    713
+   ],
+   "heard": [
+    5483,
+    5483
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'נמי הוו' is נמי הוה"
+  },
+  {
+   "daf": [
+    721,
+    721
+   ],
+   "heard": [
+    5608,
+    5608
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'דמישנה', announcing the Mishnah"
+  },
+  {
+   "daf": [
+    749,
+    749
+   ],
+   "heard": [
+    5739,
+    5739
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'שרי כויינא מתקדיש' is שהרי כבר נאמר תקדיש"
+  },
+  {
+   "daf": [
+    765,
+    765
+   ],
+   "heard": [
+    6134,
+    6134
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Al Takdish MiBeilei Lulav' is אל תקדיש מיבעי ליה ללאו"
+  },
+  {
+   "daf": [
+    843,
+    845
+   ],
+   "heard": [
+    10058,
+    10059
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'לזה says' before מכרה לו לפני ראש השנה is רבי אליעזר אומר"
+  },
+  {
+   "daf": [
+    862,
+    862
+   ],
+   "heard": [
+    10244,
+    10244
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'says the Gemara', announcing the Gemara before המוכר שדהו"
+  },
+  {
+   "daf": [
+    944,
+    945
+   ],
+   "heard": [
+    10649,
+    10649
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'כי גבר' after קל וחומר is כי האי גוונא"
+  },
+  {
+   "daf": [
+    965,
+    965
+   ],
+   "heard": [
+    10889,
+    10889
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'v'dinshei l'timachar' is אינו דין שלא תימכר"
+  }
+ ]
+}
