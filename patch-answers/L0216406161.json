@@ -1,0 +1,606 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216406161",
+ "shiur": "R' Sruly Bornstein, Temurah 3",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    28,
+    34
+   ],
+   "heard": [
+    520,
+    527
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'It's because the parasha of temura is all written' - just before be'lashon zachar"
+  },
+  {
+   "daf": [
+    113,
+    114
+   ],
+   "heard": [
+    619,
+    626
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'So there would have been a hava amina' translates mahu deteima"
+  },
+  {
+   "daf": [
+    123,
+    130
+   ],
+   "heard": [
+    657,
+    673
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'But as relates to this unconventional type of lo sa'aseh, maybe the hekesh doesn't apply'"
+  },
+  {
+   "daf": [
+    146,
+    146
+   ],
+   "heard": [
+    812,
+    814
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'The shaila that' (Rami bar Chama had) for ba'ei"
+  },
+  {
+   "daf": [
+    150,
+    152
+   ],
+   "heard": [
+    820,
+    837
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'if a katan went ahead and did temura, would it be chal' for katan mahu sheyamir"
+  },
+  {
+   "daf": [
+    169,
+    169
+   ],
+   "heard": [
+    902,
+    910
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'he wouldn't be able to make a temura either'"
+  },
+  {
+   "daf": [
+    170,
+    174
+   ],
+   "heard": [
+    911,
+    922
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'The question Rami bar Chama had was, what about a katan'"
+  },
+  {
+   "daf": [
+    196,
+    196
+   ],
+   "heard": [
+    940,
+    948
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'who can be makdish something in the old-fashioned way'"
+  },
+  {
+   "daf": [
+    198,
+    200
+   ],
+   "heard": [
+    954,
+    957
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'(could he also be makdish) something al yedei temura'"
+  },
+  {
+   "daf": [
+    201,
+    202
+   ],
+   "heard": [
+    1002,
+    1007
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'Or do you say that maybe' for o dilma"
+  },
+  {
+   "daf": [
+    203,
+    205
+   ],
+   "heard": [
+    1021,
+    1036
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'although right now the katan is not included in the first part of the parasha'"
+  },
+  {
+   "daf": [
+    215,
+    215
+   ],
+   "heard": [
+    1352,
+    1352
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'(im timtzi lomar katan) can' for avid"
+  },
+  {
+   "daf": [
+    221,
+    221
+   ],
+   "heard": [
+    1561,
+    1566
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'and that is an oved kochavim', opening the goy half of the question"
+  },
+  {
+   "daf": [
+    262,
+    262
+   ],
+   "heard": [
+    1709,
+    1715
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'that the tanna belonging to the braisa' for detanya"
+  },
+  {
+   "daf": [
+    264,
+    264
+   ],
+   "heard": [
+    1717,
+    1718
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "oved kochavim, his edition's wording for goyim"
+  },
+  {
+   "daf": [
+    279,
+    279
+   ],
+   "heard": [
+    1816,
+    1816
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "ve'im = ve'ein"
+  },
+  {
+   "daf": [
+    285,
+    285
+   ],
+   "heard": [
+    1903,
+    1905
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'also gonna require (nesachim)' for ta'un"
+  },
+  {
+   "daf": [
+    307,
+    307
+   ],
+   "heard": [
+    2037,
+    2037
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "mo'el ma'an = mo'alin bahen"
+  },
+  {
+   "daf": [
+    313,
+    313
+   ],
+   "heard": [
+    2102,
+    2102
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "rabi (bar Chama) = Rami"
+  },
+  {
+   "daf": [
+    337,
+    337
+   ],
+   "heard": [
+    3348,
+    3348
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "tishchi (leimi de-Rabba Vos) = tifshot leih midRabbi Avahu"
+  },
+  {
+   "daf": [
+    428,
+    428
+   ],
+   "heard": [
+    4695,
+    4696
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "velo oved kochavim"
+  },
+  {
+   "daf": [
+    434,
+    434
+   ],
+   "heard": [
+    4757,
+    4757
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "pigul nesech = pigul nosar"
+  },
+  {
+   "daf": [
+    504,
+    504
+   ],
+   "heard": [
+    5033,
+    5035
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "velo yihyu ovdei kochavim"
+  },
+  {
+   "daf": [
+    558,
+    558
+   ],
+   "heard": [
+    5757,
+    5759
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "velo yihyu ovdei kochavim"
+  },
+  {
+   "daf": [
+    573,
+    573
+   ],
+   "heard": [
+    5897,
+    5898
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "the Tanna (Rabanan) = detanu rabanan"
+  },
+  {
+   "daf": [
+    595,
+    595
+   ],
+   "heard": [
+    6129,
+    6129
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "Lo (ya'ani bekulon) = ro'eh ani bekulan"
+  },
+  {
+   "daf": [
+    629,
+    629
+   ],
+   "heard": [
+    6367,
+    6367
+   ],
+   "kind": "read",
+   "confidence": 0.96,
+   "why": "Ava = aval"
+  },
+  {
+   "daf": [
+    635,
+    635
+   ],
+   "heard": [
+    6395,
+    6400
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'it's going to be excluded' for lo"
+  },
+  {
+   "daf": [
+    782,
+    782
+   ],
+   "heard": [
+    7612,
+    7612
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "chutz"
+  },
+  {
+   "daf": [
+    825,
+    826
+   ],
+   "heard": [
+    8551,
+    8551
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "bizman (shel ma'ala) = beis din shel ma'ala"
+  },
+  {
+   "daf": [
+    851,
+    851
+   ],
+   "heard": [
+    8699,
+    8699
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "kla = klal"
+  },
+  {
+   "daf": [
+    879,
+    879
+   ],
+   "heard": [
+    8760,
+    8760
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "nusach = oso (as in malkin nusach)"
+  },
+  {
+   "daf": [
+    918,
+    918
+   ],
+   "heard": [
+    9428,
+    9428
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "chasam = hasam"
+  },
+  {
+   "daf": [
+    951,
+    951
+   ],
+   "heard": [
+    9626,
+    9627
+   ],
+   "kind": "explained",
+   "confidence": 0.78,
+   "why": "'both said' for omer"
+  },
+  {
+   "daf": [
+    982,
+    982
+   ],
+   "heard": [
+    9702,
+    9702
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "al = alav"
+  },
+  {
+   "daf": [
+    987,
+    987
+   ],
+   "heard": [
+    10117,
+    10117
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "deheiva = tehei be-"
+  },
+  {
+   "daf": [
+    1002,
+    1002
+   ],
+   "heard": [
+    10774,
+    10774
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "mar aba's = amar Rava"
+  },
+  {
+   "daf": [
+    1035,
+    1035
+   ],
+   "heard": [
+    11306,
+    11306
+   ],
+   "kind": "read",
+   "confidence": 0.98,
+   "why": "achat"
+  },
+  {
+   "daf": [
+    1036,
+    1036
+   ],
+   "heard": [
+    11318,
+    11319
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "Zu hi = vezohi"
+  },
+  {
+   "daf": [
+    1056,
+    1057
+   ],
+   "heard": [
+    11871,
+    11877
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'you're not gonna get malkit' for delo laki"
+  },
+  {
+   "daf": [
+    1058,
+    1058
+   ],
+   "heard": [
+    11962,
+    11962
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "(the Gemara) lo"
+  },
+  {
+   "daf": [
+    1076,
+    1076
+   ],
+   "heard": [
+    12192,
+    12194
+   ],
+   "kind": "explained",
+   "confidence": 0.82,
+   "why": "'The Gemara holds' for de'amar"
+  },
+  {
+   "daf": [
+    1081,
+    1082
+   ],
+   "heard": [
+    12199,
+    12200
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "ha'aseh dela'avei = he'asid lavo"
+  },
+  {
+   "daf": [
+    1086,
+    1086
+   ],
+   "heard": [
+    12332,
+    12335
+   ],
+   "kind": "explained",
+   "confidence": 0.92,
+   "why": "'Take a look at (the seifa)' for eima"
+  },
+  {
+   "daf": [
+    1107,
+    1107
+   ],
+   "heard": [
+    12409,
+    12409
+   ],
+   "kind": "read",
+   "confidence": 0.96,
+   "why": "lokeh = laki"
+  },
+  {
+   "daf": [
+    1118,
+    1118
+   ],
+   "heard": [
+    12580,
+    12582
+   ],
+   "kind": "explained",
+   "confidence": 0.92,
+   "why": "'you're gonna bring' (a korban) for maisi"
+  }
+ ]
+}

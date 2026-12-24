@@ -89,12 +89,20 @@
     },
     {
       "ref": "Temurah 2b:2",
-      "start": 204.96,
-      "end": 205.06,
-      "he": "אֶת הָאִשָּׁה. וְכִדְתַנְיָא: לְפִי שֶׁכׇּל הָעִנְיָן כּוּלּוֹ אֵינוֹ מְדַבֵּר אֶלָּא",
+      "start": 200.98,
+      "end": 201.01,
+      "he": "אֶת הָאִשָּׁה. וְכִדְתַנְיָא:",
       "w0": 10,
-      "w1": 19,
+      "w1": 12,
       "estimated": true
+    },
+    {
+      "ref": "Temurah 2b:2",
+      "start": 200.98,
+      "end": 200.98,
+      "he": "לְפִי שֶׁכׇּל הָעִנְיָן כּוּלּוֹ אֵינוֹ מְדַבֵּר אֶלָּא",
+      "w0": 13,
+      "w1": 19
     },
     {
       "ref": "Temurah 2b:2",
@@ -185,36 +193,44 @@
     },
     {
       "ref": "Temurah 2b:5",
-      "start": 234.54,
-      "end": 234.61,
-      "he": "אִיצְטְרִיךְ, מַהוּ דְּתֵימָא: הָנֵי מִילֵּי עוֹנֶשׁ דְּשָׁוֶה",
+      "start": 233.38,
+      "end": 233.39,
+      "he": "אִיצְטְרִיךְ,",
       "w0": 0,
-      "w1": 6,
+      "w1": 0,
       "estimated": true
     },
     {
       "ref": "Temurah 2b:5",
-      "start": 234.54,
+      "start": 233.38,
       "end": 234.54,
-      "he": "בֵּין בְּיָחִיד",
-      "w0": 7,
+      "he": "מַהוּ דְּתֵימָא: הָנֵי מִילֵּי עוֹנֶשׁ דְּשָׁוֶה בֵּין בְּיָחִיד",
+      "w0": 1,
       "w1": 8
     },
     {
       "ref": "Temurah 2b:5",
-      "start": 288.5,
-      "end": 288.57,
-      "he": "בֵּין בְּצִבּוּר, אֲבָל הָכָא, כֵּיוָן דְּעוֹנֶשׁ שֶׁאֵינוֹ",
+      "start": 244.78,
+      "end": 244.8,
+      "he": "בֵּין בְּצִבּוּר,",
       "w0": 9,
-      "w1": 15,
+      "w1": 10,
       "estimated": true
     },
     {
       "ref": "Temurah 2b:5",
+      "start": 244.78,
+      "end": 244.78,
+      "he": "אֲבָל הָכָא, כֵּיוָן דְּעוֹנֶשׁ שֶׁאֵינוֹ שָׁוֶה בַּכֹּל הוּא,",
+      "w0": 11,
+      "w1": 18
+    },
+    {
+      "ref": "Temurah 2b:5",
       "start": 288.5,
-      "end": 288.5,
-      "he": "שָׁוֶה בַּכֹּל הוּא, דִּתְנַן: אֵין הַצִּבּוּר וְהַשּׁוּתָּפִין",
-      "w0": 16,
+      "end": 288.54,
+      "he": "דִּתְנַן: אֵין הַצִּבּוּר וְהַשּׁוּתָּפִין",
+      "w0": 19,
       "w1": 22,
       "estimated": true
     },
@@ -237,27 +253,18 @@
     },
     {
       "ref": "Temurah 2b:6",
-      "start": 298.4,
-      "end": 298.41,
-      "he": "בָּעֵי",
+      "start": 297.78,
+      "end": 299.52,
+      "he": "בָּעֵי רָמֵי בַּר חָמָא: קָטָן מַהוּ שֶׁיָּמִיר?",
       "w0": 0,
-      "w1": 0,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 2b:6",
-      "start": 298.4,
-      "end": 298.4,
-      "he": "רָמֵי בַּר חָמָא:",
-      "w0": 1,
-      "w1": 3
+      "w1": 6
     },
     {
       "ref": "Temurah 2b:6",
       "start": 306.62,
-      "end": 306.68,
-      "he": "קָטָן מַהוּ שֶׁיָּמִיר? הֵיכִי דָמֵי? אִילֵּימָא",
-      "w0": 4,
+      "end": 306.65,
+      "he": "הֵיכִי דָמֵי? אִילֵּימָא",
+      "w0": 7,
       "w1": 9,
       "estimated": true
     },
@@ -279,12 +286,11 @@
     },
     {
       "ref": "Temurah 2b:6",
-      "start": 327.66,
-      "end": 327.73,
+      "start": 322.54,
+      "end": 324.4,
       "he": "מֵמַיר? אֶלָּא כִּי קָמִבַּעְיָא לֵיהּ — בְּקָטָן",
       "w0": 24,
-      "w1": 30,
-      "estimated": true
+      "w1": 30
     },
     {
       "ref": "Temurah 2b:6",
@@ -322,29 +328,44 @@
     },
     {
       "ref": "Temurah 2b:7",
-      "start": 337.36,
-      "end": 337.39,
-      "he": "דְּקׇדְשׁוֹ קָדוֹשׁ. מִדְּאַקְדּוֹשֵׁי",
+      "start": 336.56,
+      "end": 336.58,
+      "he": "דְּקׇדְשׁוֹ קָדוֹשׁ.",
       "w0": 17,
-      "w1": 19,
+      "w1": 18,
       "estimated": true
     },
     {
       "ref": "Temurah 2b:7",
-      "start": 337.36,
+      "start": 336.56,
       "end": 337.36,
-      "he": "מַקְדֵּישׁ,",
-      "w0": 20,
+      "he": "מִדְּאַקְדּוֹשֵׁי מַקְדֵּישׁ,",
+      "w0": 19,
       "w1": 20
     },
     {
       "ref": "Temurah 2b:7",
-      "start": 370.5,
-      "end": 370.58,
-      "he": "אֲמוֹרֵי נָמֵי מֵמַיר, אוֹ דִלְמָא: כֵּיוָן דְּלָאו בַּר",
+      "start": 340.7,
+      "end": 340.7,
+      "he": "אֲמוֹרֵי נָמֵי מֵמַיר,",
       "w0": 21,
-      "w1": 28,
-      "estimated": true
+      "w1": 23
+    },
+    {
+      "ref": "Temurah 2b:7",
+      "start": 355.24,
+      "end": 355.24,
+      "he": "אוֹ דִלְמָא:",
+      "w0": 24,
+      "w1": 25
+    },
+    {
+      "ref": "Temurah 2b:7",
+      "start": 363.47,
+      "end": 363.47,
+      "he": "כֵּיוָן דְּלָאו בַּר",
+      "w0": 26,
+      "w1": 28
     },
     {
       "ref": "Temurah 2b:7",
@@ -383,19 +404,10 @@
     {
       "ref": "Temurah 2b:8",
       "start": 455.67,
-      "end": 455.67,
-      "he": "אִם תִּימְצֵי לוֹמַר קָטָן",
+      "end": 457.33,
+      "he": "אִם תִּימְצֵי לוֹמַר קָטָן עָבֵיד",
       "w0": 0,
-      "w1": 3
-    },
-    {
-      "ref": "Temurah 2b:8",
-      "start": 499.71,
-      "end": 499.72,
-      "he": "עָבֵיד",
-      "w0": 4,
-      "w1": 4,
-      "estimated": true
+      "w1": 4
     },
     {
       "ref": "Temurah 2b:8",
@@ -407,55 +419,19 @@
     },
     {
       "ref": "Temurah 2b:8",
-      "start": 514.29,
-      "end": 514.36,
-      "he": "דְּהָא אָתֵי לִכְלַל עֳונָשִׁין, גּוֹי מַהוּ שֶׁיָּמִיר?",
+      "start": 513.77,
+      "end": 513.81,
+      "he": "דְּהָא אָתֵי לִכְלַל עֳונָשִׁין,",
       "w0": 6,
-      "w1": 12,
+      "w1": 9,
       "estimated": true
     },
     {
       "ref": "Temurah 2b:8",
-      "start": 514.29,
+      "start": 513.77,
       "end": 514.29,
-      "he": "מִי אָמְרַתְּ מִדְּאַקְדּוֹשֵׁי מַקְדֵּישׁ, דְּתַנְיָא: ״אִישׁ אִישׁ״, מָה",
-      "w0": 13,
-      "w1": 20,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 2b:8",
-      "start": 514.29,
-      "end": 514.29,
-      "he": "תַּלְמוּד לוֹמַר ״אִישׁ אִישׁ״? לְרַבּוֹת אֶת הַגּוֹיִם,",
-      "w0": 21,
-      "w1": 27,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 2b:8",
-      "start": 514.29,
-      "end": 514.29,
-      "he": "שֶׁנּוֹדְרִים נְדָרִים וּנְדָבוֹת כְּיִשְׂרָאֵל, אֲמוֹרֵי נָמֵי מֵמַיר. אוֹ",
-      "w0": 28,
-      "w1": 35,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 2b:8",
-      "start": 514.29,
-      "end": 514.29,
-      "he": "דִלְמָא: כֵּיוָן דְּלָא אָתֵי לִכְלַל עֳונָשִׁין, כִּי",
-      "w0": 36,
-      "w1": 42,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 2b:8",
-      "start": 514.29,
-      "end": 514.29,
-      "he": "עָבֵיד",
-      "w0": 43,
+      "he": "גּוֹי מַהוּ שֶׁיָּמִיר? מִי אָמְרַתְּ מִדְּאַקְדּוֹשֵׁי מַקְדֵּישׁ, דְּתַנְיָא: ״אִישׁ אִישׁ״, מָה תַּלְמוּד לוֹמַר ״אִישׁ אִישׁ״? לְרַבּוֹת אֶת הַגּוֹיִם, שֶׁנּוֹדְרִים נְדָרִים וּנְדָבוֹת כְּיִשְׂרָאֵל, אֲמוֹרֵי נָמֵי מֵמַיר. אוֹ דִלְמָא: כֵּיוָן דְּלָא אָתֵי לִכְלַל עֳונָשִׁין, כִּי עָבֵיד",
+      "w0": 10,
       "w1": 43
     },
     {
@@ -492,19 +468,10 @@
     },
     {
       "ref": "Temurah 2b:9",
-      "start": 566.11,
-      "end": 566.12,
-      "he": "דְּתַנְיָא:",
-      "w0": 4,
-      "w1": 4,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 2b:9",
-      "start": 566.11,
+      "start": 564.63,
       "end": 566.39,
-      "he": "קׇדְשֵׁי גוֹיִם",
-      "w0": 5,
+      "he": "דְּתַנְיָא: קׇדְשֵׁי גוֹיִם",
+      "w0": 4,
       "w1": 6
     },
     {
@@ -575,19 +542,10 @@
     },
     {
       "ref": "Temurah 2b:9",
-      "start": 628.95,
-      "end": 628.96,
-      "he": "טָעוּן",
-      "w0": 28,
-      "w1": 28,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 2b:9",
-      "start": 628.95,
+      "start": 628.19,
       "end": 629.49,
-      "he": "נְסָכִים, דִּבְרֵי רַבִּי",
-      "w0": 29,
+      "he": "טָעוּן נְסָכִים, דִּבְרֵי רַבִּי",
+      "w0": 28,
       "w1": 31
     },
     {
@@ -633,19 +591,10 @@
     {
       "ref": "Temurah 2b:10",
       "start": 665.31,
-      "end": 665.31,
-      "he": "הַבַּיִת מוֹעֲלִין",
+      "end": 665.95,
+      "he": "הַבַּיִת מוֹעֲלִין בָּהֶן.",
       "w0": 15,
-      "w1": 16
-    },
-    {
-      "ref": "Temurah 2b:10",
-      "start": 680.03,
-      "end": 680.04,
-      "he": "בָּהֶן.",
-      "w0": 17,
-      "w1": 17,
-      "estimated": true
+      "w1": 17
     },
     {
       "ref": "Temurah 2b:10",
@@ -657,19 +606,10 @@
     },
     {
       "ref": "Temurah 2b:11",
-      "start": 687.03,
-      "end": 687.04,
-      "he": "וְרָמֵי",
-      "w0": 0,
-      "w1": 0,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 2b:11",
-      "start": 687.03,
+      "start": 686.77,
       "end": 687.03,
-      "he": "בַּר חָמָא,",
-      "w0": 1,
+      "he": "וְרָמֵי בַּר חָמָא,",
+      "w0": 0,
       "w1": 2
     },
     {
@@ -912,19 +852,10 @@
     {
       "ref": "Temurah 3a:4",
       "start": 1426.03,
-      "end": 1426.03,
-      "he": "וְלֹא",
+      "end": 1426.27,
+      "he": "וְלֹא גּוֹיִם.",
       "w0": 17,
-      "w1": 17
-    },
-    {
-      "ref": "Temurah 3a:4",
-      "start": 1426.03,
-      "end": 1426.04,
-      "he": "גּוֹיִם.",
-      "w0": 18,
-      "w1": 18,
-      "estimated": true
+      "w1": 18
     },
     {
       "ref": "Temurah 3a:5",
@@ -1033,12 +964,11 @@
     },
     {
       "ref": "Temurah 3a:7",
-      "start": 1527.41,
-      "end": 1527.42,
+      "start": 1528.49,
+      "end": 1528.49,
       "he": "גּוֹיִם.",
       "w0": 28,
-      "w1": 28,
-      "estimated": true
+      "w1": 28
     },
     {
       "ref": "Temurah 3a:8",
@@ -1116,19 +1046,10 @@
     {
       "ref": "Temurah 3a:9",
       "start": 1750.33,
-      "end": 1750.33,
-      "he": "וְלֹא",
+      "end": 1750.47,
+      "he": "וְלֹא גּוֹיִם.",
       "w0": 32,
-      "w1": 32
-    },
-    {
-      "ref": "Temurah 3a:9",
-      "start": 1750.33,
-      "end": 1750.34,
-      "he": "גּוֹיִם.",
-      "w0": 33,
-      "w1": 33,
-      "estimated": true
+      "w1": 33
     },
     {
       "ref": "Temurah 3a:10",
@@ -1148,19 +1069,10 @@
     },
     {
       "ref": "Temurah 3a:10",
-      "start": 1791.07,
-      "end": 1791.08,
-      "he": "דְּתָנוּ",
-      "w0": 14,
-      "w1": 14,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 3a:10",
-      "start": 1791.07,
+      "start": 1790.73,
       "end": 1791.07,
-      "he": "רַבָּנַן:",
-      "w0": 15,
+      "he": "דְּתָנוּ רַבָּנַן:",
+      "w0": 14,
       "w1": 15
     },
     {
@@ -1222,19 +1134,10 @@
     },
     {
       "ref": "Temurah 3a:11",
-      "start": 1861.12,
-      "end": 1861.13,
-      "he": "רוֹאֶה",
-      "w0": 3,
-      "w1": 3,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 3a:11",
-      "start": 1861.12,
+      "start": 1860.94,
       "end": 1862.42,
-      "he": "אֲנִי בְּכוּלָּן לְהַחְמִיר. מַאי טַעְמָא? ״לַה׳״",
-      "w0": 4,
+      "he": "רוֹאֶה אֲנִי בְּכוּלָּן לְהַחְמִיר. מַאי טַעְמָא? ״לַה׳״",
+      "w0": 3,
       "w1": 9
     },
     {
@@ -1313,12 +1216,20 @@
     },
     {
       "ref": "Temurah 3a:12",
-      "start": 1936.8,
-      "end": 1936.82,
-      "he": "— לָא.",
+      "start": 1944.78,
+      "end": 1944.79,
+      "he": "—",
       "w0": 33,
-      "w1": 34,
+      "w1": 33,
       "estimated": true
+    },
+    {
+      "ref": "Temurah 3a:12",
+      "start": 1944.78,
+      "end": 1944.78,
+      "he": "לָא.",
+      "w0": 34,
+      "w1": 34
     },
     {
       "ref": "Temurah 3a:13",
@@ -1469,35 +1380,34 @@
     },
     {
       "ref": "Temurah 3a:17",
-      "start": 2246.19,
-      "end": 2246.59,
-      "he": "הַאי תַּנָּא סָבַר לַהּ כְּוָותֵיהּ בַּחֲדָא — דְּלָאו",
+      "start": 2220.1,
+      "end": 2220.1,
+      "he": "הַאי",
       "w0": 0,
-      "w1": 7
+      "w1": 0
     },
     {
       "ref": "Temurah 3a:17",
-      "start": 2248.37,
-      "end": 2250.51,
-      "he": "שֶׁאֵין בּוֹ מַעֲשֶׂה לוֹקִין עָלָיו, וּפְלִיג עֲלֵיהּ בַּחֲדָא",
-      "w0": 8,
-      "w1": 15
+      "start": 2246.19,
+      "end": 2248.37,
+      "he": "תַּנָּא סָבַר לַהּ כְּוָותֵיהּ בַּחֲדָא — דְּלָאו שֶׁאֵין",
+      "w0": 1,
+      "w1": 8
     },
     {
       "ref": "Temurah 3a:17",
-      "start": 2250.97,
-      "end": 2250.98,
-      "he": "—",
-      "w0": 16,
-      "w1": 16,
-      "estimated": true
+      "start": 2248.47,
+      "end": 2250.97,
+      "he": "בּוֹ מַעֲשֶׂה לוֹקִין עָלָיו, וּפְלִיג עֲלֵיהּ בַּחֲדָא — דְּאִילּוּ רַבִּי יְהוּדָה",
+      "w0": 9,
+      "w1": 19
     },
     {
       "ref": "Temurah 3a:17",
-      "start": 2250.97,
+      "start": 2251.81,
       "end": 2253.23,
-      "he": "דְּאִילּוּ רַבִּי יְהוּדָה סָבַר: יוֹרֵשׁ אֵינוֹ סוֹמֵךְ, יוֹרֵשׁ אֵינוֹ מֵמִיר, וְתַנָּא דִידַן",
-      "w0": 17,
+      "he": "סָבַר: יוֹרֵשׁ אֵינוֹ סוֹמֵךְ, יוֹרֵשׁ אֵינוֹ מֵמִיר, וְתַנָּא דִידַן",
+      "w0": 20,
       "w1": 28
     },
     {
@@ -1723,12 +1633,11 @@
     },
     {
       "ref": "Temurah 3b:2",
-      "start": 2659.61,
-      "end": 2659.62,
+      "start": 2650.71,
+      "end": 2650.71,
       "he": "כְּלָל!",
       "w0": 10,
-      "w1": 10,
-      "estimated": true
+      "w1": 10
     },
     {
       "ref": "Temurah 3b:2",
@@ -1921,19 +1830,10 @@
     {
       "ref": "Temurah 3b:5",
       "start": 2923.57,
-      "end": 2923.57,
-      "he": "רַבִּי יוֹחָנָן",
+      "end": 2924.71,
+      "he": "רַבִּי יוֹחָנָן אוֹמֵר:",
       "w0": 0,
-      "w1": 1
-    },
-    {
-      "ref": "Temurah 3b:5",
-      "start": 2930.57,
-      "end": 2930.58,
-      "he": "אוֹמֵר:",
-      "w0": 2,
-      "w1": 2,
-      "estimated": true
+      "w1": 2
     },
     {
       "ref": "Temurah 3b:5",
@@ -1985,19 +1885,10 @@
     },
     {
       "ref": "Temurah 3b:6",
-      "start": 3059.84,
-      "end": 3059.85,
-      "he": "תְּהֵא",
-      "w0": 4,
-      "w1": 4,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 3b:6",
-      "start": 3059.84,
+      "start": 3059.48,
       "end": 3060.28,
-      "he": "בְּ״אָכַלְתִּי״ וְ״לֹא אָכַלְתִּי״.",
-      "w0": 5,
+      "he": "תְּהֵא בְּ״אָכַלְתִּי״ וְ״לֹא אָכַלְתִּי״.",
+      "w0": 4,
       "w1": 7
     },
     {
@@ -2026,19 +1917,10 @@
     },
     {
       "ref": "Temurah 3b:7",
-      "start": 3278.08,
-      "end": 3278.09,
-      "he": "רָבָא:",
-      "w0": 11,
-      "w1": 11,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 3b:7",
-      "start": 3278.08,
+      "start": 3277.32,
       "end": 3280.96,
-      "he": "בְּפֵירוּשׁ רִיבְּתָה תּוֹרָה שֶׁקֶר דּוֹמֶה לְשָׁוְא, מָה שָׁוְא",
-      "w0": 12,
+      "he": "רָבָא: בְּפֵירוּשׁ רִיבְּתָה תּוֹרָה שֶׁקֶר דּוֹמֶה לְשָׁוְא, מָה שָׁוְא",
+      "w0": 11,
       "w1": 19
     },
     {
@@ -2132,21 +2014,19 @@
     },
     {
       "ref": "Temurah 3b:8",
-      "start": 3561.82,
-      "end": 3561.84,
+      "start": 3579.08,
+      "end": 3579.08,
       "he": "דְּלָא לָקֵי?",
       "w0": 42,
-      "w1": 43,
-      "estimated": true
+      "w1": 43
     },
     {
       "ref": "Temurah 3b:9",
-      "start": 3615.16,
-      "end": 3615.17,
+      "start": 3604.2,
+      "end": 3604.2,
       "he": "לֹא,",
       "w0": 0,
-      "w1": 0,
-      "estimated": true
+      "w1": 0
     },
     {
       "ref": "Temurah 3b:9",
@@ -2182,19 +2062,10 @@
     },
     {
       "ref": "Temurah 3b:9",
-      "start": 3668.86,
-      "end": 3668.87,
-      "he": "דְּאָמַר:",
-      "w0": 18,
-      "w1": 18,
-      "estimated": true
-    },
-    {
-      "ref": "Temurah 3b:9",
-      "start": 3668.86,
+      "start": 3668.38,
       "end": 3670.02,
-      "he": "אֵינוֹ חַיָּיב אֶלָּא עַל הֶעָתִיד לָבֹא,",
-      "w0": 19,
+      "he": "דְּאָמַר: אֵינוֹ חַיָּיב אֶלָּא עַל הֶעָתִיד לָבֹא,",
+      "w0": 18,
       "w1": 24
     },
     {
@@ -2207,19 +2078,18 @@
     },
     {
       "ref": "Temurah 3b:10",
-      "start": 3702.18,
-      "end": 3702.19,
-      "he": "אֵימָא",
+      "start": 3701.72,
+      "end": 3703.42,
+      "he": "אֵימָא סֵיפָא: זוֹהִי שְׁבוּעַת שָׁוְא שֶׁחַיָּיבִין עַל זְדוֹנָהּ",
       "w0": 0,
-      "w1": 0,
-      "estimated": true
+      "w1": 7
     },
     {
       "ref": "Temurah 3b:10",
-      "start": 3702.18,
+      "start": 3703.8,
       "end": 3703.8,
-      "he": "סֵיפָא: זוֹהִי שְׁבוּעַת שָׁוְא שֶׁחַיָּיבִין עַל זְדוֹנָהּ מַכּוֹת, וְעַל שִׁגְגָתָהּ פָּטוּר.",
-      "w0": 1,
+      "he": "מַכּוֹת, וְעַל שִׁגְגָתָהּ פָּטוּר.",
+      "w0": 8,
       "w1": 11
     },
     {
@@ -2256,19 +2126,19 @@
     },
     {
       "ref": "Temurah 3b:11",
-      "start": 3773.66,
-      "end": 3773.68,
-      "he": "— מַיְיתֵי",
+      "start": 3773.06,
+      "end": 3773.07,
+      "he": "—",
       "w0": 10,
-      "w1": 11,
+      "w1": 10,
       "estimated": true
     },
     {
       "ref": "Temurah 3b:11",
-      "start": 3773.66,
+      "start": 3773.06,
       "end": 3773.66,
-      "he": "קׇרְבָּן.",
-      "w0": 12,
+      "he": "מַיְיתֵי קׇרְבָּן.",
+      "w0": 11,
       "w1": 12
     },
     {
@@ -2796,12 +2666,21 @@
     },
     {
       "start": 185.1,
-      "end": 204.96,
+      "end": 200.98,
       "ref": "Temurah 2b:2",
       "w0": 9,
       "w1": 9,
       "heardText": "לרבות",
       "source": "path-hebrew"
+    },
+    {
+      "start": 200.98,
+      "end": 204.96,
+      "ref": "Temurah 2b:2",
+      "w0": 13,
+      "w1": 19,
+      "heardText": "because the parasha of temura is all written",
+      "source": "claude-explained"
     },
     {
       "start": 204.96,
@@ -2868,16 +2747,25 @@
     },
     {
       "start": 215.9,
-      "end": 234.54,
+      "end": 233.38,
       "ref": "Temurah 2b:4",
       "w0": 44,
       "w1": 47,
-      "heardText": "לאיש לכל עונשין שבתורה?\"",
+      "heardText": "לאיש לכל עונשין שבתורה?",
       "source": "path-hebrew"
     },
     {
+      "start": 233.38,
+      "end": 234.54,
+      "ref": "Temurah 2b:5",
+      "w0": 1,
+      "w1": 2,
+      "heardText": "So there would have been a hava amina,",
+      "source": "claude-explained"
+    },
+    {
       "start": 234.54,
-      "end": 288.5,
+      "end": 244.78,
       "ref": "Temurah 2b:5",
       "w0": 7,
       "w1": 8,
@@ -2885,8 +2773,17 @@
       "source": "path-hebrew"
     },
     {
+      "start": 244.78,
+      "end": 288.5,
+      "ref": "Temurah 2b:5",
+      "w0": 11,
+      "w1": 18,
+      "heardText": "But as relates to this unconventional type of lo sa'aseh, maybe for that the hekesh doesn't apply.",
+      "source": "claude-explained"
+    },
+    {
       "start": 288.5,
-      "end": 298.4,
+      "end": 297.78,
       "ref": "Temurah 2b:5",
       "w0": 23,
       "w1": 24,
@@ -2894,13 +2791,31 @@
       "source": "path-hebrew"
     },
     {
+      "start": 297.78,
+      "end": 298.4,
+      "ref": "Temurah 2b:6",
+      "w0": 0,
+      "w1": 0,
+      "heardText": "The shaila that",
+      "source": "claude-explained"
+    },
+    {
       "start": 298.4,
-      "end": 306.62,
+      "end": 299.52,
       "ref": "Temurah 2b:6",
       "w0": 1,
       "w1": 3,
       "heardText": "רמי בר חמא",
       "source": "path-hebrew"
+    },
+    {
+      "start": 299.52,
+      "end": 306.62,
+      "ref": "Temurah 2b:6",
+      "w0": 4,
+      "w1": 6,
+      "heardText": "in the event of if a katan went ahead and he did temura, would it be chal vehekdish",
+      "source": "claude-explained"
     },
     {
       "start": 306.62,
@@ -2940,12 +2855,30 @@
     },
     {
       "start": 313.74,
-      "end": 327.66,
+      "end": 322.54,
       "ref": "Temurah 2b:6",
       "w0": 20,
       "w1": 23,
       "heardText": "hekdish al yedei temura.",
       "source": "path-latin"
+    },
+    {
+      "start": 322.54,
+      "end": 324.4,
+      "ref": "Temurah 2b:6",
+      "w0": 24,
+      "w1": 24,
+      "heardText": "he wouldn't be able to make a temura either.",
+      "source": "claude-explained"
+    },
+    {
+      "start": 324.4,
+      "end": 327.66,
+      "ref": "Temurah 2b:6",
+      "w0": 25,
+      "w1": 30,
+      "heardText": "The question Rami bar Chama had was, what about a katan that's",
+      "source": "claude-explained"
     },
     {
       "start": 327.66,
@@ -2967,7 +2900,7 @@
     },
     {
       "start": 331.28,
-      "end": 337.36,
+      "end": 336.56,
       "ref": "Temurah 2b:7",
       "w0": 16,
       "w1": 16,
@@ -2975,13 +2908,49 @@
       "source": "path-hebrew"
     },
     {
+      "start": 336.56,
+      "end": 337.36,
+      "ref": "Temurah 2b:7",
+      "w0": 19,
+      "w1": 19,
+      "heardText": "who can be makdish something in the old-fashioned way,",
+      "source": "claude-explained"
+    },
+    {
       "start": 337.36,
-      "end": 370.5,
+      "end": 340.7,
       "ref": "Temurah 2b:7",
       "w0": 20,
       "w1": 20,
       "heardText": "מקדיש",
       "source": "path-hebrew"
+    },
+    {
+      "start": 340.7,
+      "end": 355.24,
+      "ref": "Temurah 2b:7",
+      "w0": 21,
+      "w1": 23,
+      "heardText": "something al yedei temura",
+      "source": "claude-explained"
+    },
+    {
+      "start": 355.24,
+      "end": 363.47,
+      "ref": "Temurah 2b:7",
+      "w0": 24,
+      "w1": 25,
+      "heardText": "Or do you say that maybe",
+      "source": "claude-explained"
+    },
+    {
+      "start": 363.47,
+      "end": 370.5,
+      "ref": "Temurah 2b:7",
+      "w0": 26,
+      "w1": 28,
+      "heardText": "although right now the קטן is not included in the first part of the פרשת תמורה",
+      "source": "claude-explained"
     },
     {
       "start": 370.5,
@@ -3003,7 +2972,7 @@
     },
     {
       "start": 455.67,
-      "end": 499.71,
+      "end": 457.33,
       "ref": "Temurah 2b:8",
       "w0": 0,
       "w1": 3,
@@ -3011,13 +2980,31 @@
       "source": "path-hebrew"
     },
     {
+      "start": 457.33,
+      "end": 499.71,
+      "ref": "Temurah 2b:8",
+      "w0": 4,
+      "w1": 4,
+      "heardText": "can,",
+      "source": "claude-explained"
+    },
+    {
       "start": 499.71,
-      "end": 514.29,
+      "end": 513.77,
       "ref": "Temurah 2b:8",
       "w0": 5,
       "w1": 5,
       "heardText": "תמורה,",
       "source": "path-hebrew"
+    },
+    {
+      "start": 513.77,
+      "end": 514.29,
+      "ref": "Temurah 2b:8",
+      "w0": 10,
+      "w1": 10,
+      "heardText": "and that is an עובד כוכבים",
+      "source": "claude-explained"
     },
     {
       "start": 514.29,
@@ -3057,12 +3044,21 @@
     },
     {
       "start": 559.89,
-      "end": 566.11,
+      "end": 564.63,
       "ref": "Temurah 2b:9",
       "w0": 2,
       "w1": 3,
       "heardText": "תא שמע,",
       "source": "path-hebrew"
+    },
+    {
+      "start": 564.63,
+      "end": 566.11,
+      "ref": "Temurah 2b:9",
+      "w0": 4,
+      "w1": 4,
+      "heardText": "that the תנא belonging to the ברייתא,",
+      "source": "claude-explained"
     },
     {
       "start": 566.11,
@@ -3165,12 +3161,21 @@
     },
     {
       "start": 613.73,
-      "end": 628.95,
+      "end": 628.19,
       "ref": "Temurah 2b:9",
       "w0": 25,
       "w1": 27,
       "heardText": "נסכים. אבל קרבנו",
       "source": "path-hebrew"
+    },
+    {
+      "start": 628.19,
+      "end": 628.95,
+      "ref": "Temurah 2b:9",
+      "w0": 28,
+      "w1": 28,
+      "heardText": "also gonna require",
+      "source": "claude-explained"
     },
     {
       "start": 628.95,
@@ -3255,7 +3260,7 @@
     },
     {
       "start": 665.31,
-      "end": 680.03,
+      "end": 665.95,
       "ref": "Temurah 2b:10",
       "w0": 15,
       "w1": 16,
@@ -3263,13 +3268,31 @@
       "source": "path-hebrew"
     },
     {
+      "start": 665.95,
+      "end": 680.03,
+      "ref": "Temurah 2b:10",
+      "w0": 17,
+      "w1": 17,
+      "heardText": "מאן,",
+      "source": "claude-read"
+    },
+    {
       "start": 680.03,
-      "end": 687.03,
+      "end": 686.77,
       "ref": "Temurah 2b:10",
       "w0": 18,
       "w1": 22,
       "heardText": "קתני מיהא אין עושין תמורה.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 686.77,
+      "end": 687.03,
+      "ref": "Temurah 2b:11",
+      "w0": 0,
+      "w1": 0,
+      "heardText": "רבי",
+      "source": "claude-read"
     },
     {
       "start": 687.03,
@@ -3683,7 +3706,7 @@
       "w0": 15,
       "w1": 15,
       "heardText": "מדאורייתא",
-      "source": "deterministic-local"
+      "source": "path-hebrew"
     },
     {
       "start": 1376.85,
@@ -3768,12 +3791,21 @@
     },
     {
       "start": 1426.03,
-      "end": 1448.17,
+      "end": 1426.27,
       "ref": "Temurah 3a:4",
       "w0": 17,
       "w1": 17,
       "heardText": "ולא",
       "source": "path-hebrew-gap"
+    },
+    {
+      "start": 1426.27,
+      "end": 1448.17,
+      "ref": "Temurah 3a:4",
+      "w0": 18,
+      "w1": 18,
+      "heardText": "עובד כוכבים,",
+      "source": "claude-read"
     },
     {
       "start": 1448.17,
@@ -4038,12 +4070,21 @@
     },
     {
       "start": 1527.41,
-      "end": 1542.27,
+      "end": 1528.49,
       "ref": "Temurah 3a:7",
       "w0": 24,
       "w1": 27,
       "heardText": "וכולהו בני ישראל ולא",
       "source": "path-hebrew"
+    },
+    {
+      "start": 1528.49,
+      "end": 1542.27,
+      "ref": "Temurah 3a:7",
+      "w0": 28,
+      "w1": 28,
+      "heardText": "יהיו עובדי כוכבים.",
+      "source": "claude-read"
     },
     {
       "start": 1542.27,
@@ -4209,12 +4250,21 @@
     },
     {
       "start": 1750.33,
-      "end": 1778.11,
+      "end": 1750.47,
       "ref": "Temurah 3a:9",
       "w0": 32,
       "w1": 32,
       "heardText": "ולא",
       "source": "path-hebrew-gap"
+    },
+    {
+      "start": 1750.47,
+      "end": 1778.11,
+      "ref": "Temurah 3a:9",
+      "w0": 33,
+      "w1": 33,
+      "heardText": "יהיו עובדי כוכבים.",
+      "source": "claude-read"
     },
     {
       "start": 1778.11,
@@ -4281,12 +4331,21 @@
     },
     {
       "start": 1782.29,
-      "end": 1791.07,
+      "end": 1790.73,
       "ref": "Temurah 3a:10",
       "w0": 13,
       "w1": 13,
       "heardText": "מילי",
       "source": "path-hebrew"
+    },
+    {
+      "start": 1790.73,
+      "end": 1791.07,
+      "ref": "Temurah 3a:10",
+      "w0": 14,
+      "w1": 14,
+      "heardText": "the Tanna",
+      "source": "claude-read"
     },
     {
       "start": 1791.07,
@@ -4398,12 +4457,21 @@
     },
     {
       "start": 1844.41,
-      "end": 1861.12,
+      "end": 1860.94,
       "ref": "Temurah 3a:11",
       "w0": 0,
       "w1": 2,
       "heardText": "אמר רבי יוסי.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 1860.94,
+      "end": 1861.12,
+      "ref": "Temurah 3a:11",
+      "w0": 3,
+      "w1": 3,
+      "heardText": "Lo",
+      "source": "claude-read"
     },
     {
       "start": 1861.12,
@@ -4551,12 +4619,21 @@
     },
     {
       "start": 1936.8,
-      "end": 2117.84,
+      "end": 1944.78,
       "ref": "Temurah 3a:12",
       "w0": 31,
       "w1": 32,
       "heardText": "kedushas domem,",
       "source": "path-latin"
+    },
+    {
+      "start": 1944.78,
+      "end": 2117.84,
+      "ref": "Temurah 3a:12",
+      "w0": 34,
+      "w1": 34,
+      "heardText": "it's going to be excluded exhale.",
+      "source": "claude-explained"
     },
     {
       "start": 2117.84,
@@ -4821,7 +4898,7 @@
     },
     {
       "start": 2220.1,
-      "end": 2246.19,
+      "end": 2220.1,
       "ref": "Temurah 3a:16",
       "w0": 20,
       "w1": 22,
@@ -4829,10 +4906,19 @@
       "source": "path-latin"
     },
     {
+      "start": 2220.1,
+      "end": 2246.19,
+      "ref": "Temurah 3a:17",
+      "w0": 0,
+      "w1": 0,
+      "heardText": "leik Rabbi Yehuda.",
+      "source": "path-latin"
+    },
+    {
       "start": 2246.19,
       "end": 2246.59,
       "ref": "Temurah 3a:17",
-      "w0": 0,
+      "w0": 1,
       "w1": 1,
       "heardText": "האי תנא",
       "source": "path-hebrew"
@@ -5159,7 +5245,7 @@
       "w0": 7,
       "w1": 7,
       "heardText": "רבי מאיר.",
-      "source": "deterministic-relocalized"
+      "source": "path-hebrew"
     },
     {
       "start": 2535.67,
@@ -5298,12 +5384,21 @@
     },
     {
       "start": 2649.77,
-      "end": 2659.61,
+      "end": 2650.71,
       "ref": "Temurah 3b:2",
       "w0": 6,
       "w1": 9,
       "heardText": "לאיתהבי ליה נקי",
       "source": "path-hebrew"
+    },
+    {
+      "start": 2650.71,
+      "end": 2659.61,
+      "ref": "Temurah 3b:2",
+      "w0": 10,
+      "w1": 10,
+      "heardText": "קלא.\"",
+      "source": "claude-read"
     },
     {
       "start": 2659.61,
@@ -5649,12 +5744,21 @@
     },
     {
       "start": 2923.57,
-      "end": 2930.57,
+      "end": 2924.71,
       "ref": "Temurah 3b:5",
       "w0": 0,
       "w1": 1,
       "heardText": "Rabbi Yochanan",
       "source": "path-latin"
+    },
+    {
+      "start": 2924.71,
+      "end": 2930.57,
+      "ref": "Temurah 3b:5",
+      "w0": 2,
+      "w1": 2,
+      "heardText": "both said",
+      "source": "claude-explained"
     },
     {
       "start": 2930.57,
@@ -5766,12 +5870,21 @@
     },
     {
       "start": 3053.84,
-      "end": 3059.84,
+      "end": 3059.48,
       "ref": "Temurah 3b:6",
       "w0": 0,
       "w1": 3,
       "heardText": "\"אלא אמר רבא אבו.\"",
       "source": "path-hebrew"
+    },
+    {
+      "start": 3059.48,
+      "end": 3059.84,
+      "ref": "Temurah 3b:6",
+      "w0": 4,
+      "w1": 4,
+      "heardText": "דהיבא",
+      "source": "claude-read"
     },
     {
       "start": 3059.84,
@@ -5838,12 +5951,21 @@
     },
     {
       "start": 3197.96,
-      "end": 3278.08,
+      "end": 3277.32,
       "ref": "Temurah 3b:7",
       "w0": 10,
       "w1": 10,
       "heardText": "אמר.",
       "source": "path-hebrew-gap"
+    },
+    {
+      "start": 3277.32,
+      "end": 3278.08,
+      "ref": "Temurah 3b:7",
+      "w0": 11,
+      "w1": 11,
+      "heardText": "אבא's",
+      "source": "claude-read"
     },
     {
       "start": 3278.08,
@@ -6090,12 +6212,30 @@
     },
     {
       "start": 3561.82,
-      "end": 3615.16,
+      "end": 3579.08,
       "ref": "Temurah 3b:8",
       "w0": 41,
       "w1": 41,
       "heardText": "\"Lav l'mutai achalti v'lo achalti.\"",
       "source": "path-latin"
+    },
+    {
+      "start": 3579.08,
+      "end": 3604.2,
+      "ref": "Temurah 3b:8",
+      "w0": 42,
+      "w1": 43,
+      "heardText": "you're not g- not gonna get malkit.",
+      "source": "claude-explained"
+    },
+    {
+      "start": 3604.2,
+      "end": 3615.16,
+      "ref": "Temurah 3b:9",
+      "w0": 0,
+      "w1": 0,
+      "heardText": "lo.",
+      "source": "claude-read"
     },
     {
       "start": 3615.16,
@@ -6153,12 +6293,21 @@
     },
     {
       "start": 3662.02,
-      "end": 3668.86,
+      "end": 3668.38,
       "ref": "Temurah 3b:9",
       "w0": 15,
       "w1": 17,
       "heardText": "ומני רבי ישמעאל היא.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 3668.38,
+      "end": 3668.86,
+      "ref": "Temurah 3b:9",
+      "w0": 18,
+      "w1": 18,
+      "heardText": "The Gemara holds,",
+      "source": "claude-explained"
     },
     {
       "start": 3668.86,
@@ -6180,12 +6329,21 @@
     },
     {
       "start": 3691.86,
-      "end": 3702.18,
+      "end": 3701.72,
       "ref": "Temurah 3b:9",
       "w0": 25,
       "w1": 27,
       "heardText": "אבל מילקא לקי",
       "source": "path-hebrew"
+    },
+    {
+      "start": 3701.72,
+      "end": 3702.18,
+      "ref": "Temurah 3b:10",
+      "w0": 0,
+      "w1": 0,
+      "heardText": "\"Take a look at",
+      "source": "claude-explained"
     },
     {
       "start": 3702.18,
@@ -6297,12 +6455,21 @@
     },
     {
       "start": 3763.7,
-      "end": 3773.66,
+      "end": 3773.06,
       "ref": "Temurah 3b:11",
       "w0": 6,
       "w1": 9,
       "heardText": "אבל אכלתי ולא אכלתי,",
       "source": "path-hebrew"
+    },
+    {
+      "start": 3773.06,
+      "end": 3773.66,
+      "ref": "Temurah 3b:11",
+      "w0": 11,
+      "w1": 11,
+      "heardText": "you're gonna bring",
+      "source": "claude-explained"
     },
     {
       "start": 3773.66,
@@ -6514,26 +6681,26 @@
   ],
   "matchStats": {
     "aligner": "path",
-    "totalRuns": 601,
+    "totalRuns": 602,
     "totalWords": 1320,
-    "matchedWords": 928,
-    "unmatchedWords": 392,
+    "matchedWords": 939,
+    "unmatchedWords": 381,
     "excludedWords": 0,
     "bySource": {
       "path-latin": {
         "label": "Read from English-letter spelling",
-        "runs": 72,
-        "words": 183
+        "runs": 73,
+        "words": 184
       },
       "path-hebrew": {
         "label": "Read from Hebrew letters",
-        "runs": 235,
-        "words": 560
+        "runs": 237,
+        "words": 561
       },
       "deterministic-relocalized": {
         "label": "Deterministic matching (re-checked between anchors)",
-        "runs": 4,
-        "words": 11
+        "runs": 3,
+        "words": 10
       },
       "path-bridge": {
         "label": "Filled in between two placed phrases a moment apart (not heard on its own)",
@@ -6547,18 +6714,23 @@
       },
       "deterministic-local": {
         "label": "Deterministic matching (locked tracking)",
-        "runs": 9,
-        "words": 25
+        "runs": 8,
+        "words": 24
       },
       "path-latin-gap": {
         "label": "Second look between placed phrases (English letters)",
         "runs": 7,
         "words": 9
       },
+      "claude-explained": {
+        "label": "Explained without being read (highlighted, not counted as matched)",
+        "runs": 21,
+        "words": 47
+      },
       "claude-read": {
         "label": "Placed by Claude between two placed phrases (said, but garbled in the transcript)",
-        "runs": 14,
-        "words": 16
+        "runs": 25,
+        "words": 27
       }
     },
     "unmatched": [
@@ -6660,14 +6832,8 @@
       },
       {
         "start": 136.52,
-        "end": 137.06,
-        "text": "תמורה",
-        "offeredToLlm": false
-      },
-      {
-        "start": 137.82,
         "end": 138.28,
-        "text": "לא תעשה,",
+        "text": "temura, there's a lo sa'aseh.",
         "offeredToLlm": false
       },
       {
@@ -6696,8 +6862,8 @@
       },
       {
         "start": 175.74,
-        "end": 176.58,
-        "text": "תמורה",
+        "end": 177.24,
+        "text": "Temura fleshes",
         "offeredToLlm": false
       },
       {
@@ -7761,11 +7927,17 @@
         "end": 1111.93,
         "text": "מקדיש",
         "offeredToLlm": false
+      },
+      {
+        "start": 1114.31,
+        "end": 1115.25,
+        "text": "רמי בר חמא's שאלה?",
+        "offeredToLlm": false
       }
     ],
     "excluded": [],
     "passes": 2,
-    "llmCalls": 6,
+    "llmCalls": 0,
     "witnesses": 2,
     "transcriptWords": 21697,
     "dafWords": 1320,
@@ -7776,21 +7948,17 @@
     "readingEndsAt": 4267.69,
     "droppedAfterReading": 3,
     "straightPath": true,
-    "relisten": {
-      "words": 2831,
-      "matchedBefore": 866
-    },
-    "dafWordsPatched": 16,
-    "dafWordsExplained": 0,
+    "dafWordsPatched": 27,
+    "dafWordsExplained": 47,
     "claude": {
-      "model": "claude-opus-5-5",
+      "model": "claude (in a Claude Code session)",
       "holes": 62,
       "holeWords": 408,
-      "calls": 6,
-      "inputTokens": 62554,
-      "outputTokens": 6500,
-      "readWords": 16,
-      "explainedWords": 0
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "readWords": 27,
+      "explainedWords": 47
     },
     "phraseMatcher": {
       "matchedWords": 1580,
@@ -7800,9 +7968,10 @@
   },
   "transcription": {
     "engine": "elevenlabs",
-    "model": "scribe_v2"
+    "model": "scribe_v2",
+    "placedAgain": true
   },
-  "jobId": "edf30cdd43f3450a82fb7cdbc77707eb",
+  "jobId": "realign-51589927842",
   "videoId": "L0216406161",
   "videoUrl": "https://lakewoodafyomi.appspot.com/m5/CAEQ0YTIggEaIMjwBCAH85FFfLgdIDmdhf7xYBfO9jHhOInqRl0mA6p9IiDIcogPqDEpYkhN_CDPsLTIgoAAtUXQcmJsQSiFcoIgoyodYXVkL2QvVGVtdXJhaCAzXzIxNjQwNjE2MS5tcDM/Temurah%203_216406161.mp3",
   "coveredRefs": [
