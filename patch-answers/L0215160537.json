@@ -1,0 +1,515 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215160537",
+ "shiur": "R' Sruly Bornstein, Eruchin 22",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    184,
+    184
+   ],
+   "heard": [
+    128,
+    128
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Mishnah' said just before Shum hayesomim"
+  },
+  {
+   "daf": [
+    197,
+    198
+   ],
+   "heard": [
+    768,
+    768
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'Maish' before baboker uba'erev is mai shna"
+  },
+  {
+   "daf": [
+    212,
+    212
+   ],
+   "heard": [
+    802,
+    805
+   ],
+   "kind": "explained",
+   "confidence": 0.78,
+   "why": "'with the time that' the workers go out translates bish'as"
+  },
+  {
+   "daf": [
+    280,
+    287
+   ],
+   "heard": [
+    1355,
+    1362
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'that the reason we're selling the nichsei yesomim' explains the announced purpose"
+  },
+  {
+   "daf": [
+    346,
+    346
+   ],
+   "heard": [
+    1911,
+    1911
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "יוסף before Rabbi Chiya bar Avin is yasiv"
+  },
+  {
+   "daf": [
+    387,
+    387
+   ],
+   "heard": [
+    2068,
+    2068
+   ],
+   "kind": "read",
+   "confidence": 0.72,
+   "why": "'according' right before Rav Meir shloshim ka'amar is v'ha"
+  },
+  {
+   "daf": [
+    405,
+    406
+   ],
+   "heard": [
+    2330,
+    2331
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "בה להך before retzufim is ba lehachriz"
+  },
+  {
+   "daf": [
+    411,
+    411
+   ],
+   "heard": [
+    2364,
+    2364
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "שישים after Mondays and Thursdays"
+  },
+  {
+   "daf": [
+    426,
+    426
+   ],
+   "heard": [
+    2421,
+    2422
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'keep in' before mashka milsa is keivan"
+  },
+  {
+   "daf": [
+    437,
+    437
+   ],
+   "heard": [
+    3209,
+    3209
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "אינס קאקין is ein nizkakin"
+  },
+  {
+   "daf": [
+    448,
+    448
+   ],
+   "heard": [
+    3468,
+    3468
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "רב before Yochanan"
+  },
+  {
+   "daf": [
+    469,
+    469
+   ],
+   "heard": [
+    3750,
+    3750
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "כי before takinu lei rabanan is d'ha"
+  },
+  {
+   "daf": [
+    473,
+    473
+   ],
+   "heard": [
+    3753,
+    3753
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "מאי סיודא is ma'aseh yadeha"
+  },
+  {
+   "daf": [
+    491,
+    491
+   ],
+   "heard": [
+    3902,
+    3902
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "ומה before askinan is b'mai"
+  },
+  {
+   "daf": [
+    496,
+    496
+   ],
+   "heard": [
+    3907,
+    3908
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "oved kochavim, garbled, for goy"
+  },
+  {
+   "daf": [
+    516,
+    516
+   ],
+   "heard": [
+    4612,
+    4613
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "בשלה זה is bishlama"
+  },
+  {
+   "daf": [
+    555,
+    556
+   ],
+   "heard": [
+    4932,
+    4933
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "ובאת בה after tova'as kesubasah is b'beis din"
+  },
+  {
+   "daf": [
+    587,
+    587
+   ],
+   "heard": [
+    5361,
+    5362
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "מי קא מקיל before l'Rav Assi kashya is mikol makom"
+  },
+  {
+   "daf": [
+    617,
+    617
+   ],
+   "heard": [
+    5644,
+    5644
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'eineh from' is ein nifra'in"
+  },
+  {
+   "daf": [
+    628,
+    628
+   ],
+   "heard": [
+    5710,
+    5712
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "oved kochavim, garbled, for goy"
+  },
+  {
+   "daf": [
+    629,
+    630
+   ],
+   "heard": [
+    5723,
+    5723
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "מצאס is mi tzayis"
+  },
+  {
+   "daf": [
+    642,
+    642
+   ],
+   "heard": [
+    5945,
+    5945
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "Elah before d'lo achil ribbisa"
+  },
+  {
+   "daf": [
+    655,
+    655
+   ],
+   "heard": [
+    5986,
+    5986
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "Elah before Rav Assi kasha"
+  },
+  {
+   "daf": [
+    689,
+    690
+   ],
+   "heard": [
+    6176,
+    6177
+   ],
+   "kind": "explained",
+   "confidence": 0.72,
+   "why": "'But again' before Rav Assi gives mikol makom"
+  },
+  {
+   "daf": [
+    693,
+    693
+   ],
+   "heard": [
+    6248,
+    6254
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'So how do you understand the Mishnah' states the kashya"
+  },
+  {
+   "daf": [
+    733,
+    733
+   ],
+   "heard": [
+    6447,
+    6447
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "Elah before kesubah"
+  },
+  {
+   "daf": [
+    739,
+    739
+   ],
+   "heard": [
+    6484,
+    6484
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "Elah before Rav Assi kasha"
+  },
+  {
+   "daf": [
+    749,
+    749
+   ],
+   "heard": [
+    6746,
+    6746
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "דאסא after hashta is d'asis"
+  },
+  {
+   "daf": [
+    751,
+    752
+   ],
+   "heard": [
+    6928,
+    6930
+   ],
+   "kind": "explained",
+   "confidence": 0.78,
+   "why": "'they're all' translates kulhu nami"
+  },
+  {
+   "daf": [
+    810,
+    810
+   ],
+   "heard": [
+    7624,
+    7624
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "אי after amar lei, before anan, is ha"
+  },
+  {
+   "daf": [
+    816,
+    817
+   ],
+   "heard": [
+    7631,
+    7635
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'We have a different version' translates masninan lah"
+  },
+  {
+   "daf": [
+    826,
+    826
+   ],
+   "heard": [
+    7824,
+    7824
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "יסודין after nichsei is yasmei"
+  },
+  {
+   "daf": [
+    835,
+    835
+   ],
+   "heard": [
+    7896,
+    7896
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "יעסמין before d'achli is yasmei"
+  },
+  {
+   "daf": [
+    862,
+    863
+   ],
+   "heard": [
+    8528,
+    8528
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Afun' before brei d'Rav Yehoshua is Rav Huna"
+  },
+  {
+   "daf": [
+    882,
+    882
+   ],
+   "heard": [
+    8758,
+    8758
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "Shtokhu mitam is shalchu misam"
+  },
+  {
+   "daf": [
+    910,
+    910
+   ],
+   "heard": [
+    9753,
+    9754
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "oved kochavim, garbled, for goy"
+  },
+  {
+   "daf": [
+    911,
+    912
+   ],
+   "heard": [
+    9764,
+    9764
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "מיצראס is mi tzayis"
+  },
+  {
+   "daf": [
+    966,
+    966
+   ],
+   "heard": [
+    9929,
+    9929
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "עזובה after the second kibel alav is lazo"
+  },
+  {
+   "daf": [
+    977,
+    978
+   ],
+   "heard": [
+    10140,
+    10143
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'But may I ask' before ileima is b'mai askinan"
+  }
+ ]
+}
