@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T12:00:46.736Z",
+  "generatedAt": "2026-12-24T12:00:49.844Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5447,12 +5447,9 @@
       {
         "daf": 4,
         "regularHe": {
-          "videoId": "i1faUwOFL_U",
-          "label": "מרכז דף יומי -  תמורה דף ד. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 4864
+          "videoId": "fmuCQ4h4c1g",
+          "label": "מרכז דף יומי - תמורה דף ד. - ר' אלי סטפנסקי שליט\"א",
+          "amud": "a"
         },
         "regularEn": {
           "videoId": "Fa8_LEX5exA",
