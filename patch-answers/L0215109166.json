@@ -1,0 +1,229 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215109166",
+ "shiur": "R' Sruly Bornstein, Eruchin 21",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    449,
+    449
+   ],
+   "heard": [
+    2072,
+    2073
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "\"קא סוף\" after למקראה קדימה is הכתוב"
+  },
+  {
+   "daf": [
+    585,
+    585
+   ],
+   "heard": [
+    4980,
+    4980
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Pliga\" d'ula is ופליגא דעולא"
+  },
+  {
+   "daf": [
+    606,
+    606
+   ],
+   "heard": [
+    5063,
+    5063
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Ava b'shas kapara\" is אבל בשעת כפרה"
+  },
+  {
+   "daf": [
+    628,
+    628
+   ],
+   "heard": [
+    5173,
+    5173
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"של עולה לדס\" is שלא לדעת"
+  },
+  {
+   "daf": [
+    647,
+    647
+   ],
+   "heard": [
+    5321,
+    5323
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "\"זה לא סתירה\" explains לא קשיין"
+  },
+  {
+   "daf": [
+    648,
+    648
+   ],
+   "heard": [
+    5324,
+    5324
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"או בשעת כפרה\" is הא בשעת כפרה"
+  },
+  {
+   "daf": [
+    673,
+    673
+   ],
+   "heard": [
+    5457,
+    5457
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "he reads פשיטא"
+  },
+  {
+   "daf": [
+    693,
+    693
+   ],
+   "heard": [
+    5858,
+    5858
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "\"ויתבי\" before גט נשים כופין is וכן"
+  },
+  {
+   "daf": [
+    712,
+    712
+   ],
+   "heard": [
+    6050,
+    6051
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "\"עבירת שימרא\" after דעשו is ואירצי"
+  },
+  {
+   "daf": [
+    713,
+    714
+   ],
+   "heard": [
+    6117,
+    6118
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"מאו דטעמא\" is מהו דתימא"
+  },
+  {
+   "daf": [
+    715,
+    716
+   ],
+   "heard": [
+    6121,
+    6122
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"בטולי בתר\" is בטולי בטליה"
+  },
+  {
+   "daf": [
+    717,
+    719
+   ],
+   "heard": [
+    6133,
+    6134
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"קמש מלן\" is קא משמע לן"
+  },
+  {
+   "daf": [
+    720,
+    722
+   ],
+   "heard": [
+    6155,
+    6157
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"דאם כן, לישנה\" is דאם כן ליתני"
+  },
+  {
+   "daf": [
+    723,
+    724
+   ],
+   "heard": [
+    6158,
+    6159
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"את ששיתה\" is עד שיתן"
+  },
+  {
+   "daf": [
+    725,
+    727
+   ],
+   "heard": [
+    6193,
+    6195
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"מאי את שיוימר\" is מאי עד שיאמר"
+  },
+  {
+   "daf": [
+    728,
+    731
+   ],
+   "heard": [
+    6200,
+    6203
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"אדם מבטל את המודע\" is עד דמבטל ליה למודעיה"
+  },
+  {
+   "daf": [
+    732,
+    735
+   ],
+   "heard": [
+    6293,
+    6296
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "\"הדרן עלך האומר משכור\" is הדרן עלך האומר משקלי"
+  }
+ ]
+}
