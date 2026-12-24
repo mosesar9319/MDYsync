@@ -1,0 +1,450 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216577018",
+ "shiur": "R' Sruly Bornstein, Temurah 5",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    245,
+    246
+   ],
+   "heard": [
+    77,
+    78
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Amar Ravaya' is אמר אביי, opening the daf"
+  },
+  {
+   "daf": [
+    262,
+    262
+   ],
+   "heard": [
+    2165,
+    2165
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "אמאי לוקה is אמאי לקי"
+  },
+  {
+   "daf": [
+    268,
+    268
+   ],
+   "heard": [
+    2255,
+    2256
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'The reason (you get malkos)' explains והאי (דלקי)"
+  },
+  {
+   "daf": [
+    274,
+    274
+   ],
+   "heard": [
+    2264,
+    2264
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "דרחמנא נו is דרחמנא הוא"
+  },
+  {
+   "daf": [
+    275,
+    275
+   ],
+   "heard": [
+    2452,
+    2452
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'Says the Gemara מעי' is a cut-off מיתיבי"
+  },
+  {
+   "daf": [
+    299,
+    299
+   ],
+   "heard": [
+    4208,
+    4208
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "שאני חס is שאני התם"
+  },
+  {
+   "daf": [
+    300,
+    301
+   ],
+   "heard": [
+    4214,
+    4215
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "אמר רחמנא said for דאמר קרא"
+  },
+  {
+   "daf": [
+    321,
+    321
+   ],
+   "heard": [
+    4912,
+    4912
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'he בעיא ליהדר' is אי בעי ליהדר"
+  },
+  {
+   "daf": [
+    336,
+    336
+   ],
+   "heard": [
+    6153,
+    6153
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'In the Yisroel' is אם ישראל"
+  },
+  {
+   "daf": [
+    382,
+    382
+   ],
+   "heard": [
+    6973,
+    6973
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "דכסבר לא יוחל is דכתיב לא יוכל"
+  },
+  {
+   "daf": [
+    385,
+    385
+   ],
+   "heard": [
+    6976,
+    6976
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "לא יוחל שאלך is לא יוכל לשלחה"
+  },
+  {
+   "daf": [
+    407,
+    407
+   ],
+   "heard": [
+    8097,
+    8099
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'the Torah says' explains (רחמנא) אמר"
+  },
+  {
+   "daf": [
+    414,
+    414
+   ],
+   "heard": [
+    8225,
+    8225
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "V'tanan"
+  },
+  {
+   "daf": [
+    425,
+    425
+   ],
+   "heard": [
+    8273,
+    8274
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'Ao ma mehanie' is אלמא מהני"
+  },
+  {
+   "daf": [
+    456,
+    456
+   ],
+   "heard": [
+    8411,
+    8411
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'im einai kodesh'"
+  },
+  {
+   "daf": [
+    459,
+    459
+   ],
+   "heard": [
+    8443,
+    8443
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'se'is chet' is נשיאות חטא"
+  },
+  {
+   "daf": [
+    497,
+    497
+   ],
+   "heard": [
+    8986,
+    8992
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'The third kasha is gonna be from' introduces the challenge, והרי"
+  },
+  {
+   "daf": [
+    542,
+    542
+   ],
+   "heard": [
+    9415,
+    9415
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "קא חזינן רבי אלא is וכן אמר רבי אילעא"
+  },
+  {
+   "daf": [
+    547,
+    547
+   ],
+   "heard": [
+    9522,
+    9522
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "לי לא דמרה רחמנא is אי לאו דאמר רחמנא"
+  },
+  {
+   "daf": [
+    638,
+    638
+   ],
+   "heard": [
+    10128,
+    10128
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "האי who is האי הוא"
+  },
+  {
+   "daf": [
+    641,
+    641
+   ],
+   "heard": [
+    10243,
+    10243
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "תניא is דתניא"
+  },
+  {
+   "daf": [
+    645,
+    645
+   ],
+   "heard": [
+    10252,
+    10252
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "לא ספי is לא תפדה"
+  },
+  {
+   "daf": [
+    673,
+    674
+   ],
+   "heard": [
+    10966,
+    10967
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "לולא שדבר is לא שאדם"
+  },
+  {
+   "daf": [
+    686,
+    686
+   ],
+   "heard": [
+    11017,
+    11019
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'You have to say Rabbi' is תיובתא דרבא"
+  },
+  {
+   "daf": [
+    700,
+    701
+   ],
+   "heard": [
+    11140,
+    11141
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'He loved אמר רחמנא' is אי לאו דאמר רחמנא"
+  },
+  {
+   "daf": [
+    707,
+    708
+   ],
+   "heard": [
+    11159,
+    11161
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'have a minute' is הוה אמינא"
+  },
+  {
+   "daf": [
+    709,
+    710
+   ],
+   "heard": [
+    11169,
+    11170
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "תיתי זבי is תצא זו"
+  },
+  {
+   "daf": [
+    719,
+    720
+   ],
+   "heard": [
+    11388,
+    11389
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "לא יספתה is לא תפדה"
+  },
+  {
+   "daf": [
+    721,
+    721
+   ],
+   "heard": [
+    11402,
+    11408
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'Now we learn it in a Mishnah' translates ותנן"
+  },
+  {
+   "daf": [
+    744,
+    745
+   ],
+   "heard": [
+    11592,
+    11593
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "בביאתן יהיו is בהוויתן יהו"
+  },
+  {
+   "daf": [
+    751,
+    751
+   ],
+   "heard": [
+    11651,
+    11651
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "הם קריבין is הן קריבין"
+  },
+  {
+   "daf": [
+    791,
+    791
+   ],
+   "heard": [
+    11878,
+    11878
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "says על המזבח for לגבי מזבח"
+  },
+  {
+   "daf": [
+    809,
+    809
+   ],
+   "heard": [
+    12192,
+    12192
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "מכאן"
+  },
+  {
+   "daf": [
+    828,
+    828
+   ],
+   "heard": [
+    12417,
+    12417
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "חסא is התם"
+  }
+ ]
+}
