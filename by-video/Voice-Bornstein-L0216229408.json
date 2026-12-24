@@ -1,0 +1,1979 @@
+{
+  "schema": "dafsync-alignment-v2",
+  "title": "Voice recognition alignment — Arakhin 34a",
+  "dafRef": "Arakhin 34a",
+  "duration": 3211.49,
+  "alignmentStatus": "in-progress",
+  "generator": "voice_align.py",
+  "videoSource": {
+    "type": "local",
+    "url": "job-audio.mp3"
+  },
+  "segments": [
+    {
+      "ref": "Arakhin 34a:1",
+      "start": 677.68,
+      "end": 677.7,
+      "he": "הֵן וּמִגְרְשֵׁיהֶן,",
+      "w0": 0,
+      "w1": 1,
+      "estimated": true
+    },
+    {
+      "ref": "Arakhin 34a:1",
+      "start": 677.68,
+      "end": 677.68,
+      "he": "הֵן וּמִגְרְשֵׁיהֶן",
+      "w0": 2,
+      "w1": 3
+    },
+    {
+      "ref": "Arakhin 34a:1",
+      "start": 732.43,
+      "end": 732.43,
+      "he": "לְמִיסְתְּרִינְהוּ קָיְימִי.",
+      "w0": 4,
+      "w1": 5
+    },
+    {
+      "ref": "Arakhin 34a:1",
+      "start": 742.97,
+      "end": 744.09,
+      "he": "אָמַר רַב אָשֵׁי: אִיצְטְרִיךְ, סָלְקָא דַּעְתָּךְ אָמֵינָא: אַדְּמִסְתַּתְּרִי מִסְתַּתְּרִי, אִי",
+      "w0": 6,
+      "w1": 15
+    },
+    {
+      "ref": "Arakhin 34a:1",
+      "start": 746.01,
+      "end": 746.01,
+      "he": "מִיזְדַּבְּנִי לִיחַלְטוּ,",
+      "w0": 16,
+      "w1": 17
+    },
+    {
+      "ref": "Arakhin 34a:1",
+      "start": 753.25,
+      "end": 753.25,
+      "he": "קָא מַשְׁמַע לַן.",
+      "w0": 18,
+      "w1": 20
+    },
+    {
+      "ref": "Arakhin 34a:2",
+      "start": 771.21,
+      "end": 771.21,
+      "he": "תָּנוּ רַבָּנַן:",
+      "w0": 0,
+      "w1": 1
+    },
+    {
+      "ref": "Arakhin 34a:2",
+      "start": 776.53,
+      "end": 776.53,
+      "he": "״כִּשְׂדֵה הַחֵרֶם",
+      "w0": 2,
+      "w1": 3
+    },
+    {
+      "ref": "Arakhin 34a:2",
+      "start": 808.55,
+      "end": 809.39,
+      "he": "לַכֹּהֵן תִּהְיֶה אֲחֻזָּתוֹ״, מָה",
+      "w0": 4,
+      "w1": 7
+    },
+    {
+      "ref": "Arakhin 34a:2",
+      "start": 848.81,
+      "end": 848.81,
+      "he": "תַּלְמוּד לוֹמַר?",
+      "w0": 8,
+      "w1": 9
+    },
+    {
+      "ref": "Arakhin 34a:2",
+      "start": 866.75,
+      "end": 867.57,
+      "he": "מִנַּיִן לְכֹהֵן שֶׁהִקְדִּישׁ שְׂדֵה חֶרְמוֹ,",
+      "w0": 10,
+      "w1": 14
+    },
+    {
+      "ref": "Arakhin 34a:2",
+      "start": 886.07,
+      "end": 887.45,
+      "he": "שֶׁלֹּא יֹאמַר: הוֹאִיל וְיוֹצָא לַכֹּהֲנִים,",
+      "w0": 15,
+      "w1": 19
+    },
+    {
+      "ref": "Arakhin 34a:2",
+      "start": 893.45,
+      "end": 893.45,
+      "he": "וַהֲרֵי הִיא תַּחַת יָדִי",
+      "w0": 20,
+      "w1": 23
+    },
+    {
+      "ref": "Arakhin 34a:2",
+      "start": 897.05,
+      "end": 897.06,
+      "he": "—",
+      "w0": 24,
+      "w1": 24,
+      "estimated": true
+    },
+    {
+      "ref": "Arakhin 34a:2",
+      "start": 897.05,
+      "end": 897.05,
+      "he": "תְּהֵא שֶׁלִּי.",
+      "w0": 25,
+      "w1": 26
+    },
+    {
+      "ref": "Arakhin 34a:3",
+      "start": 898.93,
+      "end": 898.93,
+      "he": "וְדִין הוּא:",
+      "w0": 0,
+      "w1": 1
+    },
+    {
+      "ref": "Arakhin 34a:3",
+      "start": 901.27,
+      "end": 902.33,
+      "he": "בְּשֶׁל אֲחֵרִים אֲנִי זוֹכֶה, בְּשֶׁל עַצְמִי לֹא כׇּל שֶׁכֵּן?",
+      "w0": 2,
+      "w1": 10
+    },
+    {
+      "ref": "Arakhin 34a:3",
+      "start": 907.71,
+      "end": 910.63,
+      "he": "תַּלְמוּד לוֹמַר: ״וְהָיָה הַשָּׂדֶה בְּצֵאתוֹ בַיֹּבֵל קוֹדֶשׁ לַה׳ כִּשְׂדֵה הַחֵרֶם״.",
+      "w0": 11,
+      "w1": 20
+    },
+    {
+      "ref": "Arakhin 34a:4",
+      "start": 916.49,
+      "end": 917.33,
+      "he": "וְכִי מָה לָמַדְנוּ מִשְּׂדֵה הַחֵרֶם",
+      "w0": 0,
+      "w1": 4
+    },
+    {
+      "ref": "Arakhin 34a:4",
+      "start": 928.19,
+      "end": 928.89,
+      "he": "מֵעַתָּה? הֲרֵי זֶה בָּא לְלַמֵּד וְנִמְצָא לָמֵד,",
+      "w0": 5,
+      "w1": 11
+    },
+    {
+      "ref": "Arakhin 34a:4",
+      "start": 933.97,
+      "end": 934.0,
+      "he": "מַקִּישׁ שְׂדֵה חֶרְמוֹ",
+      "w0": 12,
+      "w1": 14,
+      "estimated": true
+    },
+    {
+      "ref": "Arakhin 34a:4",
+      "start": 933.97,
+      "end": 935.91,
+      "he": "לִשְׂדֵה אֲחוּזָּה שֶׁל יִשְׂרָאֵל: מָה שְׂדֵה אֲחוּזָּה שֶׁל",
+      "w0": 15,
+      "w1": 22
+    },
+    {
+      "ref": "Arakhin 34a:4",
+      "start": 936.63,
+      "end": 938.15,
+      "he": "יִשְׂרָאֵל יוֹצָא מִתַּחַת יָדוֹ וּמִתְחַלֶּקֶת לַכֹּהֲנִים,",
+      "w0": 23,
+      "w1": 28
+    },
+    {
+      "ref": "Arakhin 34a:4",
+      "start": 944.37,
+      "end": 945.13,
+      "he": "אַף שְׂדֵה חֶרְמוֹ יוֹצָא מִתַּחַת יָדוֹ וּמִתְחַלֶּקֶת",
+      "w0": 29,
+      "w1": 35
+    },
+    {
+      "ref": "Arakhin 34a:4",
+      "start": 962.15,
+      "end": 962.16,
+      "he": "לְאֶחָיו",
+      "w0": 36,
+      "w1": 36,
+      "estimated": true
+    },
+    {
+      "ref": "Arakhin 34a:4",
+      "start": 962.15,
+      "end": 962.15,
+      "he": "הַכֹּהֲנִים.",
+      "w0": 37,
+      "w1": 37
+    },
+    {
+      "ref": "Arakhin 34a:5",
+      "start": 1096.41,
+      "end": 1096.43,
+      "he": "אָמַר מָר:",
+      "w0": 0,
+      "w1": 1,
+      "estimated": true
+    },
+    {
+      "ref": "Arakhin 34a:5",
+      "start": 1096.41,
+      "end": 1096.41,
+      "he": "בְּשֶׁל אֲחֵרִים אֲנִי זוֹכֶה. מִי דָּמֵי?",
+      "w0": 2,
+      "w1": 7
+    },
+    {
+      "ref": "Arakhin 34a:5",
+      "start": 1103.77,
+      "end": 1104.63,
+      "he": "הָתָם זוֹכֶה בְּעָלְמָא, הָכָא קָא שָׁקֵיל",
+      "w0": 8,
+      "w1": 13
+    },
+    {
+      "ref": "Arakhin 34a:5",
+      "start": 1104.63,
+      "end": 1104.64,
+      "he": "לֵיהּ.",
+      "w0": 14,
+      "w1": 14,
+      "estimated": true
+    },
+    {
+      "ref": "Arakhin 34a:6",
+      "start": 1170.32,
+      "end": 1170.34,
+      "he": "אָמַר רָמֵי",
+      "w0": 0,
+      "w1": 1,
+      "estimated": true
+    },
+    {
+      "ref": "Arakhin 34a:6",
+      "start": 1170.32,
+      "end": 1171.86,
+      "he": "בַּר חָמָא: אִיצְטְרִיךְ, סָלְקָא דַּעְתָּךְ אָמֵינָא: הוֹאִיל וּכְתִיב",
+      "w0": 2,
+      "w1": 9
+    },
+    {
+      "ref": "Arakhin 34a:6",
+      "start": 1172.26,
+      "end": 1174.16,
+      "he": "״וְאִישׁ אֶת קֳדָשָׁיו לוֹ יִהְיוּ״, הָא נָמֵי כִּי קֳדָשָׁיו דָּמְיָא.",
+      "w0": 10,
+      "w1": 19
+    },
+    {
+      "ref": "Arakhin 34a:7",
+      "start": 1198.28,
+      "end": 1199.86,
+      "he": "מִי דָּמֵי? קֳדָשָׁיו לָאו בִּרְשׁוּתוֹ, הָכָא בִּרְשׁוּתוֹ.",
+      "w0": 0,
+      "w1": 6
+    },
+    {
+      "ref": "Arakhin 34a:8",
+      "start": 1222.64,
+      "end": 1224.64,
+      "he": "אֶלָּא אָמַר רַב נַחְמָן: אִיצְטְרִיךְ, סָלְקָא דַּעְתָּךְ אָמֵינָא:",
+      "w0": 0,
+      "w1": 7
+    },
+    {
+      "ref": "Arakhin 34a:8",
+      "start": 1224.96,
+      "end": 1227.06,
+      "he": "הוֹאִיל וּכְתִיב ״כִּי אֲחוּזַּת עוֹלָם הוּא לָהֶם״, הָא נָמֵי",
+      "w0": 8,
+      "w1": 16
+    },
+    {
+      "ref": "Arakhin 34a:8",
+      "start": 1229.42,
+      "end": 1229.42,
+      "he": "אֲחוּזָּתוֹ",
+      "w0": 17,
+      "w1": 17
+    },
+    {
+      "ref": "Arakhin 34a:8",
+      "start": 1264.36,
+      "end": 1267.1,
+      "he": "הִיא, קָא מַשְׁמַע לַן ״אֲחוּזָּתוֹ״ — אֲחוּזָּתוֹ אִין, חֶרְמוֹ",
+      "w0": 18,
+      "w1": 26
+    },
+    {
+      "ref": "Arakhin 34a:8",
+      "start": 1267.1,
+      "end": 1267.11,
+      "he": "לָא.",
+      "w0": 27,
+      "w1": 27,
+      "estimated": true
+    },
+    {
+      "ref": "Arakhin 34a:9",
+      "start": 1281.42,
+      "end": 1282.72,
+      "he": "הֲדַרַן עֲלָךְ הַמּוֹכֵר שָׂדֵהוּ, וּסְלִיקָא לָהּ",
+      "w0": 0,
+      "w1": 5
+    },
+    {
+      "ref": "Arakhin 34a:9",
+      "start": 1285.26,
+      "end": 1285.26,
+      "he": "מַסֶּכֶת עֲרָכִין.",
+      "w0": 6,
+      "w1": 7
+    }
+  ],
+  "wordTimeline": [
+    {
+      "start": 677.68,
+      "end": 732.43,
+      "ref": "Arakhin 34a:1",
+      "w0": 2,
+      "w1": 3,
+      "heardText": "להן הן ומגרשיהן.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 732.43,
+      "end": 742.97,
+      "ref": "Arakhin 34a:1",
+      "w0": 4,
+      "w1": 5,
+      "heardText": "\"הינו מגרשיהן למסתרינהו קיימי.\"",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 742.97,
+      "end": 743.41,
+      "ref": "Arakhin 34a:1",
+      "w0": 6,
+      "w1": 8,
+      "heardText": "אמרה רש\"י,",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 743.41,
+      "end": 744.09,
+      "ref": "Arakhin 34a:1",
+      "w0": 9,
+      "w1": 11,
+      "heardText": "",
+      "source": "path-bridge"
+    },
+    {
+      "start": 744.09,
+      "end": 746.01,
+      "ref": "Arakhin 34a:1",
+      "w0": 12,
+      "w1": 15,
+      "heardText": "חמינא, אדם מסתתרי ומסתתרי, אי",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 746.01,
+      "end": 753.25,
+      "ref": "Arakhin 34a:1",
+      "w0": 16,
+      "w1": 17,
+      "heardText": "מזדבני ליחלטו.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 753.25,
+      "end": 771.21,
+      "ref": "Arakhin 34a:1",
+      "w0": 18,
+      "w1": 20,
+      "heardText": "קמא שפלאON.",
+      "source": "claude-read"
+    },
+    {
+      "start": 771.21,
+      "end": 776.53,
+      "ref": "Arakhin 34a:2",
+      "w0": 0,
+      "w1": 1,
+      "heardText": "תנא רבנן.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 776.53,
+      "end": 808.55,
+      "ref": "Arakhin 34a:2",
+      "w0": 2,
+      "w1": 3,
+      "heardText": "כשת החיירם",
+      "source": "path-hebrew-gap"
+    },
+    {
+      "start": 808.55,
+      "end": 809.39,
+      "ref": "Arakhin 34a:2",
+      "w0": 4,
+      "w1": 6,
+      "heardText": "ביובל לכהן תהיה אחוזתו\".",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 809.39,
+      "end": 848.81,
+      "ref": "Arakhin 34a:2",
+      "w0": 7,
+      "w1": 7,
+      "heardText": "לכהן תהא אחוזה",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 848.81,
+      "end": 866.75,
+      "ref": "Arakhin 34a:2",
+      "w0": 8,
+      "w1": 9,
+      "heardText": "מה תלמוד לומר?",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 866.75,
+      "end": 867.17,
+      "ref": "Arakhin 34a:2",
+      "w0": 10,
+      "w1": 11,
+      "heardText": "מנין לכהן",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 867.17,
+      "end": 867.57,
+      "ref": "Arakhin 34a:2",
+      "w0": 12,
+      "w1": 12,
+      "heardText": "",
+      "source": "path-bridge"
+    },
+    {
+      "start": 867.57,
+      "end": 886.07,
+      "ref": "Arakhin 34a:2",
+      "w0": 13,
+      "w1": 14,
+      "heardText": "שדה חרמו.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 886.07,
+      "end": 887.45,
+      "ref": "Arakhin 34a:2",
+      "w0": 15,
+      "w1": 16,
+      "heardText": "שלא יאמר",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 887.45,
+      "end": 887.45,
+      "ref": "Arakhin 34a:2",
+      "w0": 17,
+      "w1": 18,
+      "heardText": "הואיל ויצא",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 887.45,
+      "end": 893.45,
+      "ref": "Arakhin 34a:2",
+      "w0": 19,
+      "w1": 19,
+      "heardText": "הואיל ויצא לכהנים",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 893.45,
+      "end": 897.05,
+      "ref": "Arakhin 34a:2",
+      "w0": 20,
+      "w1": 23,
+      "heardText": "כהנים. \"ואראה את אחז ידו.\"",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 897.05,
+      "end": 898.93,
+      "ref": "Arakhin 34a:2",
+      "w0": 25,
+      "w1": 26,
+      "heardText": "תהא שלי,",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 898.93,
+      "end": 901.27,
+      "ref": "Arakhin 34a:3",
+      "w0": 0,
+      "w1": 1,
+      "heardText": "ודינו.",
+      "source": "claude-read"
+    },
+    {
+      "start": 901.27,
+      "end": 902.07,
+      "ref": "Arakhin 34a:3",
+      "w0": 2,
+      "w1": 4,
+      "heardText": "בשל אחרים אני",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 902.07,
+      "end": 902.33,
+      "ref": "Arakhin 34a:3",
+      "w0": 5,
+      "w1": 5,
+      "heardText": "זוכה",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 902.33,
+      "end": 907.71,
+      "ref": "Arakhin 34a:3",
+      "w0": 6,
+      "w1": 10,
+      "heardText": "בשל עצמי לא כל שכן.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 907.71,
+      "end": 909.71,
+      "ref": "Arakhin 34a:3",
+      "w0": 11,
+      "w1": 12,
+      "heardText": "תלמוד לומר.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 909.71,
+      "end": 910.63,
+      "ref": "Arakhin 34a:3",
+      "w0": 13,
+      "w1": 15,
+      "heardText": "\"והיה השדה בצאתו",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 910.63,
+      "end": 916.49,
+      "ref": "Arakhin 34a:3",
+      "w0": 16,
+      "w1": 20,
+      "heardText": "ביובל קדוש לה' כשת החיירם.\"",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 916.49,
+      "end": 916.97,
+      "ref": "Arakhin 34a:4",
+      "w0": 0,
+      "w1": 1,
+      "heardText": "וכי מה",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 916.97,
+      "end": 917.33,
+      "ref": "Arakhin 34a:4",
+      "w0": 2,
+      "w1": 2,
+      "heardText": "למדנו",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 917.33,
+      "end": 928.19,
+      "ref": "Arakhin 34a:4",
+      "w0": 3,
+      "w1": 4,
+      "heardText": "משדה החיירם?",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 928.19,
+      "end": 928.51,
+      "ref": "Arakhin 34a:4",
+      "w0": 5,
+      "w1": 7,
+      "heardText": "המעתה הוא",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 928.51,
+      "end": 928.89,
+      "ref": "Arakhin 34a:4",
+      "w0": 8,
+      "w1": 9,
+      "heardText": "",
+      "source": "path-bridge"
+    },
+    {
+      "start": 928.89,
+      "end": 933.97,
+      "ref": "Arakhin 34a:4",
+      "w0": 10,
+      "w1": 11,
+      "heardText": "והלמד",
+      "source": "path-hebrew-gap"
+    },
+    {
+      "start": 933.97,
+      "end": 934.67,
+      "ref": "Arakhin 34a:4",
+      "w0": 15,
+      "w1": 16,
+      "heardText": "שדה אחוזה",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 934.67,
+      "end": 935.91,
+      "ref": "Arakhin 34a:4",
+      "w0": 17,
+      "w1": 18,
+      "heardText": "",
+      "source": "path-bridge"
+    },
+    {
+      "start": 935.91,
+      "end": 936.63,
+      "ref": "Arakhin 34a:4",
+      "w0": 19,
+      "w1": 22,
+      "heardText": "מה שדה אחוזה של",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 936.63,
+      "end": 938.15,
+      "ref": "Arakhin 34a:4",
+      "w0": 23,
+      "w1": 27,
+      "heardText": "ישראל יוצא מתחת ידיו ומתחלק",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 938.15,
+      "end": 944.37,
+      "ref": "Arakhin 34a:4",
+      "w0": 28,
+      "w1": 28,
+      "heardText": "כהנים.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 944.37,
+      "end": 944.67,
+      "ref": "Arakhin 34a:4",
+      "w0": 29,
+      "w1": 30,
+      "heardText": "אף שדה",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 944.67,
+      "end": 945.13,
+      "ref": "Arakhin 34a:4",
+      "w0": 31,
+      "w1": 31,
+      "heardText": "",
+      "source": "path-bridge"
+    },
+    {
+      "start": 945.13,
+      "end": 962.15,
+      "ref": "Arakhin 34a:4",
+      "w0": 32,
+      "w1": 35,
+      "heardText": "יוצא מתחת ידו ומתחלקת",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 962.15,
+      "end": 1096.41,
+      "ref": "Arakhin 34a:4",
+      "w0": 37,
+      "w1": 37,
+      "heardText": "הכהנים",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1096.41,
+      "end": 1096.41,
+      "ref": "Arakhin 34a:5",
+      "w0": 2,
+      "w1": 4,
+      "heardText": "\"בשל אחר מני",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1096.41,
+      "end": 1096.41,
+      "ref": "Arakhin 34a:5",
+      "w0": 5,
+      "w1": 5,
+      "heardText": "\"בשל אחר מני זוכה",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1096.41,
+      "end": 1103.77,
+      "ref": "Arakhin 34a:5",
+      "w0": 6,
+      "w1": 7,
+      "heardText": "\"בשל אחר מני זוכה בשל עצמי לא כל שכן. אמרה, בשל אחר מני זוכה, רי דמי?\"",
+      "source": "deterministic-relocalized"
+    },
+    {
+      "start": 1103.77,
+      "end": 1104.63,
+      "ref": "Arakhin 34a:5",
+      "w0": 8,
+      "w1": 8,
+      "heardText": "חסם",
+      "source": "claude-read"
+    },
+    {
+      "start": 1104.63,
+      "end": 1104.63,
+      "ref": "Arakhin 34a:5",
+      "w0": 9,
+      "w1": 10,
+      "heardText": "זוכה בעלמא",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1104.63,
+      "end": 1104.63,
+      "ref": "Arakhin 34a:5",
+      "w0": 11,
+      "w1": 11,
+      "heardText": "זוכה בעלמא הכא",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1104.63,
+      "end": 1104.63,
+      "ref": "Arakhin 34a:5",
+      "w0": 12,
+      "w1": 12,
+      "heardText": "זוכה בעלמא הכא קא",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1104.63,
+      "end": 1170.32,
+      "ref": "Arakhin 34a:5",
+      "w0": 13,
+      "w1": 13,
+      "heardText": "זוכה בעלמא הכא קא שקיל.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1170.32,
+      "end": 1170.68,
+      "ref": "Arakhin 34a:6",
+      "w0": 2,
+      "w1": 3,
+      "heardText": "בר חמי",
+      "source": "path-hebrew-gap"
+    },
+    {
+      "start": 1170.68,
+      "end": 1171.09,
+      "ref": "Arakhin 34a:6",
+      "w0": 4,
+      "w1": 6,
+      "heardText": "",
+      "source": "path-bridge"
+    },
+    {
+      "start": 1171.09,
+      "end": 1171.86,
+      "ref": "Arakhin 34a:6",
+      "w0": 7,
+      "w1": 8,
+      "heardText": "דאגמינה הוא",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1171.86,
+      "end": 1172.26,
+      "ref": "Arakhin 34a:6",
+      "w0": 9,
+      "w1": 9,
+      "heardText": "וכתיב",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1172.26,
+      "end": 1173.24,
+      "ref": "Arakhin 34a:6",
+      "w0": 10,
+      "w1": 12,
+      "heardText": "איש את קדשו",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1173.24,
+      "end": 1173.56,
+      "ref": "Arakhin 34a:6",
+      "w0": 13,
+      "w1": 13,
+      "heardText": "",
+      "source": "path-bridge"
+    },
+    {
+      "start": 1173.56,
+      "end": 1174.16,
+      "ref": "Arakhin 34a:6",
+      "w0": 14,
+      "w1": 14,
+      "heardText": "יהיו.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1174.16,
+      "end": 1198.28,
+      "ref": "Arakhin 34a:6",
+      "w0": 15,
+      "w1": 19,
+      "heardText": "הכא נמי כי קדשו דמי.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1198.28,
+      "end": 1199.86,
+      "ref": "Arakhin 34a:7",
+      "w0": 0,
+      "w1": 3,
+      "heardText": "מדמי קדשו לא",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1199.86,
+      "end": 1222.64,
+      "ref": "Arakhin 34a:7",
+      "w0": 4,
+      "w1": 6,
+      "heardText": "ברשותו. הכא ברשותו",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1222.64,
+      "end": 1222.92,
+      "ref": "Arakhin 34a:8",
+      "w0": 0,
+      "w1": 1,
+      "heardText": "אלא אמר",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1222.92,
+      "end": 1223.92,
+      "ref": "Arakhin 34a:8",
+      "w0": 2,
+      "w1": 4,
+      "heardText": "רב נחמן איצטריך",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1223.92,
+      "end": 1224.64,
+      "ref": "Arakhin 34a:8",
+      "w0": 5,
+      "w1": 6,
+      "heardText": "",
+      "source": "path-bridge"
+    },
+    {
+      "start": 1224.64,
+      "end": 1224.96,
+      "ref": "Arakhin 34a:8",
+      "w0": 7,
+      "w1": 7,
+      "heardText": "דמינה",
+      "source": "path-hebrew-gap"
+    },
+    {
+      "start": 1224.96,
+      "end": 1225.52,
+      "ref": "Arakhin 34a:8",
+      "w0": 8,
+      "w1": 8,
+      "heardText": "",
+      "source": "path-bridge"
+    },
+    {
+      "start": 1225.52,
+      "end": 1227.06,
+      "ref": "Arakhin 34a:8",
+      "w0": 9,
+      "w1": 11,
+      "heardText": "וכתיב כי אחוזת",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1227.06,
+      "end": 1229.42,
+      "ref": "Arakhin 34a:8",
+      "w0": 12,
+      "w1": 16,
+      "heardText": "עולם הוא להם. הנמי",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1229.42,
+      "end": 1264.36,
+      "ref": "Arakhin 34a:8",
+      "w0": 17,
+      "w1": 17,
+      "heardText": "אחוזת",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1264.36,
+      "end": 1264.64,
+      "ref": "Arakhin 34a:8",
+      "w0": 18,
+      "w1": 19,
+      "heardText": "הוא. קא",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1264.64,
+      "end": 1266.54,
+      "ref": "Arakhin 34a:8",
+      "w0": 20,
+      "w1": 22,
+      "heardText": "משמע לן אחוזת",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1266.54,
+      "end": 1267.1,
+      "ref": "Arakhin 34a:8",
+      "w0": 24,
+      "w1": 24,
+      "heardText": "אחוזת",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1267.1,
+      "end": 1281.42,
+      "ref": "Arakhin 34a:8",
+      "w0": 25,
+      "w1": 26,
+      "heardText": "עין חרמו",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1281.42,
+      "end": 1281.84,
+      "ref": "Arakhin 34a:9",
+      "w0": 0,
+      "w1": 0,
+      "heardText": "הדרן",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1281.84,
+      "end": 1282.72,
+      "ref": "Arakhin 34a:9",
+      "w0": 1,
+      "w1": 2,
+      "heardText": "הלכה מוכר",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1282.72,
+      "end": 1285.26,
+      "ref": "Arakhin 34a:9",
+      "w0": 3,
+      "w1": 5,
+      "heardText": "שדהו וסליקא לה",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 1285.26,
+      "end": 1287.26,
+      "ref": "Arakhin 34a:9",
+      "w0": 6,
+      "w1": 7,
+      "heardText": "מסכת סירכין.",
+      "source": "claude-read"
+    }
+  ],
+  "matchStats": {
+    "aligner": "path",
+    "totalRuns": 214,
+    "totalWords": 183,
+    "matchedWords": 171,
+    "unmatchedWords": 12,
+    "excludedWords": 0,
+    "bySource": {
+      "path-hebrew": {
+        "label": "Read from Hebrew letters",
+        "runs": 58,
+        "words": 138
+      },
+      "path-bridge": {
+        "label": "Filled in between two placed phrases a moment apart (not heard on its own)",
+        "runs": 9,
+        "words": 16
+      },
+      "path-hebrew-gap": {
+        "label": "Second look between placed phrases (Hebrew letters)",
+        "runs": 4,
+        "words": 7
+      },
+      "deterministic-relocalized": {
+        "label": "Deterministic matching (re-checked between anchors)",
+        "runs": 1,
+        "words": 2
+      },
+      "claude-read": {
+        "label": "Placed by Claude between two placed phrases (said, but garbled in the transcript)",
+        "runs": 4,
+        "words": 8
+      }
+    },
+    "unmatched": [
+      {
+        "start": 32.38,
+        "end": 34.42,
+        "text": "areichaimah, ste achuzah",
+        "offeredToLlm": false
+      },
+      {
+        "start": 43.08,
+        "end": 44.28,
+        "text": "migrash sade.\"",
+        "offeredToLlm": false
+      },
+      {
+        "start": 111.02,
+        "end": 111.58,
+        "text": "migrash sade.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 129.46,
+        "end": 130.48,
+        "text": "migrash. U'migrash",
+        "offeredToLlm": false
+      },
+      {
+        "start": 150.26,
+        "end": 151.64,
+        "text": "laHalacha that Chazal",
+        "offeredToLlm": false
+      },
+      {
+        "start": 174.52,
+        "end": 175.68,
+        "text": "redeem a ste achuzah,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 184.94,
+        "end": 186.08,
+        "text": "she'lo mer gu'ulas",
+        "offeredToLlm": false
+      },
+      {
+        "start": 196.44,
+        "end": 196.86,
+        "text": "ste achuzah.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 235.34,
+        "end": 237.14,
+        "text": "lo yimaCher ki achuzat",
+        "offeredToLlm": false
+      },
+      {
+        "start": 237.2,
+        "end": 237.84,
+        "text": "olam hi lahem.\"",
+        "offeredToLlm": false
+      },
+      {
+        "start": 291.66,
+        "end": 292.32,
+        "text": "migrash sade,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 308.3,
+        "end": 309.1,
+        "text": "Leviyim. Tanna Rabbanan,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 316.46,
+        "end": 316.94,
+        "text": "amru? Mar",
+        "offeredToLlm": false
+      },
+      {
+        "start": 321.3,
+        "end": 322.52,
+        "text": "sells a ste achuzah",
+        "offeredToLlm": false
+      },
+      {
+        "start": 327.04,
+        "end": 327.68,
+        "text": "sells a ste achuzah",
+        "offeredToLlm": false
+      },
+      {
+        "start": 329.88,
+        "end": 331.16,
+        "text": "Talmud lo amar, gu'ulas",
+        "offeredToLlm": false
+      },
+      {
+        "start": 336.34,
+        "end": 338.76,
+        "text": "\"Vaye'aseh betzeis hayovl kodesh lashem,\"",
+        "offeredToLlm": false
+      },
+      {
+        "start": 340.54,
+        "end": 342.46,
+        "text": "Yid is makdish a ste",
+        "offeredToLlm": false
+      },
+      {
+        "start": 350.04,
+        "end": 350.84,
+        "text": "makdish a ste",
+        "offeredToLlm": false
+      },
+      {
+        "start": 358.76,
+        "end": 359.7,
+        "text": "Kehanim. Talmud lo",
+        "offeredToLlm": false
+      },
+      {
+        "start": 360.5,
+        "end": 360.98,
+        "text": "לעולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 390.06,
+        "end": 391.52,
+        "text": "תלמוד לוימר, גאולה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 391.62,
+        "end": 392.16,
+        "text": "לעולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 393.54,
+        "end": 394.06,
+        "text": "לעולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 396.06,
+        "end": 396.66,
+        "text": "שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 398.78,
+        "end": 400.0,
+        "text": "מכת שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 413.84,
+        "end": 414.22,
+        "text": "לעולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 415.74,
+        "end": 416.64,
+        "text": "מוכר שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 417.32,
+        "end": 418.18,
+        "text": "מכת שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 419.7,
+        "end": 420.18,
+        "text": "שדה אחוזה.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 427.64,
+        "end": 428.4,
+        "text": "מכת שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 429.2,
+        "end": 429.54,
+        "text": "כהנים?",
+        "offeredToLlm": false
+      },
+      {
+        "start": 429.9,
+        "end": 430.32,
+        "text": "לעולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 438.74,
+        "end": 439.1,
+        "text": "לעולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 460.22,
+        "end": 460.62,
+        "text": "לעולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 490.52,
+        "end": 490.66,
+        "text": "אומר רב",
+        "offeredToLlm": false
+      },
+      {
+        "start": 526.72,
+        "end": 527.08,
+        "text": "לעולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 555.76,
+        "end": 556.34,
+        "text": "ישראל.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 638.76,
+        "end": 639.08,
+        "text": "לעולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 641.46,
+        "end": 642.18,
+        "text": "מוכר שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 643.88,
+        "end": 644.66,
+        "text": "מכת שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 752.35,
+        "end": 752.95,
+        "text": "יערי חימה,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 755.87,
+        "end": 756.31,
+        "text": "עולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 769.27,
+        "end": 770.17,
+        "text": "עולם תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 772.97,
+        "end": 775.49,
+        "text": "\"והיה הסדה בצאת שדה ביובל",
+        "offeredToLlm": false
+      },
+      {
+        "start": 778.67,
+        "end": 779.63,
+        "text": "תהיה אחוזת עולם\".",
+        "offeredToLlm": false
+      },
+      {
+        "start": 786.57,
+        "end": 787.63,
+        "text": "מקדש שדה אחוזה.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 789.53,
+        "end": 790.07,
+        "text": "שדה אחוזה,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 804.13,
+        "end": 804.99,
+        "text": "מקדיש שדה אחוזה,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 806.97,
+        "end": 808.51,
+        "text": "\"והיה הסדה בצאת שדה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 813.49,
+        "end": 816.05,
+        "text": "\"כשת החיירם לכהן תהיה אחוזתו\".",
+        "offeredToLlm": false
+      },
+      {
+        "start": 820.49,
+        "end": 820.85,
+        "text": "חרמי",
+        "offeredToLlm": false
+      },
+      {
+        "start": 820.89,
+        "end": 821.31,
+        "text": "כהנים,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 827.07,
+        "end": 827.41,
+        "text": "חרמי",
+        "offeredToLlm": false
+      },
+      {
+        "start": 827.47,
+        "end": 827.83,
+        "text": "הקדיש,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 828.37,
+        "end": 828.57,
+        "text": "חרמי",
+        "offeredToLlm": false
+      },
+      {
+        "start": 828.61,
+        "end": 829.01,
+        "text": "כהנים.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 842.11,
+        "end": 842.39,
+        "text": "חרמי",
+        "offeredToLlm": false
+      },
+      {
+        "start": 842.43,
+        "end": 842.79,
+        "text": "כהנים,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 843.91,
+        "end": 844.83,
+        "text": "מקדש שדה אחוזה,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 856.19,
+        "end": 857.15,
+        "text": "שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 861.79,
+        "end": 862.51,
+        "text": "שדה החיירם,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 864.17,
+        "end": 865.01,
+        "text": "מה תלמוד לומר?",
+        "offeredToLlm": false
+      },
+      {
+        "start": 868.99,
+        "end": 869.29,
+        "text": "כהן",
+        "offeredToLlm": false
+      },
+      {
+        "start": 870.35,
+        "end": 871.11,
+        "text": "שדה החיירם?",
+        "offeredToLlm": false
+      },
+      {
+        "start": 879.55,
+        "end": 879.87,
+        "text": "כהנים,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 880.85,
+        "end": 881.59,
+        "text": "חרמי כהנים.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 886.83,
+        "end": 886.99,
+        "text": "כהן",
+        "offeredToLlm": false
+      },
+      {
+        "start": 890.85,
+        "end": 891.67,
+        "text": "שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 904.11,
+        "end": 904.41,
+        "text": "זוכה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 906.87,
+        "end": 907.09,
+        "text": "זוכה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 913.31,
+        "end": 914.97,
+        "text": "מקש שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 918.37,
+        "end": 919.05,
+        "text": "שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 919.45,
+        "end": 920.97,
+        "text": "נמשל. חרם",
+        "offeredToLlm": false
+      },
+      {
+        "start": 923.89,
+        "end": 924.45,
+        "text": "שדה החיירם,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 926.33,
+        "end": 926.77,
+        "text": "שדה החיירם.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 931.09,
+        "end": 931.81,
+        "text": "שדה החיירם",
+        "offeredToLlm": false
+      },
+      {
+        "start": 939.15,
+        "end": 939.61,
+        "text": "שדה אחוזה,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 941.01,
+        "end": 943.45,
+        "text": "יוצא מתחת ידיו ומתחלק לשתי כהנים",
+        "offeredToLlm": false
+      },
+      {
+        "start": 947.59,
+        "end": 947.81,
+        "text": "כהנים.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 954.47,
+        "end": 955.17,
+        "text": "מקדש דאחוזה.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 968.85,
+        "end": 969.13,
+        "text": "הקדיש",
+        "offeredToLlm": false
+      },
+      {
+        "start": 970.27,
+        "end": 970.75,
+        "text": "\"הכהנים",
+        "offeredToLlm": false
+      },
+      {
+        "start": 976.27,
+        "end": 977.05,
+        "text": "מקדש דאחוזה,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 981.37,
+        "end": 981.79,
+        "text": "מקדיש",
+        "offeredToLlm": false
+      },
+      {
+        "start": 981.97,
+        "end": 982.45,
+        "text": "שדה אחוזה,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 986.81,
+        "end": 988.67,
+        "text": "\"והיה השדה בצאתו ביובל יאכל",
+        "offeredToLlm": false
+      },
+      {
+        "start": 988.89,
+        "end": 989.69,
+        "text": "זה הכהן תלמוד לומר",
+        "offeredToLlm": false
+      },
+      {
+        "start": 990.17,
+        "end": 990.27,
+        "text": "תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 994.65,
+        "end": 994.75,
+        "text": "תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 997.41,
+        "end": 998.29,
+        "text": "מקדש דאחוזה,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1012.19,
+        "end": 1012.59,
+        "text": "מקדיש",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1020.71,
+        "end": 1020.99,
+        "text": "כהנים?",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1021.15,
+        "end": 1022.51,
+        "text": "לחורה, הכהנים",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1035.37,
+        "end": 1035.99,
+        "text": "שדה אחוזה,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1045.91,
+        "end": 1046.61,
+        "text": "חרמי כהנים.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1052.55,
+        "end": 1053.05,
+        "text": "שדה אחוזה.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1054.01,
+        "end": 1054.63,
+        "text": "שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1055.61,
+        "end": 1055.91,
+        "text": "כהנים,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1056.77,
+        "end": 1056.97,
+        "text": "כהנים",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1060.99,
+        "end": 1061.23,
+        "text": "כהנים",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1066.81,
+        "end": 1066.93,
+        "text": "תהיה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1074.71,
+        "end": 1076.19,
+        "text": "שדה אחוזה כי שדה חרם",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1077.69,
+        "end": 1078.21,
+        "text": "שדה אחוזה's",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1079.43,
+        "end": 1079.89,
+        "text": "שדה אחוזה.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1080.29,
+        "end": 1080.53,
+        "text": "ישראל",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1080.77,
+        "end": 1081.05,
+        "text": "מקדיש",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1081.15,
+        "end": 1082.07,
+        "text": "שדה אחוזה, יובל",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1082.73,
+        "end": 1083.11,
+        "text": "כהנים.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1085.21,
+        "end": 1086.29,
+        "text": "שדה חרם, יובל",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1090.91,
+        "end": 1091.21,
+        "text": "כהנים.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1109.49,
+        "end": 1110.25,
+        "text": "זוכה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1112.57,
+        "end": 1113.43,
+        "text": "שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1123.36,
+        "end": 1124.48,
+        "text": "שדה אחוזה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1125.4,
+        "end": 1126.14,
+        "text": "ברשות הכהנים,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1126.85,
+        "end": 1127.29,
+        "text": "כהנים",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1132.46,
+        "end": 1132.78,
+        "text": "הלכה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1145.16,
+        "end": 1145.42,
+        "text": "הלכה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1146.13,
+        "end": 1146.49,
+        "text": "כהנים",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1167.02,
+        "end": 1168.48,
+        "text": "בשל החרם הני זוכה מדמי",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1168.53,
+        "end": 1169.71,
+        "text": "חסם זוכה בעלמא הכא קא",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1169.77,
+        "end": 1170.17,
+        "text": "שקיל. אמר",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1175.66,
+        "end": 1175.96,
+        "text": "הלכה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1193.82,
+        "end": 1194.46,
+        "text": "הלכה",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1229.82,
+        "end": 1230.42,
+        "text": "עולם הוא להם.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1230.56,
+        "end": 1230.78,
+        "text": "חידש",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1231.96,
+        "end": 1232.2,
+        "text": "חידש",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1234.9,
+        "end": 1235.14,
+        "text": "כהנים,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1242.46,
+        "end": 1242.72,
+        "text": "חידש",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1246.7,
+        "end": 1247.0,
+        "text": "חידש.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1247.36,
+        "end": 1247.6,
+        "text": "חידש",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1249.26,
+        "end": 1249.86,
+        "text": "עולם תהא",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1250.96,
+        "end": 1251.58,
+        "text": "מוכר עולם.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1252.36,
+        "end": 1252.76,
+        "text": "עולם.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1256.5,
+        "end": 1257.06,
+        "text": "הכהנים,",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1261.14,
+        "end": 1261.44,
+        "text": "כהנים",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1263.32,
+        "end": 1264.02,
+        "text": "הנמי אחוזת",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1265.68,
+        "end": 1266.22,
+        "text": "עולם הוא.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1266.9,
+        "end": 1267.06,
+        "text": "עולם",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1268.88,
+        "end": 1269.94,
+        "text": "הלכה כהנים המוכר",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1270.52,
+        "end": 1271.16,
+        "text": "אחוזה.",
+        "offeredToLlm": false
+      },
+      {
+        "start": 1285.26,
+        "end": 1286.14,
+        "text": "מסכת סירכין.",
+        "offeredToLlm": false
+      }
+    ],
+    "excluded": [],
+    "passes": 2,
+    "llmCalls": 1,
+    "witnesses": 2,
+    "transcriptWords": 12991,
+    "dafWords": 183,
+    "dafWordsHeard": 147,
+    "dafWordsBridged": 16,
+    "wordsRead": 183,
+    "ownDafWords": 183,
+    "readingEndsAt": 1284.86,
+    "droppedAfterReading": 1,
+    "straightPath": true,
+    "relisten": {
+      "words": 1505,
+      "matchedBefore": 155
+    },
+    "skippedFilled": [
+      {
+        "start": 2288.0,
+        "end": 2627.66,
+        "words": 750
+      }
+    ],
+    "dafWordsPatched": 8,
+    "dafWordsExplained": 0,
+    "claude": {
+      "model": "claude-opus-5-5",
+      "holes": 10,
+      "holeWords": 20,
+      "calls": 1,
+      "inputTokens": 15792,
+      "outputTokens": 1312,
+      "readWords": 8,
+      "explainedWords": 0
+    },
+    "phraseMatcher": {
+      "matchedWords": 200,
+      "totalWords": 1378,
+      "passes": 3
+    }
+  },
+  "transcription": {
+    "engine": "elevenlabs",
+    "model": "scribe_v2"
+  },
+  "jobId": "21a54fc033194c2389c24db6ab937684",
+  "videoId": "L0216229408",
+  "videoUrl": "https://lakewoodafyomi.appspot.com/m5/CAEQgevQjgEaIPn8pvCp1s5pVHhwhp-Zgixz-8RqerXMYMGzpulSDyYJIiCq0qjscHIoWTQODbW2B7CQgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAzNF8yMTYyMjk0MDgubXAz/Arachin%2034_216229408.mp3",
+  "coveredRefs": [
+    "Arakhin 34a"
+  ],
+  "primaryRefs": [
+    "Arakhin 34a"
+  ]
+}
