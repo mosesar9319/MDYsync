@@ -33,6 +33,12 @@ the exact words being spoken on the daf, not just the active segment.
    fuzzy-matching a repeated formula elsewhere on the page can't yank the
    position there and back on its own — it only commits once the next sample
    corroborates it (see `JUMP_CONFIRM_WORDS` in `caption_ocr_align.py`).
+   A reading of fewer than ten letters is never looked for in the whole text:
+   before the Gemara is opened the bottom of the picture is wood and title
+   cards, and the stray letters read there match some word or other
+   (`MIN_LETTERS_GLOBAL`). A shiur that really opens on a highlight that short
+   has it put in place once the next long one is found
+   (`_short_readings_before`).
 6. **Output** — consecutive samples collapse into a word-span timeline;
    segment start/end times are derived from it.
 7. **Steadying** (`steady_highlight.py`, the command-line job only) — while
