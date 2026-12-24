@@ -1722,8 +1722,57 @@ function renderDaf({ forceActiveSegment = true } = {}) {
 // --- Vilna page-image view -------------------------------------------------
 // Fetches a real Vilna-style daf page (via the daf-page proxy function, which
 // forwards to shas.org's Daf PDF API) and rasterizes page 1 with pdf.js so it
-// can be shown as a plain image. shas.org publishes no explicit reuse
-// license for these pages, so this is a private-use source for now.
+// can be shown as a plain image. The pages are used with Shas.org's
+// permission, on the condition that they stay free and are credited: see
+// addDafPageCredit() below and /credits/.
+
+// The credit under every printed daf, in the words Shas.org asks for
+// (https://www.shas.org/daf-pdf/api/api-documentation.html). Made here, once,
+// because four pages carry the printed daf. It shows only under a page that
+// has been drawn (styles.css), and every link opens a new tab, so following
+// one never stops the shiur.
+const DAF_CREDIT_LINKS = {
+  shas: 'https://www.shas.org/dafviewer/',
+  hebrewBooks: 'https://www.hebrewbooks.org/shas',
+  license: 'https://web.archive.org/web/20101028043253/http://hebrewbooks.org/media/terms.html',
+};
+function addDafPageCredit() {
+  const wrap = $('vilnaPageWrap');
+  if (!wrap || $('dafPageCredit')) return;
+  const link = (href, text) => {
+    const a = document.createElement('a');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = text;
+    return a;
+  };
+  const credit = document.createElement('div');
+  credit.id = 'dafPageCredit';
+  credit.className = 'daf-page-credit';
+  const text = document.createElement('span');
+  text.append(
+    T('Scanned Shas provided courtesy of'), ' ', link(DAF_CREDIT_LINKS.shas, 'shas.org'), ', ',
+    link(DAF_CREDIT_LINKS.hebrewBooks, 'hebrewbooks.org'), ' ', T('and Moznaim (הוצאת ח. וגשל).'), ' ',
+    T('Redistributed free for non-commercial, educational use under the'), ' ',
+    link(DAF_CREDIT_LINKS.license, T('HebrewBooks License')), '. ', link('/credits/', T('Credits')),
+  );
+  credit.append(text);
+  wrap.after(credit);
+  // The page's own height changes with the daf and the width of its pane.
+  if (typeof ResizeObserver === 'function') new ResizeObserver(placeDafPageCredit).observe(wrap);
+}
+// Zooming only scales the page's picture (applyVilnaPageZoom), not the room it
+// takes in the layout, so the credit is moved to where the page now ends.
+function placeDafPageCredit() {
+  const wrap = $('vilnaPageWrap');
+  const credit = $('dafPageCredit');
+  if (!wrap || !credit) return;
+  const zoom = state.vilnaPageZoom || 1;
+  const down = Math.round(wrap.offsetHeight * (zoom - 1));
+  credit.style.transform = down ? `translateY(${down}px)` : '';
+  credit.style.width = zoom > 1 ? `${Math.round(wrap.offsetWidth * zoom)}px` : '';
+}
 
 const PDFJS_VERSION = '6.1.200';
 let pdfjsLibPromise = null;
@@ -2604,6 +2653,7 @@ function applyVilnaPageZoom() {
   const spare = wrap ? wrap.offsetWidth * (1 - zoom) : 0;
   const shift = zoom < 1 ? Math.round(spare * fraction) : 0;
   if (wrap) wrap.style.transform = `${shift ? `translateX(${shift}px) ` : ''}scale(${zoom})`;
+  placeDafPageCredit();
   const label = $('vilnaZoomLabel');
   if (label) label.textContent = `${Math.round(zoom * 100)}%`;
   for (const button of document.querySelectorAll('#vilnaZoomControls [data-daf-align]')) {
@@ -12633,6 +12683,7 @@ window.addEventListener('resize', () => {
   clearTimeout(state.vilnaRefitTimer);
   state.vilnaRefitTimer = setTimeout(refitVilnaPage, 150);
 });
+addDafPageCredit();
 applyVilnaPageZoom();
 
 // Native two-finger pinch zoom for the standalone Vilna daf.  A single
