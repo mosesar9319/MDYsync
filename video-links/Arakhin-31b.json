@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=VWY34P-GSl4","videoId":"VWY34P-GSl4","label":"Daf Yomi Arachin Daf 31 by R' Eli Stefansky","coveredRefs":["Arakhin 30b","Arakhin 31a","Arakhin 31b"],"source":"channel-auto","published":"2026-12-18T11:35:32+00:00"}
+{
+  "label": "Daf Yomi Arachin Daf 31 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=VWY34P-GSl4",
+  "videoId": "VWY34P-GSl4"
+}
