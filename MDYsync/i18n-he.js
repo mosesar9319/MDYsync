@@ -1272,12 +1272,14 @@ window.DafSyncI18n && window.DafSyncI18n.addWords({
   'Counting plays': 'ספירת ההאזנות',
   'When a shiur plays here for 30 seconds or more, DafSync counts one play, and how long the shiur was played. It is counted so that those who give and publish the shiurim can know how many people learn them on DafSync.':
     'כששיעור מתנגן כאן 30 שניות או יותר, DafSync סופר האזנה אחת, וכמה זמן השיעור התנגן. הספירה נועדה כדי שמי שמוסרים ומפיצים את השיעורים יוכלו לדעת כמה אנשים לומדים אותם ב-DafSync.',
-  'What is kept for a play: which shiur it was, whether it was live or recorded, whether it played from the publisher\'s own server or from YouTube, and how long it was listened to. No name, no email address, no account and no internet address is kept with it. If you are signed in, your plays are still not tied to your account.':
-    'מה נשמר על האזנה: איזה שיעור זה היה, אם היה בשידור חי או מוקלט, אם התנגן מהשרת של מפיץ השיעור או מיוטיוב, וכמה זמן האזינו לו. לא נשמרים איתה שם, כתובת אימייל, חשבון או כתובת אינטרנט. גם אם התחברת, ההאזנות שלך אינן מקושרות לחשבון שלך.',
+  'What is kept for a play: which shiur it was, whether it was live or recorded, whether it played from the publisher\'s own server or from YouTube, how long it was listened to, the kind of device it played on (an iPhone, say, or a Windows computer), and the country it was played in. No name, no email address, no account and no internet address is kept with it. If you are signed in, your plays are still not tied to your account.':
+    'מה נשמר על האזנה: איזה שיעור זה היה, אם היה בשידור חי או מוקלט, אם התנגן מהשרת של מפיץ השיעור או מיוטיוב, כמה זמן האזינו לו, סוג המכשיר שבו התנגן (אייפון, למשל, או מחשב ווינדוס), והמדינה שבה התנגן. לא נשמרים איתה שם, כתובת אימייל, חשבון או כתובת אינטרנט. גם אם התחברת, ההאזנות שלך אינן מקושרות לחשבון שלך.',
+  'The country is worked out from your internet address at the moment the play is counted. The address itself is not kept, and neither is anything finer than the country, such as a city.':
+    'המדינה נקבעת לפי כתובת האינטרנט שלך ברגע שההאזנה נספרת. הכתובת עצמה אינה נשמרת, וגם לא שום דבר מדויק יותר מהמדינה, כמו עיר.',
   'To count how many different devices learn here, your browser makes up a random number, keeps it on your own device, and replaces it with a new one every month. It says nothing about you, and it cannot be followed from one month to the next.':
     'כדי לספור כמה מכשירים שונים לומדים כאן, הדפדפן שלך ממציא מספר אקראי, שומר אותו במכשיר שלך, ומחליף אותו במספר חדש בכל חודש. המספר אינו אומר עליך דבר, ואי אפשר לעקוב אחריו מחודש לחודש.',
-  'Each play is deleted after 90 days. Only the totals are kept: so many plays of this shiur on this day.':
-    'כל האזנה נמחקת אחרי 90 יום. נשארים רק הסיכומים: כך וכך האזנות לשיעור הזה ביום הזה.',
+  'Each play is deleted after 90 days. Only the totals are kept: so many plays of this shiur on this day, so many in this hour, on this kind of device, from this country. A country is named in the totals only when at least three different devices there listened in the month; smaller ones are counted together, so that no one listener can be picked out.':
+    'כל האזנה נמחקת אחרי 90 יום. נשארים רק הסיכומים: כך וכך האזנות לשיעור הזה ביום הזה, כך וכך בשעה הזו, בסוג המכשיר הזה, מהמדינה הזו. מדינה מופיעה בשמה בסיכומים רק כששלושה מכשירים שונים לפחות האזינו ממנה באותו חודש; מדינות קטנות יותר נספרות יחד, כך שאי אפשר לזהות מאזין יחיד.',
   'The totals for a maggid\'s shiurim may be shared with the publisher of those shiurim, such as Mercaz Daf Yomi for Rabbi Stefansky\'s. They see numbers only, never who listened.':
     'הסיכומים של שיעורי מגיד שיעור עשויים להימסר למפיץ השיעורים, כמו מרכז דף יומי בשיעורי הרב סטפנסקי. הם רואים מספרים בלבד, ולעולם לא מי האזין.',
   'If you sign in': 'אם מתחברים',
@@ -1296,7 +1298,7 @@ window.DafSyncI18n && window.DafSyncI18n.addWords({
   'What DafSync does not do': 'מה DafSync אינו עושה',
   'DafSync shows no advertising, and nothing about you is sold or given to anyone for marketing.':
     'ב-DafSync אין פרסומות, ושום דבר עליך אינו נמכר או נמסר לאיש לצורכי שיווק.',
-  'Last updated November 2026.': 'עודכן לאחרונה בנובמבר 2026.',
+  'Last updated December 2026.': 'עודכן לאחרונה בדצמבר 2026.',
 
   // ----- the partner dashboard (partners/index.html, partners.js) ------------
   'DafSync — Partner dashboard': 'DafSync — לוח השותפים',
@@ -1377,4 +1379,23 @@ window.DafSyncI18n && window.DafSyncI18n.addWords({
   'Date': 'תאריך',
   'Most at once': 'הכי הרבה בו־זמנית',
   'Average watched': 'צפייה ממוצעת',
+  // Hours, devices and countries.
+  'Plays by hour of the day': 'השמעות לפי שעה ביום',
+  'Hour': 'שעה',
+  'Hours are in your own time zone:': 'השעות הן לפי אזור הזמן שלך:',
+  'Hours are in Israel time.': 'השעות הן לפי שעון ישראל.',
+  'Device': 'מכשיר',
+  'Country': 'מדינה',
+  'iPhone': 'אייפון',
+  'iPad': 'אייפד',
+  'Android phone': 'טלפון אנדרואיד',
+  'Android tablet': 'טאבלט אנדרואיד',
+  'Windows computer': 'מחשב ווינדוס',
+  'Mac': 'מק',
+  'Other devices': 'מכשירים אחרים',
+  'Other countries': 'מדינות אחרות',
+  'Not recorded': 'לא נרשם',
+  'The kind of device and the country are counted from {date}; earlier plays show as not recorded.': 'סוג המכשיר והמדינה נספרים מיום {date}; השמעות קודמות מוצגות כ"לא נרשם".',
+  'The kind of device and the country are counted from now on; earlier plays show as not recorded.': 'סוג המכשיר והמדינה נספרים מעכשיו; השמעות קודמות מוצגות כ"לא נרשם".',
+  'A country is named once three different devices there have listened in the month. Smaller ones are counted together as other countries, so no one listener can be picked out.': 'מדינה מופיעה בשמה אחרי ששלושה מכשירים שונים האזינו ממנה באותו חודש. מדינות קטנות יותר נספרות יחד כ"מדינות אחרות", כך שאי אפשר לזהות מאזין יחיד.',
 });

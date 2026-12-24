@@ -84,6 +84,10 @@ body[data-page="partners"] .auth-widget { display: flex; align-items: center; ga
 .pd-card h2 { margin: 0; font-size: 17px; font-weight: 700; }
 .pd-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .pd-link { border: 0; background: none; padding: 6px 0; font-size: 13px; font-weight: 700; color: var(--accent-strong); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+/* What a card's numbers leave unsaid, under them. */
+.pd-card-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.pd-split .pd-empty { padding: 10px 0 4px; text-align: start; }
+.pd-splits + .pd-foot { margin-top: 14px; }
 .pd-foot { margin: 6px 2px 0; color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 760px; }
 .pd-empty { margin: 0; padding: 26px 4px; color: var(--muted); font-size: 15px; text-align: center; }
 

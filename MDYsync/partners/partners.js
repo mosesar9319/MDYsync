@@ -1,11 +1,14 @@
 // The partner dashboard (partners/index.html): a maggid's publisher signs in
 // and sees how many people learn their shiurim on DafSync.
 //
-// Everything shown comes from one database function, partner_report()
-// (supabase/migrations/20261130100000_partner_dashboard.sql), which answers
+// Everything shown comes from two database functions: partner_report()
+// (supabase/migrations/20261130100000_partner_dashboard.sql) for how much was
+// played and of what, and partner_audience() (20261224150000_play_audience.sql)
+// for at what hour, on what kind of device and from which country. Both answer
 // only an account whose confirmed address an admin has listed for that
 // partner, or an admin. This page decides nothing about who may see what: an
-// account that is not a partner gets a refusal, and is told so.
+// account that is not a partner gets a refusal, and is told so. A database
+// that cannot answer the second yet still shows everything from the first.
 //
 // The numbers are the play counter's (play-counter.js): a play is 30 seconds
 // or more of listening, a day is a day in Israel, and nothing says who
@@ -65,6 +68,39 @@ function listen(seconds) {
 }
 const plays = (count) => (Number(count) === 1 ? '1 play' : `${num(count)} plays`);
 
+// --- Hours, devices and countries -----------------------------------------------
+
+// The time zone of whoever is looking: the hours of the day are told in it.
+const ZONE = (() => {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch { return null; }
+})();
+// What a reader calls it: "Eastern Time", or failing that the zone's city
+// ("America/New_York" is "New York").
+function zoneName(zone) {
+  try {
+    const parts = new Intl.DateTimeFormat(LOCALE, { timeZone: zone, timeZoneName: 'longGeneric' }).formatToParts(new Date());
+    const name = parts.find((part) => part.type === 'timeZoneName')?.value;
+    if (name) return name;
+  } catch { /* an older browser: the city */ }
+  return String(zone).split('/').pop().replace(/_/g, ' ');
+}
+const HOUR_FORMAT = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', hour: 'numeric' });
+// An hour of the day as a clock shows it: "9 PM", or 21:00 in Hebrew.
+const hourName = (hour) => (HE ? `${String(hour % 24).padStart(2, '0')}:00` : HOUR_FORMAT.format(new Date(Date.UTC(2026, 0, 1, hour % 24))));
+
+const DEVICES = [
+  ['iphone', 'iPhone'], ['ipad', 'iPad'], ['android_phone', 'Android phone'], ['android_tablet', 'Android tablet'],
+  ['windows', 'Windows computer'], ['mac', 'Mac'], ['other', 'Other devices'], ['unknown', 'Not recorded'],
+];
+// More named countries than this are counted with the others.
+const COUNTRIES_SHOWN = 8;
+const COUNTRY_NAMES = (() => {
+  try { return new Intl.DisplayNames([LOCALE], { type: 'region' }); } catch { return null; }
+})();
+function countryName(code) {
+  try { return COUNTRY_NAMES?.of(code) || code; } catch { return code; }
+}
+
 // --- A little DOM -------------------------------------------------------------
 
 function el(tag, attributes = {}, ...children) {
@@ -101,6 +137,9 @@ const view = {
   to: null,
   tab: 'overview',
   report: null,
+  // What partner_audience() said for the same days, or null where it could not.
+  audience: null,
+  hoursAsTable: false,
   request: 0,
   sort: { key: 'plays', down: true },
   allRows: false,
@@ -136,12 +175,14 @@ async function load({ quiet = false } = {}) {
   const [from, to] = rangeDays(view.range);
   const request = ++view.request;
   if (!quiet) $('pdBoard').classList.add('is-loading');
-  let answer;
-  try {
-    answer = await auth().client.rpc('partner_report', { p_partner: view.partner, p_from: isoOf(from), p_to: isoOf(to) });
-  } catch (error) {
-    answer = { data: null, error };
-  }
+  const ask = async (name, params) => {
+    try { return await auth().client.rpc(name, params); } catch (error) { return { data: null, error }; }
+  };
+  const days = { p_partner: view.partner, p_from: isoOf(from), p_to: isoOf(to) };
+  const [answer, audience] = await Promise.all([
+    ask('partner_report', days),
+    ask('partner_audience', ZONE ? { ...days, p_tz: ZONE } : days),
+  ]);
   if (request !== view.request) return;
   $('pdBoard').classList.remove('is-loading');
   if (answer.error || !answer.data) {
@@ -155,6 +196,7 @@ async function load({ quiet = false } = {}) {
   view.from = from;
   view.to = to;
   view.report = answer.data;
+  view.audience = audience.error || !audience.data ? null : audience.data;
   render();
 }
 
@@ -174,7 +216,9 @@ function render() {
   renderNow(report);
   renderTiles(report);
   renderChart(report);
+  renderHours();
   renderSplits(report);
+  renderAudienceNote();
   renderMasechtaChoices(report);
   renderShiurim(report);
   renderLive(report);
@@ -327,6 +371,12 @@ function renderChart(report) {
       el('td', { class: 'pd-num', translate: 'no' }, num(column.plays)),
       el('td', { class: 'pd-num', translate: 'no' }, hours(column.seconds)))))));
 
+  drawColumns(chart, list);
+}
+
+// Columns of plays in a chart's box: `list` is [{ short, long, plays, seconds }],
+// a column each, with a name under every one when they fit, else under every few.
+function drawColumns(chart, list, { nameWidth = 72 } = {}) {
   const tallest = Math.max(0, ...list.map((column) => column.plays));
   if (!tallest) {
     fillWith(chart, el('p', { class: 'pd-empty' }, 'No plays in these days.'));
@@ -334,7 +384,7 @@ function renderChart(report) {
   }
   const { top, lines } = scale(tallest);
   // A name under every column when they fit, else under every few.
-  const room = Math.max(2, Math.floor((chart.clientWidth || 640) / 72));
+  const room = Math.max(2, Math.floor((chart.clientWidth || 640) / nameWidth));
   const every = Math.ceil(list.length / room);
   const tip = el('div', { class: 'pd-tip', hidden: true, role: 'status' });
   const showTip = (button, column) => {
@@ -373,6 +423,45 @@ function renderChart(report) {
         index % every === 0 && el('span', {}, column.short)))));
 }
 
+// The plays of the stretch by the hour of the day they began in, on the clock
+// of whoever is looking.
+function hourColumns(audience) {
+  const counted = new Map((audience.hours || []).map((entry) => [Number(entry.hour), entry]));
+  return [...Array(24).keys()].map((hour) => ({
+    short: hourName(hour),
+    long: `${hourName(hour)} – ${hourName(hour + 1)}`,
+    plays: Number(counted.get(hour)?.plays) || 0,
+    seconds: Number(counted.get(hour)?.seconds) || 0,
+  }));
+}
+
+function renderHours() {
+  const audience = view.audience;
+  $('pdHoursCard').hidden = !audience;
+  if (!audience) return;
+  const list = hourColumns(audience);
+  const chart = $('pdHours');
+  const table = $('pdHoursTable');
+  chart.hidden = view.hoursAsTable;
+  table.hidden = !view.hoursAsTable;
+  $('pdHoursToggle').setAttribute('aria-pressed', String(view.hoursAsTable));
+  $('pdHoursToggle').textContent = view.hoursAsTable ? 'Show as a chart' : 'Show as a table';
+  // The zone the database answered in: Israel's, if it did not know this one.
+  fillWith($('pdHoursNote'), ZONE && audience.tz === ZONE
+    ? [el('span', {}, 'Hours are in your own time zone:'), ' ', el('span', { translate: 'no' }, zoneName(ZONE))]
+    : el('span', {}, 'Hours are in Israel time.'));
+  fillWith(table, el('table', { class: 'pd-table' },
+    el('thead', {}, el('tr', {},
+      el('th', { scope: 'col' }, 'Hour'),
+      el('th', { scope: 'col', class: 'pd-num' }, 'Plays'),
+      el('th', { scope: 'col', class: 'pd-num' }, 'Watch hours'))),
+    el('tbody', {}, list.map((column) => el('tr', {},
+      el('th', { scope: 'row', translate: 'no' }, column.long),
+      el('td', { class: 'pd-num', translate: 'no' }, num(column.plays)),
+      el('td', { class: 'pd-num', translate: 'no' }, hours(column.seconds)))))));
+  drawColumns(chart, list, { nameWidth: 56 });
+}
+
 function renderSplits(report) {
   const partner = PARTNERS[view.partner];
   const groups = [
@@ -382,22 +471,62 @@ function renderSplits(report) {
     { title: 'Played from', key: 'source', rows: [['mdy', partner.server], ['lakewood', 'Lakewood’s server', true], ['youtube', 'YouTube']] },
     { title: 'Watched or heard', key: 'audio', rows: [['video', 'Video'], ['audio', 'Audio only']] },
   ];
-  fillWith($('pdSplits'), groups.map((group) => {
+  const cards = groups.map((group) => {
     const counted = report.splits?.[group.key] || {};
     const rows = group.rows
       .map(([key, label, onlyIfAny]) => ({ label, plays: Number(counted[key]?.plays) || 0, onlyIfAny }))
       .filter((row) => row.plays || !row.onlyIfAny);
-    const total = rows.reduce((sum, row) => sum + row.plays, 0);
-    return el('section', { class: 'pd-card pd-split' },
-      el('h2', {}, group.title),
-      el('div', { class: 'pd-split-rows' }, rows.map((row) => {
+    return splitCard(group.title, rows);
+  });
+  fillWith($('pdSplits'), cards, view.audience && audienceCards(view.audience));
+}
+
+// A card of rows, each with its plays, its share of the card's plays and a bar.
+// A row with `plain` set is a name that is already in the reader's language.
+function splitCard(title, rows, { key = null } = {}) {
+  const total = rows.reduce((sum, row) => sum + row.plays, 0);
+  return el('section', { class: 'pd-card pd-split', 'data-split': key },
+    el('h2', {}, title),
+    rows.length
+      ? el('div', { class: 'pd-split-rows' }, rows.map((row) => {
         const share = total ? row.plays / total : 0;
         return el('div', { class: 'pd-split-row' },
-          el('div', { class: 'pd-split-label' }, row.label),
+          el('div', { class: 'pd-split-label', translate: row.plain ? 'no' : null }, row.label),
           el('div', { class: 'pd-split-figures', translate: 'no' }, el('strong', {}, num(row.plays)), ' ', el('span', {}, percent(share))),
           el('div', { class: 'pd-meter', 'aria-hidden': 'true' }, el('span', { style: `width:${share * 100}%` })));
-      })));
-  }));
+      }))
+      : el('p', { class: 'pd-empty' }, 'No plays in these days.'));
+}
+
+// On what and from where: the kinds of device that played, the most first, and
+// the countries the database names, with the small ones it does not together.
+function audienceCards(audience) {
+  const devices = DEVICES
+    .map(([key, label]) => ({ key, label, plays: Number(audience.devices?.[key]?.plays) || 0 }))
+    .filter((row) => row.plays)
+    .sort((a, b) => (a.key === 'unknown') - (b.key === 'unknown') || b.plays - a.plays);
+
+  const counted = (audience.countries || []).map((row) => ({ code: row.country, plays: Number(row.plays) || 0 })).filter((row) => row.plays);
+  const named = counted.filter((row) => /^[A-Z]{2}$/.test(row.code)).sort((a, b) => b.plays - a.plays);
+  const others = counted.filter((row) => row.code === 'other').reduce((sum, row) => sum + row.plays, 0)
+    + named.slice(COUNTRIES_SHOWN).reduce((sum, row) => sum + row.plays, 0);
+  const unknown = counted.filter((row) => row.code === 'unknown').reduce((sum, row) => sum + row.plays, 0);
+  const countries = [
+    ...named.slice(0, COUNTRIES_SHOWN).map((row) => ({ label: countryName(row.code), plays: row.plays, plain: true })),
+    ...(others ? [{ label: 'Other countries', plays: others }] : []),
+    ...(unknown ? [{ label: 'Not recorded', plays: unknown }] : []),
+  ];
+  return [splitCard('Device', devices, { key: 'device' }), splitCard('Country', countries, { key: 'country' })];
+}
+
+// What the device and country cards leave unsaid.
+function renderAudienceNote() {
+  const audience = view.audience;
+  $('pdAudienceNote').hidden = !audience;
+  if (!audience) return;
+  $('pdAudienceSince').textContent = audience.since
+    ? `The kind of device and the country are counted from ${FULL_DATE.format(asDate(dayOf(audience.since)))}; earlier plays show as not recorded.`
+    : 'The kind of device and the country are counted from now on; earlier plays show as not recorded.';
 }
 
 // --- Shiurim ------------------------------------------------------------------
@@ -624,12 +753,13 @@ function init() {
   }
   $('pdCsv').addEventListener('click', downloadCsv);
   $('pdChartToggle').addEventListener('click', () => { view.chartAsTable = !view.chartAsTable; if (view.report) renderChart(view.report); });
+  $('pdHoursToggle').addEventListener('click', () => { view.hoursAsTable = !view.hoursAsTable; if (view.report) renderHours(); });
 
   // The names under the chart's columns are as many as its width has room for.
   let width = 0;
   new ResizeObserver(() => {
     const now = $('pdChart').clientWidth;
-    if (now && now !== width && view.report) { width = now; renderChart(view.report); }
+    if (now && now !== width && view.report) { width = now; renderChart(view.report); renderHours(); }
   }).observe($('pdChart'));
 
   auth().onChange(onAccount);

@@ -27,7 +27,25 @@ test('every page that plays a shiur loads the counter, after the player it reads
   }
 });
 
+test('the seven kinds of device are the same seven in the player, the database and the dashboard', () => {
+  const sql = read('supabase/migrations/20261224150000_play_audience.sql');
+  const kinds = (text) => [...text.matchAll(/'([a-z_]+)'/g)].map((match) => match[1]).sort();
+  const column = kinds(/add column if not exists device text\s+check \(device in \(([^)]*)\)/.exec(sql)[1]);
+  const taken = kinds(/v_device text := case when p_device in \(([^)]*)\)/.exec(sql)[1]);
+  assert.equal(column.length, 7);
+  assert.deepEqual(taken, column);
+
+  const counter = read('play-counter.js');
+  const body = /function deviceKind[\s\S]*?\n  }/.exec(counter)[0];
+  const sent = [...new Set([...body.matchAll(/return [^;]*?'([a-z_]+)'(?: : '([a-z_]+)')?;/g)].flatMap((match) => match.slice(1).filter(Boolean)))].sort();
+  assert.deepEqual(sent, column);
+
+  const dashboard = read('partners/partners.js');
+  const shown = kinds(/const DEVICES = \[([\s\S]*?)\];/.exec(dashboard)[1].replace(/, '[^']*'\]/g, ']'));
+  assert.deepEqual(shown, [...column, 'unknown'].sort());
+});
+
 test('the privacy page says what the counter keeps', () => {
   const html = read('privacy/index.html');
-  for (const phrase of ['30 seconds', '90 days', 'every month']) assert.ok(html.includes(phrase), `the privacy page does not mention "${phrase}"`);
+  for (const phrase of ['30 seconds', '90 days', 'every month', 'kind of device', 'the country', 'three different devices']) assert.ok(html.includes(phrase), `the privacy page does not mention "${phrase}"`);
 });

@@ -51,12 +51,48 @@ export const REPORT = {
   now: { listening: 37, live: [{ video_id: 'liveSunday1', tractate: 'Arakhin', daf: 12, language: 'en', watching: 29 }] },
 };
 
+// What partner_audience() answers for the same week: the plays by hour of the
+// day (in the zone asked for), by kind of device and by country. What the
+// database really answers is tested in supabase/tests/play_audience.sql.
+export const AUDIENCE = {
+  partner: 'mdy',
+  from: '2026-11-23',
+  to: TODAY,
+  tz: 'America/New_York',
+  since: '2026-11-25',
+  hours: [
+    { hour: 0, plays: 40, seconds: 43200 },
+    { hour: 6, plays: 310, seconds: 334800 },
+    { hour: 7, plays: 260, seconds: 280800 },
+    { hour: 13, plays: 130, seconds: 140400 },
+    { hour: 21, plays: 500, seconds: 540000 },
+  ],
+  devices: {
+    iphone: { plays: 520, seconds: 561600 },
+    windows: { plays: 310, seconds: 334800 },
+    android_phone: { plays: 150, seconds: 162000 },
+    mac: { plays: 60, seconds: 64800 },
+    unknown: { plays: 200, seconds: 216000 },
+  },
+  countries: [
+    { country: 'US', plays: 700, seconds: 756000 },
+    { country: 'IL', plays: 220, seconds: 237600 },
+    { country: 'GB', plays: 60, seconds: 64800 },
+    { country: 'other', plays: 60, seconds: 64800 },
+    { country: 'unknown', plays: 200, seconds: 216000 },
+  ],
+};
+
 // Answers the dashboard's two database calls from inside the page (the
 // supabase stub's control.rpc). `partner` is what my_partner() says; `report`
 // what partner_report() says, with the days asked for written into it. Call
 // after preparePage().
-export async function answerPartner(page, { partner = 'mdy', report = REPORT, refuse = null } = {}) {
-  await page.addInitScript(({ partner, report, refuse }) => {
+//
+// `audience` is what partner_audience() says, with the zone asked for written
+// into it. Left out, the database answers as one that has no such function
+// yet does (nothing), and the page shows only what the report holds.
+export async function answerPartner(page, { partner = 'mdy', report = REPORT, refuse = null, audience = null } = {}) {
+  await page.addInitScript(({ partner, report, refuse, audience }) => {
     const control = window.__DAFSYNC_TEST_CONTROL__;
     control.rpc = {
       ...(control.rpc || {}),
@@ -66,6 +102,12 @@ export async function answerPartner(page, { partner = 'mdy', report = REPORT, re
         if (failing) return { data: null, error: failing };
         return { data: { ...(window.__PARTNER_REPORT__ || report), from: params.p_from, to: params.p_to }, error: null };
       },
+      partner_audience: (params) => {
+        const said = window.__PARTNER_AUDIENCE__ === undefined ? audience : window.__PARTNER_AUDIENCE__;
+        if (!said) return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.partner_audience' } };
+        if (said.error) return { data: null, error: said.error };
+        return { data: { ...said, from: params.p_from, to: params.p_to, tz: said.tz === 'asked' ? params.p_tz : said.tz }, error: null };
+      },
     };
-  }, { partner, report, refuse });
+  }, { partner, report, refuse, audience });
 }

@@ -47,13 +47,29 @@ test('the partners the database allows are the ones the page and the studio name
   }
 });
 
-test('the dashboard page is private: not for search engines, and it asks only the two functions', () => {
+test('the dashboard page is private: not for search engines, and it asks only its three functions', () => {
   const html = read('partners/index.html');
   assert.match(html, /<meta name="robots" content="noindex">/);
   const script = read('partners/partners.js');
-  assert.deepEqual([...script.matchAll(/\.rpc\('([a-z_]+)'/g)].map((m) => m[1]).sort(), ['my_partner', 'partner_report']);
+  // Every call goes through .rpc(), by a name written out or one handed to ask().
+  assert.equal([...script.matchAll(/\.rpc\(/g)].length, 2);
+  assert.match(script, /\.rpc\(name, params\)/);
+  const asked = [...script.matchAll(/(?:\.rpc|\bask)\('([a-z_]+)'/g)].map((m) => m[1]).sort();
+  assert.deepEqual(asked, ['my_partner', 'partner_audience', 'partner_report']);
   // It reads no table itself: what a partner may see is the report's to decide.
   assert.doesNotMatch(script, /\.from\(/);
+});
+
+test('the hours, devices and countries are granted as the report is, and their tables to no one', () => {
+  const sql = read('supabase/migrations/20261224150000_play_audience.sql');
+  assert.match(sql, /revoke all on function public\.partner_audience\(text, date, date, text\) from public, anon;/);
+  assert.match(sql, /grant execute on function public\.partner_audience\(text, date, date, text\) to authenticated;/);
+  assert.match(sql, /revoke all on function public\.shiur_named_countries\(date\) from public, anon, authenticated;/);
+  assert.match(sql, /revoke all on function public\.roll_up_shiur_audience\(date\) from public, anon, authenticated;/);
+  assert.match(sql, /revoke all on public\.shiur_play_hours, public\.shiur_play_facets from public, anon, authenticated;/);
+  // The country is read from the network's header and from nowhere else; no address is.
+  assert.match(sql, /'cf-ipcountry'/);
+  assert.doesNotMatch(sql.replace(/^\s*--.*$/gm, ''), /x-forwarded-for|cf-connecting-ip|x-real-ip|inet/i);
 });
 
 test('the report is refused to anyone signed out, and granted to no one but signed-in accounts', () => {
