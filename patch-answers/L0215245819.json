@@ -1,0 +1,359 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215245819",
+ "shiur": "R' Sruly Bornstein, Eruchin 23",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    107,
+    109
+   ],
+   "heard": [
+    986,
+    989
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'According to Rav Papa', turning to the other opinion"
+  },
+  {
+   "daf": [
+    111,
+    111
+   ],
+   "heard": [
+    1122,
+    1122
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'Kesubas (Isha)', just before 'Mishum Chinah'"
+  },
+  {
+   "daf": [
+    142,
+    143
+   ],
+   "heard": [
+    1403,
+    1404
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'רבה said', introducing משום שובר"
+  },
+  {
+   "daf": [
+    153,
+    153
+   ],
+   "heard": [
+    1456,
+    1456
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'He told רבה' is אמר ליה לרבא"
+  },
+  {
+   "daf": [
+    189,
+    189
+   ],
+   "heard": [
+    1821,
+    1821
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'רב אמר רב נחמן' is ורבה אמר רב נחמן"
+  },
+  {
+   "daf": [
+    197,
+    197
+   ],
+   "heard": [
+    1945,
+    1945
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'אי חיישינן לשובר'"
+  },
+  {
+   "daf": [
+    205,
+    205
+   ],
+   "heard": [
+    2178,
+    2178
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'אמרי ליה חסם' is אמר ליה התם"
+  },
+  {
+   "daf": [
+    240,
+    240
+   ],
+   "heard": [
+    2533,
+    2533
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'סדה סתם' is שדה סתם"
+  },
+  {
+   "daf": [
+    245,
+    245
+   ],
+   "heard": [
+    2564,
+    2577
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "wants someone acting on the orphans' behalf: appointing a guardian"
+  },
+  {
+   "daf": [
+    275,
+    275
+   ],
+   "heard": [
+    2890,
+    2890
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'אינו סקא' is אין נזקקין"
+  },
+  {
+   "daf": [
+    276,
+    276
+   ],
+   "heard": [
+    2934,
+    2934
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'ואם מזדקקינן' is ואי מזדקקינן"
+  },
+  {
+   "daf": [
+    296,
+    296
+   ],
+   "heard": [
+    3421,
+    3421
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'says the mishnah' before המקדיש נכסיו"
+  },
+  {
+   "daf": [
+    300,
+    300
+   ],
+   "heard": [
+    3425,
+    3425
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'והיה לו כתובה' is והיתה עליו כתובת"
+  },
+  {
+   "daf": [
+    303,
+    303
+   ],
+   "heard": [
+    3822,
+    3822
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'אבל עזרא אמר' is רבי אליעזר אומר"
+  },
+  {
+   "daf": [
+    340,
+    340
+   ],
+   "heard": [
+    4265,
+    4265
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'the Gemara' before 'איכא מיפלגי'"
+  },
+  {
+   "daf": [
+    351,
+    353
+   ],
+   "heard": [
+    4383,
+    4385
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'Rabbi Yehoshua holds' is ורבי יהושע סבר"
+  },
+  {
+   "daf": [
+    475,
+    475
+   ],
+   "heard": [
+    5778,
+    5778
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'וסו' before רבי יהושע אומר is ותו"
+  },
+  {
+   "daf": [
+    490,
+    490
+   ],
+   "heard": [
+    5960,
+    5961
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'the ברייתא' introducing the quoted baraita"
+  },
+  {
+   "daf": [
+    588,
+    588
+   ],
+   "heard": [
+    7711,
+    7711
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'L'saifeg' is לסוף"
+  },
+  {
+   "daf": [
+    592,
+    592
+   ],
+   "heard": [
+    7716,
+    7716
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Kohen hava' is כהן הוה"
+  },
+  {
+   "daf": [
+    602,
+    602
+   ],
+   "heard": [
+    7818,
+    7819
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Amiamar Abaye al ki' is ומי אמר אביי הכי"
+  },
+  {
+   "daf": [
+    608,
+    608
+   ],
+   "heard": [
+    7869,
+    7869
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Say, HaMasi eitzah' is זה המשיא עצה"
+  },
+  {
+   "daf": [
+    617,
+    617
+   ],
+   "heard": [
+    8286,
+    8286
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'אמתו מרבנן שני' is וצורבא מרבנן שאני"
+  },
+  {
+   "daf": [
+    627,
+    627
+   ],
+   "heard": [
+    8857,
+    8861
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'He was an arev קבלן' is קבלן הוה"
+  },
+  {
+   "daf": [
+    659,
+    659
+   ],
+   "heard": [
+    9153,
+    9156
+   ],
+   "kind": "explained",
+   "confidence": 0.92,
+   "why": "'Later, he lost everything' is ואישתדוף"
+  },
+  {
+   "daf": [
+    680,
+    680
+   ],
+   "heard": [
+    9248,
+    9248
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'משתבע' is משתעבד"
+  },
+  {
+   "daf": [
+    780,
+    780
+   ],
+   "heard": [
+    10027,
+    10027
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'משום דאבל הקדש' is משום ריוח דהקדש"
+  }
+ ]
+}
