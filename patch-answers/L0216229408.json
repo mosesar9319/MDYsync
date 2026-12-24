@@ -1,0 +1,125 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216229408",
+ "shiur": "R' Sruly Bornstein, Eruchin 34",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    18,
+    20
+   ],
+   "heard": [
+    2646,
+    2647
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'קמא שפלאון' is קא משמע לן run together, right after ומסתתרי אי מיזדבני ליחלטו"
+  },
+  {
+   "daf": [
+    47,
+    48
+   ],
+   "heard": [
+    3149,
+    3149
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'ודינו' is ודין הוא, right after תהא שלי"
+  },
+  {
+   "daf": [
+    80,
+    82
+   ],
+   "heard": [
+    3266,
+    3272
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "the reading is not heard; he explains the comparison: sdeh cherem is the nimshal, sdeh achuza the mashal"
+  },
+  {
+   "daf": [
+    104,
+    104
+   ],
+   "heard": [
+    3320,
+    3320
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'לשתי' in 'ומתחלק לשתי כהנים' is לאחיו"
+  },
+  {
+   "daf": [
+    106,
+    107
+   ],
+   "heard": [
+    3917,
+    3917
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'אמרה' is אמר מר, right before he reads בשל אחרים אני זוכה מי דמי"
+  },
+  {
+   "daf": [
+    114,
+    114
+   ],
+   "heard": [
+    3936,
+    3936
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'חסם' is התם, 'over there is זוכה בעלמא'"
+  },
+  {
+   "daf": [
+    121,
+    122
+   ],
+   "heard": [
+    4208,
+    4209
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'אמרה ים' before 'בר חמי' is אמר רמי בר חמא"
+  },
+  {
+   "daf": [
+    174,
+    174
+   ],
+   "heard": [
+    4604,
+    4604
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'חרם עולמו' is חרמו לא, the end of the word is לא"
+  },
+  {
+   "daf": [
+    181,
+    182
+   ],
+   "heard": [
+    4676,
+    4677
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'מסכת סירכין' is מסכת ערכין, after וסליקא לה"
+  }
+ ]
+}

@@ -167,19 +167,10 @@
     {
       "ref": "Arakhin 34a:4",
       "start": 928.19,
-      "end": 928.89,
-      "he": "מֵעַתָּה? הֲרֵי זֶה בָּא לְלַמֵּד וְנִמְצָא לָמֵד,",
+      "end": 930.39,
+      "he": "מֵעַתָּה? הֲרֵי זֶה בָּא לְלַמֵּד וְנִמְצָא לָמֵד, מַקִּישׁ שְׂדֵה חֶרְמוֹ",
       "w0": 5,
-      "w1": 11
-    },
-    {
-      "ref": "Arakhin 34a:4",
-      "start": 933.97,
-      "end": 934.0,
-      "he": "מַקִּישׁ שְׂדֵה חֶרְמוֹ",
-      "w0": 12,
-      "w1": 14,
-      "estimated": true
+      "w1": 14
     },
     {
       "ref": "Arakhin 34a:4",
@@ -200,19 +191,10 @@
     {
       "ref": "Arakhin 34a:4",
       "start": 944.37,
-      "end": 945.13,
-      "he": "אַף שְׂדֵה חֶרְמוֹ יוֹצָא מִתַּחַת יָדוֹ וּמִתְחַלֶּקֶת",
+      "end": 947.07,
+      "he": "אַף שְׂדֵה חֶרְמוֹ יוֹצָא מִתַּחַת יָדוֹ וּמִתְחַלֶּקֶת לְאֶחָיו",
       "w0": 29,
-      "w1": 35
-    },
-    {
-      "ref": "Arakhin 34a:4",
-      "start": 962.15,
-      "end": 962.16,
-      "he": "לְאֶחָיו",
-      "w0": 36,
-      "w1": 36,
-      "estimated": true
+      "w1": 36
     },
     {
       "ref": "Arakhin 34a:4",
@@ -258,27 +240,18 @@
     },
     {
       "ref": "Arakhin 34a:6",
-      "start": 1170.32,
-      "end": 1170.34,
-      "he": "אָמַר רָמֵי",
+      "start": 1170.04,
+      "end": 1171.09,
+      "he": "אָמַר רָמֵי בַּר חָמָא: אִיצְטְרִיךְ, סָלְקָא דַּעְתָּךְ אָמֵינָא: הוֹאִיל",
       "w0": 0,
-      "w1": 1,
-      "estimated": true
+      "w1": 8
     },
     {
       "ref": "Arakhin 34a:6",
-      "start": 1170.32,
-      "end": 1171.86,
-      "he": "בַּר חָמָא: אִיצְטְרִיךְ, סָלְקָא דַּעְתָּךְ אָמֵינָא: הוֹאִיל וּכְתִיב",
-      "w0": 2,
-      "w1": 9
-    },
-    {
-      "ref": "Arakhin 34a:6",
-      "start": 1172.26,
+      "start": 1171.86,
       "end": 1174.16,
-      "he": "״וְאִישׁ אֶת קֳדָשָׁיו לוֹ יִהְיוּ״, הָא נָמֵי כִּי קֳדָשָׁיו דָּמְיָא.",
-      "w0": 10,
+      "he": "וּכְתִיב ״וְאִישׁ אֶת קֳדָשָׁיו לוֹ יִהְיוּ״, הָא נָמֵי כִּי קֳדָשָׁיו דָּמְיָא.",
+      "w0": 9,
       "w1": 19
     },
     {
@@ -323,12 +296,11 @@
     },
     {
       "ref": "Arakhin 34a:8",
-      "start": 1267.1,
-      "end": 1267.11,
+      "start": 1267.7,
+      "end": 1267.7,
       "he": "לָא.",
       "w0": 27,
-      "w1": 27,
-      "estimated": true
+      "w1": 27
     },
     {
       "ref": "Arakhin 34a:9",
@@ -638,12 +610,21 @@
     },
     {
       "start": 928.89,
-      "end": 933.97,
+      "end": 930.39,
       "ref": "Arakhin 34a:4",
       "w0": 10,
       "w1": 11,
       "heardText": "והלמד",
       "source": "path-hebrew-gap"
+    },
+    {
+      "start": 930.39,
+      "end": 933.97,
+      "ref": "Arakhin 34a:4",
+      "w0": 12,
+      "w1": 14,
+      "heardText": "Really, שדה החיירם is the נמשל and",
+      "source": "claude-explained"
     },
     {
       "start": 933.97,
@@ -710,12 +691,21 @@
     },
     {
       "start": 945.13,
-      "end": 962.15,
+      "end": 947.07,
       "ref": "Arakhin 34a:4",
       "w0": 32,
       "w1": 35,
       "heardText": "יוצא מתחת ידו ומתחלקת",
       "source": "path-hebrew"
+    },
+    {
+      "start": 947.07,
+      "end": 962.15,
+      "ref": "Arakhin 34a:4",
+      "w0": 36,
+      "w1": 36,
+      "heardText": "לשתי",
+      "source": "claude-read"
     },
     {
       "start": 962.15,
@@ -791,12 +781,21 @@
     },
     {
       "start": 1104.63,
-      "end": 1170.32,
+      "end": 1170.04,
       "ref": "Arakhin 34a:5",
       "w0": 13,
       "w1": 13,
       "heardText": "זוכה בעלמא הכא קא שקיל.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 1170.04,
+      "end": 1170.32,
+      "ref": "Arakhin 34a:6",
+      "w0": 0,
+      "w1": 1,
+      "heardText": "אמרה им",
+      "source": "claude-read"
     },
     {
       "start": 1170.32,
@@ -989,12 +988,21 @@
     },
     {
       "start": 1267.1,
-      "end": 1281.42,
+      "end": 1267.7,
       "ref": "Arakhin 34a:8",
       "w0": 25,
       "w1": 26,
       "heardText": "עין חרמו",
       "source": "path-hebrew"
+    },
+    {
+      "start": 1267.7,
+      "end": 1281.42,
+      "ref": "Arakhin 34a:8",
+      "w0": 27,
+      "w1": 27,
+      "heardText": "עולמו.",
+      "source": "claude-read"
     },
     {
       "start": 1281.42,
@@ -1037,8 +1045,8 @@
     "aligner": "path",
     "totalRuns": 214,
     "totalWords": 183,
-    "matchedWords": 171,
-    "unmatchedWords": 12,
+    "matchedWords": 177,
+    "unmatchedWords": 6,
     "excludedWords": 0,
     "bySource": {
       "path-hebrew": {
@@ -1063,8 +1071,13 @@
       },
       "claude-read": {
         "label": "Placed by Claude between two placed phrases (said, but garbled in the transcript)",
-        "runs": 4,
-        "words": 8
+        "runs": 8,
+        "words": 14
+      },
+      "claude-explained": {
+        "label": "Explained without being read (highlighted, not counted as matched)",
+        "runs": 1,
+        "words": 3
       }
     },
     "unmatched": [
@@ -1923,7 +1936,7 @@
     ],
     "excluded": [],
     "passes": 2,
-    "llmCalls": 1,
+    "llmCalls": 0,
     "witnesses": 2,
     "transcriptWords": 12991,
     "dafWords": 183,
@@ -1934,28 +1947,17 @@
     "readingEndsAt": 1284.86,
     "droppedAfterReading": 1,
     "straightPath": true,
-    "relisten": {
-      "words": 1505,
-      "matchedBefore": 155
-    },
-    "skippedFilled": [
-      {
-        "start": 2288.0,
-        "end": 2627.66,
-        "words": 750
-      }
-    ],
-    "dafWordsPatched": 8,
-    "dafWordsExplained": 0,
+    "dafWordsPatched": 14,
+    "dafWordsExplained": 3,
     "claude": {
-      "model": "claude-opus-5-5",
+      "model": "claude (in a Claude Code session)",
       "holes": 10,
       "holeWords": 20,
-      "calls": 1,
-      "inputTokens": 15792,
-      "outputTokens": 1312,
-      "readWords": 8,
-      "explainedWords": 0
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "readWords": 14,
+      "explainedWords": 3
     },
     "phraseMatcher": {
       "matchedWords": 200,
@@ -1965,9 +1967,10 @@
   },
   "transcription": {
     "engine": "elevenlabs",
-    "model": "scribe_v2"
+    "model": "scribe_v2",
+    "placedAgain": true
   },
-  "jobId": "21a54fc033194c2389c24db6ab937684",
+  "jobId": "realign-51594867006",
   "videoId": "L0216229408",
   "videoUrl": "https://lakewoodafyomi.appspot.com/m5/CAEQgevQjgEaIPn8pvCp1s5pVHhwhp-Zgixz-8RqerXMYMGzpulSDyYJIiCq0qjscHIoWTQODbW2B7CQgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAzNF8yMTYyMjk0MDgubXAz/Arachin%2034_216229408.mp3",
   "coveredRefs": [
