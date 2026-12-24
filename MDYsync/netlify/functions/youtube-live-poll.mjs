@@ -27,6 +27,12 @@ export default async () => {
       // started has gone silent.
       liveReaderHeardAt: (videoId) => readerLastHeard(positionsStore(), videoId),
     });
+    // The function log is the only place a poll that found nothing, or could
+    // not read YouTube, can be seen afterwards.
+    console.log(JSON.stringify({
+      checked: result.checked, dispatched: result.dispatched,
+      error: result.error, feedError: result.feedError, uploadsError: result.uploadsError,
+    }));
     return Response.json(result);
   } catch (error) {
     console.error(error);

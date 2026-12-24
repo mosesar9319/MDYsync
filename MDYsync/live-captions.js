@@ -23,6 +23,11 @@
 // its w0/w1 to the words being read, which is all the page's views need.
 // The few hooks in app.js are inert while state.liveCaptions is null.
 //
+// The same list serves the finished recording until it has a sync of its own
+// (the caption job takes the better part of an hour, and can fail): the
+// recording's clock is the stream's. Compared on 19 recordings, November and
+// December 2026: the places agree with the caption job's to the second.
+//
 // A tap on words that were already read takes the stream back to where they
 // were read: the list says when. The page's own taps cannot, since a live
 // shiur's paragraphs carry no times of their own.
@@ -114,6 +119,7 @@
   const WAITING_POLL_MS = 15000; // while none has started yet
   const TICK_MS = 250;
   const ON_AIR_TEXT = 'Live. The shiur is on now. The words are highlighted as they are read.';
+  const RECORDING_TEXT = 'Live recording. The words are highlighted as they were read during the live shiur.';
   const NOT_READ_TEXT = 'This line has not been read yet in this shiur.';
 
   let watch = null;
@@ -145,7 +151,7 @@
     if (!banner) return;
     if (on) {
       if (banner.dataset.plainText === undefined) banner.dataset.plainText = banner.textContent;
-      banner.textContent = ON_AIR_TEXT;
+      banner.textContent = watch?.finished ? RECORDING_TEXT : ON_AIR_TEXT;
     } else if (banner.dataset.plainText !== undefined) {
       banner.textContent = banner.dataset.plainText;
       delete banner.dataset.plainText;
@@ -247,7 +253,7 @@
       return;
     }
     const now = getCurrentTime();
-    setBackToLive(LC.isBehindLive(current.document, now));
+    setBackToLive(!current.finished && LC.isBehindLive(current.document, now));
     const rows = LC.rowsAt(current.document, now);
     const key = rows ? rows.map((row) => row.slice(1).join(',')).join('|') : '';
     if (key === current.lastKey) return;
@@ -330,9 +336,11 @@
         current.document = body;
         // The stream is over and the list is complete. It still serves a
         // viewer who stays on the page and moves back through the recording.
-        if (body.status === 'ended') next = 0;
+        if (body.status === 'ended' || current.finished) next = 0;
       } else {
-        next = WAITING_POLL_MS;
+        // No reader followed this stream. While it is on the air one may
+        // still start; once it is over none will.
+        next = current.finished && body ? 0 : WAITING_POLL_MS;
       }
     } catch (error) {
       console.warn('Live positions could not be read:', error);
@@ -357,22 +365,25 @@
   }
 
   // app.js calls this whenever it settles what kind of video is on screen
-  // (syncLiveBroadcastChrome): a stream that is on the air and has no
-  // alignment of its own is the one case this script is for.
+  // (syncLiveBroadcastChrome): a stream that is on the air, or its finished
+  // recording, with no alignment of its own is what this script is for.
   function sync(source, plain) {
-    const onAir = Boolean(plain && source?.liveBroadcast && source.liveStatus === 'live' && !source.liveUnavailable && source.videoId);
-    if (!onAir) { stop(); return; }
+    const finished = source?.liveStatus === 'finished';
+    const wanted = Boolean(plain && source?.liveBroadcast && (finished || source.liveStatus === 'live')
+      && !source.liveUnavailable && source.videoId);
+    if (!wanted) { stop(); return; }
     if (watch?.videoId === source.videoId) {
       // The same stream, loaded again (another amud of it was opened). The
       // page is about to put its own plain segments back; the next tick
       // shows the shiur's again.
+      watch.finished = finished;
       watch.segments = null;
       state.liveCaptions = null;
       setBanner(false);
       return;
     }
     stop();
-    watch = { videoId: source.videoId, document: null, segments: null, lastKey: null, paragraphs: new Map() };
+    watch = { videoId: source.videoId, finished, document: null, segments: null, lastKey: null, paragraphs: new Map() };
     watch.tickTimer = setInterval(tick, TICK_MS);
     poll(watch);
   }

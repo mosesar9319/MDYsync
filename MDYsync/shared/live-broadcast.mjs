@@ -30,6 +30,24 @@ export function videosListUrl(ids, apiKey) {
   return `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,liveStreamingDetails,status&id=${encodeURIComponent(list.join(','))}&key=${encodeURIComponent(apiKey)}`;
 }
 
+// The channel's newest uploads through the Data API (playlistItems.list, one
+// quota unit). The uploads playlist is the channel id with "UU" for "UC". It
+// holds streams and finished shiurim alike; describeLiveVideo tells them apart.
+export function newestUploadsUrl(apiKey) {
+  const playlistId = `UU${MDY_CHANNEL_ID.slice(2)}`;
+  return `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=15&playlistId=${playlistId}&key=${encodeURIComponent(apiKey)}`;
+}
+
+export function uploadEntries(body) {
+  return (Array.isArray(body?.items) ? body.items : [])
+    .map((item) => ({
+      videoId: item?.contentDetails?.videoId || '',
+      title: item?.snippet?.title || '',
+      published: item?.contentDetails?.videoPublishedAt || item?.snippet?.publishedAt || '',
+    }))
+    .filter((entry) => entry.videoId);
+}
+
 export function parseIsoDuration(value) {
   const match = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/.exec(String(value || ''));
   if (!match) return null;

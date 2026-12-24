@@ -65,6 +65,8 @@ on:
 
 permissions:
   contents: write
+  # One notice to the owner when the YouTube sign-in has expired.
+  issues: write
 
 jobs:
   ocr:
@@ -205,6 +207,7 @@ jobs:
           ls -la job-video.mp4
 
       - name: Download the video from YouTube
+        id: youtube_download
         if: ${{ steps.job_input.outputs.youtubeUrl }}
         working-directory: MDYsync/tools/caption-sync
         env:
@@ -212,7 +215,7 @@ jobs:
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
           LIVE_RECORDING: ${{ steps.job_input.outputs.liveRecording }}
         run: |
-          set -e
+          set -eo pipefail
           # Capped at 720p -- plenty for OCR'ing the on-screen caption box,
           # and much faster to fetch than the highest available format.
           # ffmpeg (installed above) is what muxes the separate video/audio
@@ -270,7 +273,8 @@ jobs:
             --remote-components ejs:github \
             "${extra[@]}" \
             -f "bv*[height<=720][vcodec^=avc1]+ba/b[height<=720][vcodec^=avc1]/bv*[vcodec^=avc1]+ba/b[vcodec^=avc1]/bv*[height<=720]+ba/b" \
-            --merge-output-format mp4 -o job-video.mp4 "$YOUTUBE_URL"
+            --merge-output-format mp4 -o job-video.mp4 "$YOUTUBE_URL" \
+            2>&1 | tee "$RUNNER_TEMP/yt-dlp.log"
           rm -f cookies.txt
           size=$(stat -c%s job-video.mp4)
           echo "Downloaded $size bytes"
@@ -279,6 +283,22 @@ jobs:
             exit 1
           fi
           ls -la job-video.mp4
+
+      - name: Say so when the YouTube sign-in has expired
+        if: ${{ always() && steps.job_input.outputs.youtubeUrl }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOWNLOAD: ${{ steps.youtube_download.outcome }}
+        run: |
+          log="$RUNNER_TEMP/yt-dlp.log"
+          if [ ! -f "$log" ]; then exit 0; fi
+          if grep -q "cookies are no longer valid" "$log" \
+              || { [ "$DOWNLOAD" = "failure" ] && grep -q "Sign in to confirm you" "$log"; }; then
+            .github/scripts/youtube-signin-alarm.sh expired
+          elif [ "$DOWNLOAD" = "success" ]; then
+            .github/scripts/youtube-signin-alarm.sh ok
+          fi
 
       - name: Run the OCR alignment engine
         working-directory: MDYsync/tools/caption-sync
@@ -303,7 +323,9 @@ jobs:
           fi
           if [ "$LIVE_RECORDING" = "true" ]; then
             video_id=$(printf '%s' "$YOUTUBE_URL" | sed -n 's/.*[?&]v=\([A-Za-z0-9_-]\{11\}\).*/\1/p')
-            args+=(--live-caption-gate --video-id "$video_id" --outcome job-out/outcome.json)
+            # --video-id= in one piece: a YouTube id can begin with "-", and
+            # on its own that reads as another option.
+            args+=(--live-caption-gate "--video-id=$video_id" --outcome job-out/outcome.json)
             # The live poll always sends the length. Only a run started by
             # hand may leave it out, and then the length is not checked.
             if [ -n "$EXPECT_DURATION" ] || [ "$MANUAL" != "true" ]; then

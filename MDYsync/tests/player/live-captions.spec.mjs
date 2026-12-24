@@ -81,7 +81,7 @@ function listFor(extra = {}) {
   };
 }
 
-async function openLiveShiur(page, list, { playerReadyAfter = 0 } = {}) {
+async function openLiveShiur(page, list, { playerReadyAfter = 0, link = LIVE_LINK } = {}) {
   const served = { list, asked: 0 };
   await preparePage(page, { user: null });
   if (playerReadyAfter) await page.addInitScript((ms) => { window.__ytReadyAfter = ms; }, playerReadyAfter);
@@ -99,7 +99,7 @@ async function openLiveShiur(page, list, { playerReadyAfter = 0 } = {}) {
   await page.route('**/api/get-results-file**', (route) => {
     const path = new URL(route.request().url()).searchParams.get('path') || '';
     if (/^video-links\/Hebrew-Arakhin-12[ab]\.json$/.test(path)) {
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(LIVE_LINK) });
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(link) });
     }
     // No alignment, no page map: a stream on the air has neither.
     return route.fulfill({ status: 200, contentType: 'application/json', body: 'null' });
@@ -336,5 +336,28 @@ test.describe('a live shiur with a reader following its captions', () => {
     await page.evaluate(() => syncLiveBroadcastChrome({ videoId: 'AAAAAAAAAAA' }, false));
     expect(await page.evaluate(() => ({ live: state.liveCaptions, watching: window.dafLiveCaptions.__test.state() }))).toEqual({ live: null, watching: null });
     await expect(page.locator('body')).not.toHaveClass(/has-live-captions/);
+  });
+
+  // Between the end of the stream and its own sync (the caption job, which
+  // takes most of an hour) the recording is followed from the live list.
+  const FINISHED_LINK = { ...LIVE_LINK, liveStatus: 'finished', durationSeconds: 3600, actualEndTime: '2026-11-28T20:48:00Z' };
+
+  test('the finished recording is highlighted from the live list', async ({ page }) => {
+    // A reader that was cut off never said "ended". It is still over.
+    const served = await openLiveShiur(page, listFor(), { link: FINISHED_LINK });
+    await page.waitForFunction(() => Boolean(state.liveCaptions), null, { timeout: 15000 });
+    await playerAt(page, 820);
+    expect(await placeNow(page)).toMatchObject({ ref: 'Arakhin 12a.1', words: [2, 4] });
+    await expect(page.locator('#liveBroadcastBanner')).toContainText('as they were read during the live shiur');
+    await expect(page.locator('#liveCaptionsBackToLive')).toHaveCount(0);
+    // The list is complete: it is asked for once.
+    await page.waitForTimeout(4500);
+    expect(served.asked).toBe(1);
+  });
+
+  test('a finished recording no reader followed stays plain', async ({ page }) => {
+    await openLiveShiur(page, null, { link: FINISHED_LINK });
+    await expect(page.locator('#liveBroadcastBanner')).toContainText('Words are not highlighted until');
+    expect(await placeNow(page)).toMatchObject({ on: false, active: -1 });
   });
 });

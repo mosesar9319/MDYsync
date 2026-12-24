@@ -34,6 +34,8 @@ on:
 permissions:
   contents: read
   id-token: write
+  # One notice to the owner when the YouTube sign-in has expired.
+  issues: write
 
 concurrency:
   group: live-caption-${{ github.event.client_payload.videoId || inputs.videoId }}
@@ -143,13 +145,26 @@ jobs:
           mkdir -p "$RUNNER_TEMP/live"
           umask 077
           printf '%s' "$YOUTUBE_COOKIES" > "$RUNNER_TEMP/live/cookies.txt"
+          # --video-id= in one piece: a YouTube id can begin with "-", and on
+          # its own that reads as another option.
           python3 live_caption_sync.py \
-            --video-id "$VIDEO_ID" --refs-json "$REFS_JSON" --site "$SITE" \
+            --video-id="$VIDEO_ID" --refs-json "$REFS_JSON" --site "$SITE" \
             --max-minutes "$MAX_MINUTES" --cookies "$RUNNER_TEMP/live/cookies.txt" --out-dir live-out
 
       - name: Remove the cookies
         if: always()
         run: rm -rf "$RUNNER_TEMP/live"
+
+      # The reader leaves "expired" or "ok" here; nothing when it never got
+      # an answer that tells.
+      - name: Say so when the YouTube sign-in has expired
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          signin=MDYsync/tools/caption-sync/live-out/signin.txt
+          if [ -f "$signin" ]; then .github/scripts/youtube-signin-alarm.sh "$(cat "$signin")"; fi
 
       - name: Summary
         if: always()
