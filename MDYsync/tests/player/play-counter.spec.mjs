@@ -191,7 +191,7 @@ test.describe('The play counter', () => {
     const sent = await reports(page);
     expect(sent).toHaveLength(1);
     expect(JSON.stringify(sent[0])).not.toContain(USERS.ordinary.id);
-    expect(Object.keys(sent[0]).sort()).toEqual(['p_audio', 'p_daf', 'p_duration', 'p_furthest', 'p_id', 'p_kind', 'p_language',
+    expect(Object.keys(sent[0]).sort()).toEqual(['p_audio', 'p_daf', 'p_device', 'p_duration', 'p_furthest', 'p_id', 'p_kind', 'p_language',
       'p_maggid', 'p_page', 'p_seconds', 'p_source', 'p_tractate', 'p_variant', 'p_video_id', 'p_viewer']);
   });
 
@@ -228,6 +228,58 @@ test.describe('The play counter', () => {
     const sent = await reports(page);
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({ p_page: 'browse', p_video_id: VIDEO, p_tractate: 'Chullin', p_daf: 89 });
+  });
+
+  test('a play says what kind of device it is on, in one of seven words and nothing finer', async ({ page }) => {
+    await open(page);
+    const kinds = await page.evaluate(() => {
+      const kind = (userAgent, maxTouchPoints = 0) => window.dafPlayCounter.deviceKind({ userAgent, maxTouchPoints });
+      return [
+        kind('Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1', 5),
+        kind('Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1', 5),
+        // An iPad of today says it is a Mac; a Mac has no touch screen.
+        kind('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15', 5),
+        kind('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15', 0),
+        kind('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36', 5),
+        kind('Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', 5),
+        kind('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', 10),
+        kind('Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'),
+        kind(''),
+        kind(undefined),
+      ];
+    });
+    expect(kinds).toEqual(['iphone', 'ipad', 'ipad', 'mac', 'android_phone', 'android_tablet', 'windows', 'other', 'other', 'other']);
+
+    await play(page, 0, 31);
+    const sent = await reports(page);
+    expect(sent).toHaveLength(1);
+    expect(['iphone', 'ipad', 'android_phone', 'android_tablet', 'windows', 'mac', 'other']).toContain(sent[0].p_device);
+    // The browser's own description of itself is not what is sent.
+    expect(JSON.stringify(sent[0])).not.toMatch(/Mozilla|AppleWebKit|Chrome\//);
+  });
+
+  test('a database that has not learned to take the device is sent the play without it', async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => {
+      window.__DAFSYNC_TEST_CONTROL__.rpc = {
+        record_play: (params) => ('p_device' in params
+          ? { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.record_play(...) in the schema cache' } }
+          : { data: null, error: null }),
+      };
+    });
+    await play(page, 0, 31);
+    let sent = await reports(page);
+    // Asked with the device, refused, and asked again at once without it.
+    expect(sent).toHaveLength(2);
+    expect(sent[0]).toHaveProperty('p_device');
+    expect(sent[1]).not.toHaveProperty('p_device');
+    expect(sent[1].p_id).toBe(sent[0].p_id);
+    expect(sent[1].p_seconds).toBeGreaterThanOrEqual(sent[0].p_seconds);
+    // From then on, without.
+    await play(page, 32, 95);
+    sent = await reports(page);
+    expect(sent).toHaveLength(3);
+    expect(sent[2]).not.toHaveProperty('p_device');
   });
 
   test('a browser driven by a program is not counted', async ({ page }) => {

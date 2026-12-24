@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { preparePage, failOnPageError, readTestCalls } from '../support/harness.mjs';
 import { sessionFor, USERS } from '../fixtures/dataset.mjs';
-import { answerPartner, NOW, REPORT } from '../fixtures/partner-report.mjs';
+import { answerPartner, AUDIENCE, NOW, REPORT } from '../fixtures/partner-report.mjs';
 
 // The partner dashboard (partners/): what an account sees, that the page asks
 // the database for the right days, and that it draws what it is told.
@@ -259,6 +259,130 @@ test.describe('The partner dashboard', () => {
     await page.clock.runFor(61000);
     await expect(page.locator('.pd-tile-value').first()).toHaveText('1,300');
     expect(await reportCalls(page)).toHaveLength(2);
+  });
+
+  test.describe('when, on what and from where', () => {
+    // The hours are told on the clock of whoever is looking.
+    test.use({ timezoneId: 'America/New_York' });
+    const split = (page, title) => page.locator('.pd-split', { has: page.locator('h2', { hasText: new RegExp(`^${title}$`) }) });
+    const rows = (page, title) => split(page, title).locator('.pd-split-row').evaluateAll((list) =>
+      list.map((row) => `${row.querySelector('.pd-split-label').textContent} ${row.querySelector('.pd-split-figures').textContent}`));
+
+    test('the plays by hour of the day, on the reader\'s own clock', async ({ page }) => {
+      const errors = failOnPageError(page);
+      await open(page, { audience: { ...AUDIENCE, tz: 'asked' } });
+      await expect(page.locator('#pdHoursCard')).toBeVisible();
+      const asked = (await readTestCalls(page)).filter((call) => call.rpc === 'partner_audience').map((call) => call.params);
+      expect(asked).toEqual([{ p_partner: 'mdy', p_from: '2026-11-23', p_to: '2026-11-29', p_tz: 'America/New_York' }]);
+
+      // A column for every hour, the ones with nothing included.
+      const columns = page.locator('#pdHours .pd-col');
+      await expect(columns).toHaveCount(24);
+      await expect(columns.nth(21)).toHaveAttribute('aria-label', '9 PM – 10 PM: 500 plays');
+      await expect(columns.nth(3)).toHaveAttribute('aria-label', '3 AM – 4 AM: 0 plays');
+      await expect(columns.nth(23)).toHaveAttribute('aria-label', '11 PM – 12 AM: 0 plays');
+      const heights = await page.locator('#pdHours .pd-colbar').evaluateAll((bars) => bars.map((bar) => bar.getBoundingClientRect().height));
+      expect(heights[3]).toBe(0);
+      expect(heights[21]).toBeGreaterThan(heights[6]);
+      await expect(page.locator('#pdHoursNote')).toHaveText('Hours are in your own time zone: Eastern Time');
+      // The days' chart beside it is still the days'.
+      await expect(page.locator('#pdChart .pd-col')).toHaveCount(7);
+
+      await columns.nth(6).focus();
+      await expect(page.locator('#pdHours .pd-tip')).toContainText('6 AM – 7 AM');
+      await expect(page.locator('#pdHours .pd-tip')).toContainText('310 plays');
+      await page.click('#pdHoursToggle');
+      await expect(page.locator('#pdHours')).toBeHidden();
+      await expect(page.locator('#pdHoursTable tbody tr')).toHaveCount(24);
+      await expect(page.locator('#pdHoursTable tbody tr').nth(21)).toContainText('9 PM – 10 PM');
+      await expect(page.locator('#pdHoursTable tbody tr').nth(21)).toContainText('500');
+      await expect(page.locator('#pdChart')).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+
+    test('a database that does not know the reader\'s time zone is said to have answered in Israel\'s', async ({ page }) => {
+      await open(page, { audience: { ...AUDIENCE, tz: 'Asia/Jerusalem' } });
+      await expect(page.locator('#pdHoursNote')).toHaveText('Hours are in Israel time.');
+    });
+
+    test('the kinds of device, the most played first and the unrecorded last', async ({ page }) => {
+      await open(page, { audience: AUDIENCE });
+      expect(await rows(page, 'Device')).toEqual([
+        'iPhone 520 42%',
+        'Windows computer 310 25%',
+        'Android phone 150 12%',
+        'Mac 60 5%',
+        'Not recorded 200 16%',
+      ]);
+      await expect(page.locator('#pdAudienceNote')).toContainText('The kind of device and the country are counted from Nov 25, 2026; earlier plays show as not recorded.');
+    });
+
+    test('the countries by name, the small ones together, and no more than eight by name', async ({ page }) => {
+      await open(page, { audience: AUDIENCE });
+      expect(await rows(page, 'Country')).toEqual([
+        'United States 700 56%',
+        'Israel 220 18%',
+        'United Kingdom 60 5%',
+        'Other countries 60 5%',
+        'Not recorded 200 16%',
+      ]);
+      await expect(page.locator('#pdAudienceNote')).toContainText('A country is named once three different devices there have listened in the month.');
+
+      const many = ['US', 'IL', 'GB', 'CA', 'AU', 'ZA', 'FR', 'BE', 'MX', 'BR'].map((country, index) => ({ country, plays: 100 - index, seconds: 600 }));
+      await page.evaluate((audience) => { window.__PARTNER_AUDIENCE__ = audience; }, { ...AUDIENCE, countries: [...many, { country: 'other', plays: 5, seconds: 60 }] });
+      await page.click('[data-range="30"]');
+      await expect(split(page, 'Country').locator('.pd-split-row')).toHaveCount(9);
+      const shown = await rows(page, 'Country');
+      expect(shown[7]).toContain('Belgium 93');
+      // Mexico's 92 and Brazil's 91, with the 5 the database would not name.
+      expect(shown[8]).toContain('Other countries 188');
+    });
+
+    test('before any device or country was written, the cards say there is nothing yet', async ({ page }) => {
+      await open(page, { audience: { ...AUDIENCE, since: null, devices: {}, countries: [], hours: [] } });
+      await expect(split(page, 'Device')).toContainText('No plays in these days.');
+      await expect(split(page, 'Country')).toContainText('No plays in these days.');
+      await expect(page.locator('#pdHours')).toContainText('No plays in these days.');
+      await expect(page.locator('#pdAudienceNote')).toContainText('counted from now on');
+    });
+
+    test('a database that cannot say yet leaves the rest of the dashboard as it was', async ({ page }) => {
+      const errors = failOnPageError(page);
+      await open(page);
+      await expect(page.locator('.pd-tile-value').first()).toHaveText('1,240');
+      await expect(page.locator('#pdHoursCard')).toBeHidden();
+      await expect(page.locator('#pdAudienceNote')).toBeHidden();
+      await expect(page.locator('.pd-split')).toHaveCount(5);
+      await expect(page.locator('#pdError')).toBeHidden();
+      // And shows them once it can.
+      await page.evaluate((audience) => { window.__PARTNER_AUDIENCE__ = audience; }, AUDIENCE);
+      await page.click('[data-range="30"]');
+      await expect(page.locator('#pdHoursCard')).toBeVisible();
+      await expect(page.locator('.pd-split')).toHaveCount(7);
+      expect(errors).toEqual([]);
+    });
+
+    test('in Hebrew: the hours as a clock shows them, and the countries by their Hebrew names', async ({ page }) => {
+      const errors = failOnPageError(page);
+      await open(page, { lang: 'he', audience: { ...AUDIENCE, tz: 'asked' } });
+      await expect(page.locator('#pdHoursTitle')).toHaveText('השמעות לפי שעה ביום');
+      await expect(page.locator('#pdHours .pd-col').nth(21)).toHaveAttribute('aria-label', '21:00 – 22:00: 500 השמעות');
+      await expect(page.locator('#pdHoursNote')).toContainText('השעות הן לפי אזור הזמן שלך:');
+      expect(await rows(page, 'מכשיר')).toContain('אייפון 520 42%');
+      expect(await rows(page, 'מדינה')).toEqual(expect.arrayContaining(['ארצות הברית 700 56%', 'ישראל 220 18%', 'מדינות אחרות 60 5%', 'לא נרשם 200 16%']));
+      const english = await page.locator('#pdOverview').evaluate((panel) => {
+        const left = [];
+        const walker = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.parentElement.closest('[hidden], [translate="no"], script, style')) continue;
+          const text = node.textContent.trim();
+          if (/[A-Za-z]{3,}/.test(text) && !/DafSync|CSV|MDY|YouTube/.test(text)) left.push(text);
+        }
+        return left;
+      });
+      expect(english).toEqual([]);
+      expect(errors).toEqual([]);
+    });
   });
 
   test('signing out closes the dashboard', async ({ page }) => {

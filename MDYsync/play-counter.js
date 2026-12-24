@@ -9,12 +9,14 @@
 // in one tab: a reload, or coming back to the shiur later in the same tab,
 // carries on the play it began.
 //
-// What is sent (record_play, supabase/migrations/20261129200000_shiur_plays.sql):
-// which shiur, where it plays from (the maggid's own server or YouTube), the
-// counters, and a random number this device makes for itself and replaces
-// every month, which only lets distinct devices be counted. Nothing says who
-// is listening: no account (a signed-in learner's plays are not tied to it),
-// no name, no address.
+// What is sent (record_play, supabase/migrations/20261129200000_shiur_plays.sql
+// and 20261224150000_play_audience.sql): which shiur, where it plays from (the
+// maggid's own server or YouTube), the counters, the kind of device this is
+// (one of seven words: an iPhone, a Windows computer...), and a random number
+// this device makes for itself and replaces every month, which only lets
+// distinct devices be counted. Nothing says who is listening: no account (a
+// signed-in learner's plays are not tied to it), no name, no address. The
+// database notes the country the request came from, and nothing finer.
 //
 // Not counted: a file or link of the visitor's own (only a published shiur
 // is), an admin's listening, and a browser driven by a program.
@@ -71,6 +73,21 @@
       return id;
     } catch { return null; }
   }
+
+  // What this is being played on, in one of the seven words record_play() keeps.
+  // An iPad says it is a Mac; a Mac has no touch screen.
+  function deviceKind(nav = navigator) {
+    const agent = String(nav.userAgent || '');
+    if (/iPhone|iPod/.test(agent)) return 'iphone';
+    if (/iPad/.test(agent) || (/Macintosh/.test(agent) && nav.maxTouchPoints > 1)) return 'ipad';
+    if (/Android/.test(agent)) return /Mobile/.test(agent) ? 'android_phone' : 'android_tablet';
+    if (/Windows/.test(agent)) return 'windows';
+    if (/Macintosh|Mac OS X/.test(agent)) return 'mac';
+    return 'other';
+  }
+  // A database that has not yet learned to take the device (PGRST202: no such
+  // function with these names) is sent the play without it from then on.
+  let sendDevice = true;
 
   // The published shiur that is on, and where its sound is coming from.
   function shiurOn() {
@@ -154,7 +171,9 @@
     play.reportedAt = at;
     keep(play);
     const recorded = play.kind !== 'live';
+    const withDevice = sendDevice;
     auth().client.rpc('record_play', {
+      ...(withDevice ? { p_device: deviceKind() } : {}),
       p_id: play.id,
       p_maggid: play.maggid,
       p_tractate: play.tractate,
@@ -173,8 +192,9 @@
     }).then(({ error }) => {
       if (!error) return;
       // Refused as not a play (a shiur the counter does not know): not sent again.
-      if (error.code === '22023') play.refused = true;
-      else play.dirty = true;
+      if (error.code === '22023') { play.refused = true; return; }
+      play.dirty = true;
+      if (withDevice && error.code === 'PGRST202') { sendDevice = false; report(at); }
     }, () => { play.dirty = true; });
   }
 
@@ -182,5 +202,5 @@
   window.addEventListener('pagehide', () => report());
   document.addEventListener('visibilitychange', () => { if (document.hidden) report(); });
   // For the tests, which stop the timer and move the clock themselves.
-  window.dafPlayCounter = { tick, report, timer, play: () => now };
+  window.dafPlayCounter = { tick, report, timer, play: () => now, deviceKind };
 })();

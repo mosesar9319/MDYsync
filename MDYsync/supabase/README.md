@@ -35,6 +35,7 @@ directly the way a caller bypassing the UI would.
 | `tests/live_chaburah.sql` | The same for Cloud Chaburah Live. |
 | `tests/shiur_plays.sql` | The play counter: what `record_play()` accepts and refuses, who can read what, and the totals the roll-up works out. |
 | `tests/partner_dashboard.sql` | The partner dashboard: who is a partner, who can read a report, and that it holds that partner's numbers only and the right ones. |
+| `tests/play_audience.sql` | The hours, devices and countries of a partner's plays: that a play is written with the kind of device and the country and nothing finer, who can read the totals, that they are right, and that a country with fewer than three devices is never named. |
 | `run-tests.sh` | Applies baseline + seed + every migration, then runs the suites. |
 
 ## Running locally
