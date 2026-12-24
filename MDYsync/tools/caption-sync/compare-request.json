@@ -1,0 +1,6 @@
+[
+ {"name": "English Arachin 27", "id": "7EBZO2lptXU", "refs": ["Arakhin 26b", "Arakhin 27a", "Arakhin 27b"], "variant": "regular", "language": "en"},
+ {"name": "Hebrew Arachin 21", "id": "fL8sXAtEo64", "refs": ["Arakhin 20b", "Arakhin 21a", "Arakhin 21b"], "variant": "regular", "language": "he"},
+ {"name": "English Chazarah Arachin 20", "id": "KQm08s32TEM", "refs": ["Arakhin 19b", "Arakhin 20a", "Arakhin 20b"], "variant": "chazarah", "language": "en"},
+ {"name": "Hebrew Chazarah Arachin 22", "id": "YaaXWBfSXh0", "refs": ["Arakhin 21b", "Arakhin 22a", "Arakhin 22b"], "variant": "chazarah", "language": "he"}
+]
