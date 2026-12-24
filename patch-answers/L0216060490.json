@@ -1,0 +1,515 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216060490",
+ "shiur": "R' Sruly Bornstein, Eruchin 33",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    272,
+    272
+   ],
+   "heard": [
+    493,
+    495
+   ],
+   "kind": "explained",
+   "confidence": 0.72,
+   "why": "'You have to say' introduces the answer, as אלא does"
+  },
+  {
+   "daf": [
+    374,
+    374
+   ],
+   "heard": [
+    1832,
+    1832
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'וכתב' is והא כתיב run together"
+  },
+  {
+   "daf": [
+    391,
+    391
+   ],
+   "heard": [
+    2063,
+    2063
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'השל' right before משגלו is השתא"
+  },
+  {
+   "daf": [
+    403,
+    404
+   ],
+   "heard": [
+    2226,
+    2228
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'The pasuk says' for דכתיב ביה"
+  },
+  {
+   "daf": [
+    407,
+    407
+   ],
+   "heard": [
+    2231,
+    2231
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'כאחו' is כאחד"
+  },
+  {
+   "daf": [
+    414,
+    415
+   ],
+   "heard": [
+    2523,
+    2534
+   ],
+   "kind": "explained",
+   "confidence": 0.78,
+   "why": "'how is it possible in the times of Ezra they were מנה' is the question הוה מני"
+  },
+  {
+   "daf": [
+    416,
+    416
+   ],
+   "heard": [
+    2580,
+    2581
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'The Tanna' is דתניא"
+  },
+  {
+   "daf": [
+    436,
+    436
+   ],
+   "heard": [
+    2608,
+    2608
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "'ha'aretz' after 'shekol yoshvei' stands where he reads עליה"
+  },
+  {
+   "daf": [
+    444,
+    445
+   ],
+   "heard": [
+    2656,
+    2657
+   ],
+   "kind": "read",
+   "confidence": 0.87,
+   "why": "'הבאים ארצה' after יכול היו עליה is והן מעורבין"
+  },
+  {
+   "daf": [
+    464,
+    465
+   ],
+   "heard": [
+    2697,
+    2698
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'שאינו רב' after ולא בזמן is שהן מעורבין"
+  },
+  {
+   "daf": [
+    474,
+    474
+   ],
+   "heard": [
+    2797,
+    2797
+   ],
+   "kind": "read",
+   "confidence": 0.76,
+   "why": "'לתת שכר' after מנו יובלות is לקדש שמיטין"
+  },
+  {
+   "daf": [
+    505,
+    505
+   ],
+   "heard": [
+    3367,
+    3369
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'The pasuk says' for והכתיב"
+  },
+  {
+   "daf": [
+    541,
+    541
+   ],
+   "heard": [
+    3820,
+    3820
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'V'kasiv' is והכתיב"
+  },
+  {
+   "daf": [
+    555,
+    557
+   ],
+   "heard": [
+    3989,
+    3993
+   ],
+   "kind": "explained",
+   "confidence": 0.87,
+   "why": "'how do you know that' for ומנא לן דהדור"
+  },
+  {
+   "daf": [
+    632,
+    632
+   ],
+   "heard": [
+    4465,
+    4466
+   ],
+   "kind": "read",
+   "confidence": 0.74,
+   "why": "'this משנה', announcing the Mishnah"
+  },
+  {
+   "daf": [
+    699,
+    700
+   ],
+   "heard": [
+    5164,
+    5165
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'תמה ליה' is תלמוד לומר"
+  },
+  {
+   "daf": [
+    756,
+    756
+   ],
+   "heard": [
+    5717,
+    5717
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'לבסטיי' before אחוזה is לשדה"
+  },
+  {
+   "daf": [
+    759,
+    759
+   ],
+   "heard": [
+    5764,
+    5764
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'Kohanim nafka' is לכהנים נפקא"
+  },
+  {
+   "daf": [
+    777,
+    778
+   ],
+   "heard": [
+    6142,
+    6142
+   ],
+   "kind": "read",
+   "confidence": 0.96,
+   "why": "'Amaleh' is אמר ליה run together"
+  },
+  {
+   "daf": [
+    786,
+    786
+   ],
+   "heard": [
+    6335,
+    6339
+   ],
+   "kind": "explained",
+   "confidence": 0.92,
+   "why": "'how do you know that' for מנלן"
+  },
+  {
+   "daf": [
+    807,
+    807
+   ],
+   "heard": [
+    6442,
+    6442
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'V'chas' before 'minah lan' is והתם"
+  },
+  {
+   "daf": [
+    809,
+    809
+   ],
+   "heard": [
+    6486,
+    6487
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "'The Tanya' is דתניא"
+  },
+  {
+   "daf": [
+    818,
+    818
+   ],
+   "heard": [
+    6550,
+    6550
+   ],
+   "kind": "read",
+   "confidence": 0.96,
+   "why": "'tamo leimer' is תלמוד לומר"
+  },
+  {
+   "daf": [
+    853,
+    853
+   ],
+   "heard": [
+    7005,
+    7006
+   ],
+   "kind": "read",
+   "confidence": 0.96,
+   "why": "'Va haya' is והיה"
+  },
+  {
+   "daf": [
+    871,
+    872
+   ],
+   "heard": [
+    7214,
+    7218
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'What do you do with' for למה לי"
+  },
+  {
+   "daf": [
+    917,
+    917
+   ],
+   "heard": [
+    7467,
+    7467
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'אשי' after ותיובתא דרב is אושעיא"
+  },
+  {
+   "daf": [
+    939,
+    939
+   ],
+   "heard": [
+    7580,
+    7580
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'Says the Mishnah'"
+  },
+  {
+   "daf": [
+    962,
+    962
+   ],
+   "heard": [
+    7853,
+    7853
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'Says the Gemara'"
+  },
+  {
+   "daf": [
+    963,
+    963
+   ],
+   "heard": [
+    7854,
+    7854
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'תנא רבנן' is תנו רבנן"
+  },
+  {
+   "daf": [
+    991,
+    991
+   ],
+   "heard": [
+    7947,
+    7947
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'וקאמר, how is that' is וכמה"
+  },
+  {
+   "daf": [
+    996,
+    996
+   ],
+   "heard": [
+    7967,
+    7967
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'שני חצרות' is שתי חצירות"
+  },
+  {
+   "daf": [
+    1022,
+    1022
+   ],
+   "heard": [
+    8191,
+    8191
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'Mishnah weiter'"
+  },
+  {
+   "daf": [
+    1032,
+    1032
+   ],
+   "heard": [
+    8429,
+    8429
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'דכן לוי' is וכן לוי"
+  },
+  {
+   "daf": [
+    1066,
+    1066
+   ],
+   "heard": [
+    8505,
+    8505
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'let's see the Gemara'"
+  },
+  {
+   "daf": [
+    1078,
+    1078
+   ],
+   "heard": [
+    8599,
+    8600
+   ],
+   "kind": "read",
+   "confidence": 0.84,
+   "why": "'אם, אם' before אינו גואל אלא is אימא"
+  },
+  {
+   "daf": [
+    1096,
+    1096
+   ],
+   "heard": [
+    8739,
+    8739
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'כי בתא' is כי בתי"
+  },
+  {
+   "daf": [
+    1101,
+    1101
+   ],
+   "heard": [
+    8767,
+    8768
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'מן הלאון' after אלא לוי is מנלן"
+  },
+  {
+   "daf": [
+    1110,
+    1110
+   ],
+   "heard": [
+    8855,
+    8855
+   ],
+   "kind": "read",
+   "confidence": 0.84,
+   "why": "'אשיגמו על אלווים' is ואשר יגאל מן הלוים"
+  },
+  {
+   "daf": [
+    1112,
+    1112
+   ],
+   "heard": [
+    8876,
+    8876
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "'יכל' is יכול"
+  }
+ ]
+}
