@@ -34,6 +34,7 @@ directly the way a caller bypassing the UI would.
 | `tests/rls_authorization.sql` | The adversarial suite. 133 checks. |
 | `tests/live_chaburah.sql` | The same for Cloud Chaburah Live. |
 | `tests/shiur_plays.sql` | The play counter: what `record_play()` accepts and refuses, who can read what, and the totals the roll-up works out. |
+| `tests/partner_dashboard.sql` | The partner dashboard: who is a partner, who can read a report, and that it holds that partner's numbers only and the right ones. |
 | `run-tests.sh` | Applies baseline + seed + every migration, then runs the suites. |
 
 ## Running locally
