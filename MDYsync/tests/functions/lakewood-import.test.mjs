@@ -145,6 +145,24 @@ test('syncs: only from Eruchin 2 on, not twice, and never past the credit reserv
   assert.deepEqual(r.waiting.map((w) => w.why), ['credits']);
 });
 
+test('waiting shiurim are synced from the newest backwards', () => {
+  const dir = results();
+  const item = (id, title, published, seconds = 3600) => ({ id, title, published, seconds, keys: [] });
+  // In no particular order, as a feed might list them; two on one day go by the hour.
+  const items = [
+    item('L0000000002', 'Eruchin 33', 'Fri, 18 Dec 2026 16:48:10 GMT'),
+    item('L0000000004', 'Temurah 3', 'Tue, 22 Dec 2026 16:49:34 GMT'),
+    item('L0000000001', 'Eruchin 32', 'Fri, 18 Dec 2026 16:11:07 GMT'),
+    item('L0000000003', 'Temurah 2', 'Mon, 21 Dec 2026 15:59:37 GMT'),
+  ];
+  let r = plan({ resultsDir: dir, items, state: { jobs: {} }, balance: { left: 26000 } });
+  assert.deepEqual(r.start.map((i) => i.title), ['Temurah 3', 'Temurah 2', 'Eruchin 33']);
+  assert.deepEqual(r.waiting.map((w) => [w.item.title, w.why]), [['Eruchin 32', 'next hour']]);
+  // Credits for one only: the newest gets them.
+  r = plan({ resultsDir: dir, items, state: { jobs: {} }, balance: { left: RESERVE_CREDITS + estimateCredits(items[1]) } });
+  assert.deepEqual(r.start.map((i) => i.title), ['Temurah 3']);
+});
+
 test('the sync job is sent the feed’s mp3 and Lakewood’s id, no YouTube address', () => {
   const dir = results();
   const { items } = importFeed({ resultsDir: dir, items: feedItems(FEED), lookup });
