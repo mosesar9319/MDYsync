@@ -12,6 +12,39 @@
   <meta name="apple-mobile-web-app-title" content="DafSync">
   <script src="/i18n.js?v=13"></script>
   <script src="/pwa.js" defer></script>
+  <script>
+    // Embed mode (?embed=1): the player inside another site's page, in an
+    // iframe. Only the shiur and the daf show, in every viewing mode -- no
+    // DafSync sidebar, top bar, title or "About this shiur" -- so switching
+    // to Daf on video or Video on daf doesn't bring the whole site into the
+    // frame. A link to another page opens in a new tab instead of inside it.
+    // Set on <html> before the body exists, so the page never flashes the
+    // site around the player. A shiur page (/eruchin/28/stefansky/?embed=1)
+    // hands ?embed=1 on to /player/ with the rest of its address.
+    (function () {
+      var flag = new URLSearchParams(location.search).get('embed');
+      if (flag === null || flag === '0' || flag === 'false') return;
+      document.documentElement.classList.add('embed');
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest && event.target.closest('a[href]');
+        if (!link || link.target || link.getAttribute('href').charAt(0) === '#') return;
+        if (/^(javascript|mailto|tel):/i.test(link.getAttribute('href'))) return;
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }, true);
+    })();
+  </script>
+  <style>
+    html.embed .sidebar,
+    html.embed .topbar,
+    html.embed .mobile-nav,
+    html.embed main > .breadcrumb,
+    html.embed .title-row,
+    html.embed .shiur-about { display: none !important; }
+    html.embed .page { margin-left: 0 !important; min-height: 0; }
+    html.embed main { padding-top: 10px; }
+    html.embed body { padding-bottom: 0 !important; }
+  </style>
   <meta name="theme-color" content="#f4f7fb">
   <meta name="description" content="Watch a Daf Yomi shiur while following along inside the daf.">
   <title>DafSync — Shiur Player</title>
@@ -2143,9 +2176,9 @@
   <script src="../vendor/supabase-js.min.js"></script>
   <script src="../auth.js"></script>
   <script src="../mdy-files.js?v=1" defer></script>
-  <script src="../app.js?v=202ea" defer></script>
-  <script src="../live-captions.js?v=4" defer></script>
-  <script src="../account-features.js?v=202c" defer></script>
+  <script src="../app.js?v=202ec" defer></script>
+  <script src="../live-captions.js?v=5" defer></script>
+  <script src="../account-features.js?v=202d" defer></script>
   <script src="../learning-tracker.js?v=1" defer></script>
   <script src="../play-counter.js?v=1" defer></script>
   <script src="../notes-format.js" defer></script>

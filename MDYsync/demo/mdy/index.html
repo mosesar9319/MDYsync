@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<meta property="og:title" content="DafSync demo: the synced daf on an MDY shiur page">
+<meta property="og:description" content="A demo for discussion: R' Eli Stefansky's chazarah on Arachin 28, with each line of the daf lit up as he reads it.">
+<meta property="og:image" content="https://dafsync.com/demo/mdy/preview-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<title>DEMO: DafSync player on an MDY daf page (concept, not a real page)</title>
+<!--
+  DEMO for a pitch conversation. This is NOT an MDY (Mercaz Daf Yomi) page
+  and is not affiliated with or endorsed by MDY. The layout is sketched from
+  scratch after mdydaf.com/daf; no MDY code is used. MDY's logo (embedded
+  below) was added at Moshe's request for the pitch. Icons are Lucide
+  (ISC licence); shiur thumbnails load from MDY's public CDN through dafsync.com.
+  The player slot loads the live DafSync shiur page for R' Eli Stefansky's
+  chazarah on Arachin 28 in embed mode (?embed=1), so it needs an internet
+  connection. Playing it counts in MDY's play numbers on dafsync.com.
+  Layout: wide player by default; add #column to the address for the player
+  squeezed into MDY's own video column instead.
+-->
+<style>
+  :root {
+    --navy: #001731; --primary: #0b5fae; --cta: #005fcb; --muted: #5c6c81;
+    --line: #e3e8ef; --gold: #c99734; --banner: 30px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; color: var(--navy); background: #fff; font-size: 14px; }
+  a { color: inherit; text-decoration: none; }
+  .ic { width: 20px; height: 20px; flex: none; }
+
+  /* ---- Mockup notice (always visible) ---- */
+  .mock-banner {
+    position: sticky; top: 0; height: var(--banner); z-index: 60;
+    background: repeating-linear-gradient(135deg, #b42318 0 14px, #c4321f 14px 28px);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font: 700 12.5px/1 system-ui, sans-serif; letter-spacing: .02em;
+  }
+  .mock-banner span { font-weight: 500; opacity: .92; margin-left: 6px; }
+
+  /* ---- Top strip + header ---- */
+  .strip { background: #0c1a2e; color: #e8edf4; height: 40px; font-size: 13px; }
+  .strip .in { max-width: 1440px; margin: 0 auto; height: 100%; display: flex; align-items: center; padding: 0 60px 0 92px; gap: 14px; }
+  .strip .ic { width: 15px; height: 15px; color: #c9d3e0; }
+  .strip .grp { display: flex; align-items: center; gap: 14px; }
+  .strip .sep { width: 1px; height: 14px; background: #3a4a60; }
+  .strip .ann { flex: 1; text-align: center; color: #f2c14e; font-weight: 600; font-size: 11.5px; letter-spacing: .04em; }
+  .strip .opt { display: flex; align-items: center; gap: 5px; }
+  .strip .opt .ic.sm { width: 13px; height: 13px; }
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .in { max-width: 1440px; margin: 0 auto; height: 92px; display: flex; align-items: center; padding: 0 48px; }
+  .logo { height: 64px; width: auto; display: block; }
+  .logo-stand { width: 156px; height: 60px; border: 1.5px dashed #b7c2d0; border-radius: 10px; display: grid; place-items: center; color: #8a97a8; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+  nav.main { display: flex; gap: 33px; margin: 0 auto; font-size: 18px; font-weight: 500; padding-left: 70px; }
+  .hdr-r { display: flex; align-items: center; gap: 22px; }
+  .lang { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 13px; }
+  .hdr-r .ic { width: 18px; height: 18px; }
+  .mymdy { background: var(--cta); color: #fff; font-weight: 600; font-size: 16px; padding: 10px 16px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,95,203,.3); }
+
+  /* ---- Body ---- */
+  .shell { display: flex; padding-left: 8px; padding-right: 8px; }
+  aside.side { width: 200px; flex: none; border-right: 1px solid var(--line); padding: 22px 12px 24px 12px; display: flex; flex-direction: column; min-height: 900px; }
+  .nav { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .nav.on { color: var(--muted); }
+  .nav .ic { width: 20px; height: 20px; }
+  .side .collapse { margin-top: auto; margin-bottom: 0; position: relative; top: -130px; }
+  main { flex: 1; min-width: 0; padding: 24px 16px 40px 28px; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 325px; column-gap: 24px; }
+  .datel { display: flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 600; font-size: 14px; }
+  .datel .ic { width: 15px; height: 15px; }
+  .titlerow { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 4px; }
+  h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+  h1 em { font-style: normal; color: var(--primary); }
+  .opendaf { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 700; font-size: 14px; white-space: nowrap; padding-bottom: 10px; }
+  .opendaf .ic { width: 15px; height: 15px; }
+
+  /* MDY's own shiur switcher, kept above the player */
+  .switcher { display: inline-flex; gap: 2px; padding: 4px; margin: 14px 0 10px; border-radius: 12px; background: #1b2433; }
+  .switcher span { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.72); }
+  .switcher span.on { background: #fff; color: #000; }
+  .switcher .ic { width: 15px; height: 15px; }
+
+  .player { position: relative; border-radius: 16px; overflow: hidden; background: #050a13; box-shadow: 0 10px 28px rgba(0,23,49,.18); aspect-ratio: 1.72; width: 80%; }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* One narrow note in the empty strip above the daf's zoom bar, so it covers none of the daf. */
+  .callout {
+    position: absolute; z-index: 3; pointer-events: none;
+    background: #fffbe6; color: #3a2e00; border: 1.5px solid #f5b800; border-radius: 6px;
+    font: 600 12px/1 system-ui, sans-serif; padding: 5px 10px; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  .callout b { font-size: 9.5px; letter-spacing: .12em; color: #a07a00; margin-right: 6px; }
+  .callout.c2 { left: calc(50% + 14px); top: 97px; font-size: 11px; padding: 4px 8px; }
+  .callout.c2 b { font-size: 9px; letter-spacing: .08em; margin-right: 5px; }
+  .notes-off .callout { display: none; }
+
+  .btns { display: flex; gap: 8px; margin-top: 16px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 500; }
+  .pill .ic { width: 15px; height: 15px; }
+  .tabs { display: flex; gap: 8px; margin-top: 16px; align-items: center; }
+  .tab { height: 38px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+  .tab.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab small { background: #eef3f9; color: var(--primary); border-radius: 999px; padding: 1px 6px; font-size: 11px; }
+  .tab.exp { margin-left: auto; color: var(--muted); }
+  .tab .ic { width: 15px; height: 15px; }
+
+  /* ---- Right column cards ---- */
+  .rc { display: flex; flex-direction: column; gap: 16px; }
+  .box { border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(0,23,49,.04); }
+  .live { display: flex; align-items: center; gap: 12px; padding: 16px 14px; }
+  .live .bub { width: 34px; height: 34px; border-radius: 50%; background: #eaf1fa; color: var(--primary); display: grid; place-items: center; flex: none; }
+  .live .bub .ic { width: 16px; height: 16px; }
+  .live p { margin: 0; color: var(--muted); font-weight: 600; font-size: 13px; line-height: 1.35; }
+  .live b { display: block; color: var(--navy); font-size: 16px; margin-top: 2px; }
+  .zoom { margin-left: auto; background: var(--primary); color: #fff; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 13px; line-height: 1.25; }
+  .picker { padding: 14px; }
+  .picker .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .picker h6 { margin: 0 0 6px; text-align: center; font-size: 12px; letter-spacing: .05em; color: var(--muted); font-weight: 700; }
+  .picker ul { list-style: none; margin: 0; padding: 4px; border: 1px solid var(--line); border-radius: 10px; text-align: center; }
+  .picker li { height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .picker li.far { opacity: .45; }
+  .picker li.sel { border: 2px solid var(--primary); background: #f2f6fc; border-radius: 8px; color: var(--primary); font-weight: 700; font-size: 15px; }
+  .picker li i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .openbtn { margin-top: 12px; height: 46px; border-radius: 999px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14px; }
+  .openbtn .ic { width: 15px; height: 15px; }
+  .today { margin-top: 8px; text-align: center; font-size: 12px; font-weight: 600; color: var(--gold); }
+  .today::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-right: 6px; }
+  .link { display: flex; align-items: center; gap: 12px; padding: 16px 14px; }
+  .link .bub { width: 34px; height: 34px; border-radius: 50%; background: #eaf1fa; color: var(--primary); display: grid; place-items: center; flex: none; }
+  .link .bub .ic { width: 17px; height: 17px; }
+  .link b { display: block; font-size: 15px; }
+  .link span { color: var(--muted); font-size: 13px; }
+  .link > .ic { margin-left: auto; width: 16px; height: 16px; color: var(--muted); }
+  .streak { border-radius: 16px; background: linear-gradient(135deg, #0c56ad, #103e7c); color: #fff; padding: 18px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 15px; line-height: 1.5; box-shadow: 0 6px 18px rgba(11,95,174,.3); }
+  .streak .ic { color: var(--gold); width: 22px; height: 22px; }
+  .streak .su { background: #fff; color: var(--primary); border-radius: 50%; width: 56px; height: 56px; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; text-align: center; line-height: 1.2; }
+
+  /* ---- Latest shiurim ---- */
+  h2 { font-size: 20px; font-weight: 800; letter-spacing: -.01em; margin: 40px 0 12px; }
+  .latest { display: flex; gap: 18px; overflow: hidden; }
+  .latest .card { flex: 1 1 0; min-width: 0; }
+  .card { width: 238px; flex: none; }
+  .card .th { aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #dfe5ec; }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card b { display: block; margin-top: 10px; font-size: 14px; }
+  .card span { color: var(--muted); font-size: 12px; }
+
+  .mock-explain { margin-top: 30px; border: 1px dashed #c7cfd8; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.55; color: #4b5563; background: #fafbfc; }
+  .mock-explain b { color: #b42318; }
+  kbd { font: 600 11px system-ui; border: 1px solid #cbd3dc; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: #fff; }
+
+  footer { margin-top: 60px; border-top: 1px solid var(--line); }
+  footer .in { max-width: 1440px; margin: 0 auto; padding: 36px 48px 40px; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 20px; font-size: 14px; color: var(--muted); }
+  footer h5 { margin: 0 0 14px; color: var(--navy); font-size: 13px; letter-spacing: .08em; }
+  footer .in div a { display: block; margin-bottom: 11px; }
+  footer .tag { color: var(--navy); font-weight: 600; margin-top: 12px; }
+  .appbar { background: #1146c6; color: #fff; }
+  .appbar .in { color: #fff; max-width: 1000px; margin: 0 auto; padding: 26px 20px; display: flex; align-items: center; }
+  .appbar b { font-size: 17px; } .appbar p { margin: 4px 0 0; opacity: .85; font-size: 13px; }
+  .appbar .st { margin-left: auto; display: flex; gap: 10px; }
+  .appbar .st span { background: #000; border: 1px solid #555; border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+  .copy { max-width: 1440px; margin: 0 auto; padding: 16px 48px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+
+  /* ---- Layout A (default): the player runs the full width of the page body ---- */
+  .wide .player-slot { grid-column: 1 / -1; }
+  .wide .rc { grid-column: 2; grid-row: 3; }
+  .below { grid-column: 1; }
+  .wide .top-right { grid-column: 2; grid-row: 1; }
+  /* ---- Layout B (#column): the player squeezed into MDY's own video column ---- */
+  .column .player-slot { grid-column: 1; }
+  .column .rc { grid-column: 2; grid-row: 2 / span 2; margin-top: 16px; }
+  .column .player { aspect-ratio: auto; height: 1060px; width: auto; }
+  .column .callout.c2 { left: calc(50% + 12px); top: 96px; font-size: 10.5px; padding: 4px 7px; }
+  .column .callout.c2 b { display: none; }
+
+  /* ---- Phone layout: follows MDY's own phone page (menu as a bottom tab bar, one column) ---- */
+  .burger { display: none; }
+  .slot-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 80%; margin: 14px 0 10px; }
+  .k-tap { display: none; }
+  @media (hover: none), (pointer: coarse) { .k-click { display: none; } .k-tap { display: inline; } }
+  .m-note i { font-style: normal; color: #c9a100; margin: 0 7px; }
+  .slot-head .switcher { margin: 0; }
+  .m-note {
+    background: #fffbe6; color: #3a2e00; border: 1.5px solid #f5b800; border-radius: 6px;
+    font: 600 12px/1.45 system-ui, sans-serif; padding: 6px 11px; min-width: 0; align-self: stretch;
+  }
+  .m-note b { font-size: 9.5px; letter-spacing: .1em; color: #a07a00; margin-right: 6px; }
+  .notes-off .m-note { visibility: hidden; }
+  .column .slot-head { width: auto; }
+  @media (max-width: 760px) {
+    body { padding-bottom: 64px; }
+    .mock-banner { font-size: 11px; height: 26px; }
+    .mock-banner span { display: none; }
+    .strip { height: auto; }
+    .strip .in { flex-wrap: wrap; padding: 8px 14px 6px; gap: 6px 14px; justify-content: space-between; }
+    .strip .opt-txt { display: none; }
+    .strip .ann { order: 3; flex-basis: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; font-size: 11px; }
+    header.top .in { height: 72px; padding: 0 14px; gap: 12px; }
+    .logo { height: 46px; }
+    nav.main { display: none; }
+    .hdr-r { margin-left: auto; gap: 14px; }
+    .mymdy { font-size: 14px; padding: 9px 14px; }
+    .burger { display: block; width: 24px; height: 24px; }
+    .shell { display: block; padding: 0; }
+    aside.side {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; width: auto; min-height: 0;
+      flex-direction: row; justify-content: space-around; padding: 6px 2px 8px;
+      border-right: 0; border-top: 1px solid var(--line); background: rgba(255,255,255,.97);
+    }
+    .nav { flex-direction: column; gap: 3px; padding: 4px 2px; margin: 0; font-size: 10.5px; font-weight: 500; border-radius: 8px; min-width: 0; }
+    .nav span { max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav .ic { width: 21px; height: 21px; }
+    .side .collapse { display: none; }
+    main { padding: 18px 14px 30px; }
+    .grid { display: flex; flex-direction: column; }
+    .below { display: contents; }
+    .hd { order: 1; } .player-slot { order: 2; } .btns { order: 3; } .tabs { order: 4; }
+    .top-right { order: 5; margin-top: 22px; } .rc { order: 6; margin-top: 16px; }
+    .below h2 { order: 7; } .latest { order: 8; } .mock-explain { order: 9; }
+    .titlerow { flex-direction: column; align-items: flex-start; gap: 6px; }
+    h1 { font-size: 23px; }
+    .opendaf { padding-bottom: 0; }
+    .switcher { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .switcher span { white-space: nowrap; font-size: 13px; padding: 6px 10px; }
+    /* The DafSync player stacks the video over the daf on a phone */
+    .player, .column .player { aspect-ratio: auto; width: auto; height: 640px; border-radius: 14px; }
+    .slot-head { width: auto; flex-direction: column; align-items: stretch; gap: 8px; }
+    .m-note { margin-left: 0; font-size: 11.5px; padding: 5px 9px; }
+    .m-note b { display: block; margin-bottom: 2px; }
+    .m-note i { display: none; }
+    .m-note > span { display: block; padding-left: 11px; position: relative; }
+    .m-note > span::before { content: "•"; position: absolute; left: 0; color: #c9a100; }
+    .notes-off .m-note { display: none; }
+    .btns, .tabs { flex-wrap: wrap; }
+    .latest { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .latest .card { flex: 0 0 72%; scroll-snap-align: start; }
+    .mock-explain kbd, .mock-explain .key { display: none; }
+    footer .in { grid-template-columns: 1fr 1fr; padding: 28px 16px; }
+    footer .in > div:first-child { grid-column: 1 / -1; }
+    .appbar .in { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .appbar .st { margin-left: 0; }
+    .copy { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body class="wide">
+<div class="mock-banner">DEMO &middot; DafSync concept for discussion <span>&middot; Not an MDY page, not affiliated with or endorsed by Mercaz Daf Yomi</span></div>
+
+<div class="strip"><div class="in">
+  <div class="grp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span class="sep"></span><span class="opt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="opt-txt"> Locations</span></span><span class="sep"></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg><span class="sep"></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg></div>
+  <div class="ann">INTRODUCING SHIDDUCH PLATFORM, AN INITIATIVE OF THE MDY COMMUNITY</div>
+  <div class="grp"><span class="opt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg> EN <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span><span class="sep"></span><span class="opt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" x2="12" y1="2" y2="22"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> USD <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span><span class="sep"></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"></path><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"></path><circle cx="18" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg></div>
+</div></div>
+<header class="top"><div class="in">
+  <img class="logo" src="data:image/webp;base64,UklGRnoNAABXRUJQVlA4WAoAAAAIAAAAeAAAUQAAVlA4IJoMAADwMwCdASp5AFIAPjESiEMiISEWqs6QIAMEtIBqSiCn8r7T/6T+M37dewv4l84/Rvxy/qP/K/z/BL/2HkZ+un1r+w/sb+X/xX/Ofxu82/il/C/kV+QH2Bfif8X/qn5Afuz/s/bn2jucftV6gXrL8s/sn4+f1X9tPRr9CPqh/mfxg+gD+P/zn+/flJ/e//b81/7fwoPsn+x9gD+T/0v/If4790f8b9Kf7B/kP8H+4f9m///vE/KP61/kf7n+4X+I///4Cfxj+Wf4D+xf5v/ef3v/9f9H7gPXT+1XsVfqSk1rN3QNRkwz8n5lDZ59i63Wykly28lugIfF7B88apyqUHYQFxCxa2xbil6Kmpv5DS6J2V2YGFTCjYCI6v6YRyN2lXRBHBxAZbjDKRofolH8DzU63ZuMOjkkXvKod3MiOKose1c04+b5o3V+6uU2NlOkzrvwfXz7gVs3n54xd/XOLYKUM1bM/s0ssS/7AisGr43shIYkEsIefTymcFFpRvDoDiFD3U2eVvoFRfpb67LxNUDZRgx2n6Wsu3DaxqOpM6u7XS+A7QgLEnMAAP7/mIFfqj3azRxpwZCxwC8b9p6OYDiLbd6Rm5g2RRZINUEblrbHtEKI88+yDT/jLcUZJGu7xPmYVHD9jQg/Ka+YZ9XFRQPI/BGBIAJtTZl2aT/6M/G3dNrFKrhVP/0uxLVCdsaHz6ncoq2NE9bpJQMBA+J0qJMNgz2YVnSZ7py/3xnaTaG+qRbbzB/rP3gM6op6NSsgd/G4k7fsPWohcsoOXCngBL2g5npW8ZA4ZvS2rR3KpVgK5tir4uBNKuwx6lZPqU14N+FWKNMAeIRDTsGCTmjQ/PTQVXfZ0H/DwjYcettX6nGv0HaENKp8Myf/hma2BfW0Ssfj6/5SloGdIqTFs6wSRacgkJzmm3g/cNfRx/jsDbjVUw6qdMvts/I2u5Oy1T0r5d01ube/hZMzuAIACh4sgBgv98sImvbA3BstNJt9v6aMCibZ1Bjh+BWT+Sv5RnZYWxE0hEGGCy5lo3G5VX7ncu0P7Jfxc35cjzdziyHal8ybdD0Z9W/Gly/j2k3b+H+F2cev+KOxIRlhjrX/ysBfSOnd4mG4XW662tOdmWHZLL/VzXH4Ps9kVp+RggaaWpFmR4n4zMKibS+x4x3NubINjMul7MwgeD3BhmzcnNDqyxyqRABCHZB1d7MUW6tged78RPjgLJYj9Z37K9LJvtpA3kgyrdEEJVsLnNQeI+3nXDSpVPQ7zOnLSZ2eb0MYPZukCOYEbsd4LK2K2NUDuCBJGLysC/gUfGFLOFDArA00LTz4pWDeI7oIccQGC3W1k+/MMmXMDoVBs9EtheqyS+xfWG0yfh6tC08HV0Ld307lQg+6rGz4Obkyg1n5/m+AscaZoDcpw4JEB2tNULbhTn43Y7RA0mUPByjQqzuvLe74DbjxQPZGcRAXXDYDkkBRJPqzjDSU3AX4um08qWHaTBYOHMxjuyMZmYmYj60HawLSlO1XpdvorO7ewm2HHRjfEJ3vpTTzCS0g27gpKGjpWmsexiR2bU3FqVNHD2+LVqCi7oSn/h4iDNxH7ZZgvtlfcIcZ7gjXIgvS9P6Z3ec1gDl2yFiNhTKMcsYPdAQnap/alUym1k78PdlKnoATtCDCrGDAsdvqZgr1tzPUqId93q8uCOC1juLSLrCyu2tH1U6FUceCI+i5q+tSB7r65QpeY1AU6exqxG4G6uN7FMjoAYbup9hQqv5pDqsXujXI6W2bRyRe4+8aFJvXg2r+Wkoeztq1FPN3mtuX0H3iQ+QptAwrRjDGOhjKBDC6X4rwq3HElCSV0eaW2s53Z3wGL1k5gkKtfVaXDzp+KWJD9rQL/EME1O7AK5GsVum8t1nEluOJ9KYbW6yn93/2PBG8WvsjLFG3XYpM2EauDrd7PV/IcfSSHrTgkhTFQ8X/e/w0Cxewo1FpYde9olQmDpnXaC1RrCl6JJML8EWhBXt/Q5t8RFqwPNHXG/XX5i1fO5af1uVcSNTal56wlaTcK9SvxKwLJMYYNRmQAOKV6qjrFNqZIqsbDZs3dEX9zGoDCrxHjSeW3ciLt8rzDUT982NlVUtcJyVu4f0E1MtmadZUOHFCQIye6Pm8hjs8ysMGN/GaG1X3FyTPQiZm4LRVzYBgIqPJZyC//Qo9ljvQgfP1+hl2eOyOOocPeXl9guKwIRLC4c0vv4uz/v1TUxNBK3CsLNgURTwvAymAGEog63b+yR4OKkPvXbBGUIFhZ1NvPSwIL0ZQUznT8vPMtKj1z9fV7lE0kW4j4kz1XMsL8UVwrLnnIIur5szgisbQA6X/LyliY+5ulrnKcDPcG95WzdVkZ49tjwdOfiQH72fu1CJVgO6pjcgxejwgku/e6ZxZCi+AsSE68kzIAcJxXVxOxUjXidzTY8rDTBzD1vqX3jWVChqiulb/pyo5lnNYMfWgv1wQOto2dVYrNvN07tMgzh2RFfnQVa4BI87yqQxqE/Om95N4xzLOs//TnU9a8Xd41dbT80eff2GP97/UZIMhDesvn13kgjTJWiZZprKiiQP6xOFC1OtEl8rxAWHf4QSbtUpsz7jt4CkOM3XEYU5a3P/HGGUCuyVxVZqx2iUm3PPJG6G40IyA9mnclNmCLCkDjUhi/g5b2pdqCeqE5mtiC+u3LVk6nqgtul0M3WLo61zm2pYlBzXO7QyrpOIlTV9ZNjUc3Ld2x5AvJzGLx1uQHQG2ylRbkfdCqk9AlHlN0nUlktIZ2wE86g56OxRh3KrTRvrWhP9Q7aEKT6n6gi7lhmsrpxuXKTHOrTNwgmq6hg+7OD4vwOTmSxHUU8fpI0qtB/quQ6oO8UytC+/YQekNkdWyYXbMta1RSqXt/1BrVdxyqMd8nkHJCf5VeNOAuLZi+6thAXNvnu6OsBWlLgYvOFe+4eufXvLCD1R9P3dlrEFUrroJgDIGgz3ia41xITpqoANDbKLTFlSO5en6HS50zLhgPR8cZpOXX1O4y5Gsy0v7Gzv/v6QU0wink556B3NDD/0hq6mhQ4JSMLSok4kCxOCg7EsN3kzDSOFVfKBRYTQdQ90WVh7Hh9IaBVWGwUdgSKvhr/9K8BmpQL4SNdORrkkznvgIKn6AwIypDoVSdKv3KgKh0JB2iIs5fpMRh9Jzl/MQaI55lamrHLoxMnr8NqqCzo2DFUta8CbjdJr3Juj/k0YodDHUMUxjTo9mm0/geFiqODT++AqtxhBKxnx8EFSGqtGEkHx048e3WY1Lm9X4Nh62nL/bxTUVxbBtOnRVXyMWivipIDluFr8EeCIl49DLRmNldFp6rOWcI/ffBVema/lvX4K0puIbmJlil68NypDTlSvY0vq3oueUANFKbvCvmR6ER4DrvGnjzrAfAcf5GiechVmOw68F2g+AY4r5hNZCMVkfrAbVn6Zsgtb9yBHUNfdWdDqUgfLtP4074Xxh+M0DXBtrsgSHXXBC/Psl8FV7AzLln9X4FJWwIZJk674lOOzmVYfOYoUt24VeDsVu5k+FUHD9wtnYkdlkOsFtlYGQvHuuCDcTkQMUGFXQPsDsjTX4v7Ty81tuTfrIimd+/yARx5rpAFaA4EXe/3O3+Hj5hG0YX2ZNG2fy+txZRv3Y81cAdxNyaa6EcWLU8wBokPrA2+7ZEYUp6zDdonkyST7gh0bcLiVtIjPcHOHVBqe6UOYF6U8z98qzDXACRmpNVzG//T7JGn64xrcBsi0lhDN8zqWnm0qsqPEktfJl1u/tgDBDKDHZ8P8vbY9sOKg7r0Pln3qy50CpMYdUhDnCmPA/8Eramiptz9Vot/VOtTJH8dMm9RrEHTqrzlkJl8rRDkmkVyNV9r7VKn/XAyCTwQCsoiwGUEcF15V/KVp5LGofry1+WJgDzVV40N/GpWKPeFHOTbpRd63IzsUV73JQnuufP5TjIaM32FYGiRH3mXwHm23Hu91/2h1ny4bKt88HEsNdEuaIZcdiKxaPeaI8OORQ594UjakJ4ckx/3rmNGQ8wWsbUYWah4aS6fFtv/IsmPnpLJQmpBQDSmryAi+x3WDVuqJME3QgTzbvspG59OBQH7X/yLnX9JsgB73hlduWhs2T54jBfOKouksdqPdmLHdxcrUC7C/VSEjDdTgAftt8B3XJIY+u/G7XgC+Ep1wIVJSW2meprhC4YLKhAZtxKACwuiW8AvOiOhPzrvhk0Yp8BJgcN3XPba/aSe0+m0gCysrS/AqE0v26jwJ5l2V1ZnyN/l1EaWzrsscN4bJRRSpxjaSnolP+QMfhsW1bS6gaAAAARVhJRroAAABFeGlmAABJSSoACAAAAAYAEgEDAAEAAAABAAAAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAEwIDAAEAAAABAAAAaYcEAAEAAABmAAAAAAAAAEgAAAABAAAASAAAAAEAAAAGAACQBwAEAAAAMDIxMAGRBwAEAAAAAQIDAACgBwAEAAAAMDEwMAGgAwABAAAA//8AAAKgBAABAAAAeQAAAAOgBAABAAAAUgAAAAAAAAA=" alt="Mercaz Daf Yomi">
+  <nav class="main"><a href="#">Learn</a><a href="#">Sponsor</a><a href="#">About</a><a href="#">Gallery</a><a href="#">Sefer Torah</a><a href="#">Contact</a></nav>
+  <div class="hdr-r"><span class="lang">עברית</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><a class="mymdy" href="#">MY MDY</a><svg class="ic burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></div>
+</div></header>
+
+<div class="shell">
+  <aside class="side">
+    <a class="nav on" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg><span>Today's Daf</span></a><a class="nav" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"></rect><path d="M7 3v18"></path><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"></path></svg><span>Browse</span></a><a class="nav" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg><span>Calendar</span></a><a class="nav" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"></path></svg><span>Charts</span></a><a class="nav" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg><span>Shorts</span></a><a class="nav" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg><span>Extras</span></a><a class="nav" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg><span>My Stats</span></a>
+    <a class="nav collapse" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg><span>Collapse menu</span></a>
+  </aside>
+
+  <main>
+    <div class="grid">
+      <div class="hd">
+        <div class="datel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg> 6 Teves 5787</div>
+        <div class="titlerow">
+          <h1>Continue watching <em>&middot; Arachin Daf 28</em></h1>
+          <a class="opendaf" href="#">Open daf page <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="box live"><div class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"></path><path d="M19.075 4.933a10 10 0 0 1 0 14.134"></path><path d="M4.925 19.067a10 10 0 0 1 0-14.134"></path><path d="M7.753 16.239a6 6 0 0 1 0-8.478"></path><circle cx="12" cy="12" r="2"></circle></svg></div><p>Next live shiur in<b>19:13:21</b></p><a class="zoom" href="#">Join on<br>Zoom</a></div>
+      </div>
+
+      <div class="player-slot">
+        <div class="slot-head">
+          <div class="switcher"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg> Full shiur</span><span class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg> Chazarah</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg> Audio only</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg> Chazarah audio</span></div>
+          <div class="m-note"><b>DEMO</b><span>Each line of the daf lights up as R' Stefansky reads it.</span><i>&middot;</i><span><span class="k-click">Click</span><span class="k-tap">Tap</span> any word to jump the shiur to that moment.</span><i>&middot;</i><span><span class="k-click">Right-click</span><span class="k-tap">Press and hold</span> a word for much more.</span></div>
+        </div>
+        <!-- The player slot: in place of the site's own video player AND its daf viewer -->
+        <div class="player">
+          <iframe id="dafsync"
+            src="/eruchin/28/stefansky/chazarah/?embed=1"
+            title="DafSync player: Arachin 28 chazarah, R' Eli Stefansky, with the synced daf"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="below">
+        <div class="btns"><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg> Mark as watched</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg> Bookmark</span></div>
+        <div class="tabs"><span class="tab">Menukad</span><span class="tab">Charts</span><span class="tab">Gallery + AI <small>15</small></span></div>
+
+        <h2>Latest shiurim</h2>
+        <div class="latest"><a class="card" href="#"><div class="th"><img src="/.netlify/images?url=https%3A%2F%2Fcdn.mdydaf.com%2Fshiur%2Fenglish%2Farachin%2Fthumb%2F28.png&amp;w=480&amp;fm=jpg&amp;q=72" alt=""></div><b>Arachin Daf 28</b><span>Dec 15</span></a><a class="card" href="#"><div class="th"><img src="/.netlify/images?url=https%3A%2F%2Fcdn.mdydaf.com%2Fshiur%2Fenglish%2Farachin%2Fthumb%2F27.png&amp;w=480&amp;fm=jpg&amp;q=72" alt=""></div><b>Arachin Daf 27</b><span>Dec 14</span></a><a class="card" href="#"><div class="th"><img src="/.netlify/images?url=https%3A%2F%2Fcdn.mdydaf.com%2Fshiur%2Fenglish%2Farachin%2Fthumb%2F26.png&amp;w=480&amp;fm=jpg&amp;q=72" alt=""></div><b>Arachin Daf 26</b><span>Dec 13</span></a><a class="card" href="#"><div class="th"><img src="/.netlify/images?url=https%3A%2F%2Fcdn.mdydaf.com%2Fshiur%2Fenglish%2Farachin%2Fthumb%2F25.png&amp;w=480&amp;fm=jpg&amp;q=72" alt=""></div><b>Arachin Daf 25</b><span>Dec 13</span></a><a class="card" href="#"><div class="th"><img src="/.netlify/images?url=https%3A%2F%2Fcdn.mdydaf.com%2Fshiur%2Fenglish%2Farachin%2Fthumb%2F24.png&amp;w=480&amp;fm=jpg&amp;q=72" alt=""></div><b>Arachin Daf 24</b><span>Dec 11</span></a></div>
+
+        <div class="mock-explain">
+          <b>Demo.</b> MDY's video player and the daf viewer under it are replaced by one DafSync player: the same chazarah, with the daf beside it and each line lit up as R' Stefansky reads it. <span class="k-click">Clicking</span><span class="k-tap">Tapping</span> any word on the daf jumps the shiur to the moment he says it, and <span class="k-click">right-clicking</span><span class="k-tap">pressing and holding</span> a word opens many more options: look it up, add a note, highlight, copy or start a discussion about it. The view buttons inside the player switch to video on the daf or daf on the video without leaving the page. The rest of the page is a sketch of mdydaf.com/daf. <span class="key">Press <kbd>H</kbd> to show or hide the yellow note.</span>
+        </div>
+      </div>
+
+      <div class="rc">
+        <div class="box picker">
+          <div class="cols"><div><h6>MASECHTA</h6><ul><li class="far">Chullin</li><li class="near">Bechoros</li><li class="sel">Arachin<i></i></li><li class="near">Temurah</li><li class="far">Kerisus</li></ul></div><div><h6>DAF</h6><ul><li class="far">26</li><li class="near">27</li><li class="sel">28</li><li class="near">29</li><li class="far">30</li></ul></div></div>
+          <a class="openbtn" href="#">Open &middot; Arachin 28 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+          <div class="today">Today's daf: Arachin 29</div>
+        </div>
+        <a class="box link" href="#"><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg></span><div><b>Learning calendar</b><span>Mark days, dafim, and masechtos</span></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        <a class="box link" href="#"><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg></span><div><b>Browse</b><span>Every masechta, every daf</span></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        <div class="streak"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg><div>Track your streak, resume where you left off, and join the leaderboard.</div><span class="su">Sign<br>up</span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="in">
+    <div><img class="logo" src="data:image/webp;base64,UklGRnoNAABXRUJQVlA4WAoAAAAIAAAAeAAAUQAAVlA4IJoMAADwMwCdASp5AFIAPjESiEMiISEWqs6QIAMEtIBqSiCn8r7T/6T+M37dewv4l84/Rvxy/qP/K/z/BL/2HkZ+un1r+w/sb+X/xX/Ofxu82/il/C/kV+QH2Bfif8X/qn5Afuz/s/bn2jucftV6gXrL8s/sn4+f1X9tPRr9CPqh/mfxg+gD+P/zn+/flJ/e//b81/7fwoPsn+x9gD+T/0v/If4790f8b9Kf7B/kP8H+4f9m///vE/KP61/kf7n+4X+I///4Cfxj+Wf4D+xf5v/ef3v/9f9H7gPXT+1XsVfqSk1rN3QNRkwz8n5lDZ59i63Wykly28lugIfF7B88apyqUHYQFxCxa2xbil6Kmpv5DS6J2V2YGFTCjYCI6v6YRyN2lXRBHBxAZbjDKRofolH8DzU63ZuMOjkkXvKod3MiOKose1c04+b5o3V+6uU2NlOkzrvwfXz7gVs3n54xd/XOLYKUM1bM/s0ssS/7AisGr43shIYkEsIefTymcFFpRvDoDiFD3U2eVvoFRfpb67LxNUDZRgx2n6Wsu3DaxqOpM6u7XS+A7QgLEnMAAP7/mIFfqj3azRxpwZCxwC8b9p6OYDiLbd6Rm5g2RRZINUEblrbHtEKI88+yDT/jLcUZJGu7xPmYVHD9jQg/Ka+YZ9XFRQPI/BGBIAJtTZl2aT/6M/G3dNrFKrhVP/0uxLVCdsaHz6ncoq2NE9bpJQMBA+J0qJMNgz2YVnSZ7py/3xnaTaG+qRbbzB/rP3gM6op6NSsgd/G4k7fsPWohcsoOXCngBL2g5npW8ZA4ZvS2rR3KpVgK5tir4uBNKuwx6lZPqU14N+FWKNMAeIRDTsGCTmjQ/PTQVXfZ0H/DwjYcettX6nGv0HaENKp8Myf/hma2BfW0Ssfj6/5SloGdIqTFs6wSRacgkJzmm3g/cNfRx/jsDbjVUw6qdMvts/I2u5Oy1T0r5d01ube/hZMzuAIACh4sgBgv98sImvbA3BstNJt9v6aMCibZ1Bjh+BWT+Sv5RnZYWxE0hEGGCy5lo3G5VX7ncu0P7Jfxc35cjzdziyHal8ybdD0Z9W/Gly/j2k3b+H+F2cev+KOxIRlhjrX/ysBfSOnd4mG4XW662tOdmWHZLL/VzXH4Ps9kVp+RggaaWpFmR4n4zMKibS+x4x3NubINjMul7MwgeD3BhmzcnNDqyxyqRABCHZB1d7MUW6tged78RPjgLJYj9Z37K9LJvtpA3kgyrdEEJVsLnNQeI+3nXDSpVPQ7zOnLSZ2eb0MYPZukCOYEbsd4LK2K2NUDuCBJGLysC/gUfGFLOFDArA00LTz4pWDeI7oIccQGC3W1k+/MMmXMDoVBs9EtheqyS+xfWG0yfh6tC08HV0Ld307lQg+6rGz4Obkyg1n5/m+AscaZoDcpw4JEB2tNULbhTn43Y7RA0mUPByjQqzuvLe74DbjxQPZGcRAXXDYDkkBRJPqzjDSU3AX4um08qWHaTBYOHMxjuyMZmYmYj60HawLSlO1XpdvorO7ewm2HHRjfEJ3vpTTzCS0g27gpKGjpWmsexiR2bU3FqVNHD2+LVqCi7oSn/h4iDNxH7ZZgvtlfcIcZ7gjXIgvS9P6Z3ec1gDl2yFiNhTKMcsYPdAQnap/alUym1k78PdlKnoATtCDCrGDAsdvqZgr1tzPUqId93q8uCOC1juLSLrCyu2tH1U6FUceCI+i5q+tSB7r65QpeY1AU6exqxG4G6uN7FMjoAYbup9hQqv5pDqsXujXI6W2bRyRe4+8aFJvXg2r+Wkoeztq1FPN3mtuX0H3iQ+QptAwrRjDGOhjKBDC6X4rwq3HElCSV0eaW2s53Z3wGL1k5gkKtfVaXDzp+KWJD9rQL/EME1O7AK5GsVum8t1nEluOJ9KYbW6yn93/2PBG8WvsjLFG3XYpM2EauDrd7PV/IcfSSHrTgkhTFQ8X/e/w0Cxewo1FpYde9olQmDpnXaC1RrCl6JJML8EWhBXt/Q5t8RFqwPNHXG/XX5i1fO5af1uVcSNTal56wlaTcK9SvxKwLJMYYNRmQAOKV6qjrFNqZIqsbDZs3dEX9zGoDCrxHjSeW3ciLt8rzDUT982NlVUtcJyVu4f0E1MtmadZUOHFCQIye6Pm8hjs8ysMGN/GaG1X3FyTPQiZm4LRVzYBgIqPJZyC//Qo9ljvQgfP1+hl2eOyOOocPeXl9guKwIRLC4c0vv4uz/v1TUxNBK3CsLNgURTwvAymAGEog63b+yR4OKkPvXbBGUIFhZ1NvPSwIL0ZQUznT8vPMtKj1z9fV7lE0kW4j4kz1XMsL8UVwrLnnIIur5szgisbQA6X/LyliY+5ulrnKcDPcG95WzdVkZ49tjwdOfiQH72fu1CJVgO6pjcgxejwgku/e6ZxZCi+AsSE68kzIAcJxXVxOxUjXidzTY8rDTBzD1vqX3jWVChqiulb/pyo5lnNYMfWgv1wQOto2dVYrNvN07tMgzh2RFfnQVa4BI87yqQxqE/Om95N4xzLOs//TnU9a8Xd41dbT80eff2GP97/UZIMhDesvn13kgjTJWiZZprKiiQP6xOFC1OtEl8rxAWHf4QSbtUpsz7jt4CkOM3XEYU5a3P/HGGUCuyVxVZqx2iUm3PPJG6G40IyA9mnclNmCLCkDjUhi/g5b2pdqCeqE5mtiC+u3LVk6nqgtul0M3WLo61zm2pYlBzXO7QyrpOIlTV9ZNjUc3Ld2x5AvJzGLx1uQHQG2ylRbkfdCqk9AlHlN0nUlktIZ2wE86g56OxRh3KrTRvrWhP9Q7aEKT6n6gi7lhmsrpxuXKTHOrTNwgmq6hg+7OD4vwOTmSxHUU8fpI0qtB/quQ6oO8UytC+/YQekNkdWyYXbMta1RSqXt/1BrVdxyqMd8nkHJCf5VeNOAuLZi+6thAXNvnu6OsBWlLgYvOFe+4eufXvLCD1R9P3dlrEFUrroJgDIGgz3ia41xITpqoANDbKLTFlSO5en6HS50zLhgPR8cZpOXX1O4y5Gsy0v7Gzv/v6QU0wink556B3NDD/0hq6mhQ4JSMLSok4kCxOCg7EsN3kzDSOFVfKBRYTQdQ90WVh7Hh9IaBVWGwUdgSKvhr/9K8BmpQL4SNdORrkkznvgIKn6AwIypDoVSdKv3KgKh0JB2iIs5fpMRh9Jzl/MQaI55lamrHLoxMnr8NqqCzo2DFUta8CbjdJr3Juj/k0YodDHUMUxjTo9mm0/geFiqODT++AqtxhBKxnx8EFSGqtGEkHx048e3WY1Lm9X4Nh62nL/bxTUVxbBtOnRVXyMWivipIDluFr8EeCIl49DLRmNldFp6rOWcI/ffBVema/lvX4K0puIbmJlil68NypDTlSvY0vq3oueUANFKbvCvmR6ER4DrvGnjzrAfAcf5GiechVmOw68F2g+AY4r5hNZCMVkfrAbVn6Zsgtb9yBHUNfdWdDqUgfLtP4074Xxh+M0DXBtrsgSHXXBC/Psl8FV7AzLln9X4FJWwIZJk674lOOzmVYfOYoUt24VeDsVu5k+FUHD9wtnYkdlkOsFtlYGQvHuuCDcTkQMUGFXQPsDsjTX4v7Ty81tuTfrIimd+/yARx5rpAFaA4EXe/3O3+Hj5hG0YX2ZNG2fy+txZRv3Y81cAdxNyaa6EcWLU8wBokPrA2+7ZEYUp6zDdonkyST7gh0bcLiVtIjPcHOHVBqe6UOYF6U8z98qzDXACRmpNVzG//T7JGn64xrcBsi0lhDN8zqWnm0qsqPEktfJl1u/tgDBDKDHZ8P8vbY9sOKg7r0Pln3qy50CpMYdUhDnCmPA/8Eramiptz9Vot/VOtTJH8dMm9RrEHTqrzlkJl8rRDkmkVyNV9r7VKn/XAyCTwQCsoiwGUEcF15V/KVp5LGofry1+WJgDzVV40N/GpWKPeFHOTbpRd63IzsUV73JQnuufP5TjIaM32FYGiRH3mXwHm23Hu91/2h1ny4bKt88HEsNdEuaIZcdiKxaPeaI8OORQ594UjakJ4ckx/3rmNGQ8wWsbUYWah4aS6fFtv/IsmPnpLJQmpBQDSmryAi+x3WDVuqJME3QgTzbvspG59OBQH7X/yLnX9JsgB73hlduWhs2T54jBfOKouksdqPdmLHdxcrUC7C/VSEjDdTgAftt8B3XJIY+u/G7XgC+Ep1wIVJSW2meprhC4YLKhAZtxKACwuiW8AvOiOhPzrvhk0Yp8BJgcN3XPba/aSe0+m0gCysrS/AqE0v26jwJ5l2V1ZnyN/l1EaWzrsscN4bJRRSpxjaSnolP+QMfhsW1bS6gaAAAARVhJRroAAABFeGlmAABJSSoACAAAAAYAEgEDAAEAAAABAAAAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAEwIDAAEAAAABAAAAaYcEAAEAAABmAAAAAAAAAEgAAAABAAAASAAAAAEAAAAGAACQBwAEAAAAMDIxMAGRBwAEAAAAAQIDAACgBwAEAAAAMDEwMAGgAwABAAAA//8AAAKgBAABAAAAeQAAAAOgBAABAAAAUgAAAAAAAAA=" alt="Mercaz Daf Yomi" style="height:56px"><div class="tag">One Daf. One Shiur. One Family.</div></div>
+    <div><h5>LEARNING RESOURCES</h5><a href="#">Full Daf</a><a href="#">Daf Yomi Calendar</a><a href="#">Shiur Schedule</a><a href="#">Study Materials</a></div>
+    <div><h5>COMMUNITY</h5><a href="#">Our Story</a><a href="#">Gallery</a><a href="#">Support Learning</a><a href="#">Gemara Subscription</a></div>
+    <div><h5>CONTACT &amp; SUPPORT</h5><a href="#">Contact Us</a><a href="#">Help Center</a><a href="#">Member Login</a></div>
+  </div>
+  <div class="appbar"><div class="in"><div><b>Get the app</b><p>Watch, listen, and learn wherever you are.</p></div><div class="st"><span>App Store</span><span>Google Play</span></div></div></div>
+  <div class="copy"><span>DEMO &middot; not an MDY page</span><span>Privacy Policy &nbsp; Terms</span></div>
+</footer>
+
+<script>
+  // #column puts the player in MDY's own video column (layout B).
+  function applyLayout() {
+    const col = location.hash === '#column';
+    document.body.classList.toggle('column', col);
+    document.body.classList.toggle('wide', !col);
+  }
+  applyLayout();
+  addEventListener('hashchange', applyLayout);
+  // H hides or shows the yellow "demo note" over the player.
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() !== 'h' || e.target !== document.body) return;
+    document.body.classList.toggle('notes-off');
+  });
+</script>
+</body>
+</html>

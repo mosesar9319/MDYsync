@@ -146,6 +146,39 @@ token with permission to dispatch workflows on this repo, and add it as the
 settings. Nothing else needs configuring — the `results` branch is created
 automatically on first run.
 
+## Smoothing a caption sync afterwards (the Claude patch)
+
+A caption sync is as good as the person setting the highlight. Against a voice
+transcript of the English Arachin 11 shiur, a phrase was lit within one second
+of being said one time in five, and of the 527 words of the daf that were never
+lit the voice heard 229 being read. The engine cannot do better from the picture alone: it reads
+what was on the screen.
+
+What was said is in a transcript, and a rough one is enough if it is read
+rather than matched:
+
+1. `.github/workflows/caption-transcript.yml` (started by hand, one shiur)
+   listens to the shiur with the free local speech model and keeps the
+   transcript as `caption-transcripts/<video id>.json.gz` on the results
+   branch. About two hours of a runner for an hour of shiur, no credits.
+2. `caption_patch.py questions` writes that transcript out, every heard word
+   numbered, with the sync's own account laid into it: each phrase at the
+   second it was lit, and after it the words never lit.
+3. Claude reads it in a Claude Code session
+   (`.claude/skills/patch-caption-sync/SKILL.md`) and answers with **starts**
+   (at which heard word the Rabbi begins a phrase) and **placements** (which
+   heard words read a run never lit).
+4. `caption_patch.py check` patches the sync with the answers. A start moves
+   a phrase at most 30 seconds back or 15 on and never past its neighbours; a
+   word that was lit stays lit; a phrase nobody answered stays where it was.
+5. `.github/workflows/caption-patch.yml` (started by hand) publishes the
+   patched sync in place of the plain one, and keeps the plain one
+   (`caption-plain/`) and the answers (`caption-patch-answers/`) beside it.
+   Its `restore` input puts the plain sync back.
+
+The captions stay the base and the answers are a layer over them. Nothing in
+this path runs by itself.
+
 ## Known limitations
 
 - Single highlighted words are matched conservatively (they are ambiguous);

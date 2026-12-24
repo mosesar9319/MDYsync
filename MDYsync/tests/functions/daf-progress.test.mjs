@@ -188,6 +188,7 @@ test('a daf marked by hand is done; a shiur with no sync goes by the shiur itsel
   const marked = dafProgress({ tractate: 'Tester', daf: 6, records: [{ shiur_key: 'manual:Tester:6', tractate: 'Tester', daf: 6, manual: true }] });
   assert.equal(marked.status, 'done');
   assert.equal(marked.manual, true);
+  assert.equal(marked.mark, 'done');
   const plain = { shiur_key: 'default:en:regular:Tester:6', tractate: 'Tester', daf: 6, heard: {}, reads: {}, words: {}, position_seconds: 900, duration_seconds: 3600 };
   const part = dafProgress({ tractate: 'Tester', daf: 6, records: [plain] });
   assert.equal(part.status, 'partial');
@@ -197,4 +198,19 @@ test('a daf marked by hand is done; a shiur with no sync goes by the shiur itsel
   assert.equal(dafProgress({ tractate: 'Tester', daf: 6, records: [] }).status, 'none');
   // Another masechta's records do not count.
   assert.equal(dafProgress({ tractate: 'Other', daf: 6, records: [plain] }).status, 'none');
+});
+
+test('a daf checked off as partially completed: in progress until a shiur says more', () => {
+  const mark = { shiur_key: 'manual:Tester:6', tractate: 'Tester', daf: 6, manual: true, finished: false };
+  const alone = dafProgress({ tractate: 'Tester', daf: 6, records: [mark] });
+  assert.deepEqual([alone.status, alone.mark, alone.manual, alone.tracked, alone.percent, alone.gaps], ['partial', 'partial', true, false, 0.5, []]);
+  // A shiur he then hears part of says how much; heard to its end, the daf is done.
+  const plain = { shiur_key: 'default:en:regular:Tester:6', tractate: 'Tester', daf: 6, heard: {}, reads: {}, words: {}, position_seconds: 900, duration_seconds: 3600 };
+  const heard = dafProgress({ tractate: 'Tester', daf: 6, records: [mark, plain] });
+  assert.deepEqual([heard.status, heard.mark, heard.manual, heard.percent], ['partial', 'partial', false, 0.25]);
+  const finished = dafProgress({ tractate: 'Tester', daf: 6, records: [mark, { ...plain, finished: true }] });
+  assert.deepEqual([finished.status, finished.manual], ['done', false]);
+  // Checked off as completed, over a shiur only part heard: done.
+  const done = dafProgress({ tractate: 'Tester', daf: 6, records: [{ ...mark, finished: true }, plain] });
+  assert.deepEqual([done.status, done.mark, done.manual], ['done', 'done', true]);
 });

@@ -577,5 +577,52 @@ class FollowingThePlaylist(unittest.TestCase):
         self.assertEqual(outcome, "deadline")
 
 
+class AskingYouTube(unittest.TestCase):
+    NO_FORMATS = "ERROR: [youtube] abc: No video formats found!; please report this issue"
+    EXPIRED = "WARNING: [youtube] The provided YouTube account cookies are no longer valid.\n"
+    WALL = "ERROR: [youtube] abc: Sign in to confirm you\u2019re not a bot."
+
+    def ask(self, answers, installs=lambda name, packages: f"/spare/{name}"):
+        """answers: program -> the error it gives, or None for an answer."""
+        used = []
+
+        def run(command, **_options):
+            used.append(command[0])
+            error = answers(command[0])
+            return SimpleNamespace(returncode=1 if error else 0, stderr=error or "",
+                                         stdout="" if error else '{"live_status": "is_live"}')
+        youtube = live.YouTube("-ZAytkZXE2I", None, run=run, install=installs)
+        return youtube, used
+
+    def test_another_yt_dlp_is_tried_when_this_one_finds_no_video(self):
+        youtube, used = self.ask(lambda program: self.NO_FORMATS if program == "yt-dlp" else None)
+        self.assertEqual([youtube.ask(), youtube.ask()], [None, None])
+        self.assertEqual(youtube.ask(), {"live_status": "is_live"})
+        youtube.ask()
+        spare = f"/spare/{live.SPARE_YTDLP[0][0]}"
+        self.assertEqual(used, ["yt-dlp", "yt-dlp", spare, spare])
+
+    def test_a_spare_that_cannot_be_installed_is_passed_over(self):
+        first, second = (name for name, _packages in live.SPARE_YTDLP)
+        youtube, used = self.ask(lambda _program: self.NO_FORMATS,
+                                 installs=lambda name, _packages: None if name == first else name)
+        for _ in range(8):
+            youtube.ask()
+        self.assertEqual(used, ["yt-dlp"] * 2 + [second] * 6)
+
+    def test_other_errors_keep_the_same_yt_dlp(self):
+        youtube, used = self.ask(lambda _program: "ERROR: [youtube] abc: Video unavailable.")
+        for _ in range(5):
+            youtube.ask()
+        self.assertEqual(set(used), {"yt-dlp"})
+        self.assertIsNone(youtube.signin)
+
+    def test_an_expired_sign_in_is_told_from_one_that_works(self):
+        for error, signin in ((self.EXPIRED + self.WALL, "expired"), (self.WALL, "expired"), (None, "ok")):
+            youtube, _used = self.ask(lambda _program, error=error: error)
+            youtube.ask()
+            self.assertEqual(youtube.signin, signin)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -708,25 +708,84 @@ def follow_playlist(run, *, playlist_url, get_text, get_bytes, deadline, refresh
 # Command line
 # ---------------------------------------------------------------------------
 
-def ask_youtube(video_id, cookies):
-    """yt-dlp's description of the stream, or None when it will not say."""
-    command = ["yt-dlp", "--remote-components", "ejs:github", "--no-playlist", "-J"]
-    if cookies and os.path.exists(cookies):
-        command += ["--cookies", cookies]
-    command.append(f"https://www.youtube.com/watch?v={video_id}")
+# yt-dlp is always the newest release, and a release can be unable to read a
+# live stream: 2026.12.6 answered "No video formats found" for nearly every
+# Mercaz stream for a week, until 2026.12.12. These are tried in turn when the
+# installed one keeps saying that. The last is a release known to read them.
+SPARE_YTDLP = (
+    ("the newest nightly", ["--pre", "yt-dlp"]),
+    ("2026.12.12", ["yt-dlp==2026.12.12"]),
+)
+# This many answers in a row without a format before another yt-dlp is tried.
+NO_FORMATS_LIMIT = 2
+
+
+def install_spare(name, packages):
+    """-> the command of a yt-dlp of its own, beside the installed one, or
+    None when it could not be installed."""
+    home = os.path.join(tempfile.gettempdir(), "yt-dlp-" + re.sub(r"[^A-Za-z0-9.]+", "-", name))
     try:
-        done = subprocess.run(command, capture_output=True, text=True, timeout=120)
+        subprocess.run([sys.executable, "-m", "venv", home], check=True, capture_output=True, timeout=120)
+        subprocess.run([os.path.join(home, "bin", "pip"), "install", "-q", *packages, "bgutil-ytdlp-pot-provider"],
+                       check=True, capture_output=True, timeout=300)
     except Exception as error:
-        log(f"yt-dlp could not be run ({type(error).__name__}).")
+        log(f"yt-dlp ({name}) could not be installed ({type(error).__name__}).")
         return None
-    if done.returncode != 0:
-        tail = " | ".join(line for line in redact(done.stderr).splitlines()[-3:] if line.strip())
-        log(f"yt-dlp: {tail[:400]}")
-        return None
-    try:
-        return json.loads(done.stdout)
-    except ValueError:
-        return None
+    return os.path.join(home, "bin", "yt-dlp")
+
+
+class YouTube:
+    """Asks yt-dlp about the stream."""
+
+    def __init__(self, video_id, cookies, *, run=subprocess.run, install=install_spare):
+        self.video_id = video_id
+        self.cookies = cookies
+        self.run = run
+        self.install = install
+        self.program = "yt-dlp"
+        self.spares = list(SPARE_YTDLP)
+        self.no_formats = 0
+        # Whether YouTube accepts the cookies: "expired", "ok", or None
+        # while no answer has told.
+        self.signin = None
+
+    def _note(self, returncode, stderr):
+        if "cookies are no longer valid" in stderr or (returncode != 0 and "Sign in to confirm you" in stderr):
+            self.signin = "expired"
+        elif returncode == 0:
+            self.signin = "ok"
+        self.no_formats = self.no_formats + 1 if returncode != 0 and "No video formats found" in stderr else 0
+
+    def _change_program(self):
+        while self.no_formats >= NO_FORMATS_LIMIT and self.spares:
+            name, packages = self.spares.pop(0)
+            program = self.install(name, packages)
+            if program:
+                log(f"This yt-dlp finds no video in the stream. Going on with another one ({name}).")
+                self.program = program
+                self.no_formats = 0
+
+    def ask(self):
+        """yt-dlp's description of the stream, or None when it will not say."""
+        self._change_program()
+        command = [self.program, "--remote-components", "ejs:github", "--no-playlist", "-J"]
+        if self.cookies and os.path.exists(self.cookies):
+            command += ["--cookies", self.cookies]
+        command.append(f"https://www.youtube.com/watch?v={self.video_id}")
+        try:
+            done = self.run(command, capture_output=True, text=True, timeout=120)
+        except Exception as error:
+            log(f"yt-dlp could not be run ({type(error).__name__}).")
+            return None
+        self._note(done.returncode, done.stderr or "")
+        if done.returncode != 0:
+            tail = " | ".join(line for line in redact(done.stderr).splitlines()[-3:] if line.strip())
+            log(f"yt-dlp: {tail[:400]}")
+            return None
+        try:
+            return json.loads(done.stdout)
+        except ValueError:
+            return None
 
 
 def make_session(fmt, cookies):
@@ -772,11 +831,22 @@ def main(argv=None):
     canon, segments = engine.load_canonical(refs, args.out_dir)
     log(f"Daf text: {len(segments)} segments, {len(canon)} words for {refs}")
 
+    youtube = YouTube(args.video_id, args.cookies)
+
+    def ask():
+        # What the workflow's next step reads, to tell the owner once that
+        # the sign-in has expired (or that it works again).
+        info = youtube.ask()
+        if youtube.signin:
+            with open(os.path.join(args.out_dir, "signin.txt"), "w", encoding="utf-8") as handle:
+                handle.write(youtube.signin)
+        return info
+
     # Wait for the stream to be on the air.
     wait_until = time.time() + args.wait_minutes * 60
     fmt = None
     while True:
-        info = ask_youtube(args.video_id, args.cookies)
+        info = ask()
         status = (info or {}).get("live_status")
         fmt = pick_format(info) if info and status == "is_live" else None
         if fmt is not None:
@@ -811,7 +881,7 @@ def main(argv=None):
         return response.content
 
     def refresh():
-        again = ask_youtube(args.video_id, args.cookies)
+        again = ask()
         if again is None:
             # YouTube did not answer. Keep the address we have.
             return fmt["url"]

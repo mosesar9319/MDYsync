@@ -21,6 +21,9 @@
 //     shiur he heard covers is a gap.
 //   * Hearing the end of a daf only because the next day's shiur opens with it
 //     does not make that daf "started".
+//   * He can check a daf off by hand, as completed or as partially completed.
+//     Completed settles it. Partially completed says he has begun a daf no
+//     shiur here shows him in; once one does, what he heard is what counts.
 //
 // Words are counted the way the sync counts them: a segment's ref
 // ("Arakhin 6b:13") is a paragraph of the amud and w0..w1 its words. An
@@ -216,13 +219,16 @@ const FEW_SHARE = 0.15;
 //
 // Returns {
 //   status        'none' | 'partial' | 'gap' | 'done'
-//   manual        marked as learned by hand
-//   started       he heard some of this daf in a shiur on this daf
+//   mark          how he checked the daf off by hand: 'done', 'partial' or null
+//   manual        the status comes from that mark, not from a shiur
+//   tracked       he heard some of this daf in a shiur on this daf
+//   started       tracked, or checked off by hand
 //   known         the daf's words are known (a synced shiur was heard)
 //   total         words on the daf (0 when not known)
 //   learned       words heard, or allowed for now (the tail)
 //   outstanding   words in gaps
-//   percent       0..1
+//   percent       0..1 (a half for a daf only marked partially completed: how
+//                 much of it he learned is not known)
 //   gaps          [{ amud, from, to, count, n, w }] stretches still to learn,
 //                 in order (n: the paragraph the stretch starts in, w: the
 //                 word in it)
@@ -235,7 +241,9 @@ export function dafProgress({ tractate, daf, records }) {
   const next = [amudKey(tractate, daf + 1, 'a'), amudKey(tractate, daf + 1, 'b')];
   const all = (records || []).filter((record) => record && record.tractate === tractate);
   const own = all.filter((record) => Number(record.daf) === Number(daf));
-  const manual = own.some((record) => record.manual);
+  // A mark's own row says finished: false when the daf is only partly learned.
+  const marks = own.filter((record) => record.manual);
+  const mark = !marks.length ? null : (marks.some((record) => record.finished !== false) ? 'done' : 'partial');
   const shiurim = own.filter((record) => !record.manual);
 
   // The daf's words: the fullest account any shiur gives of each amud.
@@ -264,7 +272,9 @@ export function dafProgress({ tractate, daf, records }) {
 
   const heardOwn = shiurim.some((record) => keys.some((key) => record.heard?.[key]?.length));
   const heardUnsynced = shiurim.some((record) => !Object.keys(record.reads || {}).length && Number(record.position_seconds) > 0);
-  const started = manual || heardOwn || heardUnsynced;
+  const tracked = heardOwn || heardUnsynced;
+  const started = Boolean(mark) || tracked;
+  const manual = mark === 'done' || (mark === 'partial' && !tracked);
   const finished = shiurim.filter((record) => record.finished);
   const describe = (record) => ({
     key: record.shiur_key, maggid: record.maggid || 'default', variant: record.variant || 'regular', language: record.language || 'en',
@@ -272,10 +282,11 @@ export function dafProgress({ tractate, daf, records }) {
     words: countWords(mergeWords(onDaf(record, 'heard'))),
   });
   const result = {
-    status: 'none', manual, started, known, total: known ? size : 0, learned: 0, outstanding: 0, percent: 0, gaps: [], tail: null,
+    status: 'none', mark, manual, tracked, started, known, total: known ? size : 0, learned: 0, outstanding: 0, percent: 0, gaps: [], tail: null,
     shiurim: shiurim.map(describe).sort((a, b) => Number(b.finished) - Number(a.finished) || b.words - a.words || b.position - a.position),
   };
-  if (manual) return { ...result, status: 'done', learned: result.total, percent: 1 };
+  if (mark === 'done') return { ...result, status: 'done', learned: result.total, percent: 1 };
+  if (manual) return { ...result, status: 'partial', percent: 0.5 };
   if (!started) return result;
 
   if (!known) {
