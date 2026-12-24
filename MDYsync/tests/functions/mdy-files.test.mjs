@@ -93,6 +93,13 @@ test('the voice job\u2019s audio: the daf most of the readings are on, or the ti
   // The caption job asks for the video of the same shiur.
   assert.equal(mdyAudioUrl({ refs: ['Temurah 3b', 'Temurah 4a', 'Temurah 4b'], language: 'he', quality: '720' }),
     'https://cdn.mdydaf.com/shiur/hebrew/temurah/720/4.mp4');
+  // The first shiur of a masechta opens on the end of the one before it.
+  const opening = ['Arakhin 34b', 'Temurah 2a', 'Temurah 2b'];
+  assert.deepEqual(dafOfReadings(opening), { tractate: 'Temurah', daf: 2 });
+  assert.equal(mdyAudioUrl({ refs: opening, variant: 'chazarah', quality: '720', title: 'CHAZARAH - Temurah Daf 2 | "Nothing but the Daf" with R\' Eli Stefansky' }),
+    'https://cdn.mdydaf.com/nbtd/english/temurah/720/2.mp4');
+  assert.equal(mdyAudioUrl({ refs: ['Arakhin 34a', 'Arakhin 34b', 'Temurah 2a'], title: "Daf Yomi Temurah Daf 2 by R' Eli Stefansky" }),
+    'https://cdn.mdydaf.com/shiur/english/temurah/mp3/2.mp3');
   // Another maggid's shiur is not on MDY's server.
   assert.equal(mdyAudioUrl({ refs: ['Bekhorot 2a', 'Bekhorot 2b'], maggid: 'bornstein' }), null);
 });
