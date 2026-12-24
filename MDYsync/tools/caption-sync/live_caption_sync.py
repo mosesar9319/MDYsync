@@ -246,6 +246,11 @@ class CaptionTracker:
     test_live_caption_sync.py runs both over the same frames and fails if
     they ever place a word differently.
 
+    One thing is left out on purpose: a highlight too short to be looked for
+    in the whole text is put in its place by the caption job once the next
+    long one is found (_short_readings_before). A viewer at the live edge has
+    passed that moment by then, so here it is only not shown.
+
     crop: (x, y, w, h) to read one fixed box, or None to find the caption
     strip as the stream goes (StripFinder)."""
 

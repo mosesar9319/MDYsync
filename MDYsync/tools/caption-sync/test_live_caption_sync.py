@@ -94,7 +94,10 @@ class ScriptedEngine:
 
     def highlighted_words(self, box, words):
         number = int(box[0, 0, 0])
-        return [SimpleNamespace(text=f"heard{number}", frame=number)] if self.entry(box)["highlight"] else []
+        # Long enough to be looked for in the whole text: the reader's way back
+        # to highlights shorter than that needs the finished file, and is the
+        # one thing it does that the stream's does not (test_stray_letters.py).
+        return [SimpleNamespace(text=f"heard{number}", norm="אבגדהוזחטיכל", frame=number)] if self.entry(box)["highlight"] else []
 
     def match_phrase(self, canon, highlighted, cursor, global_search=False):
         return self.script[highlighted[0].frame]["global" if global_search else "local"]
