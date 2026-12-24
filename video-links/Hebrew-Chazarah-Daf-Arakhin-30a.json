@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=YrKc48SpXsk","videoId":"YrKc48SpXsk","label":"חזרה - ערכין דף ל | \"רק הדף\" עם ר' אלי סטפנסקי","coveredRefs":["Arakhin 29b","Arakhin 30a","Arakhin 30b"],"source":"channel-auto","published":"2026-12-17T12:33:44+00:00"}
+{
+  "label": "חזרה - ערכין דף ל | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=YrKc48SpXsk",
+  "videoId": "YrKc48SpXsk"
+}
