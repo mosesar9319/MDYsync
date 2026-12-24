@@ -1,0 +1,359 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215715400",
+ "shiur": "R' Sruly Bornstein, Eruchin 27",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    302,
+    302
+   ],
+   "heard": [
+    145,
+    146
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'Zok de-Mishnah' (says the Mishnah) announces the Mishnah"
+  },
+  {
+   "daf": [
+    454,
+    454
+   ],
+   "heard": [
+    2432,
+    2432
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'Yahtzetza' is יצאת, right before 'zu she'stei achuzah'"
+  },
+  {
+   "daf": [
+    460,
+    461
+   ],
+   "heard": [
+    3605,
+    3605
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'בכל' between אימא and מיפלגי is בהא קא"
+  },
+  {
+   "daf": [
+    481,
+    481
+   ],
+   "heard": [
+    3625,
+    3625
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'תמי' after כקנין הגוף is דמי"
+  },
+  {
+   "daf": [
+    497,
+    497
+   ],
+   "heard": [
+    4252,
+    4252
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'בהכרח' right before קרא אשכחי ודרש is והכא"
+  },
+  {
+   "daf": [
+    573,
+    574
+   ],
+   "heard": [
+    4962,
+    4962
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'ליכא' after בשנת היובל עצמו is לא קדשה"
+  },
+  {
+   "daf": [
+    676,
+    676
+   ],
+   "heard": [
+    5817,
+    5817
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Ella' before b'beitza"
+  },
+  {
+   "daf": [
+    691,
+    691
+   ],
+   "heard": [
+    6109,
+    6111
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'says the Gemara' as he opens the Gemara"
+  },
+  {
+   "daf": [
+    695,
+    695
+   ],
+   "heard": [
+    6115,
+    6117
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "he says the words the כו' stands for: שאין היובל נוהג"
+  },
+  {
+   "daf": [
+    697,
+    697
+   ],
+   "heard": [
+    6385,
+    6385
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'דניא' before 'we learned in a ברייתא' is והתניא"
+  },
+  {
+   "daf": [
+    714,
+    715
+   ],
+   "heard": [
+    6608,
+    6609
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'נושך חמש' after שהבעלים is נותנין חומש"
+  },
+  {
+   "daf": [
+    797,
+    797
+   ],
+   "heard": [
+    7508,
+    7508
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'D'ikra' before bechumsho is דאיכא"
+  },
+  {
+   "daf": [
+    817,
+    817
+   ],
+   "heard": [
+    7767,
+    7768
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'Another Mishnah' announces the Mishnah"
+  },
+  {
+   "daf": [
+    922,
+    922
+   ],
+   "heard": [
+    9546,
+    9546
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'v'tesha' after esrim"
+  },
+  {
+   "daf": [
+    931,
+    931
+   ],
+   "heard": [
+    9695,
+    9695
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'al' after mosifin chamesh"
+  },
+  {
+   "daf": [
+    954,
+    954
+   ],
+   "heard": [
+    9828,
+    9830
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'he got תיכא' after אומר לו is הגעתיך"
+  },
+  {
+   "daf": [
+    955,
+    955
+   ],
+   "heard": [
+    10025,
+    10027
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'Says the Gemara' as he opens the Gemara"
+  },
+  {
+   "daf": [
+    1042,
+    1042
+   ],
+   "heard": [
+    11297,
+    11297
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'דכי' before תימא is וכי"
+  },
+  {
+   "daf": [
+    1079,
+    1080
+   ],
+   "heard": [
+    12150,
+    12150
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'וnantנה' before ממשכנין is והא אנן תנן run together"
+  },
+  {
+   "daf": [
+    1132,
+    1132
+   ],
+   "heard": [
+    12424,
+    12424
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'בחולו' after וכל אדם בעשרים is וכו'"
+  },
+  {
+   "daf": [
+    1139,
+    1139
+   ],
+   "heard": [
+    12848,
+    12848
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'said' between בעל הבית and בסלע translates אומר"
+  },
+  {
+   "daf": [
+    1155,
+    1155
+   ],
+   "heard": [
+    13060,
+    13061
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'רב חי' between דחומשיה and דהקדשו is רווחא"
+  },
+  {
+   "daf": [
+    1171,
+    1171
+   ],
+   "heard": [
+    13287,
+    13287
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'לך' after איכפת is לן"
+  },
+  {
+   "daf": [
+    1192,
+    1193
+   ],
+   "heard": [
+    14120,
+    14120
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'דכא', then 'we're not getting involved', is לא דק"
+  },
+  {
+   "daf": [
+    1194,
+    1194
+   ],
+   "heard": [
+    14224,
+    14224
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'ולא' after 'the Gemara says not true'"
+  },
+  {
+   "daf": [
+    1262,
+    1262
+   ],
+   "heard": [
+    15013,
+    15013
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'בשמעי' is בית שמאי run together"
+  },
+  {
+   "daf": [
+    1285,
+    1285
+   ],
+   "heard": [
+    15399,
+    15399
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'ושם' in the garbled קולי בית שמאי וחומרי בית הלל"
+  }
+ ]
+}
