@@ -1,13 +1,8 @@
 {
+  "label": "Daf Yomi Temurah Daf 2 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=OoZ-zslo4Ps",
-  "videoId": "OoZ-zslo4Ps",
-  "label": "Daf Yomi Temurah Daf 2 by R' Eli Stefansky",
-  "coveredRefs": [
-    "Arakhin 34a",
-    "Temurah 2a",
-    "Temurah 2b"
-  ],
-  "source": "channel-auto",
-  "locked": false
+  "videoId": "OoZ-zslo4Ps"
 }
