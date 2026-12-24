@@ -1,0 +1,411 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215624824",
+ "shiur": "R' Sruly Bornstein, Eruchin 26",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    295,
+    295
+   ],
+   "heard": [
+    2075,
+    2075
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'This is Shitas Rab Yehuda' renders divrei"
+  },
+  {
+   "daf": [
+    311,
+    311
+   ],
+   "heard": [
+    2176,
+    2177
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Et la' is ela, before 'nikra stay retushin'"
+  },
+  {
+   "daf": [
+    315,
+    315
+   ],
+   "heard": [
+    2230,
+    2230
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'ad haYovel ha'sheni'"
+  },
+  {
+   "daf": [
+    323,
+    323
+   ],
+   "heard": [
+    2320,
+    2325
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'it gets even a fancier name' translates nikreis, before ritushei ritushin"
+  },
+  {
+   "daf": [
+    353,
+    353
+   ],
+   "heard": [
+    3023,
+    3023
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Rav' of 'Rav Shimon who holds'"
+  },
+  {
+   "daf": [
+    439,
+    440
+   ],
+   "heard": [
+    3926,
+    3927
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'quote Abaye' renders amar Abaye, before sakina charifa"
+  },
+  {
+   "daf": [
+    476,
+    476
+   ],
+   "heard": [
+    4955,
+    4956
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'Il ein bo yovel rishon' is ileima b'yovel rishon"
+  },
+  {
+   "daf": [
+    560,
+    560
+   ],
+   "heard": [
+    7066,
+    7066
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'יוח יחזור לגזבר' is yachol yachzor lagizbar"
+  },
+  {
+   "daf": [
+    582,
+    582
+   ],
+   "heard": [
+    7227,
+    7227
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'סודא שיוצא לכהנים' is sadeh sheyatzas"
+  },
+  {
+   "daf": [
+    599,
+    599
+   ],
+   "heard": [
+    7978,
+    7978
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'ve'itztrich lemichtav'"
+  },
+  {
+   "daf": [
+    606,
+    607
+   ],
+   "heard": [
+    8655,
+    8656
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'וכי כסבר רחמנא' is d'i kasav rachmana"
+  },
+  {
+   "daf": [
+    614,
+    614
+   ],
+   "heard": [
+    8673,
+    8673
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'דלא כהדרא קלא' is d'lo ka hadra klal"
+  },
+  {
+   "daf": [
+    617,
+    617
+   ],
+   "heard": [
+    8826,
+    8826
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'זה הדרה' is d'ka hadra"
+  },
+  {
+   "daf": [
+    619,
+    619
+   ],
+   "heard": [
+    8840,
+    8841
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'תהא דלא מרה קמא' is tihadar l'mara kama"
+  },
+  {
+   "daf": [
+    622,
+    622
+   ],
+   "heard": [
+    8869,
+    8869
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "'כסבר רחמנא לאשר קנה' is kasav rachmana"
+  },
+  {
+   "daf": [
+    635,
+    635
+   ],
+   "heard": [
+    8902,
+    8902
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'קיהבי בעלים מיה' is yahavi baalim damei"
+  },
+  {
+   "daf": [
+    641,
+    641
+   ],
+   "heard": [
+    8936,
+    8938
+   ],
+   "kind": "explained",
+   "confidence": 0.82,
+   "why": "'he can be in their hands' translates teikum biydayhu"
+  },
+  {
+   "daf": [
+    700,
+    700
+   ],
+   "heard": [
+    10489,
+    10492
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'I would have thought' translates yachol, before lo tehei nigeles"
+  },
+  {
+   "daf": [
+    706,
+    706
+   ],
+   "heard": [
+    10497,
+    10497
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'k'shtei mikneh' is kisdei mikneh"
+  },
+  {
+   "daf": [
+    735,
+    735
+   ],
+   "heard": [
+    10654,
+    10654
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Ulama, i leRabbi Yehuda' is ul'man"
+  },
+  {
+   "daf": [
+    764,
+    764
+   ],
+   "heard": [
+    11274,
+    11274
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'אבל הלכה קמיה סקינן' is ela hacha b'mai askinan"
+  },
+  {
+   "daf": [
+    784,
+    784
+   ],
+   "heard": [
+    11368,
+    11369
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'תנא בלויי מאר עוד' is talmud lomar od"
+  },
+  {
+   "daf": [
+    808,
+    808
+   ],
+   "heard": [
+    11483,
+    11484
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'תנא בלויי' is talmud lomar, before la'asher lo achuzas ha'aretz"
+  },
+  {
+   "daf": [
+    819,
+    819
+   ],
+   "heard": [
+    11522,
+    11522
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'סוד דשיצא לכהנים' is sadeh sheyatzas"
+  },
+  {
+   "daf": [
+    852,
+    852
+   ],
+   "heard": [
+    11829,
+    11829
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'דלא קא חדרא קלא' is klal"
+  },
+  {
+   "daf": [
+    853,
+    853
+   ],
+   "heard": [
+    11853,
+    11854
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'קא סבר רחמנא לאשר קנהו' is kasav rachmana"
+  },
+  {
+   "daf": [
+    870,
+    870
+   ],
+   "heard": [
+    11882,
+    11882
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'דיהבי בעלים תפאי' is yahavi baalim damei"
+  },
+  {
+   "daf": [
+    871,
+    871
+   ],
+   "heard": [
+    11905,
+    11906
+   ],
+   "kind": "read",
+   "confidence": 0.86,
+   "why": "'קאי קן בי עד דיו' is d'teikum biydayhu"
+  },
+  {
+   "daf": [
+    905,
+    905
+   ],
+   "heard": [
+    12021,
+    12021
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'מאי הוי אלו' is mai havei alah"
+  },
+  {
+   "daf": [
+    961,
+    962
+   ],
+   "heard": [
+    12323,
+    12324
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'אבל באהבה נמי תנינא' is af anan nami tanina"
+  },
+  {
+   "daf": [
+    987,
+    988
+   ],
+   "heard": [
+    12369,
+    12369
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'קמא שמרין' is ka mashma lan"
+  }
+ ]
+}
