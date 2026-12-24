@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T06:00:23.203Z",
+  "generatedAt": "2026-12-24T06:01:53.616Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5415,14 +5415,6 @@
           "amud": "a",
           "published": "2026-12-22T12:52:16+00:00"
         },
-        "regularHe": {
-          "videoId": "lRYAx4sAgm4",
-          "label": "מרכז דף יומי -  תמורה דף ב. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 5172
-        },
         "regularEn": {
           "videoId": "WsL-a92sZI4",
           "label": "Daf Yomi Temurah Daf 02 by R’ Eli Stefansky (unedited)",
@@ -5445,14 +5437,6 @@
           "label": "חזרה - תמורה דף ג | \"רק הדף\" עם ר' אלי סטפנסקי",
           "amud": "a",
           "published": "2026-12-23T15:33:01+00:00"
-        },
-        "regularHe": {
-          "videoId": "U0i8IbOtqog",
-          "label": "מרכז דף יומי -  תמורה דף ג. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
-          "amud": "a",
-          "liveBroadcast": true,
-          "liveStatus": "finished",
-          "durationSeconds": 5163
         },
         "regularEn": {
           "videoId": "teoK_SdXtzI",
