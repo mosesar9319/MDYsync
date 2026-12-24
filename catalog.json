@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:23:27.643Z",
+  "generatedAt": "2026-12-24T19:00:26.633Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5456,6 +5456,16 @@
           "videoId": "evDf4IJd0Lg",
           "label": "Daf Yomi Temurah Daf 4 by R' Eli Stefansky",
           "amud": "a"
+        }
+      },
+      {
+        "daf": 5,
+        "regularHe": {
+          "videoId": "Z1RzWx2WQkw",
+          "label": "מרכז דף יומי -  תמורה דף ה. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ]
