@@ -6,7 +6,9 @@
 // Which shiurim: those published on or after Eruchin 2 (SYNC_FROM_PUBLISHED in
 // shared/lakewood-feed.mjs). The ones before it are on DafSync to listen to,
 // without a sync. A shiur already synced (a by-ref/Voice-Bornstein-<amud>.json
-// made from this very recording) is left alone.
+// made from this very recording) is left alone. The newest goes first and the
+// rest follow backwards, so when the credits do not cover them all, the daf
+// people are learning now is the one that is synced.
 //
 // Credits: ElevenLabs bills each sync (about 1,400 credits for an hour of
 // shiur). Before starting one, the account's balance is read; when what it
@@ -72,7 +74,7 @@ export function plan({ resultsDir, items, state, balance, now = Date.now(), sync
   const asked = resync ? items.filter((item) => item.id === resync) : [];
   const candidates = asked.concat(items
     .filter((item) => item.id !== resync && item.published && Date.parse(item.published) >= from)
-    .sort((a, b) => Date.parse(a.published) - Date.parse(b.published))); // oldest first
+    .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))); // newest first
   const start = [];
   const waiting = [];
   let left = balance ? Number(balance.left) : null;
