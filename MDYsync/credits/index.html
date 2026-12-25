@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DafSync">
+  <script src="/i18n.js?v=16"></script>
+  <script src="/pwa.js" defer></script>
+  <meta name="description" content="Where the printed daf on DafSync comes from, and the license it is shared under." />
+  <title>DafSync — Credits</title>
+  <link rel="canonical" href="https://dafsync.com/credits/">
+  <meta property="og:url" content="https://dafsync.com/credits/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- The same three stylesheets, in the same order, as /chaburah/ and /notes/,
+       so this page wears the same palette. It is words only: no account widget,
+       no Supabase, nothing that could fail to load. -->
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../watch-theme.css?v=2" />
+  <link rel="stylesheet" href="../chaburah.css" />
+  <style>
+    .credits-page { max-width: 720px; margin: 0 auto; padding: 8px 4px 40px; }
+    .credits-page h1 { font-size: clamp(30px, 5vw, 42px); margin: 0 0 10px; }
+    .credits-page .credits-lead { font-size: 18px; line-height: 1.6; margin: 0 0 8px; }
+    .credits-page h2 { font-size: 22px; margin: 34px 0 10px; }
+    .credits-page p { font-size: 16px; line-height: 1.7; margin: 0 0 14px; }
+    /* The topbar holds only the language switch: at the end, as on every other page. */
+    body[data-page="credits"] .top-actions { margin-inline-start: auto; }
+    .credits-page .credits-links { margin: 0 0 14px; padding-inline-start: 22px; font-size: 16px; line-height: 1.9; }
+    .credits-page .credits-links a { color: #2a5f95; }
+    .credits-license { padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .credits-license p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body data-page="credits" class="cloud-chabura">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="DafSync home"><span class="brand-mark"><img src="/assets/dafsync-lockup.png" alt="" /></span></a>
+    <nav class="desktop-navigation" aria-label="Primary navigation"></nav>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="mobile-brand"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/dafsync-mark.png" alt="" /></span><span class="brand-name" translate="no">DafSync</span></a></div>
+      <div class="top-actions">
+        <button class="button secondary small lang-switch" type="button" data-lang-switch translate="no"></button>
+      </div>
+    </header>
+
+    <!-- Every paragraph is one run of text with no markup inside it, so its
+         Hebrew (i18n-he.js, "the credits page") is found by the whole English. -->
+    <main class="credits-page">
+      <h1>Credits</h1>
+      <p class="credits-lead">The printed daf you see on DafSync is the work of others, who share it freely so that people can learn.</p>
+
+      <h2>The printed daf</h2>
+      <p>The scanned pages of the Shas come to DafSync from Shas.org, and are used with its permission.</p>
+      <p>Shas.org has them from HebrewBooks.org. The edition is credited to Moznaim (הוצאת ח. וגשל).</p>
+      <p>They are shown here free of charge, for non-commercial, educational use, under the HebrewBooks License.</p>
+      <ul class="credits-links">
+        <li><a href="https://www.shas.org/dafviewer/" target="_blank" rel="noopener" translate="no">Shas.org</a></li>
+        <li><a href="https://www.hebrewbooks.org/shas" target="_blank" rel="noopener" translate="no">HebrewBooks.org</a></li>
+        <li><a href="https://web.archive.org/web/20101028043253/http://hebrewbooks.org/media/terms.html" target="_blank" rel="noopener">HebrewBooks License</a></li>
+      </ul>
+
+      <h2>The HebrewBooks License</h2>
+      <!-- Paragraph 1 of the license linked above, word for word, as Shas.org's
+           terms and the license itself ask of anyone who passes the pages on.
+           Do not edit or translate it (translate="no" keeps it so on the
+           Hebrew site). -->
+      <div class="credits-license" id="licenseText" translate="no" lang="en" dir="ltr">
+        <p>1. Limited License: The Society for the Preservation of Hebrew Books hereby grants you a limited, nonexclusive right and license, solely for your personal use, to use the Site view, download, and print the Publications, subject to the following restrictions:</p>
+        <p>(a) No commercial use: a Publication may be used for personal use (including educational use) and not for any commercial purpose;</p>
+        <p>(b) No resale: you may not sell a copy of any Publication (or bundle any Publication with any other product that is sold for a fee), and you may not charge any fee for the use of any Publication; and</p>
+        <p>(c) Local Law: you may not use any Publication in violation of applicable law.</p>
+        <p>Subject to applicable law, you may distribute print or electronic copies of any Publication to any third party free of charge for personal use only and for use in accordance with the terms of this license. If you distribute copies of the Publications to any third party, you must retain any attribution notices that appear in such copies, and you must provide the third party with a complete copy of the limited license set out in this Paragraph 1 of these Terms of Use, including the restrictions on further distribution.</p>
+        <p>Aside from the limited license granted under Paragraph 1 of these Terms of Use, you may not sell, license, or otherwise redistribute the Publications or any material that is provided on the Site and nothing contained herein shall be construed as conferring to you, by implication or otherwise, any license or right to use any copyright, patent, trademark, or other proprietary right of the Society or any third party.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="../nav.js" defer></script>
+  <script src="../collapse.js" defer></script>
+</body>
+</html>

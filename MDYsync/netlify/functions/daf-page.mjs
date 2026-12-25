@@ -4,9 +4,10 @@
 // directly, and it also blocks non-browser-looking requests (missing
 // User-Agent/Accept), so this sets those the same way a browser would.
 //
-// shas.org's page images/pdfs currently have no published license granting
-// reuse -- treat this as a private-use source, not a redistributable one,
-// until a properly licensed replacement is in place.
+// Used with Shas.org's permission (December 2026). The terms are on
+// https://www.shas.org/api/: the pages stay free of charge, and Shas.org,
+// HebrewBooks.org and Moznaim are credited wherever they are shown
+// (addDafPageCredit in app.js) with the HebrewBooks license text (/credits/).
 
 import { MASECHTA_SLUGS } from '../../shared/masechtos.mjs';
 
