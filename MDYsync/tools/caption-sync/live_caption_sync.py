@@ -49,16 +49,20 @@ if HERE not in sys.path:
 
 SCHEMA = "dafsync-live-positions-v1"
 
-# The caption strip is at the bottom of a Mercaz Daf Yomi picture. The same
-# share of the frame the caption job reads on a finished live recording.
-BOTTOM_REGION_TOP = 0.6
-
-# Inside that bottom part, the strip itself is found frame by frame (see
-# StripFinder). A bright patch counts as the strip only if it is this low and
+# The caption strip is at the bottom of a Mercaz Daf Yomi picture. It is found
+# frame by frame (see StripFinder). A bright patch counts as the strip only if it is this low and
 # this flat: at most a fifth of the picture tall, with its middle in the
 # bottom quarter. A bright picture or slide above the captions is neither.
 STRIP_MAX_HEIGHT = 0.2
 STRIP_MIN_CENTRE = 0.75
+# And it is wide: 63 to 68% of the picture on every stream measured. The open
+# sefer on the maggid's desk is as low and as flat, and about 36% wide. Taken
+# for the strip on 24 December 2026, it cost the first reading of the shiur.
+# A slide beside the maggid can be half the picture wide.
+STRIP_MIN_WIDTH = 0.55
+# Where the strip is until it has been seen: (x, y, width, height) as shares
+# of the picture, from the streams of 28 November and 24 December 2026.
+USUAL_STRIP = (0.207, 0.826, 0.643, 0.170)
 # The same strip, to within this many pixels, this many sightings in a row,
 # before it is believed.
 STRIP_TOLERANCE = 8
@@ -179,12 +183,12 @@ def pick_format(info):
 # The engine's frame loop, one frame at a time
 # ---------------------------------------------------------------------------
 
-def bottom_region(frame):
-    """The bottom of the picture, full width: (x, y, w, h). What is read
-    until the caption strip itself has been found (StripFinder)."""
+def usual_strip(frame):
+    """Where the caption strip usually is: (x, y, w, h). What is read until
+    the strip itself has been found (StripFinder)."""
     h, w = frame.shape[:2]
-    top = int(h * BOTTOM_REGION_TOP)
-    return (0, top, w, h - top)
+    x, y, width, height = USUAL_STRIP
+    return (int(w * x), int(h * y), int(w * width), int(h * height))
 
 
 class StripFinder:
@@ -199,11 +203,11 @@ class StripFinder:
     bright slide above the captions runs into the strip give one big box;
     those are not strips and change nothing, so the last strip stays.
 
-    Until a strip has been found the whole bottom of the picture is read,
-    which works, less well: the picture above the captions is read with
-    them. Measured on a live Hebrew shiur (28 November 2026): with the
-    strip, a place in every one of 730 seconds; with the whole bottom, in
-    seven seconds of ten."""
+    Until a strip has been found, the place it usually is in is read. The
+    whole bottom of the picture works less well: the picture above the
+    captions is read with them. Measured on a live Hebrew shiur (28 November
+    2026): with the strip, a place in every one of 730 seconds; with the
+    whole bottom, in seven seconds of ten."""
 
     def __init__(self, engine):
         self.engine = engine
@@ -214,9 +218,10 @@ class StripFinder:
 
     @staticmethod
     def _is_strip(box, frame):
-        height = frame.shape[0]
-        _x, y, _w, h = box
-        return h <= height * STRIP_MAX_HEIGHT and y + h / 2 >= height * STRIP_MIN_CENTRE
+        height, width = frame.shape[:2]
+        _x, y, w, h = box
+        return (w >= width * STRIP_MIN_WIDTH and h <= height * STRIP_MAX_HEIGHT
+                and y + h / 2 >= height * STRIP_MIN_CENTRE)
 
     @staticmethod
     def _same(a, b):
@@ -233,7 +238,7 @@ class StripFinder:
                 self.strip = self.candidate
                 self.changes += 1
                 log(f"Caption strip at x={self.strip[0]} y={self.strip[1]} w={self.strip[2]} h={self.strip[3]}")
-        return self.strip if self.strip is not None else bottom_region(frame)
+        return self.strip if self.strip is not None else usual_strip(frame)
 
 
 class CaptionTracker:
@@ -265,7 +270,7 @@ class CaptionTracker:
         self.pending = None
         self.signature = None
         self.words = None
-        self.counts = {"frames": 0, "wholeBottomRead": 0, "boxHidden": 0, "noWords": 0, "noHighlight": 0,
+        self.counts = {"frames": 0, "stripNotSeenYet": 0, "boxHidden": 0, "noWords": 0, "noHighlight": 0,
                        "highlight": 0, "placed": 0, "held": 0, "lookedOverWholeDaf": 0, "ocrRuns": 0}
 
     def feed(self, frame, t):
@@ -277,7 +282,7 @@ class CaptionTracker:
         if self.finder is not None:
             self.crop = self.finder.box_for(frame)
             if self.finder.strip is None:
-                counts["wholeBottomRead"] += 1
+                counts["stripNotSeenYet"] += 1
         x, y, w, h = self.crop
         box = frame[y:y + h, x:x + w]
         if not engine.box_is_visible(box):
