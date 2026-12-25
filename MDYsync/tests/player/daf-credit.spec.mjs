@@ -107,6 +107,11 @@ test('the credits page is linked from the home page and is in both languages', a
   await expect(page.locator('main')).toContainText('used with its permission');
   await page.goto('/credits/?lang=he');
   await expect(page.locator('main h1')).toHaveText('קרדיטים');
+  // The license is there whole and in its own words, on the Hebrew page too.
+  const license = page.locator('#licenseText');
+  await expect(license).toContainText('1. Limited License: The Society for the Preservation of Hebrew Books hereby grants you');
+  await expect(license).toContainText('(c) Local Law: you may not use any Publication in violation of applicable law.');
+  await expect(license).toContainText('or other proprietary right of the Society or any third party.');
   // Nothing but the names and the license's own words is left in English.
   const english = await page.evaluate(() => [...document.querySelectorAll('main p:not(#licenseText p), main h2')]
     .map((el) => el.textContent.replace(/DafSync|Shas\.org|HebrewBooks(\.org)?/g, '')).filter((t) => /[A-Za-z]/.test(t)));
