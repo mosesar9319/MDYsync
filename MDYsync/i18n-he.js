@@ -1290,6 +1290,9 @@ window.DafSyncI18n && window.DafSyncI18n.addWords({
   'Where the shiurim come from': 'מהיכן מגיעים השיעורים',
   'The picture and sound of a shiur come straight from its publisher: Mercaz Daf Yomi\'s own server, Lakewood Daf Yomi\'s server, or YouTube. The site\'s fonts come from Google. Each of these sees the request your browser makes to it, as any website does, and follows its own privacy policy.':
     'התמונה והקול של שיעור מגיעים ישירות מהמפיץ שלו: השרת של מרכז דף יומי, השרת של Lakewood Daf Yomi, או יוטיוב. הגופנים של האתר מגיעים מגוגל. כל אחד מאלה רואה את הבקשה שהדפדפן שלך שולח אליו, כמו כל אתר, ופועל לפי מדיניות הפרטיות שלו.',
+  'Visits from Google Search': 'ביקורים מחיפוש Google',
+  'DafSync uses Google Analytics to see how people find the site and which pages they open, including visits that start from Google Search. Google Analytics sees the page address, the site that sent you here, the kind of device, and a general location. It does not receive your DafSync account, notes, or what you played.':
+    'DafSync משתמש ב-Google Analytics כדי לראות איך אנשים מוצאים את האתר ואילו עמודים הם פותחים, כולל ביקורים שמתחילים בחיפוש Google. Google Analytics רואה את כתובת העמוד, את האתר שממנו הגעת, את סוג המכשיר ומיקום כללי. הוא אינו מקבל את חשבון DafSync שלך, את ההערות שלך או את מה שניגנת.',
   'Two tools that send more': 'שני כלים ששולחים יותר',
   'Daf Scan: the photo you take of a daf is sent to DafSync\'s server to be read, which may use Google\'s text-reading service, so the daf can be found. The photo is not kept.':
     'סריקת דף: התמונה שצילמת של הדף נשלחת לשרת של DafSync כדי לקרוא אותה, אולי בעזרת שירות קריאת הטקסט של גוגל, כדי למצוא את הדף. התמונה אינה נשמרת.',

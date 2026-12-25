@@ -102,6 +102,12 @@ export async function preparePage(page, options = {}) {
     route.fulfill({ status: 200, contentType: 'text/css', body: '' })
   );
 
+  // Google Analytics (gtag.js) is on every page. Tests never send hits, and a
+  // blocked or empty answer must not show up as a console error.
+  await page.route(/^https:\/\/([^/]+\.)?(googletagmanager|google-analytics|analytics\.google)\.com\//, (route) =>
+    route.fulfill({ status: 200, contentType: 'text/javascript', body: '' })
+  );
+
   // MDY's file server (mdy-files.js) is never reached from a test either. A
   // spec about playing from it routes cdn.mdydaf.com itself (a later route wins).
   await page.route(/^https:\/\/cdn\.mdydaf\.com\//, (route) =>
