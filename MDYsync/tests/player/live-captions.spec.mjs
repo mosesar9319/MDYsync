@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { preparePage } from '../support/harness.mjs';
+import { buildDatabase, USERS } from '../fixtures/dataset.mjs';
 
 // A Mercaz stream that is on the air, with a reader following its captions
 // (live-captions.js). The player is a YouTube stand-in whose clock the test
@@ -81,9 +82,11 @@ function listFor(extra = {}) {
   };
 }
 
-async function openLiveShiur(page, list, { playerReadyAfter = 0, link = LIVE_LINK } = {}) {
+async function openLiveShiur(page, list, { playerReadyAfter = 0, link = LIVE_LINK, user = null, learning = null } = {}) {
   const served = { list, asked: 0 };
-  await preparePage(page, { user: null });
+  const db = buildDatabase();
+  if (learning) db.learning = learning;
+  await preparePage(page, { user, db });
   if (playerReadyAfter) await page.addInitScript((ms) => { window.__ytReadyAfter = ms; }, playerReadyAfter);
   await page.route('https://www.youtube.com/**', (route) => route.abort());
   await page.route('https://www.youtube.com/iframe_api*', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: YT_STUB }));
@@ -359,5 +362,58 @@ test.describe('a live shiur with a reader following its captions', () => {
     await openLiveShiur(page, null, { link: FINISHED_LINK });
     await expect(page.locator('#liveBroadcastBanner')).toContainText('Words are not highlighted until');
     expect(await placeNow(page)).toMatchObject({ on: false, active: -1 });
+  });
+});
+
+// The Daf Yomi tracker (learning-tracker.js) on a live shiur. Its page has the
+// daf's lines but no times for them, so it goes by the recording.
+test.describe('What was heard of a live shiur', () => {
+  const FINISHED_LINK = { ...LIVE_LINK, liveStatus: 'finished', durationSeconds: 3600, actualEndTime: '2026-11-28T20:48:00Z' };
+  const KEY = 'default:he:regular:Arakhin:12';
+
+  // Plays from one moment to another, a second at a time, as the tracker sees it.
+  const play = (page, from, to, playerState = 1) => page.evaluate(async ([a, b, end]) => {
+    window.isPaused = () => false;
+    for (let t = a; t <= b; t += 1) {
+      window.getCurrentTime = () => t;
+      window.dafLearningTracker.tick();
+      if (t === a) await new Promise((done) => setTimeout(done, 50));     // the row's earlier stretches are read
+    }
+    window.__yt._state = end;
+    window.isPaused = () => true;
+    window.dafLearningTracker.tick();
+    await new Promise((done) => setTimeout(done, 50));
+    return window.__DAFSYNC_TEST_DB__.learning;
+  }, [from, to, playerState]);
+
+  test('the recording heard to its end is finished; a few minutes of it are not', async ({ page }) => {
+    await openLiveShiur(page, listFor({ status: 'ended' }), { link: FINISHED_LINK, user: USERS.ordinary, learning: [] });
+    await page.waitForFunction(() => Boolean(state.liveCaptions), null, { timeout: 15000 });
+    let rows = await play(page, 0, 300);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ shiur_key: KEY, finished: false, heard: {}, reads: {}, words: {}, duration_seconds: 3600 });
+    rows = await play(page, 301, 3590);
+    expect(rows[0]).toMatchObject({ shiur_key: KEY, finished: true, heard: {}, reads: {}, words: {} });
+    expect(rows[0].finished_at).toBeTruthy();
+  });
+
+  test('on the air, all there is so far is not the whole shiur; when it ends, it is', async ({ page }) => {
+    await openLiveShiur(page, listFor(), { user: USERS.ordinary, learning: [] });
+    await page.waitForFunction(() => Boolean(state.liveCaptions), null, { timeout: 15000 });
+    await page.evaluate(() => { window.__yt._duration = 600; });
+    let rows = await play(page, 0, 598);
+    expect(rows[0]).toMatchObject({ finished: false, duration_seconds: null });
+    await page.evaluate(() => { window.__yt._duration = 1200; });
+    rows = await play(page, 599, 1199, 0);
+    expect(rows[0]).toMatchObject({ finished: true, duration_seconds: 1200 });
+  });
+
+  test('a shiur once finished stays finished when it is opened again', async ({ page }) => {
+    // Finished live, and now the recording in its place is a longer one.
+    const row = { user_id: USERS.ordinary.id, shiur_key: KEY, variant: 'regular', tractate: 'Arakhin', daf: 12, ranges: [[0, 2000]], heard: {}, reads: {}, words: {}, finished: true, finished_at: '2026-11-28T20:50:00Z' };
+    await openLiveShiur(page, listFor({ status: 'ended' }), { link: FINISHED_LINK, user: USERS.ordinary, learning: [row] });
+    const rows = await play(page, 0, 40);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ finished: true, finished_at: '2026-11-28T20:50:00Z', heard: {}, reads: {} });
   });
 });

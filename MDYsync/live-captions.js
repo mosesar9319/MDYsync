@@ -392,6 +392,8 @@
     sync,
     stop,
     tap,
+    // The stream on screen has gone off the air since the page was opened.
+    ended: () => watch?.document?.status === 'ended',
     // For the tests: the same functions the timers drive.
     __test: { tick, state: () => watch, pollNow: () => (watch ? poll(watch) : null) },
   };
