@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T20:50:23.083Z",
+  "generatedAt": "2026-12-26T23:01:26.573Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5478,6 +5478,12 @@
           "label": "Daf Yomi Temurah Daf 5 by R' Eli Stefansky",
           "amud": "a",
           "published": "2026-12-25T11:06:41+00:00"
+        },
+        "chazarahHe": {
+          "videoId": "kHDsfSg4cog",
+          "label": "חזרה - תמורה דף ה | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a",
+          "published": "2026-12-26T22:59:42+00:00"
         }
       },
       {
