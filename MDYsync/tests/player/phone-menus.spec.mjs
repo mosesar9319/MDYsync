@@ -322,6 +322,64 @@ test.describe('phone speed, more menu, and captions', () => {
     }), { timeout: 5000 }).toBe(true);
   });
 
+  // What a phone recorded in December 2026: the picture stuck on one frame, and
+  // the band over YouTube's title going up and down about twice a second.
+  // YouTube's own getCurrentTime() adds up to a second to the last time the
+  // player sent, so a stuck video has a clock that runs and snaps back.
+  for (const [name, reportEvery, buffering] of [
+    ['the clock snapping back every half second', 500, false],
+    ['the clock snapping back every quarter second', 250, false],
+    ['YouTube going back and forth between buffering and playing', 600, true],
+  ]) {
+    test(`the title band does not blink on a stuck video: ${name}`, async ({ page }) => {
+      failOnPageError(page);
+      await preparePage(page, { user: null });
+      await page.route('https://www.youtube.com/**', (route) => route.abort());
+      await page.route('https://www.youtube.com/iframe_api*', (route) => {
+        route.fulfill({ status: 200, contentType: 'text/javascript', body: YT_STUB });
+      });
+      await page.goto('/player/?ref=Chullin%2089a');
+      await page.evaluate(() => ensureYouTubePlayer('stubvid0001'));
+      await page.waitForFunction(() => window.__yt);
+      const lifts = await page.evaluate(async ({ reportEvery, buffering }) => {
+        const yt = window.__yt;
+        const frame = document.getElementById('videoFrame');
+        const send = (data) => { yt._state = data; yt._events.onStateChange({ data, target: yt }); };
+        let reported = performance.now();
+        yt.getCurrentTime = () => 4955 + (yt._state === 1 ? Math.min((performance.now() - reported) / 1000, 1) : 0);
+        state.wantPlaying = true;
+        frame.classList.add('youtube-active', 'yt-started');
+        send(1);
+        const timer = setInterval(() => {
+          if (buffering) send(3);
+          reported = performance.now();
+          if (buffering) send(1);
+        }, reportEvery);
+        // Past the hold every Play starts with.
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        let count = 0;
+        let was = frame.classList.contains('yt-mask');
+        const watcher = new MutationObserver(() => {
+          const now = frame.classList.contains('yt-mask');
+          if (was && !now) count += 1;
+          was = now;
+        });
+        watcher.observe(frame, { attributes: true, attributeFilter: ['class'] });
+        await new Promise((resolve) => setTimeout(resolve, 7000));
+        clearInterval(timer);
+        watcher.disconnect();
+        // Then the video really plays on, and the band has to go.
+        const from = performance.now();
+        yt.getCurrentTime = () => 4955 + (performance.now() - from) / 1000;
+        return { count, masked: was };
+      }, { reportEvery, buffering });
+      expect(lifts).toEqual({ count: 0, masked: true });
+      await expect.poll(() => page.evaluate(() => (
+        document.getElementById('videoFrame').classList.contains('yt-mask')
+      )), { timeout: 6000 }).toBe(false);
+    });
+  }
+
   test('a word-tap seek keeps the bands up until the new time is the one moving', async ({ page }) => {
     failOnPageError(page);
     await preparePage(page, { user: null });

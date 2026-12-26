@@ -10266,6 +10266,13 @@ function scheduleYouTubeError(code, player, videoId, { reject, resolve, settled 
 const YT_ADVANCE_MS = 300;
 const YT_CHROME_HOLD_MS = 3400;
 const YT_CORNER_STEADY_MS = 6000;
+// While YouTube reports "playing", getCurrentTime() is a guess: the last time
+// the player sent plus the time since, up to one second ahead. A picture that
+// is stuck (the live edge, the last second of a recording, a weak connection)
+// still has a clock that runs and then snaps back. Only progress past that
+// second is the video really moving; anything less lifted the title band and
+// put it back about twice a second (a phone, December 2026).
+const YT_REAL_PROGRESS_S = 1.2;
 let ytRevealTimer = null;
 let ytCornerFadeTimer = null;
 let ytChromeHoldUntil = 0;
@@ -10392,6 +10399,15 @@ function scheduleYouTubeReveal() {
   const samples = [];
   let seekArrived = false;
   let steadySince = 0;
+  // Where the clock stood when this stretch of playback began.
+  let progressFrom = null;
+  // YouTube paints its title again on a stall, so the band waits out the
+  // whole overlay again. A stall that goes on keeps it up without a gap.
+  const stalled = () => {
+    steadySince = 0;
+    progressFrom = null;
+    armYouTubeChromeHold();
+  };
   const watch = () => {
     ytRevealTimer = null;
     if (!frame.isConnected) return;
@@ -10414,6 +10430,7 @@ function scheduleYouTubeReveal() {
     if (!seekArrived && pending && t - pending.issuedAt < 2000 && Math.abs(time - pending.time) > 0.45) {
       samples.length = 0;
       steadySince = 0;
+      progressFrom = null;
       frame.classList.add('yt-mask');
       ytRevealTimer = setTimeout(watch, 50);
       return;
@@ -10424,9 +10441,10 @@ function scheduleYouTubeReveal() {
     // A seek steps the clock once. That step is not the playhead advancing.
     if (prev && Math.abs(time - prev.time) > Math.max(0.35, wall * rate * 3 + 0.05)) {
       samples.length = 0;
-      steadySince = 0;
+      stalled();
     }
     samples.push({ t, time });
+    if (progressFrom == null) progressFrom = time;
     while (samples.length && t - samples[0].t > 480) samples.shift();
     const first = samples[0];
     const last = samples[samples.length - 1];
@@ -10445,15 +10463,17 @@ function scheduleYouTubeReveal() {
     // when the bottom-right card autohides. A jump or a stall starts that
     // stretch over.
     if (!moving) {
+      // Too few samples yet is not a stall, only a stretch just beginning.
+      if (span >= YT_ADVANCE_MS) stalled();
       steadySince = 0;
       frame.classList.add('yt-mask');
       ytRevealTimer = setTimeout(watch, 50);
       return;
     }
     if (!steadySince) steadySince = first.t;
-    if (youtubeOverlayRisk(t)) frame.classList.add('yt-mask');
-    else frame.classList.remove('yt-mask');
-    if (t - steadySince >= YT_CORNER_STEADY_MS && !youtubeOverlayRisk(t)) {
+    const covered = youtubeOverlayRisk(t) || time - progressFrom < YT_REAL_PROGRESS_S;
+    frame.classList.toggle('yt-mask', covered);
+    if (t - steadySince >= YT_CORNER_STEADY_MS && !covered) {
       frame.classList.remove('yt-hold', 'yt-mask');
       releaseYouTubeCorner(frame);
       return;
@@ -10644,6 +10664,9 @@ async function ensureYouTubePlayer(videoId) {
               // hold them until PLAYING. The opening poster stays up on
               // its own and is not swapped in here.
               if (frame?.classList.contains('yt-started') && state.wantPlaying) {
+                // A stuck stream goes back and forth between buffering and
+                // playing: the band stays until it has really played on.
+                armYouTubeChromeHold();
                 maskYouTubeEdges();
                 clearTimeout(ytRevealTimer);
                 ytRevealTimer = null;
