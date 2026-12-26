@@ -19,5 +19,17 @@
     "seconds": 3703,
     "firstSeenAt": "2026-12-26T19:20:19.787Z"
   },
-  "alignmentDispatchedAt": "2026-12-26T19:30:22.613Z"
+  "alignmentDispatchedAt": "2026-12-26T19:30:22.613Z",
+  "pendingEdit": {
+    "videoId": "9rF6ZioNgPk",
+    "label": "Daf Yomi Temurah Daf 6 by R' Eli Stefansky",
+    "coveredRefs": [
+      "Temurah 5b",
+      "Temurah 6a",
+      "Temurah 6b"
+    ],
+    "published": "2026-12-26T22:44:27+00:00",
+    "firstSeenAt": "2026-12-26T23:01:21.109Z",
+    "dispatchedAt": "2026-12-26T23:01:21.109Z"
+  }
 }
