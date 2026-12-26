@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=oBwPZLgh8Eo","videoId":"oBwPZLgh8Eo","label":"מרכז דף יומי - ערכין דף לב. - ר' אלי סטפנסקי שליט\"א","coveredRefs":["Arakhin 31b","Arakhin 32a","Arakhin 32b"],"source":"channel-auto","published":"2026-12-19T21:37:02+00:00"}
+{
+  "label": "מרכז דף יומי - ערכין דף לב. - ר' אלי סטפנסקי שליט\"א",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=oBwPZLgh8Eo",
+  "videoId": "oBwPZLgh8Eo"
+}
