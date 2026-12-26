@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:01:26.573Z",
+  "generatedAt": "2026-12-26T23:23:39.484Z",
   "tractates": {
     "Arakhin": [
       {
@@ -662,8 +662,7 @@
         "regularHe": {
           "videoId": "ZeeuWWFVoEk",
           "label": "מרכז דף יומי - ערכין דף ל. - ר' אלי סטפנסקי שליט\"א",
-          "amud": "a",
-          "published": "2026-12-17T05:21:20+00:00"
+          "amud": "a"
         },
         "chazarahHe": {
           "videoId": "YrKc48SpXsk",
@@ -709,8 +708,7 @@
         "regularHe": {
           "videoId": "oBwPZLgh8Eo",
           "label": "מרכז דף יומי - ערכין דף לב. - ר' אלי סטפנסקי שליט\"א",
-          "amud": "a",
-          "published": "2026-12-19T21:37:02+00:00"
+          "amud": "a"
         },
         "chazarahHe": {
           "videoId": "zjMfgNVvQPI",
@@ -758,8 +756,7 @@
         "regularHe": {
           "videoId": "ry8SC6sPVB8",
           "label": "מרכז דף יומי - ערכין דף לד. - ר' אלי סטפנסקי שליט\"א",
-          "amud": "a",
-          "published": "2026-12-21T05:39:09+00:00"
+          "amud": "a"
         },
         "chazarahHe": {
           "videoId": "4a1UzsDpaFA",
@@ -4728,8 +4725,8 @@
           "amud": "a"
         },
         "regularEn": {
-          "videoId": "vCt6zshWsTk",
-          "label": "Daf Yomi Chullin Daf 115 by R' Eli Stefansky",
+          "videoId": "UG_77TbdpMI",
+          "label": "מרכז דף יומי - חולין דף קטו. - ר' אלי סטפנסקי שליט\"א",
           "amud": "a"
         },
         "chazarahHe": {
@@ -5396,8 +5393,7 @@
         "chazarahHe": {
           "videoId": "LDH2ye4RTaY",
           "label": "חזרה - תמורה דף ב | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-22T12:52:16+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "ZwkLSufkd-w",
@@ -5445,8 +5441,7 @@
         "chazarahHe": {
           "videoId": "ApbKThQJ2Pc",
           "label": "חזרה - תמורה דף ד | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-24T13:52:42+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "fmuCQ4h4c1g",
@@ -5467,6 +5462,12 @@
           "amud": "a",
           "published": "2026-12-25T12:42:13+00:00"
         },
+        "chazarahHe": {
+          "videoId": "kHDsfSg4cog",
+          "label": "חזרה - תמורה דף ה | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a",
+          "published": "2026-12-26T22:59:42+00:00"
+        },
         "regularHe": {
           "videoId": "D972XKrcnZk",
           "label": "מרכז דף יומי - תמורה דף ה. - ר' אלי סטפנסקי שליט\"א",
@@ -5476,14 +5477,7 @@
         "regularEn": {
           "videoId": "dvaWkAAUrSE",
           "label": "Daf Yomi Temurah Daf 5 by R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-25T11:06:41+00:00"
-        },
-        "chazarahHe": {
-          "videoId": "kHDsfSg4cog",
-          "label": "חזרה - תמורה דף ה | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-26T22:59:42+00:00"
+          "amud": "a"
         }
       },
       {
@@ -8685,6 +8679,17 @@
               "published": "2026-12-25T17:36:28.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQov7XjQEaIKi2IvJoXOYPH5NUIWU6FbdNUM2fsFx1fHMQfEsqo3TSIiDv76UCF6XhlEjbFixReoTrgoAAtUXQcmJsQSiFcoIgoyodYXVkL2QvVGVtdXJhaCA2XzIxNjY2ODE5Mi5tcDM/Temurah%206_216668192.mp3"
+            }
+          },
+          {
+            "daf": 7,
+            "regularEn": {
+              "videoId": "L0216673506",
+              "label": "Temurah 7",
+              "amud": "a",
+              "published": "2026-12-26T22:51:07.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQoqPAgwEaIC_BkUxHRVA4ueLWDj0jnhFzZfH6yM7m9UHH4NQplyv4IiBNY8S2i5PIVlnZf-d1JjkkgoAAtUXQcmJsQSiFcoIgoyodYXVkL2QvVGVtdXJhaCA3XzIxNjY3MzUwNi5tcDM/Temurah%207_216673506.mp3"
             }
           }
         ]
