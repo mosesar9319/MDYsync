@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T18:15:22.463Z",
+  "generatedAt": "2026-12-26T19:17:31.846Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5495,7 +5495,8 @@
           "label": "Daf Yomi Temurah Daf 06 by R’ Eli Stefansky (unedited)",
           "amud": "a",
           "liveBroadcast": true,
-          "liveStatus": "live"
+          "liveStatus": "finished",
+          "durationSeconds": 3706
         }
       }
     ]
