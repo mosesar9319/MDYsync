@@ -1,13 +1,8 @@
 {
+  "label": "Daf Yomi Arachin Daf 32 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=uictcqv8a_o",
-  "videoId": "uictcqv8a_o",
-  "label": "Daf Yomi Arachin Daf 32 by R' Eli Stefansky",
-  "coveredRefs": [
-    "Arakhin 31b",
-    "Arakhin 32a",
-    "Arakhin 32b"
-  ],
-  "source": "channel-auto",
-  "locked": false
+  "videoId": "uictcqv8a_o"
 }
