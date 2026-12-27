@@ -80,6 +80,9 @@
         // more alarming than, and redundant with, the specific handling
         // that already covers this exact case.
         if (src === 'https://www.youtube.com/iframe_api') return;
+        // Google Analytics is blocked by most ad blockers, and nothing on the
+        // page depends on it, so the reader has nothing to fix by reloading.
+        if (/^https:\/\/www\.googletagmanager\.com\//.test(src)) return;
         var message = event.message || src || 'unknown error';
         showBanner(String(message));
       }, true);
