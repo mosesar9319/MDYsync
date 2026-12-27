@@ -1,0 +1,190 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216673506",
+ "shiur": "R' Sruly Bornstein, Temurah 7",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    201,
+    201
+   ],
+   "heard": [
+    693,
+    693
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'Sh'mari, K'varam L'ma'alah' is harei kvar amur lematah; Sh'mari is harei"
+  },
+  {
+   "daf": [
+    250,
+    250
+   ],
+   "heard": [
+    1025,
+    1025
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'af kabbalas na' is af kabbalas hadam"
+  },
+  {
+   "daf": [
+    261,
+    261
+   ],
+   "heard": [
+    1293,
+    1294
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'The Tana' just before the pasuk iver o shavur is detanya"
+  },
+  {
+   "daf": [
+    306,
+    306
+   ],
+   "heard": [
+    1554,
+    1557
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'how do you know' is his English for minayin, about zerika"
+  },
+  {
+   "daf": [
+    317,
+    317
+   ],
+   "heard": [
+    1684,
+    1698
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'Could you tell me that the word Lashem is coming to be marba' is the question l'rabos hu?"
+  },
+  {
+   "daf": [
+    399,
+    399
+   ],
+   "heard": [
+    2420,
+    2420
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'isha' is de'isheh, right before 'is l'hitzi'"
+  },
+  {
+   "daf": [
+    424,
+    424
+   ],
+   "heard": [
+    2574,
+    2574
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'sheha podah' is shapir damei; podah is damei"
+  },
+  {
+   "daf": [
+    448,
+    448
+   ],
+   "heard": [
+    3102,
+    3102
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Hey, DeSham Liv Chanina Mitri' is nehi deshamat leih l'Chanan haMitzri"
+  },
+  {
+   "daf": [
+    710,
+    715
+   ],
+   "heard": [
+    5147,
+    5153
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'hayu be'olam savnin ei nei chor alam' is ho'il uvnei noach ein metzuvin ela al, before 'chosa eiver'"
+  },
+  {
+   "daf": [
+    894,
+    894
+   ],
+   "heard": [
+    9451,
+    9451
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'nedava taaseh oseh' is nedava taaseh oto, reading the pasuk"
+  },
+  {
+   "daf": [
+    908,
+    908
+   ],
+   "heard": [
+    9755,
+    9755
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'yachol' then 'I would have thought afilu'"
+  },
+  {
+   "daf": [
+    933,
+    933
+   ],
+   "heard": [
+    9908,
+    9908
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'lo yeratzeh be'atzmo gufa' is lo yeratzeh beharzaas gufo"
+  },
+  {
+   "daf": [
+    957,
+    958
+   ],
+   "heard": [
+    9959,
+    9959
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Rebbi savar ... gufa laki' is beharzaas gufo nami lakei"
+  },
+  {
+   "daf": [
+    1114,
+    1116
+   ],
+   "heard": [
+    10903,
+    10906
+   ],
+   "kind": "read",
+   "confidence": 0.87,
+   "why": "'tiyufta d'Abaye tiya yafeh' is teyuvta d'Abaye teyuvta"
+  }
+ ]
+}
