@@ -49,3 +49,8 @@ test('the privacy page says what the counter keeps', () => {
   const html = read('privacy/index.html');
   for (const phrase of ['30 seconds', '90 days', 'every month', 'kind of device', 'the country', 'three different devices']) assert.ok(html.includes(phrase), `the privacy page does not mention "${phrase}"`);
 });
+
+test('the privacy page says Google Analytics counts visits', () => {
+  const html = read('privacy/index.html');
+  assert.ok(html.includes('Google Analytics'));
+});

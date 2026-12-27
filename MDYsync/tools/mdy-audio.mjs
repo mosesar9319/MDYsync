@@ -27,28 +27,32 @@ const MdyFiles = require('../mdy-files.js');
 
 const REF = /^\s*([A-Za-z][A-Za-z' ]*?)\s+(\d{1,3})([ab])\b/;
 
-// The daf most of the readings are on; the first such daf on a tie.
-export function dafOfReadings(refs) {
-  const counts = new Map();
-  let tractate = null;
+// The daf most of the readings are on; the first such daf on a tie. The first
+// shiur of a masechta opens on the end of the one before it (Arachin 34b, then
+// Temurah 2a and 2b), so a daf counts together with its masechta. titleDaf, when
+// the recording's title names one of the readings' dapim, decides outright.
+export function dafOfReadings(refs, titleDaf = null) {
+  const found = new Map();
   for (const ref of Array.isArray(refs) ? refs : []) {
     const match = REF.exec(String(ref || ''));
     if (!match) continue;
-    tractate = tractate || match[1];
-    if (match[1] !== tractate) continue;
-    const daf = Number(match[2]);
-    counts.set(daf, (counts.get(daf) || 0) + 1);
+    const key = `${match[1]} ${Number(match[2])}`;
+    const entry = found.get(key) || { tractate: match[1], daf: Number(match[2]), count: 0 };
+    entry.count += 1;
+    found.set(key, entry);
   }
+  const all = [...found.values()];
+  const named = all.filter((entry) => entry.daf === titleDaf);
   let best = null;
-  for (const [daf, count] of counts) {
-    if (best === null || count > counts.get(best)) best = daf;
+  for (const entry of named.length ? named : all) {
+    if (!best || entry.count > best.count) best = entry;
   }
-  return best === null ? null : { tractate, daf: best };
+  return best && { tractate: best.tractate, daf: best.daf };
 }
 
 // quality: 'audio', or '360' | '720' | '1080' for the video (ocr-job.yml).
 export function mdyAudioUrl({ refs, variant = 'regular', language = 'en', maggid = '', title = '', quality = 'audio' }) {
-  const found = dafOfReadings(refs);
+  const found = dafOfReadings(refs, MdyFiles.dafFromTitle(title));
   if (!found) return null;
   return MdyFiles.fileUrl(
     { tractate: found.tractate, daf: found.daf, variant, language, maggid: maggid || null },

@@ -330,6 +330,20 @@ MIN_SCORE = 60          # local matches
 MIN_SCORE_GLOBAL = 72   # global (re)localization is stricter
 MIN_SCORE_SINGLE = 85   # single highlighted words are ambiguous
 RELOCALIZE_AFTER = 12   # consecutive local failures before searching globally
+# Letters a reading needs before it may be looked for in the whole text. Until
+# the maggid opens the Gemara the bottom of the picture is wood, tablecloth and
+# title cards, some of it yellow enough to pass for the highlight, and the OCR
+# reads a stray letter or two there. Two letters are a perfect match for some
+# word or other in three amudim: 461 of 641 finished syncs had placed such
+# readings before the reading began, and the player said "Reviewing Temurah 2b"
+# over the emails and sponsors, eighteen minutes early.
+MIN_LETTERS_GLOBAL = 10
+# A highlight that really is that short is not lost: see _short_readings_before.
+LOOK_BACK_SECONDS = 300
+LOOK_BACK_WORDS = 150
+LOOK_BACK_MIN_LETTERS = 4
+LOOK_BACK_AGREE = 6           # readings (two seconds of them) that find the same place...
+LOOK_BACK_AGREE_SECONDS = 10  # ...within this long of each other
 # A locked local match landing more than this many words from the running
 # cursor is held for one extra sample rather than committed outright. A
 # short/ambiguous highlighted phrase (see MIN_SCORE_SINGLE) can fuzzy-match a
@@ -370,6 +384,47 @@ def _classify_jump(s, cursor, pending_s, threshold=JUMP_CONFIRM_WORDS):
     return "hold"
 
 
+def _too_short_to_localize(hl):
+    return sum(len(w.norm) for w in hl) < MIN_LETTERS_GLOBAL
+
+
+def _short_readings_before(canon, waiting, start, t):
+    """The short highlights read just before the place was found, put where
+    they belong now that it is known: [(t, start, end, score, text read)].
+
+    A shiur can open on a highlight too short to be looked for in the whole
+    text: "amar Rava" stayed lit for three minutes at the start of the Hebrew
+    Temurah 3, and "amar Rava" is all over the daf. `waiting` holds such
+    readings, [(t, words)], since the last one placed; `start` is the word the
+    first long one landed on, at `t`. What came just before it is in the words
+    just before it, so each is looked for only there. Stray letters find
+    something there too now and then, but not the same place again and again: a
+    reading counts only when others around it found the same place.
+    """
+    lo = max(0, start - LOOK_BACK_WORDS)
+    near = canon[lo:start + 1]
+    found = []
+    for then, hl in waiting:
+        phrase = "".join(w.norm for w in hl)
+        if t - then > LOOK_BACK_SECONDS or len(phrase) < LOOK_BACK_MIN_LETTERS:
+            continue
+        k = len(hl)
+        best = None
+        for size in sorted({max(1, k - 1), k, k + 1}):
+            for s in range(len(near) - size + 1):
+                score = fuzz.ratio(phrase, "".join(c.norm for c in near[s:s + size]))
+                if best is None or score > best[3] or (score == best[3] and lo + s > best[1]):
+                    best = (then, lo + s, lo + s + size - 1, score, hl)
+        if best is not None and best[3] >= (MIN_SCORE_SINGLE if k == 1 else MIN_SCORE_GLOBAL):
+            found.append(best)
+    return [
+        (then, s, e, round(score, 1), " ".join(w.text for w in hl))
+        for then, s, e, score, hl in found
+        if sum(abs(then - other[0]) <= LOOK_BACK_AGREE_SECONDS
+               and abs(s - other[1]) <= JUMP_CONFIRM_WORDS for other in found) >= LOOK_BACK_AGREE
+    ]
+
+
 def match_phrase(canon, hl, cursor, global_search=False):
     """Fuzzy-match the highlighted phrase against canonical word windows.
 
@@ -381,8 +436,8 @@ def match_phrase(canon, hl, cursor, global_search=False):
         return None
     k = len(hl)
     if global_search:
-        if k < 2:
-            return None  # a lone word can't localize reliably
+        if k < 2 or _too_short_to_localize(hl):
+            return None  # a lone word or a few letters can't localize reliably
         lo, hi = 0, len(canon)
     else:
         lo = max(0, cursor - BACK_WINDOW)
@@ -473,6 +528,7 @@ def process_video(path, refs, crop=None, sample_fps=3.0, out_dir="out",
     local_misses = 0
     pending = None  # (t, s, e, score, heard_text) awaiting a second
                      # sample's corroboration -- see JUMP_CONFIRM_WORDS.
+    waiting = []  # readings too short to look for -- see _short_readings_before
     ocr_cache_sig, ocr_cache_words = None, None
     frame_idx = 0
     while True:
@@ -559,6 +615,7 @@ def process_video(path, refs, crop=None, sample_fps=3.0, out_dir="out",
 
         if committed:
             local_misses = 0
+            waiting = []
             if debug:
                 print(f"  t={t:6.2f}  [{s}-{e}] {score:5.1f}  "
                       f"{' '.join(c.text for c in canon[s:e+1])}")
@@ -573,12 +630,17 @@ def process_video(path, refs, crop=None, sample_fps=3.0, out_dir="out",
                 continue
         m = match_phrase(canon, hl, cursor, global_search=True)
         if m is None:
+            if _too_short_to_localize(hl):
+                waiting.append((round(t, 2), hl))
             continue
         locked = True
         local_misses = 0
         pending = None
         s, e, score = m
         cursor = s
+        events.extend(WordEvent(*placed) for placed in
+                      _short_readings_before(canon, waiting, s, t))
+        waiting = []
         events.append(WordEvent(round(t, 2), s, e, round(score, 1), heard_text))
         if debug:
             print(f"  t={t:6.2f}  [{s}-{e}] {score:5.1f}  "

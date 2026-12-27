@@ -611,6 +611,14 @@ function pageShell({ title, description, path, body, ld = '', noindex = false, l
 <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
 <meta name="theme-color" content="#132238">
 <script src="/pwa.js" defer></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-76E94HBP3Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-76E94HBP3Y');
+</script>
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${absolute(path)}">

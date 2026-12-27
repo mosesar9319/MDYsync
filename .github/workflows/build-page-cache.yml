@@ -1,6 +1,6 @@
 name: Pre-build the Vilna page cache
 
-# Manual counterpart to the on-demand path (trigger-page-ocr-job.mjs ->
+# Ahead-of-time counterpart to the on-demand path (trigger-page-ocr-job.mjs ->
 # page-ocr-job.yml, one page at a time, only when someone actually views
 # that daf). Runs batch_page_ocr.py across a whole daf range for a
 # tractate, publishing results/pages/<key>.json for all of it ahead of
@@ -9,12 +9,19 @@ name: Pre-build the Vilna page cache
 # it already has word-position data for and needs that lookup to be
 # instant, not a fresh OCR job per scan.
 #
-# Deliberately manual (workflow_dispatch), not automatic -- OCR work here
-# scales with how many dapim are requested, and a whole tractate can take
-# a while (see the timeout below); this is meant to be run deliberately
-# per tractate as they come into active use, not on every push.
+# A whole tractate is run by hand (workflow_dispatch): OCR work here scales
+# with how many dapim are requested, and that can take a while (see the
+# timeout below).
+#
+# Every day it also prepares the Daf Yomi of the coming two weeks by itself
+# (tools/upcoming-pages.mjs). Left to somebody remembering, Temurah was begun
+# with none of its pages prepared, and a shiur's opening on the previous daf
+# showed that page with nothing highlighted. Pages already there are skipped,
+# so most days add one daf, and a day GitHub skips is made up the next.
 
 on:
+  schedule:
+    - cron: '40 1 * * *'
   workflow_dispatch:
     inputs:
       tractate:
@@ -70,13 +77,24 @@ jobs:
           git config user.name "dafsync-bot"
           git config user.email "dafsync-bot@users.noreply.github.com"
 
-      - name: Run the batch page OCR
-        working-directory: MDYsync/tools/caption-sync
+      - name: Pick the dapim
         env:
           TRACTATE: ${{ github.event.inputs.tractate }}
           DAF_START: ${{ github.event.inputs.daf_start }}
           DAF_END: ${{ github.event.inputs.daf_end }}
-          AMUD: ${{ github.event.inputs.amud }}
+        run: |
+          set -e
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            node MDYsync/tools/upcoming-pages.mjs > "$RUNNER_TEMP/dapim.tsv"
+          else
+            printf '%s\t%s\t%s\n' "$TRACTATE" "$DAF_START" "$DAF_END" > "$RUNNER_TEMP/dapim.tsv"
+          fi
+          cat "$RUNNER_TEMP/dapim.tsv"
+
+      - name: Run the batch page OCR
+        working-directory: MDYsync/tools/caption-sync
+        env:
+          AMUD: ${{ github.event.inputs.amud || 'both' }}
           # Same auto-pick as page-ocr-job.yml: batch_page_ocr.py forwards
           # these straight to process_page, so whichever engine a single
           # page would get, this whole-tractate run gets too -- see its own
@@ -85,13 +103,15 @@ jobs:
           GOOGLE_VISION_API_KEY: ${{ secrets.GOOGLE_VISION_API_KEY }}
           GOOGLE_VISION_CREDENTIALS_JSON: ${{ secrets.GOOGLE_VISION_CREDENTIALS_JSON }}
         run: |
-          python3 batch_page_ocr.py \
-            --tractate "$TRACTATE" \
-            --daf-start "$DAF_START" \
-            --daf-end "$DAF_END" \
-            --amud "$AMUD" \
-            --results-dir /tmp/results-checkout \
-            --work-dir batch-page-out
+          while IFS=$'\t' read -r tractate first last; do
+            python3 batch_page_ocr.py \
+              --tractate "$tractate" \
+              --daf-start "$first" \
+              --daf-end "$last" \
+              --amud "$AMUD" \
+              --results-dir /tmp/results-checkout \
+              --work-dir batch-page-out < /dev/null
+          done < "$RUNNER_TEMP/dapim.tsv"
 
       # Committing/pushing once at the end (rather than per-page) keeps
       # this from spamming the results branch with hundreds of tiny
@@ -108,7 +128,7 @@ jobs:
             exit 0
           fi
           git add pages
-          git commit -m "Pre-build page cache for ${{ github.event.inputs.tractate }} (${{ github.event.inputs.daf_start }}-${{ github.event.inputs.daf_end }}${{ github.event.inputs.amud }})"
+          git commit -m "Pre-build page cache for $(awk -F'\t' '{ printf "%s%s %s-%s", (NR > 1 ? ", " : ""), $1, $2, $3 }' "$RUNNER_TEMP/dapim.tsv")"
           for attempt in 1 2 3 4 5; do
             if git push origin HEAD:results; then
               break
