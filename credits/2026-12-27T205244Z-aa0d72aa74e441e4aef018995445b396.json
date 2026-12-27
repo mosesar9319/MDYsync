@@ -1,0 +1,57 @@
+{
+  "model": "scribe_v2",
+  "requests": 25,
+  "audioMinutes": 78.8,
+  "keytermMinutes": 78.8,
+  "before": {
+    "used": 46267,
+    "limit": 80900,
+    "left": 34633,
+    "resetsAt": 1800314700,
+    "tier": "starter"
+  },
+  "after": {
+    "used": 47804,
+    "limit": 80900,
+    "left": 33096,
+    "resetsAt": 1800314700,
+    "tier": "starter"
+  },
+  "creditsUsed": 1537,
+  "creditsLeft": 33096,
+  "creditLimit": 80900,
+  "passes": [
+    {
+      "pass": "hints",
+      "requests": 1,
+      "audioMinutes": 59.0,
+      "creditsUsed": 1229,
+      "creditsPerAudioMinute": 20.8
+    },
+    {
+      "pass": "skipped",
+      "requests": 3,
+      "audioMinutes": 5.6,
+      "creditsUsed": 0,
+      "creditsPerAudioMinute": 0.0
+    },
+    {
+      "pass": "relisten",
+      "requests": 21,
+      "audioMinutes": 14.2,
+      "creditsUsed": 308,
+      "creditsPerAudioMinute": 21.7
+    }
+  ],
+  "at": "2026-12-27T205244Z",
+  "jobId": "aa0d72aa74e441e4aef018995445b396",
+  "videoUrl": "https://lakewoodafyomi.appspot.com/m5/CAEQ4amjhQEaIIYTbFstHE9gvx39MZBJDZZFygcAVVBteAJgRVN6JwKbIiAYLbkn2C1iiwlcZA3QPxcWgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAxNF8yMTQ1NDM0NzEubXAz/Arachin%2014_214543471.mp3",
+  "maggid": "bornstein",
+  "testRun": false,
+  "refs": [
+    "Arakhin 13b",
+    "Arakhin 14a",
+    "Arakhin 14b",
+    "Arakhin 15a"
+  ]
+}
