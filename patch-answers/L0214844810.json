@@ -1,0 +1,658 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0214844810",
+ "shiur": "R' Sruly Bornstein, Eruchin 18",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    132,
+    133
+   ],
+   "heard": [
+    435,
+    437
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'said that if': R' Yehuda says even an Ani who became rich and poor again"
+  },
+  {
+   "daf": [
+    161,
+    161
+   ],
+   "heard": [
+    800,
+    800
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Hu' of Ve'im Dal Hu"
+  },
+  {
+   "daf": [
+    174,
+    174
+   ],
+   "heard": [
+    935,
+    935
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Vatenana' is והתנן"
+  },
+  {
+   "daf": [
+    286,
+    286
+   ],
+   "heard": [
+    2289,
+    2289
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'פקעach' is פקח"
+  },
+  {
+   "daf": [
+    295,
+    298
+   ],
+   "heard": [
+    2375,
+    2388
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "what if he was not a relative at the time he saw the testimony"
+  },
+  {
+   "daf": [
+    331,
+    334
+   ],
+   "heard": [
+    2559,
+    2565
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "the Torah specifically mentions the critical points"
+  },
+  {
+   "daf": [
+    335,
+    336
+   ],
+   "heard": [
+    2566,
+    2575
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "it says, the time that you saw the Edos: או ראה"
+  },
+  {
+   "daf": [
+    337,
+    339
+   ],
+   "heard": [
+    2576,
+    2587
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "the time you come to say the Edos: אם לא יגיד"
+  },
+  {
+   "daf": [
+    340,
+    346
+   ],
+   "heard": [
+    2588,
+    2605
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "kosher at those times (seeing and telling) is enough"
+  },
+  {
+   "daf": [
+    347,
+    350
+   ],
+   "heard": [
+    2655,
+    2664
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "so what is he going to use the word Vuhu for"
+  },
+  {
+   "daf": [
+    352,
+    357
+   ],
+   "heard": [
+    2665,
+    2673
+   ],
+   "kind": "explained",
+   "confidence": 0.93,
+   "why": "if somebody saw a whole group of people standing"
+  },
+  {
+   "daf": [
+    358,
+    359
+   ],
+   "heard": [
+    2675,
+    2694
+   ],
+   "kind": "explained",
+   "confidence": 0.92,
+   "why": "and the Edim were amongst the group of people"
+  },
+  {
+   "daf": [
+    360,
+    360
+   ],
+   "heard": [
+    2720,
+    2721
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'He says', right before Mashbiani aleicha"
+  },
+  {
+   "daf": [
+    363,
+    369
+   ],
+   "heard": [
+    2726,
+    2747
+   ],
+   "kind": "explained",
+   "confidence": 0.82,
+   "why": "swear that you don't know Edos; get these two to say Edos"
+  },
+  {
+   "daf": [
+    370,
+    372
+   ],
+   "heard": [
+    2872,
+    2895
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "you would think they would have the parasha of Shvuas Edos"
+  },
+  {
+   "daf": [
+    375,
+    376
+   ],
+   "heard": [
+    2896,
+    2897
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Vuhu Eid' is והוא עד"
+  },
+  {
+   "daf": [
+    377,
+    380
+   ],
+   "heard": [
+    2915,
+    2938
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "speaking to a group with the Edim among them is not enough"
+  },
+  {
+   "daf": [
+    381,
+    385
+   ],
+   "heard": [
+    2946,
+    2959
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "I would have thought, what if he said anyone amongst this group"
+  },
+  {
+   "daf": [
+    390,
+    392
+   ],
+   "heard": [
+    2960,
+    2974
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "the words kol mi are singling out the two people"
+  },
+  {
+   "daf": [
+    398,
+    402
+   ],
+   "heard": [
+    3151,
+    3162
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "somebody's father dies and leaves him this Yerusha"
+  },
+  {
+   "daf": [
+    403,
+    404
+   ],
+   "heard": [
+    3170,
+    3171
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Asher hu' is עשיר הוא"
+  },
+  {
+   "daf": [
+    408,
+    411
+   ],
+   "heard": [
+    3208,
+    3217
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "No, he didn't die yet, but he's going to die: read it as מניח"
+  },
+  {
+   "daf": [
+    412,
+    412
+   ],
+   "heard": [
+    3224,
+    3224
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Chita' is פשיטא"
+  },
+  {
+   "daf": [
+    413,
+    415
+   ],
+   "heard": [
+    3257,
+    3265
+   ],
+   "kind": "explained",
+   "confidence": 0.92,
+   "why": "talking about where the father was a goysis"
+  },
+  {
+   "daf": [
+    416,
+    417
+   ],
+   "heard": [
+    3266,
+    3269
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "I would have thought: מהו דתימא"
+  },
+  {
+   "daf": [
+    421,
+    423
+   ],
+   "heard": [
+    3274,
+    3277
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "You don't say that: קא משמע לן"
+  },
+  {
+   "daf": [
+    427,
+    428
+   ],
+   "heard": [
+    3476,
+    3486
+   ],
+   "kind": "explained",
+   "confidence": 0.78,
+   "why": "there's a lot of merchandise and it's coming"
+  },
+  {
+   "daf": [
+    429,
+    430
+   ],
+   "heard": [
+    3564,
+    3571
+   ],
+   "kind": "explained",
+   "confidence": 0.87,
+   "why": "if it's his, it should be an asher"
+  },
+  {
+   "daf": [
+    434,
+    438
+   ],
+   "heard": [
+    3639,
+    3659
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "he owned the boat and another person is paying him to lease it"
+  },
+  {
+   "daf": [
+    439,
+    439
+   ],
+   "heard": [
+    3667,
+    3678
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "so what about the money he's earning by leasing"
+  },
+  {
+   "daf": [
+    446,
+    447
+   ],
+   "heard": [
+    3884,
+    3886
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'פייט גמר בתבילי' right before משום ספינה is ותיפוק ליה"
+  },
+  {
+   "daf": [
+    536,
+    536
+   ],
+   "heard": [
+    6196,
+    6196
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'יאכל' is יכול"
+  },
+  {
+   "daf": [
+    563,
+    563
+   ],
+   "heard": [
+    6565,
+    6565
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'מהן' is מהם"
+  },
+  {
+   "daf": [
+    580,
+    580
+   ],
+   "heard": [
+    6769,
+    6769
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'ממנו' is הימנה"
+  },
+  {
+   "daf": [
+    587,
+    587
+   ],
+   "heard": [
+    6818,
+    6818
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'ממנו' is הימנה"
+  },
+  {
+   "daf": [
+    595,
+    595
+   ],
+   "heard": [
+    6843,
+    6843
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'לחכמה' is להחמיר"
+  },
+  {
+   "daf": [
+    596,
+    596
+   ],
+   "heard": [
+    6912,
+    6912
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'נאס' is נעשה"
+  },
+  {
+   "daf": [
+    635,
+    635
+   ],
+   "heard": [
+    7051,
+    7051
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'את הלשון' is על השנים"
+  },
+  {
+   "daf": [
+    642,
+    642
+   ],
+   "heard": [
+    7449,
+    7449
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'Eli mufnah' is דאי לא מופנה"
+  },
+  {
+   "daf": [
+    649,
+    651
+   ],
+   "heard": [
+    7524,
+    7527
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'sheina. You say, Rebbe' is שנה יתירא כתיבי"
+  },
+  {
+   "daf": [
+    707,
+    707
+   ],
+   "heard": [
+    7887,
+    7887
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'bechalal'"
+  },
+  {
+   "daf": [
+    714,
+    714
+   ],
+   "heard": [
+    8067,
+    8067
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'mechdi'"
+  },
+  {
+   "daf": [
+    722,
+    722
+   ],
+   "heard": [
+    8092,
+    8092
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'Su' is תו"
+  },
+  {
+   "daf": [
+    727,
+    727
+   ],
+   "heard": [
+    8098,
+    8098
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'chaf' is עשרים"
+  },
+  {
+   "daf": [
+    738,
+    738
+   ],
+   "heard": [
+    8195,
+    8195
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'bechalal'"
+  },
+  {
+   "daf": [
+    757,
+    759
+   ],
+   "heard": [
+    8458,
+    8459
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'V'azai said' is רבי אליעזר אומר"
+  },
+  {
+   "daf": [
+    760,
+    761
+   ],
+   "heard": [
+    8460,
+    8461
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'achi hu' is עד שיהו"
+  },
+  {
+   "daf": [
+    952,
+    952
+   ],
+   "heard": [
+    9583,
+    9583
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'מאי סליק' is מעת לעת"
+  },
+  {
+   "daf": [
+    971,
+    971
+   ],
+   "heard": [
+    9735,
+    9736
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'ואי דכא' is ואידך"
+  },
+  {
+   "daf": [
+    1007,
+    1007
+   ],
+   "heard": [
+    10012,
+    10012
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'בבסא' is בביתא"
+  }
+ ]
+}
