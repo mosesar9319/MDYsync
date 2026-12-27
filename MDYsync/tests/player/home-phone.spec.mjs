@@ -222,7 +222,8 @@ test.describe('Phone home — the feed', () => {
     expect(url.pathname).toBe('/player/');
     expect(url.searchParams.get('ref')).toBe('Chullin 89a');
     expect(url.searchParams.get('language')).toBe('hebrew');
-    expect(url.searchParams.get('mode')).toBe('split');
+    // No other view is named, so the player opens in its own default, Split.
+    expect(url.searchParams.get('mode')).toBeNull();
   });
 });
 

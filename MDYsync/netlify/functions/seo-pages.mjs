@@ -129,13 +129,15 @@ export function parseRoute(pathname) {
 // The player address a shiur page hands over to, as the home page builds it.
 // `extra` is the rest of what the page was asked for (a time to start at, a
 // line to show, the other amud...), kept on the player's address so the
-// player still sees it.
+// player still sees it. Split is how the player opens a shiur anyway, so it is
+// not spelled out: Google reads the address a page moves to, and ?mode=split
+// gave it a second address, and a redirect back, for every shiur.
 export function playerUrl(shiur, mode = 'split', extra = null) {
   const params = new URLSearchParams({ ref: `${shiur.masechta.name} ${shiur.daf}${shiur.amud}` });
   if (shiur.variant.variant) params.set('variant', shiur.variant.variant);
   if (shiur.variant.language) params.set('language', shiur.variant.language);
   if (shiur.maggidId !== DEFAULT_MAGGID_ID) params.set('maggid', shiur.maggidId);
-  if (mode && mode !== 'standard') params.set('mode', mode);
+  if (mode && mode !== 'standard' && mode !== 'split') params.set('mode', mode);
   for (const [key, value] of extra || []) {
     if (key === 'ref') {
       // Only the other amud of the same daf: a shiur page never plays another daf.
@@ -191,7 +193,8 @@ export function shiurForPlayer(searchParams, shiurim) {
 }
 
 // Where an old player address now lives: the shiur's own page, with whatever
-// else the address asked for. The ref stays only when it names the other amud.
+// else the address asked for. The ref stays only when it names the other amud,
+// and the mode only when it is not Split, which the page opens in by itself.
 export function shiurAddressFor(shiur, searchParams) {
   const params = new URLSearchParams();
   const asked = parsePlayerRef(searchParams.get('ref'));
@@ -200,6 +203,7 @@ export function shiurAddressFor(shiur, searchParams) {
   for (const [key, value] of searchParams) {
     // The Hebrew page's own address already says Hebrew.
     if (hebrew && key === 'lang') continue;
+    if (key === 'mode' && value === 'split') continue;
     if (!SHIUR_PARAMS.has(key) || key === 'mode') params.append(key, value);
   }
   const query = params.toString();

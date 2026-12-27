@@ -119,15 +119,15 @@ test.describe('Home page — every maggid side by side', () => {
 
 // A shiur opened from the home page starts in Split view, unless the reader
 // chose another on their account page. The card links to the shiur's own page,
-// which opens the player with ?mode=split; the player itself then puts the
-// account's own choice first (app.js decideViewerMode), so the link no longer
-// carries it.
+// which opens the player with no mode named: Split is the player's own default
+// (shiur-page.spec.mjs checks a shiur page opens in it), after the account's
+// own choice (app.js decideViewerMode).
 test.describe('Home page — the viewing mode a shiur opens in', () => {
   const card = (page) => cards(page).filter({ hasText: 'Stefansky' }).first();
   const modeOf = async (page) => (await followCard(page, card(page))).searchParams.get('mode');
   test('Split view for everyone by default, signed in or not', async ({ page }) => {
     await open(page);
-    expect(await modeOf(page)).toBe('split');
+    expect(await modeOf(page)).toBeNull();
   });
   test('the reader\'s own choice is left to the player, not written into the link', async ({ page }) => {
     await open(page, { session: { user: { id: '11111111-1111-4111-8111-111111111111', email: 'r@example.com', user_metadata: { default_view_mode: 'video-on-daf' } }, access_token: 't' } });

@@ -99,7 +99,8 @@ test('the catalog becomes one shiur per recording, livestreams and unknown masec
     '/bechoros/58/stefansky/chazarah/ CCCCCCCCCC1',
     '/bechoros/58/bornstein/ TWCiP96dKXU',
   ]);
-  assert.equal(playerUrl(SHIURIM[3]), '/player/?ref=Bekhorot+58a&maggid=bornstein&mode=split');
+  assert.equal(playerUrl(SHIURIM[3]), '/player/?ref=Bekhorot+58a&maggid=bornstein');
+  assert.equal(playerUrl(SHIURIM[2], 'daf-on-video'), '/player/?ref=Bekhorot+58a&variant=chazarah&mode=daf-on-video');
   assert.equal(playerUrl(SHIURIM[2], 'standard'), '/player/?ref=Bekhorot+58a&variant=chazarah');
 });
 
@@ -188,7 +189,7 @@ test('a shiur page is the player under its own address and title', () => {
   const head = html.slice(0, html.indexOf('</head>'));
   assert.ok(head.indexOf('history.replaceState') < head.indexOf('<script', head.indexOf('history.replaceState') + 1));
   assert.ok(head.indexOf('history.replaceState') < head.search(/<link rel="stylesheet"/));
-  assert.match(head, /history\.replaceState\(history\.state, '', "\/player\/\?ref=Bekhorot\+58a&maggid=bornstein&mode=split"\)/);
+  assert.match(head, /history\.replaceState\(history\.state, '', "\/player\/\?ref=Bekhorot\+58a&maggid=bornstein"\)/);
   assert.match(head, /<title>Bechoros 58a–58b Daf Yomi Shiur — Rabbi Sruly Bornstein \| DafSync<\/title>/);
   assert.match(head, /<meta name="description" content="Listen to Rabbi Sruly Bornstein&#39;s Daf Yomi shiur on Bechoros 58a–58b \(Bekhorot, Bechorot · בכורות נח\)/);
   assert.match(shiurPage(PLAYER_HTML, SHIURIM[2]), /<title>Bechoros 58a–58b Chazarah — Rabbi Eli Stefansky \| DafSync<\/title>/);
@@ -360,7 +361,7 @@ test('the Hebrew shiur page: Hebrew head, and the player told to stay in Hebrew'
   assert.match(head, /<title>בכורות דף נח – שיעור דף יומי עם הרב שרולי בורנשטיין \| DafSync<\/title>/);
   assert.match(head, /<link rel="canonical" href="https:\/\/dafsync.com\/he\/bechoros\/58\/bornstein\/">/);
   assert.match(head, /hreflang="en" href="https:\/\/dafsync.com\/bechoros\/58\/bornstein\/"/);
-  assert.match(head, /"\/player\/\?ref=Bekhorot\+58a&maggid=bornstein&mode=split&lang=he"/);
+  assert.match(head, /"\/player\/\?ref=Bekhorot\+58a&maggid=bornstein&lang=he"/);
   assert.match(html, /<h1 id="lectureTitle">בכורות דף נח — הרב שרולי בורנשטיין<\/h1>/);
   // A Hebrew reader's old player link goes to the Hebrew page.
   assert.equal(shiurAddressFor(shiur, new URLSearchParams('ref=Bekhorot+58a&maggid=bornstein&lang=he&t=5')), '/he/bechoros/58/bornstein/?t=5');
@@ -546,7 +547,8 @@ test('a player address names the shiur it plays, and where that shiur now lives'
   assert.equal(find('mode=split'), null);
   const at = (query) => shiurAddressFor(find(query), new URLSearchParams(query));
   assert.equal(at('ref=Bekhorot+58a&maggid=bornstein'), '/bechoros/58/bornstein/');
-  assert.equal(at('ref=Bekhorot+58a&mode=split&t=95'), '/bechoros/58/stefansky/?mode=split&t=95');
+  assert.equal(at('ref=Bekhorot+58a&mode=split&t=95'), '/bechoros/58/stefansky/?t=95');
+  assert.equal(at('ref=Bekhorot+58a&mode=daf-on-video&t=95'), '/bechoros/58/stefansky/?mode=daf-on-video&t=95');
   assert.equal(at('ref=Bekhorot+58b&variant=chazarah'), '/bechoros/58/stefansky/chazarah/?ref=Bekhorot+58b');
   assert.equal(at('ref=Bekhorot+58'), '/bechoros/58/stefansky/');
 });
@@ -554,10 +556,10 @@ test('a player address names the shiur it plays, and where that shiur now lives'
 test('a shiur page keeps the rest of its address on the player address it moves to', () => {
   const shiur = SHIURIM.find((s) => s.videoId === '0n7fE-jS0NE');
   assert.equal(playerUrl(shiur, 'split', new URLSearchParams('t=95&hlRef=Bekhorot+58a:3&mode=standard&maggid=bornstein')),
-    '/player/?ref=Bekhorot+58a&mode=split&t=95&hlRef=Bekhorot+58a%3A3');
-  assert.equal(playerUrl(shiur, 'split', new URLSearchParams('ref=Bekhorot+58b')), '/player/?ref=Bekhorot+58b&mode=split');
+    '/player/?ref=Bekhorot+58a&t=95&hlRef=Bekhorot+58a%3A3');
+  assert.equal(playerUrl(shiur, 'split', new URLSearchParams('ref=Bekhorot+58b')), '/player/?ref=Bekhorot+58b');
   // Never another daf under this shiur's page.
-  assert.equal(playerUrl(shiur, 'split', new URLSearchParams('ref=Chullin+5a')), '/player/?ref=Bekhorot+58a&mode=split');
+  assert.equal(playerUrl(shiur, 'split', new URLSearchParams('ref=Chullin+5a')), '/player/?ref=Bekhorot+58a');
 });
 
 test('the handler: a player address goes to its shiur page; anything else is the player', async () => {
@@ -565,13 +567,13 @@ test('the handler: a player address goes to its shiur page; anything else is the
     const get = (p) => handle(new Request(`https://dafsync.com${p}`), {});
     const moved = await get('/player/?ref=Bekhorot+58a&maggid=bornstein&mode=split&t=40');
     assert.equal(moved.status, 301);
-    assert.equal(moved.headers.get('Location'), '/bechoros/58/bornstein/?mode=split&t=40');
+    assert.equal(moved.headers.get('Location'), '/bechoros/58/bornstein/?t=40');
     assert.equal(moved.headers.get('Netlify-Vary'), 'query');
     // The page it lands on hands the player everything the old address said.
     const page = await get('/bechoros/58/bornstein/?mode=split&t=40');
     assert.equal(page.status, 200);
     assert.match(page.headers.get('Permissions-Policy'), /camera=\(self\)/);
-    assert.match(await page.text(), /"\/player\/\?ref=Bekhorot\+58a&maggid=bornstein&mode=split&t=40"/);
+    assert.match(await page.text(), /"\/player\/\?ref=Bekhorot\+58a&maggid=bornstein&t=40"/);
     for (const query of ['?ref=Bekhorot+12a', '?view=scan&ref=Bekhorot+58a', '', '?ref=Bekhorot+58a&language=hebrew']) {
       const res = await get(`/player/${query}`);
       assert.equal(res.status, 200, query);

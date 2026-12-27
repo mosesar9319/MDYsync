@@ -18,13 +18,12 @@ test('a shiur page turns into the player for that shiur, at the player\'s addres
   const errors = failOnPageError(page);
   const missing = [];
   page.on('response', (r) => { if (r.status() === 404) missing.push(new URL(r.url()).pathname); });
-  await preparePage(page, { user: null });
+  await preparePage(page, { user: null, builtInViewerMode: null });
   await page.route('**/chullin/89/stefansky/', (route) => route.fulfill({
     status: 200, contentType: 'text/html; charset=utf-8', body: shiurPage(PLAYER_HTML, SHIUR),
   }));
   await page.goto('/chullin/89/stefansky/');
-  // The player takes ?mode=split (Split, unless the reader's account says
-  // otherwise) and drops it from the address, as it does on /player/.
+  // It opens in Split, the player's own default, with no ?mode= in the address.
   await expect(page).toHaveURL(/\/player\/\?ref=Chullin\+89a$/);
   await expect.poll(() => page.evaluate(() => document.body.dataset.viewerMode)).toBe('split');
   // Scripts and styles written as ../app.js, ../styles.css resolved against
