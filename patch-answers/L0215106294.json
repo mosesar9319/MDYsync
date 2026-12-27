@@ -1,0 +1,502 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215106294",
+ "shiur": "R' Sruly Bornstein, Eruchin 20",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    219,
+    219
+   ],
+   "heard": [
+    374,
+    376
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'Says the Mishnah' as he begins it"
+  },
+  {
+   "daf": [
+    238,
+    238
+   ],
+   "heard": [
+    911,
+    911
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Lei' after Hichi Shamanan"
+  },
+  {
+   "daf": [
+    273,
+    273
+   ],
+   "heard": [
+    1998,
+    1998
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'yadam' after beshtei"
+  },
+  {
+   "daf": [
+    303,
+    304
+   ],
+   "heard": [
+    2918,
+    2918
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'Maybe' just before shani umdena: או דילמא"
+  },
+  {
+   "daf": [
+    340,
+    340
+   ],
+   "heard": [
+    3202,
+    3202
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "u'beini"
+  },
+  {
+   "daf": [
+    368,
+    368
+   ],
+   "heard": [
+    3491,
+    3491
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "'Then' heard for ve'im, right before timtsulemi"
+  },
+  {
+   "daf": [
+    405,
+    405
+   ],
+   "heard": [
+    3829,
+    3829
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'im' before timtsulemi"
+  },
+  {
+   "daf": [
+    415,
+    415
+   ],
+   "heard": [
+    4094,
+    4094
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "Amdu, before me'eilav mahu"
+  },
+  {
+   "daf": [
+    432,
+    432
+   ],
+   "heard": [
+    4423,
+    4428
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'And we go into the Mishnah' for דתנן"
+  },
+  {
+   "daf": [
+    468,
+    468
+   ],
+   "heard": [
+    5047,
+    5049
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'Says the Mishnah' as he moves to the new one"
+  },
+  {
+   "daf": [
+    473,
+    473
+   ],
+   "heard": [
+    5204,
+    5204
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'חומר' heard for האומר, before 'if somebody says'"
+  },
+  {
+   "daf": [
+    476,
+    476
+   ],
+   "heard": [
+    5219,
+    5219
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "ומית"
+  },
+  {
+   "daf": [
+    551,
+    551
+   ],
+   "heard": [
+    6151,
+    6151
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "מייס before הנדר"
+  },
+  {
+   "daf": [
+    571,
+    571
+   ],
+   "heard": [
+    6686,
+    6686
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'למייס' after שאין דמי"
+  },
+  {
+   "daf": [
+    572,
+    572
+   ],
+   "heard": [
+    6901,
+    6902
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "'The Gemara', opening the baraisa"
+  },
+  {
+   "daf": [
+    595,
+    595
+   ],
+   "heard": [
+    7063,
+    7066
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'What's an example of' translates כיצד"
+  },
+  {
+   "daf": [
+    644,
+    644
+   ],
+   "heard": [
+    7660,
+    7661
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'דכבר עשה' heard for דכוותה, before גבי דמי עלי"
+  },
+  {
+   "daf": [
+    668,
+    668
+   ],
+   "heard": [
+    7958,
+    7960
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "quotes the rest of the Mishnah's line that וכו׳ stands for"
+  },
+  {
+   "daf": [
+    687,
+    687
+   ],
+   "heard": [
+    8231,
+    8231
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "ר' in 'ונותן דמיה לר' מאיר'"
+  },
+  {
+   "daf": [
+    762,
+    762
+   ],
+   "heard": [
+    9005,
+    9005
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'לעשות' (something) heard for לאתויי"
+  },
+  {
+   "daf": [
+    835,
+    835
+   ],
+   "heard": [
+    9576,
+    9576
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'לסויא' before מן הארכובה"
+  },
+  {
+   "daf": [
+    866,
+    866
+   ],
+   "heard": [
+    10094,
+    10095
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'He holds' translates קסבר"
+  },
+  {
+   "daf": [
+    904,
+    904
+   ],
+   "heard": [
+    10665,
+    10665
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'דהך' after רבנן: דהכא"
+  },
+  {
+   "daf": [
+    944,
+    944
+   ],
+   "heard": [
+    11111,
+    11111
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'ומסן' before נודר: ומת"
+  },
+  {
+   "daf": [
+    953,
+    953
+   ],
+   "heard": [
+    11901,
+    11901
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'צייף' before איצטריך ליה"
+  },
+  {
+   "daf": [
+    986,
+    986
+   ],
+   "heard": [
+    12331,
+    12333
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Says the Mishnah' before shor zeh olah"
+  },
+  {
+   "daf": [
+    1034,
+    1035
+   ],
+   "heard": [
+    12938,
+    12941
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'ki im do amar' before zeh: כיון דאמר"
+  },
+  {
+   "daf": [
+    1044,
+    1044
+   ],
+   "heard": [
+    13730,
+    13731
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'מאי זה' heard for מיתיבי, then 'I have a problem'"
+  },
+  {
+   "daf": [
+    1051,
+    1051
+   ],
+   "heard": [
+    13765,
+    13765
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'בה' after ומועלין"
+  },
+  {
+   "daf": [
+    1085,
+    1086
+   ],
+   "heard": [
+    14032,
+    14035
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'רש\"י should have looked' heard for רישא דלא, before קאמר דמי"
+  },
+  {
+   "daf": [
+    1098,
+    1098
+   ],
+   "heard": [
+    14090,
+    14090
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'בה' after מועלין"
+  },
+  {
+   "daf": [
+    1174,
+    1175
+   ],
+   "heard": [
+    15291,
+    15296
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'who else was I referring to?' translates ואלא כמאן"
+  },
+  {
+   "daf": [
+    1179,
+    1179
+   ],
+   "heard": [
+    15344,
+    15344
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'הכא' after דמתני לה: אהא"
+  },
+  {
+   "daf": [
+    1194,
+    1194
+   ],
+   "heard": [
+    15674,
+    15674
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'נצע', then explains breaking down the house"
+  },
+  {
+   "daf": [
+    1223,
+    1224
+   ],
+   "heard": [
+    15962,
+    15963
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'ko avoshusoi' after af"
+  },
+  {
+   "daf": [
+    1252,
+    1252
+   ],
+   "heard": [
+    16294,
+    16295
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'the amar' heard for דאמר"
+  },
+  {
+   "daf": [
+    1256,
+    1256
+   ],
+   "heard": [
+    16459,
+    16459
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "Ve'eino: והא אין run together"
+  },
+  {
+   "daf": [
+    1262,
+    1262
+   ],
+   "heard": [
+    16463,
+    16463
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "ba'olam: בא לעולם run together"
+  }
+ ]
+}
