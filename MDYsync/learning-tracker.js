@@ -31,7 +31,8 @@
   //   { key, tractate, daf, maggid, variant, language, user,
   //     ranges (this visit's stretches), run (the stretch being heard now),
   //     at, wall (the last time seen, and when), segments, duration,
-  //     earlier (what the row already held; null until read), finishedAt,
+  //     earlier (what the row already held: { ranges, heard, reads, words,
+  //     finished }; null until read), finishedAt,
   //     dirty, savedAt }
   let now = null;
 
@@ -53,8 +54,13 @@
   // The lines of this shiur's sync, with plain refs ("Arakhin 6a:3"). A list
   // still on screen from the daf before (the next one is loading) is not this
   // shiur's: a shiur reads its own daf and at most the dapim beside it.
+  //
+  // A live shiur, on the air or its recording, has no sync: the lines on its
+  // page are the daf's own, with no times. It has none to give here, and goes
+  // by how much of the recording was heard (save).
   function linesOf(shiur) {
     const lines = [];
+    if (state.livePlainDaf || state.liveCaptions) return lines;
     for (const segment of state.segments || []) {
       const parsed = segment && parseDafRef(segment.ref);
       const n = /[:.](\d+)$/.exec(String(segment?.ref || ''));
@@ -64,14 +70,35 @@
     return lines;
   }
 
+  // A stream still going out. How long it is now is not how long the shiur is.
+  function onAir() {
+    return state.videoSource?.liveStatus === 'live'
+      && state.youtubePlayer?.getPlayerState?.() !== 0 && !window.dafLiveCaptions?.ended?.();
+  }
+
+  // Another recording of the shiur can take the place of the one he finished
+  // (the edited upload, for the live one), or its sync can be made again. A
+  // shiur heard to its end stays so, and the words he heard stay heard.
+  function withEarlier(earlier, coverage) {
+    if (!earlier.finished) return coverage;
+    // Finished with no sync: all of it was heard, and there are no words to add.
+    if (!Object.keys(earlier.reads).length) return { heard: {}, reads: {}, words: {} };
+    const heard = { ...earlier.heard };
+    for (const [amud, ranges] of Object.entries(coverage.heard)) heard[amud] = progress.mergeRanges([...(heard[amud] || []), ...ranges], 1);
+    return { heard, reads: { ...earlier.reads, ...coverage.reads }, words: { ...earlier.words, ...coverage.words } };
+  }
+
   function begin(shiur, user) {
     now = { ...shiur, user, ranges: [], run: null, at: null, wall: 0, segments: [], duration: 0, earlier: null, finishedAt: null, dirty: false, savedAt: Date.now() };
     const mine = now;
-    auth().client.from('learning').select('ranges, finished_at')
+    auth().client.from('learning').select('ranges, heard, reads, words, finished, finished_at')
       .eq('user_id', user).eq('shiur_key', shiur.key).maybeSingle()
       .then(({ data, error }) => {
         if (error) return;                    // stays unread: nothing is saved over a row that could not be read
-        mine.earlier = Array.isArray(data?.ranges) ? data.ranges : [];
+        mine.earlier = {
+          ranges: Array.isArray(data?.ranges) ? data.ranges : [],
+          heard: data?.heard || {}, reads: data?.reads || {}, words: data?.words || {}, finished: Boolean(data?.finished),
+        };
         mine.finishedAt = data?.finished_at || null;
       }, () => {});
   }
@@ -112,7 +139,7 @@
   function save() {
     const shiur = now;
     if (!shiur || !shiur.dirty || !progress || shiur.earlier === null || userId() !== shiur.user) return;
-    let ranges = progress.mergeRanges([...shiur.earlier, ...shiur.ranges], 0.75);
+    let ranges = progress.mergeRanges([...shiur.earlier.ranges, ...shiur.ranges], 0.75);
     const heardSeconds = ranges.reduce((sum, [from, to]) => sum + (to - from), 0);
     if (heardSeconds < WORTH_SAVING_SECONDS) return;
     // Many short stretches are joined, the nearest first, until they fit.
@@ -120,7 +147,10 @@
     ranges = ranges.map(([from, to]) => [Math.round(from * 10) / 10, Math.round(to * 10) / 10]);
 
     const coverage = progress.shiurCoverage(shiur.segments, ranges);
-    const finished = coverage.synced ? coverage.finished : progress.heardMostOf(ranges, shiur.duration);
+    const live = onAir();
+    const finished = shiur.earlier.finished
+      || (coverage.synced ? coverage.finished : !live && progress.heardMostOf(ranges, shiur.duration));
+    const learned = withEarlier(shiur.earlier, coverage);
     if (finished && !shiur.finishedAt) shiur.finishedAt = new Date().toISOString();
     shiur.dirty = false;
     shiur.savedAt = Date.now();
@@ -133,11 +163,11 @@
       variant: shiur.variant,
       language: shiur.language,
       position_seconds: shiur.at ?? ranges[ranges.length - 1][1],
-      duration_seconds: shiur.duration || null,
+      duration_seconds: (!live && shiur.duration) || null,
       ranges,
-      heard: coverage.heard,
-      reads: coverage.reads,
-      words: coverage.words,
+      heard: learned.heard,
+      reads: learned.reads,
+      words: learned.words,
       finished,
       finished_at: finished ? shiur.finishedAt : null,
       manual: false,

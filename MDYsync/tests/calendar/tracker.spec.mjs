@@ -278,6 +278,16 @@ test.describe('The calendar as a tracker', () => {
     await expect(panel.locator('[data-mark]')).toHaveCount(0);
   });
 
+  test('a calendar left open while a shiur was heard shows it on coming back', async ({ page }) => {
+    await openCalendar(page);
+    await expect(cell(page, 11, 21)).toHaveClass(/is-missed/);
+    await page.evaluate((heard) => {
+      window.__DAFSYNC_TEST_DB__.learning.push(heard);
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, row({ shiur_key: 'default:en:regular:Arakhin:4', daf: 4, finished: true, heard: {}, reads: {}, words: {} }));
+    await expect(cell(page, 11, 21)).toHaveClass(/is-done/);
+  });
+
   test('signed out, or with nothing learned yet: the plain calendar', async ({ page }) => {
     await openCalendar(page, { user: null });
     await expect(page.locator('.cal-cell .cal-ring')).toHaveCount(0);

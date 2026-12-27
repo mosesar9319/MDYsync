@@ -12,6 +12,8 @@
 //     done -- even when that shiur stopped twenty words short of the end of
 //     amud b, as a maggid shiur who runs out of time does. He will read those
 //     words at the start of tomorrow's shiur.
+//   * The same at the start: what comes before the first line the sync places
+//     in a shiur he heard from that line to its end is not held against him.
 //   * Tomorrow settles it. Once anything past that point has been heard, the
 //     words nobody read to him are owed: a learner who goes on with another
 //     maggid, whose shiur opens at the last twelve words, has eight words of
@@ -148,7 +150,9 @@ export function shiurCoverage(segments, ranges) {
     const end = Number.isFinite(Number(segment.end)) ? Math.max(Number(segment.end), start) : start;
     lines.push({ amud: at.amud, order: parseAmud(at.amud).order, from: offsetOf(counts[at.amud], at.n, w0), to: offsetOf(counts[at.amud], at.n, w1), start, end });
   }
-  if (!lines.length) return { synced: false, words: {}, reads: {}, heard: {}, finished: false };
+  // Lines that all say the same moment are a daf's lines with no times, not a sync.
+  const timed = lines.length === 1 || lines.some((line) => line.start !== lines[0].start);
+  if (!lines.length || !timed) return { synced: false, words: {}, reads: {}, heard: {}, finished: false };
   lines.sort((a, b) => a.start - b.start);
 
   const reads = {};
@@ -296,8 +300,21 @@ export function dafProgress({ tractate, daf, records }) {
     return { ...result, status: 'partial', percent: share };
   }
 
+  // Heard to the end of a shiur that has no sync (a live one): all of it.
+  // Another shiur he only looked into may have given the daf's words.
+  if (finished.some((record) => !Object.keys(record.reads || {}).length)) return { ...result, status: 'done', learned: size, percent: 1 };
+
   const heard = mergeWords(all.flatMap((record) => onDaf(record, 'heard')));
-  let wanted = [[0, size - 1]];
+
+  // The opening: before the first line a finished shiur on this daf placed,
+  // when he heard that line. A shiur that came in from the daf before has none.
+  let opening = 0;
+  for (const record of finished) {
+    if (Object.keys(record.reads).some((key) => parseAmud(key)?.order < parseAmud(keys[0]).order)) continue;
+    const first = Math.min(...onDaf(record, 'reads').map(([from]) => from));
+    if (Number.isFinite(first) && onDaf(record, 'heard').some(([from, to]) => from <= first && to >= first)) opening = Math.max(opening, first);
+  }
+  let wanted = [[opening, size - 1]];
 
   // The tail: after the last line a finished shiur on this daf read. Allowed
   // while nothing past that line has been heard, on this daf or the next.
@@ -313,7 +330,7 @@ export function dafProgress({ tractate, daf, records }) {
       if (!beyondHere && !beyondNext) {
         const i = reach + 1 >= base[1] ? 1 : 0;
         tail = { amud: keys[i], from: reach + 1 - base[i], count: size - 1 - reach };
-        wanted = [[0, reach]];
+        wanted = [[opening, reach]];
       }
     }
   }

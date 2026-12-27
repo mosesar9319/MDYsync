@@ -20,7 +20,7 @@
 import { CYCLE, CYCLE_LENGTH, dafYomiOfDay, dateOfDay, dayNumber, localDayNumber, masechtaDays } from '/shared/daf-yomi.mjs';
 import { hebrewNumeral } from '/shared/masechtos.mjs';
 import { dafNotes, dayNotes, isoOfDate, saveDayNote } from './day-notes.js';
-import { learnedDapim, learnerId, playerUrl, printedLine, progressOf, setMark, trackingSince, whereToLearn } from './learning.js';
+import { learnedDapim, learnerId, playerUrl, printedLine, progressOf, rereadRows, setMark, trackingSince, whereToLearn } from './learning.js';
 
 const $ = (id) => document.getElementById(id);
 const HE = document.documentElement.lang === 'he';
@@ -639,5 +639,14 @@ renderSummary();
 // shows the month alone until a day is tapped.
 renderDay();
 if (window.matchMedia('(max-width: 900px)').matches) closeDay();
+// Coming back to a calendar left open while a shiur was heard: read again.
+// (A note being written is left alone.)
+function comeBack() {
+  if (document.hidden || !learnerId() || document.activeElement?.id === 'calNote') return;
+  rereadRows();
+  loadLearning();
+}
+document.addEventListener('visibilitychange', comeBack);
+window.addEventListener('pageshow', (event) => { if (event.persisted) comeBack(); });
 // Signing in, or out, changes what every day shows.
 window.DafSyncAuth?.onChange(() => loadLearning());
