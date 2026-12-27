@@ -1,0 +1,385 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216668192",
+ "shiur": "R' Sruly Bornstein, Temurah 6",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    242,
+    242
+   ],
+   "heard": [
+    1201,
+    1201
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'Ta'amah' is u'tnan, then translated 'Now we learned in a Mishnah'"
+  },
+  {
+   "daf": [
+    308,
+    308
+   ],
+   "heard": [
+    2926,
+    2926
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'ואמר לו כהן גדול' is v'harei almana l'kohen gadol"
+  },
+  {
+   "daf": [
+    344,
+    345
+   ],
+   "heard": [
+    3749,
+    3750
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Echad lo'"
+  },
+  {
+   "daf": [
+    346,
+    346
+   ],
+   "heard": [
+    3765,
+    3765
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'also the echad lo, that the woman' is v'echad lah"
+  },
+  {
+   "daf": [
+    361,
+    361
+   ],
+   "heard": [
+    4032,
+    4032
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Taanit' is u'tnan, then 'we learned'"
+  },
+  {
+   "daf": [
+    372,
+    372
+   ],
+   "heard": [
+    4054,
+    4054
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'b'lo asasei'"
+  },
+  {
+   "daf": [
+    409,
+    409
+   ],
+   "heard": [
+    4313,
+    4313
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'K'ma shmon' is ka mashma lan"
+  },
+  {
+   "daf": [
+    419,
+    419
+   ],
+   "heard": [
+    4665,
+    4665
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'nedava tasa asui' is ta'aseh oto"
+  },
+  {
+   "daf": [
+    420,
+    421
+   ],
+   "heard": [
+    4789,
+    4798
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'This pasuk is the makar... makdish tmimin' explains zeh kodshei bedek habayis"
+  },
+  {
+   "daf": [
+    433,
+    433
+   ],
+   "heard": [
+    4918,
+    4918
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'afa pishu, v'lo yaseh' is shehu b'lo sa'aseh"
+  },
+  {
+   "daf": [
+    459,
+    459
+   ],
+   "heard": [
+    5630,
+    5630
+   ],
+   "kind": "read",
+   "confidence": 0.99,
+   "why": "'Ut'nan'"
+  },
+  {
+   "daf": [
+    470,
+    471
+   ],
+   "heard": [
+    5850,
+    5865
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'Aber leit Rava... vas pas shinui kaina' explains the challenge to Rava"
+  },
+  {
+   "daf": [
+    488,
+    488
+   ],
+   "heard": [
+    5997,
+    5997
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'miboy le'akoin' is mibaei lei"
+  },
+  {
+   "daf": [
+    504,
+    504
+   ],
+   "heard": [
+    6661,
+    6663
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'the Torah says' translates amar after rachmana"
+  },
+  {
+   "daf": [
+    505,
+    506
+   ],
+   "heard": [
+    6664,
+    6665
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'לא יסוב' is lo savo"
+  },
+  {
+   "daf": [
+    563,
+    563
+   ],
+   "heard": [
+    7396,
+    7396
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'ותניא, we learn'"
+  },
+  {
+   "daf": [
+    569,
+    569
+   ],
+   "heard": [
+    7429,
+    7429
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'ואי הפריש מן הקמה' is lo hifrish"
+  },
+  {
+   "daf": [
+    588,
+    589
+   ],
+   "heard": [
+    7531,
+    7531
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'נסרין, afterwards you give' is v'nosen lo"
+  },
+  {
+   "daf": [
+    637,
+    637
+   ],
+   "heard": [
+    8421,
+    8421
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'אמרי אם רבי אחא' is amar lei Rav Acha"
+  },
+  {
+   "daf": [
+    665,
+    665
+   ],
+   "heard": [
+    8726,
+    8736
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'Ribbis ein ketzutzah means... early bird specials' explains avak ribbis"
+  },
+  {
+   "daf": [
+    680,
+    680
+   ],
+   "heard": [
+    9017,
+    9017
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'Amalei' is amar lei"
+  },
+  {
+   "daf": [
+    715,
+    715
+   ],
+   "heard": [
+    9200,
+    9200
+   ],
+   "kind": "read",
+   "confidence": 0.99,
+   "why": "'ani Hashem'"
+  },
+  {
+   "daf": [
+    731,
+    731
+   ],
+   "heard": [
+    9289,
+    9289
+   ],
+   "kind": "read",
+   "confidence": 0.98,
+   "why": "'damav bai yihiyeh'"
+  },
+  {
+   "daf": [
+    737,
+    737
+   ],
+   "heard": [
+    9315,
+    9316
+   ],
+   "kind": "explained",
+   "confidence": 0.93,
+   "why": "'puts together' translates huk'shu"
+  },
+  {
+   "daf": [
+    754,
+    754
+   ],
+   "heard": [
+    9545,
+    9545
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'I'm Ram Nachman' is v'amar Rav Nachman"
+  },
+  {
+   "daf": [
+    768,
+    769
+   ],
+   "heard": [
+    9588,
+    9588
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'ahadrleh' is ahadar lei"
+  },
+  {
+   "daf": [
+    770,
+    770
+   ],
+   "heard": [
+    9605,
+    9605
+   ],
+   "kind": "read",
+   "confidence": 0.72,
+   "why": "'me'in dinicha imach' is ki heichi d'neichi imach"
+  },
+  {
+   "daf": [
+    811,
+    812
+   ],
+   "heard": [
+    11179,
+    11179
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'V'yaavdei lemah' is v'yahavei lei l'malveh"
+  },
+  {
+   "daf": [
+    831,
+    831
+   ],
+   "heard": [
+    11263,
+    11263
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'d'yaavdei' is d'yahav lei"
+  }
+ ]
+}
