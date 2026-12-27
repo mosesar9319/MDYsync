@@ -2481,6 +2481,294 @@ function restrictWordBoxesToGemaraBlock(wordBoxes, textBlock) {
   });
 }
 
+// textBlock alone turned out not to be enough. The pipeline measures it from
+// the matched words themselves, wrong ones included, so a single word matched
+// in the outer margin stretches the block across the whole page and the check
+// above lets everything through (Temurah 7a: a block from 3% to 91% of the
+// page's width, for a Gemara column that runs from 34% to 61%). A highlight is
+// one bar from the leftmost to the rightmost word of its line, so each of
+// those words drew a bar out of the Gemara, across Rashi or Tosafot.
+//
+// So the column is worked out here from the words, in two steps:
+//   1. chainWordBoxes: the longest run of words that reads the way a printed
+//      column does (right to left along a line, then down to the next one).
+//      A quotation matched in Rashi is a jump there and a jump back.
+//   2. gemaraColumnRows: those words give each printed line's left and right
+//      edges. They have to be per line, since the Gemara widens and narrows
+//      down the page as the commentaries beside it run out.
+// A word outside those lines loses its place, and gets the right one when the
+// words around it leave only one (placeWordBoxesInGaps). A page with too few
+// words to tell is left alone.
+const GEMARA_EDGE_TOLERANCE = 0.012;
+
+function wordBoxCentreY(box) {
+  return box.y + box.h / 2;
+}
+
+// Each word with its place (order) in the whole amud's text, so the number of
+// words missing between any two is known. A paragraph is taken to end at its
+// last matched word, so across paragraphs that number is the fewest it can be.
+function wordBoxesInTextOrder(wordBoxes) {
+  const paragraphOf = (box) => Number(/(\d+)$/.exec(box.ref)?.[1] ?? 0);
+  const words = wordBoxes
+    .map((box) => ({ box, paragraph: paragraphOf(box), cy: wordBoxCentreY(box), order: 0 }))
+    .sort((a, b) => a.paragraph - b.paragraph || a.box.wordIndex - b.box.wordIndex);
+  const lastIndex = new Map();
+  for (const word of words) lastIndex.set(word.paragraph, word.box.wordIndex);
+  const startOf = new Map();
+  let total = 0;
+  for (const [paragraph, last] of lastIndex) {
+    startOf.set(paragraph, total);
+    total += last + 1;
+  }
+  for (const word of words) word.order = startOf.get(word.paragraph) + word.box.wordIndex;
+  return words;
+}
+
+function chainWordBoxes(wordBoxes, pitch, typicalHeight) {
+  const words = wordBoxesInTextOrder(wordBoxes);
+
+  // What a jump costs, in words: a stray run shorter than two jumps (there
+  // and back) is never worth taking.
+  const JUMP_COST = 6;
+  const LOOK_BACK = 200;
+  const readsOn = (from, to) => {
+    const missing = Math.max(0, to.order - from.order - 1);
+    const down = to.cy - from.cy;
+    const sameLine = Math.max(pitch * 0.6, Math.max(from.box.h, to.box.h) / 2);
+    if (Math.abs(down) <= sameLine) {
+      // One printed abbreviation can stand for several words of the text.
+      if (from.box.x === to.box.x && from.box.y === to.box.y) return true;
+      const gap = from.box.x - (to.box.x + to.box.w);
+      if (gap > -0.012 && gap <= 0.035 + missing * 0.06) return true;
+    }
+    // A later line: no further down than the missing words could fill.
+    return down > pitch * 0.35 && down / pitch <= 1.6 + missing / 3;
+  };
+
+  const best = [];
+  const previous = [];
+  let end = 0;
+  for (let i = 0; i < words.length; i += 1) {
+    // Print much smaller than the Gemara's own counts for little.
+    const worth = words[i].box.h < typicalHeight * 0.6 ? 0.3 : 1;
+    best[i] = worth;
+    previous[i] = -1;
+    for (let j = Math.max(0, i - LOOK_BACK); j < i; j += 1) {
+      const score = best[j] + worth - (readsOn(words[j], words[i]) ? 0 : JUMP_COST);
+      if (score > best[i]) {
+        best[i] = score;
+        previous[i] = j;
+      }
+    }
+    if (best[i] > best[end]) end = i;
+  }
+  const chain = [];
+  for (let i = end; i >= 0; i = previous[i]) chain.push(words[i].box);
+  return chain;
+}
+
+function groupWordBoxesByLine(wordBoxes, pitch) {
+  const lines = [];
+  for (const box of [...wordBoxes].sort((a, b) => wordBoxCentreY(a) - wordBoxCentreY(b))) {
+    const line = lines[lines.length - 1];
+    if (line && wordBoxCentreY(box) - line.cy <= pitch * 0.5) {
+      line.boxes.push(box);
+      line.cy = medianOf(line.boxes.map(wordBoxCentreY));
+    } else {
+      lines.push({ cy: wordBoxCentreY(box), boxes: [box] });
+    }
+  }
+  return lines;
+}
+
+// The largest group of words on one line with no gap wider than maxGap.
+function largestWordCluster(boxes, maxGap) {
+  const clusters = [];
+  let leftEdge = -Infinity;
+  for (const box of [...boxes].sort((a, b) => b.x - a.x)) {
+    if (!clusters.length || leftEdge - (box.x + box.w) > maxGap) {
+      clusters.push([box]);
+      leftEdge = box.x;
+    } else {
+      clusters[clusters.length - 1].push(box);
+      leftEdge = Math.min(leftEdge, box.x);
+    }
+  }
+  return clusters.reduce((a, b) => (b.length > a.length ? b : a));
+}
+
+function wordBoxExtent(boxes) {
+  return {
+    left: Math.min(...boxes.map((box) => box.x)),
+    right: Math.max(...boxes.map((box) => box.x + box.w)),
+  };
+}
+
+// The Gemara's printed lines, as { cy, left, right }, or null when there is
+// too little on the page to say.
+function gemaraColumnRows(wordBoxes, pitch, typicalHeight) {
+  const MIN_WORDS = 4;
+  const fullSize = (box) => box.h >= typicalHeight * 0.6;
+  const rows = groupWordBoxesByLine(chainWordBoxes(wordBoxes, pitch, typicalHeight).filter(fullSize), pitch)
+    .map((line) => {
+      const cluster = largestWordCluster(line.boxes, 0.07);
+      const core = wordBoxExtent(largestWordCluster(cluster, 0.03));
+      return { cy: line.cy, boxes: line.boxes, count: cluster.length, core, ...core };
+    })
+    .filter((row) => row.count >= MIN_WORDS);
+  // Past a gap (words the OCR missed), a line only reaches as far as a line
+  // near it does: the text is justified, so the real edges agree, and a word
+  // in the next column over agrees with none of them.
+  for (const row of rows) {
+    const nearby = rows.filter((other) => other !== row && Math.abs(other.cy - row.cy) <= pitch * 2.5);
+    for (const box of row.boxes) {
+      const right = box.x + box.w;
+      if (box.x < row.left && nearby.some((other) => Math.abs(other.core.left - box.x) < GEMARA_EDGE_TOLERANCE)) row.left = box.x;
+      if (right > row.right && nearby.some((other) => Math.abs(other.core.right - right) < GEMARA_EDGE_TOLERANCE)) row.right = right;
+    }
+  }
+
+  const overlap = (a, b) => (Math.min(a.right, b.right) - Math.max(a.left, b.left))
+    / Math.min(a.right - a.left, b.right - b.left);
+  const blocks = [];
+  for (const row of rows) {
+    const block = blocks[blocks.length - 1];
+    const above = block?.[block.length - 1];
+    const drop = above ? row.cy - above.cy : Infinity;
+    // The very next line may stick out a long way (where the Gemara widens).
+    if (drop <= pitch * 3.5 && overlap(row, above) > (drop <= pitch * 1.6 ? 0.15 : 0.6)) block.push(row);
+    else blocks.push([row]);
+  }
+  if (!blocks.length) return null;
+  const wordCount = (block) => block.reduce((sum, row) => sum + row.count, 0);
+  const main = blocks.reduce((a, b) => (wordCount(b) > wordCount(a) ? b : a));
+  if (main.length < 3) return null;
+  const span = (block) => ({
+    left: medianOf(block.map((row) => row.left)),
+    right: medianOf(block.map((row) => row.right)),
+  });
+  // Other parts of the same column, e.g. either side of a new perek's title.
+  const column = blocks.filter((block) => {
+    if (block === main) return true;
+    const enough = block.length > 1
+      ? wordCount(block) >= 10
+      : wordCount(block) >= 8 && main.some((row) => Math.abs(row.cy - block[0].cy) <= pitch * 5);
+    return enough && overlap(span(block), span(main)) > 0.6;
+  }).flat();
+
+  // Lines the chain skipped (a repeated phrase matched out of order) that
+  // still fill the column right beside a line already in it.
+  const lines = groupWordBoxesByLine(wordBoxes.filter(fullSize), pitch);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const line of lines) {
+      if (column.some((row) => Math.abs(row.cy - line.cy) < pitch * 0.5)) continue;
+      const beside = column.find((row) => {
+        if (Math.abs(row.cy - line.cy) > pitch * 2.5) return false;
+        const inside = line.boxes.filter((box) => box.x >= row.left - GEMARA_EDGE_TOLERANCE
+          && box.x + box.w <= row.right + GEMARA_EDGE_TOLERANCE);
+        if (inside.length < MIN_WORDS) return false;
+        const cluster = largestWordCluster(inside, 0.07);
+        const extent = wordBoxExtent(cluster);
+        return cluster.length >= MIN_WORDS && extent.right - extent.left >= 0.6 * (row.right - row.left);
+      });
+      if (!beside) continue;
+      column.push({ cy: line.cy, left: beside.left, right: beside.right });
+      grew = true;
+    }
+  }
+  return column;
+}
+
+// A word matched in the wrong column is still printed somewhere in the Gemara,
+// and mostly there is only one place it can be: the empty stretch between the
+// words before and after it. It goes there, sharing that stretch evenly with
+// any other words missing from it, so the phrase it belongs to is still
+// highlighted. Where the stretch is long or doesn't fit the number of words,
+// the word is left out.
+function placeWordBoxesInGaps(keptBoxes, droppedBoxes, column, pitch) {
+  const MAX_MISSING = 6;
+  const dropped = new Set(droppedBoxes);
+  const words = wordBoxesInTextOrder([...keptBoxes, ...droppedBoxes]);
+  // Where the printed line at this height starts and ends. The line's own
+  // words can stop short of that (that is why there is a gap), so the lines
+  // above and below it are asked too, and believed where they agree.
+  const lineEdges = (cy) => {
+    const reach = (rows) => (rows.length
+      ? { left: Math.min(...rows.map((row) => row.left)), right: Math.max(...rows.map((row) => row.right)) }
+      : null);
+    const own = reach(column.filter((row) => Math.abs(row.cy - cy) <= pitch * 0.5));
+    const above = reach(column.filter((row) => row.cy < cy - pitch * 0.5 && row.cy >= cy - pitch * 2.5));
+    const below = reach(column.filter((row) => row.cy > cy + pitch * 0.5 && row.cy <= cy + pitch * 2.5));
+    const agreed = above && below
+      ? { left: Math.max(above.left, below.left), right: Math.min(above.right, below.right) }
+      : null;
+    if (!own || !agreed) return own || agreed;
+    return { left: Math.min(own.left, agreed.left), right: Math.max(own.right, agreed.right) };
+  };
+  const placed = [];
+  let before = null;
+  for (let i = 0; i < words.length; i += 1) {
+    if (!dropped.has(words[i].box)) { before = words[i]; continue; }
+    let next = i;
+    while (next < words.length && dropped.has(words[next].box)) next += 1;
+    const run = words.slice(i, next);
+    const after = words[next];
+    i = next - 1;
+    if (!before || !after) continue;
+    const missing = after.order - before.order - 1;
+    if (missing > MAX_MISSING) continue;
+    // The empty stretch, right to left: on one line, or the end of a line and
+    // the start of the next.
+    const down = after.cy - before.cy;
+    const afterRight = after.box.x + after.box.w;
+    const stretches = [];
+    if (Math.abs(down) <= pitch * 0.5) {
+      stretches.push({ box: before.box, right: before.box.x, left: afterRight });
+    } else if (down > 0 && down <= pitch * 1.5) {
+      const upper = lineEdges(before.cy);
+      const lower = lineEdges(after.cy);
+      if (!upper || !lower) continue;
+      stretches.push({ box: before.box, right: before.box.x, left: upper.left });
+      stretches.push({ box: after.box, right: lower.right, left: afterRight });
+    }
+    const open = stretches.filter((stretch) => stretch.right - stretch.left >= 0.012);
+    const share = open.reduce((sum, stretch) => sum + stretch.right - stretch.left, 0) / missing;
+    if (!(share >= 0.012 && share <= 0.06)) continue;
+    for (const word of run) {
+      // Where this word's middle falls along the stretch(es).
+      let along = (word.order - before.order - 0.5) * share;
+      for (const { box, right, left } of open) {
+        if (along > right - left) { along -= right - left; continue; }
+        const from = Math.max(left, right - along - share * 0.45);
+        const to = Math.min(right, right - along + share * 0.45);
+        placed.push({ ...word.box, x: from, y: box.y, w: to - from, h: box.h });
+        break;
+      }
+    }
+  }
+  return placed;
+}
+
+function keepWordBoxesInGemara(wordBoxes) {
+  if (wordBoxes.length < 20) return wordBoxes;
+  const pitch = pageLinePitch({ wordBoxes }) || 0.012;
+  const column = gemaraColumnRows(wordBoxes, pitch, medianOf(wordBoxes.map((box) => box.h)));
+  if (!column) return wordBoxes;
+  const kept = [];
+  const dropped = [];
+  for (const box of wordBoxes) {
+    const cy = wordBoxCentreY(box);
+    const cx = box.x + box.w / 2;
+    const nearby = column.filter((row) => Math.abs(row.cy - cy) <= pitch * 2.5);
+    const inside = nearby.some((row) => Math.abs(row.cy - cy) <= pitch * 1.6)
+      && nearby.some((row) => cx >= row.left - GEMARA_EDGE_TOLERANCE && cx <= row.right + GEMARA_EDGE_TOLERANCE);
+    (inside ? kept : dropped).push(box);
+  }
+  return [...kept, ...placeWordBoxesInGaps(kept, dropped, column, pitch)];
+}
+
 function stopVilnaPagePoll() {
   if (state.vilnaPagePollTimer) {
     clearInterval(state.vilnaPagePollTimer);
@@ -2555,7 +2843,9 @@ async function loadVilnaPageMap(parsed, stillWanted = () => true) {
       if (!response.ok) return false;
       const data = await response.json();
       if (!stillWanted()) return true;
-      data.wordBoxes = restrictWordBoxesToGemaraBlock(normalizePageWordBoxes(data.wordBoxes), data.textBlock);
+      data.wordBoxes = keepWordBoxesInGemara(
+        restrictWordBoxesToGemaraBlock(normalizePageWordBoxes(data.wordBoxes), data.textBlock),
+      );
       state.vilnaPageMap = data;
       await ensureVilnaPageSegments(parsed, data.wordBoxes, stillWanted);
       if (!stillWanted()) return true;

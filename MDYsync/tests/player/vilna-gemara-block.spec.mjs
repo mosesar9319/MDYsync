@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { preparePage, failOnPageError, stubPrintedPage } from '../support/harness.mjs';
 
 // Reported directly: the "now playing" highlight sometimes jumping fully or
@@ -157,5 +158,85 @@ test.describe('The Vilna page load -- wired end to end', () => {
     await expect(page.locator('.vilna-phrase-box')).toHaveCount(1);
     const left = await page.locator('.vilna-phrase-box').evaluate((el) => parseFloat(el.style.left));
     expect(left).toBeLessThan(65.5); // inside the Gemara block's own right edge (65.5%)
+  });
+});
+
+// Reported directly with a screenshot of Temurah 7a: the blue bar ran from the
+// Gemara line across the whole column to its left and into the outer margin.
+// That page's own textBlock is measured from its matched words, the wrong ones
+// included, so it covers 3% to 91% of the page and stopped nothing.
+test.describe('keepWordBoxesInGemara -- a real page whose textBlock is no help', () => {
+  const temurah7a = JSON.parse(readFileSync(new URL('../fixtures/pagemap-temurah-7a.json', import.meta.url), 'utf8'));
+
+  async function openTemurah7a(page) {
+    await preparePage(page, { user: null });
+    await page.route('**/api/get-results-file**', (route) => route.fulfill({
+      status: 200, contentType: 'application/json', body: JSON.stringify(temurah7a),
+    }));
+    await stubPrintedPage(page);
+    await page.goto('/browse/?ref=Temurah%207a');
+    await page.waitForTimeout(500);
+    await page.evaluate(() => loadVilnaPageMap(parseDafRef('Temurah 7a'), () => true));
+  }
+
+  const key = (b) => `${b.ref.split(/[.:]/)[1]}#${b.wordIndex}`;
+
+  test('the words matched in the commentaries leave them, and every Gemara word stays put', async ({ page }) => {
+    await openTemurah7a(page);
+    const boxes = await page.evaluate(() => state.vilnaPageMap.wordBoxes);
+    const now = new Map(boxes.map((b) => [key(b), b]));
+    const gone = temurah7a.wordBoxes.map(key).filter((k) => !now.has(k));
+    const moved = temurah7a.wordBoxes.filter((b) => now.has(key(b)) && now.get(key(b)).x !== b.x).map(key);
+    // Checked by eye against the printed page: the running title, and what
+    // was matched below the Gemara's last line, in Rashi, Tosafot and the
+    // margins. There is no gap in the Gemara for any of these.
+    expect(gone.sort()).toEqual([
+      '1#0', '16#7', '16#9', '16#10', '16#12', '16#14', '16#15', '16#16', '16#17', '16#19', '16#20', '17#0', '17#2',
+    ].sort());
+    // Matched in the margins, but with one empty place left for them.
+    expect(moved.sort()).toEqual([
+      '5#31', '6#2', '6#16', '7#17', '7#18', '7#19', '8#1', '9#24', '10#3', '10#4', '13#37',
+    ].sort());
+  });
+
+  test('the phrase in the screenshot is lit on its own line, in the Gemara', async ({ page }) => {
+    await openTemurah7a(page);
+    const rects = await page.evaluate(() => {
+      state.segments = [{ ref: 'Temurah 7a.7', w0: 16, w1: 19, start: 0, end: 10, he: 'x', en: '' }];
+      return groupBoxesIntoLineRects(activeSegmentWordBoxes(state.segments[0]), state.vilnaPageMap, null);
+    });
+    // It was one bar from 3% to 52%. The words run from about 41% to 52%.
+    expect(rects).toHaveLength(1);
+    expect(rects[0].left).toBeGreaterThan(0.38);
+    expect(rects[0].left).toBeLessThan(0.43);
+    expect(rects[0].left + rects[0].width).toBeCloseTo(0.528, 2);
+  });
+
+  test('no line of any phrase reaches past the Gemara, narrow lines and wide ones alike', async ({ page }) => {
+    await openTemurah7a(page);
+    const rects = await page.evaluate(() => {
+      const words = [...state.vilnaPageMap.wordBoxes]
+        .sort((a, b) => Number(a.ref.split('.')[1]) - Number(b.ref.split('.')[1]) || a.wordIndex - b.wordIndex);
+      const out = [];
+      for (let i = 0; i < words.length; i += 6) out.push(...groupBoxesIntoLineRects(words.slice(i, i + 6), state.vilnaPageMap, null));
+      return out;
+    });
+    expect(rects.length).toBeGreaterThan(60);
+    for (const rect of rects) {
+      // The Gemara sits between 34% and 61%, and from 58% down the page it
+      // widens to the left, out to 15%.
+      expect(rect.left).toBeGreaterThan(rect.top > 0.575 ? 0.14 : 0.335);
+      expect(rect.left + rect.width).toBeLessThan(0.62);
+    }
+  });
+
+  test('a page with only a handful of words is left as it is', async ({ page }) => {
+    await preparePage(page, { user: null });
+    await page.goto('/watch/?ref=Chullin%2089a');
+    const kept = await page.evaluate(() => keepWordBoxesInGemara([
+      { ref: 'a.1', wordIndex: 0, x: 0.4, y: 0.1, w: 0.05, h: 0.014 },
+      { ref: 'a.1', wordIndex: 1, x: 0.9, y: 0.9, w: 0.05, h: 0.014 },
+    ]).length);
+    expect(kept).toBe(2);
   });
 });
