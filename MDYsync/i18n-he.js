@@ -1262,6 +1262,28 @@ window.DafSyncI18n && window.DafSyncI18n.addWords({
   'Daf Yomi cycle': 'מחזור הדף היומי',
   'Day {n} of {count}': 'יום {n} מתוך {count}',
 
+  // ----- the credit under the printed daf (addDafPageCredit, app.js) --------
+  'Scanned Shas provided courtesy of': 'הש״ס הסרוק באדיבות',
+  'and Moznaim (הוצאת ח. וגשל).': 'ומוזנים (הוצאת ח. וגשל).',
+  'Redistributed free for non-commercial, educational use under the': 'מופץ חינם לשימוש לימודי ולא מסחרי, לפי',
+  'HebrewBooks License': 'רישיון HebrewBooks',
+  'Credits': 'קרדיטים',
+
+  // ----- the credits page (credits/index.html) -----------------------------
+  'DafSync — Credits': 'DafSync — קרדיטים',
+  'Where the printed daf on DafSync comes from, and the license it is shared under.':
+    'מהיכן מגיע הדף המודפס ב-DafSync, ולפי איזה רישיון הוא מופץ.',
+  'The printed daf you see on DafSync is the work of others, who share it freely so that people can learn.':
+    'הדף המודפס שרואים ב-DafSync הוא פרי עבודתם של אחרים, שמשתפים אותו חינם כדי שאנשים יוכלו ללמוד.',
+  'The printed daf': 'הדף המודפס',
+  'The scanned pages of the Shas come to DafSync from Shas.org, and are used with its permission.':
+    'הדפים הסרוקים של הש״ס מגיעים ל-DafSync מ-Shas.org, ומשמשים כאן ברשותו.',
+  'Shas.org has them from HebrewBooks.org. The edition is credited to Moznaim (הוצאת ח. וגשל).':
+    'Shas.org קיבל אותם מ-HebrewBooks.org. המהדורה: מוזנים (הוצאת ח. וגשל).',
+  'They are shown here free of charge, for non-commercial, educational use, under the HebrewBooks License.':
+    'הם מוצגים כאן חינם, לשימוש לימודי ולא מסחרי, לפי רישיון HebrewBooks.',
+  'The HebrewBooks License': 'רישיון HebrewBooks',
+
   // ----- the privacy page (privacy/index.html) -----------------------------
   'Privacy': 'פרטיות',
   'DafSync — Privacy': 'DafSync — פרטיות',
