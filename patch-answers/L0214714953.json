@@ -1,0 +1,268 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0214714953",
+ "shiur": "R' Sruly Bornstein, Eruchin 16",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    617,
+    617
+   ],
+   "heard": [
+    549,
+    549
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"Amar Rava\" is his רבא אמר; heard as Rava"
+  },
+  {
+   "daf": [
+    658,
+    659
+   ],
+   "heard": [
+    822,
+    822
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"Amalhei\" is אמר ליה, right before Abaye's answer"
+  },
+  {
+   "daf": [
+    660,
+    661
+   ],
+   "heard": [
+    830,
+    830
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"Koshke\" is כל שכן"
+  },
+  {
+   "daf": [
+    690,
+    690
+   ],
+   "heard": [
+    1299,
+    1299
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "\"רבי אחיכסא\" is באפי תלתא; the last word is תלתא"
+  },
+  {
+   "daf": [
+    706,
+    706
+   ],
+   "heard": [
+    1335,
+    1335
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "second \"חבר ישלי\" is חברא אית ליה"
+  },
+  {
+   "daf": [
+    707,
+    708
+   ],
+   "heard": [
+    1373,
+    1374
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"כי אטו רב דימי\" is כי אתא רב דימי"
+  },
+  {
+   "daf": [
+    720,
+    720
+   ],
+   "heard": [
+    1407,
+    1407
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"כלותי חשב לו\" is קללה תחשב לו"
+  },
+  {
+   "daf": [
+    723,
+    723
+   ],
+   "heard": [
+    1439,
+    1440
+   ],
+   "kind": "read",
+   "confidence": 0.87,
+   "why": "\"כי גוי\" is כגון, just before דמיקלע לאושפיזא"
+  },
+  {
+   "daf": [
+    729,
+    729
+   ],
+   "heard": [
+    1472,
+    1472
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"למחרת\", then \"the next day\", is למחר"
+  },
+  {
+   "daf": [
+    763,
+    763
+   ],
+   "heard": [
+    1696,
+    1696
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "\"חידוש\" just before רב דימי אחוה is the start of איכא דאמרי"
+  },
+  {
+   "daf": [
+    853,
+    853
+   ],
+   "heard": [
+    3785,
+    3785
+   ],
+   "kind": "read",
+   "confidence": 0.87,
+   "why": "\"אז שכיח דבן דכסב\" is על שפיכות דמים דכתיב"
+  },
+  {
+   "daf": [
+    893,
+    893
+   ],
+   "heard": [
+    4115,
+    4116
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"וכחס גסוי\" after דכתיב is ובחזקתו"
+  },
+  {
+   "daf": [
+    1169,
+    1169
+   ],
+   "heard": [
+    5450,
+    5450
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"הו דידי מן קטלי\" is הא דידיע מאן קטליה"
+  },
+  {
+   "daf": [
+    1184,
+    1184
+   ],
+   "heard": [
+    5546,
+    5546
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"שהבמיזב לא יעשרו בי\" is במזיד ולא אתרו ביה"
+  },
+  {
+   "daf": [
+    1198,
+    1198
+   ],
+   "heard": [
+    7178,
+    7178
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "\"ויתבואי מי ני רב שמואל\" is בעא מיניה רבי שמואל"
+  },
+  {
+   "daf": [
+    1258,
+    1258
+   ],
+   "heard": [
+    7366,
+    7366
+   ],
+   "kind": "read",
+   "confidence": 0.96,
+   "why": "\"יביא שני ציפורי\" is יביא שתי צפרים"
+  },
+  {
+   "daf": [
+    1295,
+    1295
+   ],
+   "heard": [
+    7592,
+    7592
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"עקש עם הדבר\" is הכתוב מדבר"
+  },
+  {
+   "daf": [
+    1339,
+    1339
+   ],
+   "heard": [
+    8198,
+    8198
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "reads \"אם אמר לו טול קיסם\"; אם stands where this text has אפילו"
+  },
+  {
+   "daf": [
+    1346,
+    1347
+   ],
+   "heard": [
+    8240,
+    8243
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "\"he's gonna tell you\" translates אומר לו"
+  },
+  {
+   "daf": [
+    1488,
+    1488
+   ],
+   "heard": [
+    8865,
+    8865
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "\"After ... left\" translates בתר דנפיק"
+  }
+ ]
+}
