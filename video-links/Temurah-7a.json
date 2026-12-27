@@ -1,14 +1,8 @@
 {
+  "label": "Daf Yomi Temurah Daf 7 by R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=iJqqB0-vtok",
-  "videoId": "iJqqB0-vtok",
-  "label": "Daf Yomi Temurah Daf 7 by R' Eli Stefansky",
-  "coveredRefs": [
-    "Temurah 6b",
-    "Temurah 7a",
-    "Temurah 7b"
-  ],
-  "source": "channel-auto",
-  "published": "2026-12-27T11:50:52+00:00",
-  "locked": false
+  "videoId": "iJqqB0-vtok"
 }
