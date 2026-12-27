@@ -51,6 +51,9 @@ function allRows() {
   return everything;
 }
 
+// Forgets the rows read, so that the next answer is read afresh.
+export function rereadRows() { everything = null; }
+
 const rowsOf = async (tractate) => (await allRows()).get(tractate) || [];
 
 // The day the learner's tracking began (a day number), or null when nothing

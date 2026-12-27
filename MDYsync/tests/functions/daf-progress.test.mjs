@@ -214,3 +214,29 @@ test('a daf checked off as partially completed: in progress until a shiur says m
   const done = dafProgress({ tractate: 'Tester', daf: 6, records: [{ ...mark, finished: true }, plain] });
   assert.deepEqual([done.status, done.mark, done.manual], ['done', 'done', true]);
 });
+
+test('what comes before the first line a shiur places is not held against one who heard it through', () => {
+  // As with the Chazarah on Temurah 2: the sync's first line is the daf's third word.
+  const words = { 'Tester 2a': [10, 10], 'Tester 2b': [10, 10] };
+  const record = { shiur_key: 'default:en:chazarah:Tester:2', tractate: 'Tester', daf: 2, finished: true, words,
+    reads: { 'Tester 2a': [2, 19], 'Tester 2b': [0, 19] }, heard: { 'Tester 2a': [[2, 19]], 'Tester 2b': [[0, 19]] } };
+  const done = dafProgress({ tractate: 'Tester', daf: 2, records: [record] });
+  assert.deepEqual([done.status, done.outstanding], ['done', 0]);
+  // One who came in later has the opening to learn like the rest.
+  const late = dafProgress({ tractate: 'Tester', daf: 2, records: [{ ...record, heard: { 'Tester 2a': [[8, 19]], 'Tester 2b': [[0, 19]] } }] });
+  assert.deepEqual([late.status, late.outstanding], ['gap', 8]);
+});
+
+test('a shiur with no sync heard to its end finishes the daf, though another shiur gave its words', () => {
+  const live = { shiur_key: 'default:en:regular:Tester:6', tractate: 'Tester', daf: 6, finished: true, heard: {}, reads: {}, words: {}, position_seconds: 3600, duration_seconds: 3600 };
+  const look = { shiur_key: 'bornstein:en:regular:Tester:6', maggid: 'bornstein', tractate: 'Tester', daf: 6, position_seconds: 60, duration_seconds: 3600,
+    words: { 'Tester 6a': [10], 'Tester 6b': [10] }, reads: { 'Tester 6a': [0, 9], 'Tester 6b': [0, 9] }, heard: { 'Tester 6a': [[0, 3]] } };
+  assert.equal(dafProgress({ tractate: 'Tester', daf: 6, records: [live, look] }).status, 'done');
+  assert.equal(dafProgress({ tractate: 'Tester', daf: 6, records: [{ ...live, finished: false }, look] }).status, 'partial');
+});
+
+test('a daf\'s lines with no times are not a sync', () => {
+  // What a live shiur's page holds while its captions are followed.
+  const lines = [1, 2, 3].map((n) => ({ ref: `Tester 6a:${n}`, start: 0, end: 0, w0: 0, w1: 9 }));
+  assert.deepEqual(shiurCoverage(lines, [[0, 3000]]), { synced: false, words: {}, reads: {}, heard: {}, finished: false });
+});
