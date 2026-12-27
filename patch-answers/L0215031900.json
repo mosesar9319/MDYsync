@@ -1,0 +1,190 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0215031900",
+ "shiur": "R' Sruly Bornstein, Eruchin 19",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    394,
+    394
+   ],
+   "heard": [
+    1199,
+    1199
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'אלול' is his Ela, opening Rabbi Yose's conclusion"
+  },
+  {
+   "daf": [
+    395,
+    399
+   ],
+   "heard": [
+    1208,
+    1210
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'שומן וסייד קמי' = shamin es hayad kama hi, just before re'uya lishkol"
+  },
+  {
+   "daf": [
+    545,
+    545
+   ],
+   "heard": [
+    3602,
+    3606
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'you have to give more' explains nosen, just before sharvit she'eino nichpaf"
+  },
+  {
+   "daf": [
+    556,
+    556
+   ],
+   "heard": [
+    3698,
+    3703
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'Now we learn to the Mishnah' explains disnan"
+  },
+  {
+   "daf": [
+    617,
+    618
+   ],
+   "heard": [
+    5067,
+    5068
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'עוביו מהו' said outright"
+  },
+  {
+   "daf": [
+    621,
+    621
+   ],
+   "heard": [
+    5300,
+    5301
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'says the Gemara, take it' = teiku, closing all the questions"
+  },
+  {
+   "daf": [
+    703,
+    703
+   ],
+   "heard": [
+    5903,
+    5903
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'דאפשר דינא' = d'efshar avdinan"
+  },
+  {
+   "daf": [
+    756,
+    756
+   ],
+   "heard": [
+    6684,
+    6684
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'v'emenu' = urminhu, right after the Gemara asks"
+  },
+  {
+   "daf": [
+    782,
+    782
+   ],
+   "heard": [
+    7017,
+    7017
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'chalitzah sekher' = chalitzasa kesheira"
+  },
+  {
+   "daf": [
+    790,
+    790
+   ],
+   "heard": [
+    7310,
+    7310
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Yechi' = i hachi, opening the Gemara's question"
+  },
+  {
+   "daf": [
+    794,
+    794
+   ],
+   "heard": [
+    7344,
+    7344
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Me'al v'lo me'al d'me'al', the first me'al"
+  },
+  {
+   "daf": [
+    817,
+    817
+   ],
+   "heard": [
+    7494,
+    7494
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'the shakah' = v'shaka, after ankle is me'al"
+  },
+  {
+   "daf": [
+    820,
+    821
+   ],
+   "heard": [
+    7682,
+    7683
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Rav Ashi' said outright"
+  },
+  {
+   "daf": [
+    822,
+    822
+   ],
+   "heard": [
+    7693,
+    7693
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'said' translates amar, after the aside on Rav Ashi"
+  }
+ ]
+}
