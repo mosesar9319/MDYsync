@@ -61,6 +61,9 @@
       window.addEventListener('error', function (event) {
         if (event.target && event.target.tagName !== 'SCRIPT') return;
         var src = event.target && event.target.src;
+        // Google Analytics is blocked by most ad blockers, and nothing on the
+        // page depends on it, so the reader has nothing to fix by reloading.
+        if (/^https:\/\/www\.googletagmanager\.com\//.test(src)) return;
         var message = event.message || src || 'unknown error';
         showBanner(String(message));
       }, true);
