@@ -1,0 +1,398 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0214632511",
+ "shiur": "R' Sruly Bornstein, Eruchin 15",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    369,
+    369
+   ],
+   "heard": [
+    444,
+    448
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'the Mishnah continues and says', introducing the Mishnah of shor hamuad"
+  },
+  {
+   "daf": [
+    400,
+    400
+   ],
+   "heard": [
+    937,
+    937
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'the Gemara', said as he starts the Gemara on this Mishnah"
+  },
+  {
+   "daf": [
+    427,
+    427
+   ],
+   "heard": [
+    1248,
+    1248
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'who added' is hu hadin"
+  },
+  {
+   "daf": [
+    448,
+    448
+   ],
+   "heard": [
+    1284,
+    1284
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'meshkach asar' is mashkachas lah"
+  },
+  {
+   "daf": [
+    453,
+    453
+   ],
+   "heard": [
+    1496,
+    1496
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'zokt the Mishnah veiter', just before ve'ones"
+  },
+  {
+   "daf": [
+    458,
+    458
+   ],
+   "heard": [
+    1541,
+    1541
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'keitza' is keitzad"
+  },
+  {
+   "daf": [
+    584,
+    584
+   ],
+   "heard": [
+    2921,
+    2921
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'the Mishnah said', just before bemotzi"
+  },
+  {
+   "daf": [
+    611,
+    611
+   ],
+   "heard": [
+    3583,
+    3583
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'vechen matzinu' where the daf has shekein matzinu"
+  },
+  {
+   "daf": [
+    630,
+    630
+   ],
+   "heard": [
+    3661,
+    3661
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'uvechulei', closing the quoted verse"
+  },
+  {
+   "daf": [
+    631,
+    631
+   ],
+   "heard": [
+    3775,
+    3775
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Says the Gemara', just before mimai"
+  },
+  {
+   "daf": [
+    657,
+    657
+   ],
+   "heard": [
+    4151,
+    4152
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'because of' the motzi shem ra translates al"
+  },
+  {
+   "daf": [
+    673,
+    673
+   ],
+   "heard": [
+    4232,
+    4232
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Malei Sa'asa' is mala sa'asan"
+  },
+  {
+   "daf": [
+    741,
+    741
+   ],
+   "heard": [
+    4860,
+    4860
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'Dumi Mishum' is dilma mishum"
+  },
+  {
+   "daf": [
+    878,
+    878
+   ],
+   "heard": [
+    5571,
+    5571
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'mitsad ach' is mitzad acher"
+  },
+  {
+   "daf": [
+    890,
+    890
+   ],
+   "heard": [
+    5676,
+    5676
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'Amale lafanav' is amar lefanav"
+  },
+  {
+   "daf": [
+    902,
+    904
+   ],
+   "heard": [
+    5701,
+    5706
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'and now you take it back' translates vechozer venotlah heimenu"
+  },
+  {
+   "daf": [
+    905,
+    906
+   ],
+   "heard": [
+    5717,
+    5717
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'omaloisi' is amar lo"
+  },
+  {
+   "daf": [
+    911,
+    912
+   ],
+   "heard": [
+    5725,
+    5727
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'im machasish ban' is umechetzah shebahem"
+  },
+  {
+   "daf": [
+    913,
+    913
+   ],
+   "heard": [
+    5777,
+    5777
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'Amale lafanav' is amar lefanav"
+  },
+  {
+   "daf": [
+    924,
+    925
+   ],
+   "heard": [
+    5855,
+    5855
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'Amaloisi' is amar lo"
+  },
+  {
+   "daf": [
+    952,
+    952
+   ],
+   "heard": [
+    6201,
+    6201
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Uksiv' is uchsiv"
+  },
+  {
+   "daf": [
+    1100,
+    1100
+   ],
+   "heard": [
+    7291,
+    7291
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'oser atzmos' is oso atzmis"
+  },
+  {
+   "daf": [
+    1119,
+    1119
+   ],
+   "heard": [
+    8027,
+    8027
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'ish lokeach' is Reish Lakish"
+  },
+  {
+   "daf": [
+    1173,
+    1173
+   ],
+   "heard": [
+    8158,
+    8160
+   ],
+   "kind": "explained",
+   "confidence": 0.76,
+   "why": "'the person that speaks lashon hara' translates baal halashon"
+  },
+  {
+   "daf": [
+    1252,
+    1252
+   ],
+   "heard": [
+    8325,
+    8325
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'al tikrei oseh lo uchal' is oso lo uchal"
+  },
+  {
+   "daf": [
+    1434,
+    1434
+   ],
+   "heard": [
+    8987,
+    8987
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'avodas kochavim', the censored wording of avodah zarah"
+  },
+  {
+   "daf": [
+    1483,
+    1483
+   ],
+   "heard": [
+    9208,
+    9214
+   ],
+   "kind": "explained",
+   "confidence": 0.82,
+   "why": "'the person that he's speaking it about' translates omrin alav"
+  },
+  {
+   "daf": [
+    1499,
+    1499
+   ],
+   "heard": [
+    9246,
+    9246
+   ],
+   "kind": "read",
+   "confidence": 0.72,
+   "why": "garbled 'lo yavli' directly before mah yad is lomar lach"
+  },
+  {
+   "daf": [
+    1519,
+    1519
+   ],
+   "heard": [
+    9277,
+    9277
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "garbled 'levaal machala' is ela besamuch lah"
+  },
+  {
+   "daf": [
+    1557,
+    1558
+   ],
+   "heard": [
+    9368,
+    9368
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'amri' right after chetz shachut leshonam is lamah li"
+  }
+ ]
+}
