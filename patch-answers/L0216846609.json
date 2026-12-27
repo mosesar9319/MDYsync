@@ -1,0 +1,541 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216846609",
+ "shiur": "R' Sruly Bornstein, Temurah 8",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    225,
+    225
+   ],
+   "heard": [
+    175,
+    176
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "announces the Mishnah he is about to read"
+  },
+  {
+   "daf": [
+    366,
+    366
+   ],
+   "heard": [
+    2627,
+    2627
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "mokher 'nus' = mokhrin oso"
+  },
+  {
+   "daf": [
+    381,
+    381
+   ],
+   "heard": [
+    2982,
+    2994
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'When exactly is the context' = eimas"
+  },
+  {
+   "daf": [
+    407,
+    407
+   ],
+   "heard": [
+    3154,
+    3154
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'lo' at the start of the Gemara's answer"
+  },
+  {
+   "daf": [
+    419,
+    419
+   ],
+   "heard": [
+    3192,
+    3192
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "shochet 'lo' = shachut lo"
+  },
+  {
+   "daf": [
+    420,
+    420
+   ],
+   "heard": [
+    3308,
+    3308
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'hu gufa' = ha gufa"
+  },
+  {
+   "daf": [
+    431,
+    431
+   ],
+   "heard": [
+    3555,
+    3556
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'isa vayp' = eisivei"
+  },
+  {
+   "daf": [
+    435,
+    435
+   ],
+   "heard": [
+    3564,
+    3564
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "lo 'safek' = lo sipadeh"
+  },
+  {
+   "daf": [
+    497,
+    497
+   ],
+   "heard": [
+    4359,
+    4359
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'musaf' Rami Sharshi = meisiv Rav Mesharshiya"
+  },
+  {
+   "daf": [
+    555,
+    555
+   ],
+   "heard": [
+    6190,
+    6190
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'eli amri' = ela i amrat"
+  },
+  {
+   "daf": [
+    580,
+    580
+   ],
+   "heard": [
+    6837,
+    6837
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'eino' = inhu"
+  },
+  {
+   "daf": [
+    635,
+    635
+   ],
+   "heard": [
+    7483,
+    7483
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "'v'i' matzinu = lo matzinan"
+  },
+  {
+   "daf": [
+    656,
+    656
+   ],
+   "heard": [
+    7555,
+    7556
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "each could say 'I'm a' kohen"
+  },
+  {
+   "daf": [
+    660,
+    660
+   ],
+   "heard": [
+    8157,
+    8158
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'mi sfei' = meisivi"
+  },
+  {
+   "daf": [
+    665,
+    665
+   ],
+   "heard": [
+    8207,
+    8207
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'probably' behemas = prat l'behemas"
+  },
+  {
+   "daf": [
+    671,
+    671
+   ],
+   "heard": [
+    8283,
+    8283
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'probably' kesef = prat l'kesef"
+  },
+  {
+   "daf": [
+    685,
+    685
+   ],
+   "heard": [
+    8432,
+    8438
+   ],
+   "kind": "explained",
+   "confidence": 0.78,
+   "why": "'not according to the Mishnah' = v'hatnan"
+  },
+  {
+   "daf": [
+    711,
+    711
+   ],
+   "heard": [
+    8514,
+    8514
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'betamei' = b'tam"
+  },
+  {
+   "daf": [
+    734,
+    734
+   ],
+   "heard": [
+    8774,
+    8774
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'hoil' u'b'vaal mum = l'olam b'vaal mum"
+  },
+  {
+   "daf": [
+    746,
+    746
+   ],
+   "heard": [
+    8925,
+    8926
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'ya tyazhelo' bechor = yatzu bechor"
+  },
+  {
+   "daf": [
+    759,
+    759
+   ],
+   "heard": [
+    8962,
+    8963
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'slin karev' b'itliz = nimkarin b'itliz"
+  },
+  {
+   "daf": [
+    772,
+    772
+   ],
+   "heard": [
+    9183,
+    9183
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'meiser' before u'maalah maal = meisivi"
+  },
+  {
+   "daf": [
+    789,
+    789
+   ],
+   "heard": [
+    9510,
+    9510
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'l'rabi' shlomo = l'rabos shelamim"
+  },
+  {
+   "daf": [
+    791,
+    791
+   ],
+   "heard": [
+    9715,
+    9715
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Rabbi' Yosei ben Dosai = Abba Yosei"
+  },
+  {
+   "daf": [
+    827,
+    829
+   ],
+   "heard": [
+    10600,
+    10611
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'if that's the case, it sounds pretty clear that a bechor tam'"
+  },
+  {
+   "daf": [
+    835,
+    836
+   ],
+   "heard": [
+    10742,
+    10743
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'shechita gabei' = zechiya b'gavei"
+  },
+  {
+   "daf": [
+    837,
+    837
+   ],
+   "heard": [
+    10761,
+    10761
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Amora' Abaya = amar Abaye"
+  },
+  {
+   "daf": [
+    849,
+    850
+   ],
+   "heard": [
+    10771,
+    10771
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'b'va'os' temimim = im ba'u temimim"
+  },
+  {
+   "daf": [
+    853,
+    853
+   ],
+   "heard": [
+    11175,
+    11175
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'me'ispei' = meisivi"
+  },
+  {
+   "daf": [
+    908,
+    908
+   ],
+   "heard": [
+    11660,
+    11660
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'lemi katnu' = leima k'tannaei"
+  },
+  {
+   "daf": [
+    1016,
+    1017
+   ],
+   "heard": [
+    14187,
+    14192
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'I'll tell you a different reason' = haynu taama"
+  },
+  {
+   "daf": [
+    1020,
+    1025
+   ],
+   "heard": [
+    14270,
+    14276
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'it looks like a Kohen that's' [helping]"
+  },
+  {
+   "daf": [
+    1026,
+    1031
+   ],
+   "heard": [
+    14299,
+    14302
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Mar Zutra Rav Ashi', opening of the story"
+  },
+  {
+   "daf": [
+    1032,
+    1036
+   ],
+   "heard": [
+    14311,
+    14320
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'they told him, Mar Zutra could be with something'"
+  },
+  {
+   "daf": [
+    1037,
+    1039
+   ],
+   "heard": [
+    14321,
+    14327
+   ],
+   "kind": "explained",
+   "confidence": 0.93,
+   "why": "'They brought him a stick of flesh'"
+  },
+  {
+   "daf": [
+    1040,
+    1047
+   ],
+   "heard": [
+    14328,
+    14347
+   ],
+   "kind": "explained",
+   "confidence": 0.92,
+   "why": "'eat this flesh, the best because it comes from a Bechor'"
+  },
+  {
+   "daf": [
+    1048,
+    1050
+   ],
+   "heard": [
+    14384,
+    14388
+   ],
+   "kind": "explained",
+   "confidence": 0.95,
+   "why": "'Where'd you get this from?'"
+  },
+  {
+   "daf": [
+    1051,
+    1056
+   ],
+   "heard": [
+    14390,
+    14399
+   ],
+   "kind": "explained",
+   "confidence": 0.95,
+   "why": "'they said, we bought it from a Kohen'"
+  },
+  {
+   "daf": [
+    1059,
+    1068
+   ],
+   "heard": [
+    14434,
+    14447
+   ],
+   "kind": "explained",
+   "confidence": 0.86,
+   "why": "'Don't you hold that ... Rav Huna is the one who said it'"
+  },
+  {
+   "daf": [
+    1069,
+    1074
+   ],
+   "heard": [
+    14472,
+    14476
+   ],
+   "kind": "explained",
+   "confidence": 0.86,
+   "why": "'Because it looks like' [a helping Kohen]"
+  },
+  {
+   "daf": [
+    1075,
+    1076
+   ],
+   "heard": [
+    14477,
+    14479
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'they told him'"
+  }
+ ]
+}
