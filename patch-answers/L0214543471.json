@@ -1,0 +1,320 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0214543471",
+ "shiur": "R' Sruly Bornstein, Eruchin 14",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    363,
+    363
+   ],
+   "heard": [
+    103,
+    103
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Mishnah' said just before 'Yesh be'eruchin'"
+  },
+  {
+   "daf": [
+    423,
+    424
+   ],
+   "heard": [
+    752,
+    753
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'lehi nimasi' = leima masnisin, right before 'lech Rab Meir'"
+  },
+  {
+   "daf": [
+    490,
+    490
+   ],
+   "heard": [
+    1382,
+    1382
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'אסם' = hasam, before 'חד אומה הוא'"
+  },
+  {
+   "daf": [
+    502,
+    505
+   ],
+   "heard": [
+    1467,
+    1469
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'either the Mis--' = aidi (d'ka ba'i) l'misni, right before 'the Seifa'"
+  },
+  {
+   "daf": [
+    630,
+    630
+   ],
+   "heard": [
+    6960,
+    6960
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'אמאי' = amar lei, before 'ראויה לפרדס קאמינא'"
+  },
+  {
+   "daf": [
+    635,
+    635
+   ],
+   "heard": [
+    7073,
+    7073
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'אסיקנא' = eisivei, opening the question before 'בית זרע'"
+  },
+  {
+   "daf": [
+    652,
+    654
+   ],
+   "heard": [
+    7140,
+    7142
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'מסודן בכה מוקמין' = sadeh mikol makom, after 'תלמוד לומר'"
+  },
+  {
+   "daf": [
+    655,
+    657
+   ],
+   "heard": [
+    7184,
+    7185
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'אמאי הכי' = amar lei hacha, before 'נמי פודה וחוזר ופודה'"
+  },
+  {
+   "daf": [
+    662,
+    662
+   ],
+   "heard": [
+    7285,
+    7285
+   ],
+   "kind": "read",
+   "confidence": 0.87,
+   "why": "'אסיקנא' = eisivei, before 'הקדיש שלושה אילנות'"
+  },
+  {
+   "daf": [
+    779,
+    779
+   ],
+   "heard": [
+    8181,
+    8181
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'אי' before 'רב שמעון'"
+  },
+  {
+   "daf": [
+    818,
+    818
+   ],
+   "heard": [
+    8407,
+    8407
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'תא' = d'ha, before 'שמע מינה ליה' = shaminan lei"
+  },
+  {
+   "daf": [
+    850,
+    850
+   ],
+   "heard": [
+    8568,
+    8568
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'אחוזאסא' = achuzaso, after 'אשר לא משדה'"
+  },
+  {
+   "daf": [
+    928,
+    929
+   ],
+   "heard": [
+    9303,
+    9309
+   ],
+   "kind": "explained",
+   "confidence": 0.72,
+   "why": "'You know what the reason must be?' renders ela lav, before 'משום'"
+  },
+  {
+   "daf": [
+    932,
+    932
+   ],
+   "heard": [
+    9312,
+    9312
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'באס' = basar, before 'opinyan' = pidyon"
+  },
+  {
+   "daf": [
+    972,
+    973
+   ],
+   "heard": [
+    10367,
+    10368
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'Why not?' renders mai taama"
+  },
+  {
+   "daf": [
+    976,
+    977
+   ],
+   "heard": [
+    10381,
+    10382
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'It says' renders amar rachmana, after 'בית זרע'"
+  },
+  {
+   "daf": [
+    988,
+    989
+   ],
+   "heard": [
+    10473,
+    10473
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'דאימא' = mai taama, followed by 'why?'"
+  },
+  {
+   "daf": [
+    997,
+    998
+   ],
+   "heard": [
+    10608,
+    10609
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'נגלה בפקס' = nig'alin pachos, before 'משתי שנים'"
+  },
+  {
+   "daf": [
+    1084,
+    1084
+   ],
+   "heard": [
+    10888,
+    10888
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'אילנות' after 'אמר רחמנא ולא'"
+  },
+  {
+   "daf": [
+    1175,
+    1175
+   ],
+   "heard": [
+    11697,
+    11697
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'מהפכא' = u'mapkin, before 'ליה לחמש'"
+  },
+  {
+   "daf": [
+    1178,
+    1178
+   ],
+   "heard": [
+    11727,
+    11727
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'אייתינה' = oy di-, opening 'oy dilma leis lehu gezeira shava'"
+  },
+  {
+   "daf": [
+    1219,
+    1219
+   ],
+   "heard": [
+    11922,
+    11923
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'מיתיגא לי' = midgali, before 'רחמנא חמש'"
+  },
+  {
+   "daf": [
+    1222,
+    1222
+   ],
+   "heard": [
+    11926,
+    11926
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'במיסר' = b'maaser"
+  },
+  {
+   "daf": [
+    1230,
+    1230
+   ],
+   "heard": [
+    11999,
+    11999
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'אי' = v'ein, before 'מלמדן'"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "dafsync-test-runs-v1",
+  "videoId": "L0214543471",
+  "runs": [
+    {
+      "id": "regular-1",
+      "engine": "regular",
+      "number": 1,
+      "name": "Regular #1 · 27 Dec 2026 · placed again from saved transcripts (main): holes answered in a Claude Code session",
+      "notes": "placed again from saved transcripts (main): holes answered in a Claude Code session",
+      "engineVersion": "582e15d",
+      "createdAt": "2026-12-27T20:55:02Z",
+      "file": "regular-1.json",
+      "jobId": "realign-52170025969",
+      "summary": {
+        "segments": 323,
+        "estimatedSegments": 144,
+        "placements": 407,
+        "placedWords": 889,
+        "totalRuns": 579,
+        "totalWords": 1042,
+        "matchedWords": 874,
+        "unmatchedWords": 168,
+        "durationSeconds": 3539.81
+      }
+    }
+  ],
+  "updatedAt": "2026-12-27T20:55:02Z"
+}
