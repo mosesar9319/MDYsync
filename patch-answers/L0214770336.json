@@ -1,0 +1,190 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0214770336",
+ "shiur": "R' Sruly Bornstein, Eruchin 17",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    414,
+    414
+   ],
+   "heard": [
+    79,
+    79
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Ad\" opening \"Ad hichon lo yishan\""
+  },
+  {
+   "daf": [
+    438,
+    439
+   ],
+   "heard": [
+    691,
+    695
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "\"ach she'av shilu lo ke'lev\" before \"la'acheir\" is hafshalas keilav"
+  },
+  {
+   "daf": [
+    518,
+    518
+   ],
+   "heard": [
+    1759,
+    1759
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"Shenem\" just before the pasuk is shene'emar"
+  },
+  {
+   "daf": [
+    681,
+    681
+   ],
+   "heard": [
+    2898,
+    2898
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"as\" before kol tzidkos Hashem is es"
+  },
+  {
+   "daf": [
+    688,
+    688
+   ],
+   "heard": [
+    2904,
+    2904
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "\"ואבי זכרם\" is his ve'es avoseichem; the first word holds ve'es"
+  },
+  {
+   "daf": [
+    802,
+    802
+   ],
+   "heard": [
+    4048,
+    4048
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Chajun\" before \"HaLach\" is hadran"
+  },
+  {
+   "daf": [
+    817,
+    817
+   ],
+   "heard": [
+    9497,
+    9497
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "\"Hesech\" before \"yad b'neuder\" is heseg"
+  },
+  {
+   "daf": [
+    928,
+    929
+   ],
+   "heard": [
+    10789,
+    10790
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "\"Ma taina\" is mai taama"
+  },
+  {
+   "daf": [
+    930,
+    931
+   ],
+   "heard": [
+    10847,
+    10847
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"D'amakra\" is de'amar kra"
+  },
+  {
+   "daf": [
+    981,
+    981
+   ],
+   "heard": [
+    11101,
+    11101
+   ],
+   "kind": "read",
+   "confidence": 0.72,
+   "why": "\"lei\" after \"amadir\" is lo"
+  },
+  {
+   "daf": [
+    1066,
+    1068
+   ],
+   "heard": [
+    12273,
+    12277
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "\"why do I need hu?\" gives hu, lemautei mai"
+  },
+  {
+   "daf": [
+    1106,
+    1106
+   ],
+   "heard": [
+    12671,
+    12671
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Avo\" before \"bekorbanos\" is aval"
+  },
+  {
+   "daf": [
+    1126,
+    1126
+   ],
+   "heard": [
+    12779,
+    12779
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "\"הגמרא\" announcing the Gemara before ani vehe'eshir"
+  },
+  {
+   "daf": [
+    1165,
+    1165
+   ],
+   "heard": [
+    13017,
+    13017
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"סוף\" ending \"מתחילת ועד סוף\" is sofo"
+  }
+ ]
+}

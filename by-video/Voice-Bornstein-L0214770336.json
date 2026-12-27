@@ -521,19 +521,10 @@
     },
     {
       "ref": "Arakhin 16b:15",
-      "start": 208.78,
-      "end": 208.8,
-      "he": "בְּהַפְשָׁלַת כֵּלָיו",
-      "w0": 7,
-      "w1": 8,
-      "estimated": true
-    },
-    {
-      "ref": "Arakhin 16b:15",
-      "start": 208.78,
+      "start": 208.04,
       "end": 208.78,
-      "he": "לַאֲחוֹרָיו",
-      "w0": 9,
+      "he": "בְּהַפְשָׁלַת כֵּלָיו לַאֲחוֹרָיו",
+      "w0": 7,
       "w1": 9
     },
     {
@@ -958,29 +949,11 @@
     },
     {
       "ref": "Arakhin 17a:2",
-      "start": 820.37,
-      "end": 820.38,
-      "he": "אֵת",
+      "start": 820.01,
+      "end": 822.23,
+      "he": "אֵת כׇּל צִדְקוֹת ה׳ אֲשֶׁר עָשָׂה אִתְּכֶם וְאֶת",
       "w0": 27,
-      "w1": 27,
-      "estimated": true
-    },
-    {
-      "ref": "Arakhin 17a:2",
-      "start": 820.37,
-      "end": 820.91,
-      "he": "כׇּל צִדְקוֹת ה׳ אֲשֶׁר עָשָׂה אִתְּכֶם",
-      "w0": 28,
-      "w1": 33
-    },
-    {
-      "ref": "Arakhin 17a:2",
-      "start": 866.75,
-      "end": 866.76,
-      "he": "וְאֶת",
-      "w0": 34,
-      "w1": 34,
-      "estimated": true
+      "w1": 34
     },
     {
       "ref": "Arakhin 17a:2",
@@ -1371,7 +1344,7 @@
     {
       "ref": "Arakhin 17a:13",
       "start": 2930.57,
-      "end": 2931.69,
+      "end": 2931.23,
       "he": "גְּמָ׳ הֶשֵּׂג יָד בַּמַּעֲרִיךְ הוּא!",
       "w0": 0,
       "w1": 4
@@ -1538,27 +1511,10 @@
     },
     {
       "ref": "Arakhin 17b:1",
-      "start": 3137.38,
-      "end": 3137.39,
-      "he": "חֲדָא",
-      "w0": 0,
-      "w1": 0,
-      "estimated": true
-    },
-    {
-      "ref": "Arakhin 17b:1",
-      "start": 3137.38,
-      "end": 3137.38,
-      "he": "אַמְּצוֹרָע עָנִי",
-      "w0": 1,
-      "w1": 2
-    },
-    {
-      "ref": "Arakhin 17b:1",
-      "start": 3153.42,
+      "start": 3152.6,
       "end": 3155.2,
-      "he": "וּמַדִּירוֹ עָנִי, וַחֲדָא לְמַעוֹטֵי מְצוֹרָע עָשִׁיר וּמַדִּירוֹ עָנִי.",
-      "w0": 3,
+      "he": "חֲדָא אַמְּצוֹרָע עָנִי וּמַדִּירוֹ עָנִי, וַחֲדָא לְמַעוֹטֵי מְצוֹרָע עָשִׁיר וּמַדִּירוֹ עָנִי.",
+      "w0": 0,
       "w1": 10
     },
     {
@@ -1644,12 +1600,11 @@
     },
     {
       "ref": "Arakhin 17b:4",
-      "start": 3316.92,
-      "end": 3316.95,
+      "start": 3362.72,
+      "end": 3362.72,
       "he": "הוּא, לְמַעוֹטֵי מַאי?",
       "w0": 19,
-      "w1": 21,
-      "estimated": true
+      "w1": 21
     },
     {
       "ref": "Arakhin 17b:5",
@@ -1776,10 +1731,18 @@
     },
     {
       "ref": "Arakhin 17b:7",
+      "start": 3454.54,
+      "end": 3454.54,
+      "he": "אוֹ",
+      "w0": 10,
+      "w1": 10
+    },
+    {
+      "ref": "Arakhin 17b:7",
       "start": 3463.7,
       "end": 3463.7,
-      "he": "אוֹ סְפִינָתוֹ בַּיָּם",
-      "w0": 10,
+      "he": "סְפִינָתוֹ בַּיָּם",
+      "w0": 11,
       "w1": 12
     },
     {
@@ -1902,24 +1865,15 @@
     {
       "ref": "Arakhin 17b:9",
       "start": 3527.7,
-      "end": 3529.06,
-      "he": "עַד שֶׁיְּהֵא בְּמָכוּתוֹ מִתְּחִלָּתוֹ וְעַד",
+      "end": 3529.6,
+      "he": "עַד שֶׁיְּהֵא בְּמָכוּתוֹ מִתְּחִלָּתוֹ וְעַד סוֹפוֹ.",
       "w0": 23,
-      "w1": 27
-    },
-    {
-      "ref": "Arakhin 17b:9",
-      "start": 3529.06,
-      "end": 3529.07,
-      "he": "סוֹפוֹ.",
-      "w0": 28,
-      "w1": 28,
-      "estimated": true
+      "w1": 28
     },
     {
       "ref": "Arakhin 17b:10",
-      "start": 3530.06,
-      "end": 3530.12,
+      "start": 3530.6,
+      "end": 3530.66,
       "he": "אֶלָּא מֵעַתָּה, וְאִם ״דַּל הוּא״, הָכִי",
       "w0": 0,
       "w1": 5,
@@ -1927,8 +1881,8 @@
     },
     {
       "ref": "Arakhin 17b:10",
-      "start": 3530.12,
-      "end": 3530.19,
+      "start": 3530.66,
+      "end": 3530.73,
       "he": "נָמֵי עַד שֶׁיְּהֵא בְּדַלּוּתוֹ מִתְּחִלָּתוֹ וְעַד סוֹפוֹ!",
       "w0": 6,
       "w1": 12,
@@ -1936,8 +1890,8 @@
     },
     {
       "ref": "Arakhin 17b:11",
-      "start": 3531.06,
-      "end": 3531.16,
+      "start": 3531.6,
+      "end": 3531.7,
       "he": "וְכִי תֵּימָא הָכִי נָמֵי, וְהָתְנַן: מְצוֹרָע שֶׁהֵבִיא קׇרְבְּנוֹתָיו עָנִי וְהֶעֱשִׁיר,",
       "w0": 0,
       "w1": 9,
@@ -1945,8 +1899,8 @@
     },
     {
       "ref": "Arakhin 17b:11",
-      "start": 3531.16,
-      "end": 3531.26,
+      "start": 3531.7,
+      "end": 3531.8,
       "he": "עָשִׁיר וְהֶעֱנִי — הַכֹּל הוֹלֵךְ אַחַר חַטָּאת, דִּבְרֵי רַבִּי שִׁמְעוֹן.",
       "w0": 10,
       "w1": 19,
@@ -1954,8 +1908,8 @@
     },
     {
       "ref": "Arakhin 17b:12",
-      "start": 3532.06,
-      "end": 3532.14,
+      "start": 3532.6,
+      "end": 3532.68,
       "he": "רַבִּי יְהוּדָה אוֹמֵר: הַכֹּל הוֹלֵךְ אַחַר אָשָׁם, וְתַנְיָא,",
       "w0": 0,
       "w1": 7,
@@ -1963,8 +1917,8 @@
     },
     {
       "ref": "Arakhin 17b:12",
-      "start": 3532.14,
-      "end": 3532.23,
+      "start": 3532.68,
+      "end": 3532.77,
       "he": "רַבִּי אֱלִיעֶזֶר בֶּן יַעֲקֹב אוֹמֵר: הַכֹּל הוֹלֵךְ אַחַר צִפֳּרִים!",
       "w0": 8,
       "w1": 16,
@@ -1972,8 +1926,8 @@
     },
     {
       "ref": "Arakhin 17b:13",
-      "start": 3533.06,
-      "end": 3533.15,
+      "start": 3533.6,
+      "end": 3533.69,
       "he": "הָא אִתְּמַר עֲלַהּ, אָמַר רַב יְהוּדָה אָמַר רַב: וּשְׁלׇשְׁתָּן",
       "w0": 0,
       "w1": 8,
@@ -1981,8 +1935,8 @@
     },
     {
       "ref": "Arakhin 17b:13",
-      "start": 3533.15,
-      "end": 3533.23,
+      "start": 3533.69,
+      "end": 3533.77,
       "he": "מִקְרָא אֶחָד דָּרְשׁוּ, ״אֲשֶׁר לֹא תַשִּׂיג יָדוֹ בְּטׇהֳרָתוֹ״.",
       "w0": 9,
       "w1": 16,
@@ -1990,8 +1944,8 @@
     },
     {
       "ref": "Arakhin 17b:13",
-      "start": 3533.23,
-      "end": 3533.32,
+      "start": 3533.77,
+      "end": 3533.86,
       "he": "רַבִּי שִׁמְעוֹן סָבַר: דָּבָר הַמְכַפֵּר, מַאי נִיהוּ — חַטָּאת.",
       "w0": 17,
       "w1": 25,
@@ -1999,8 +1953,8 @@
     },
     {
       "ref": "Arakhin 17b:14",
-      "start": 3534.06,
-      "end": 3534.13,
+      "start": 3534.6,
+      "end": 3534.67,
       "he": "וְרַבִּי יְהוּדָה סָבַר: דָּבָר הַמַּכְשִׁיר, וּמַאי נִיהוּ",
       "w0": 0,
       "w1": 6,
@@ -2008,8 +1962,8 @@
     },
     {
       "ref": "Arakhin 17b:14",
-      "start": 3534.13,
-      "end": 3534.2,
+      "start": 3534.67,
+      "end": 3534.74,
       "he": "— אָשָׁם. רַבִּי אֱלִיעֶזֶר בֶּן יַעֲקֹב סָבַר:",
       "w0": 7,
       "w1": 13,
@@ -2017,8 +1971,8 @@
     },
     {
       "ref": "Arakhin 17b:14",
-      "start": 3534.2,
-      "end": 3534.27,
+      "start": 3534.74,
+      "end": 3534.81,
       "he": "הַגּוֹרֵם לוֹ טׇהֳרָה, וּמַאי נִיהוּ — צִיפֳּרִים.",
       "w0": 14,
       "w1": 20,
@@ -2026,8 +1980,8 @@
     },
     {
       "ref": "Arakhin 17b:15",
-      "start": 3535.06,
-      "end": 3535.12,
+      "start": 3535.6,
+      "end": 3535.66,
       "he": "וְאֶלָּא ״הוּא״ לְמָה לִי? לְרַבִּי —",
       "w0": 0,
       "w1": 5,
@@ -2035,8 +1989,8 @@
     },
     {
       "ref": "Arakhin 17b:15",
-      "start": 3535.12,
-      "end": 3535.18,
+      "start": 3535.66,
+      "end": 3535.72,
       "he": "כִּדְאִית לֵיהּ, וּלְרַבָּנַן — כִּדְאִית לְהוּ.",
       "w0": 6,
       "w1": 11,
@@ -2044,8 +1998,8 @@
     },
     {
       "ref": "Arakhin 17b:16",
-      "start": 3536.06,
-      "end": 3536.16,
+      "start": 3536.6,
+      "end": 3536.7,
       "he": "אֶלָּא מֵעַתָּה, ״וְהוּא עֵד״, עַד שֶׁיְּהֵא כָּשֵׁר מִתְּחִלָּתוֹ וְעַד סוֹפוֹ!",
       "w0": 0,
       "w1": 9,
@@ -2053,8 +2007,8 @@
     },
     {
       "ref": "Arakhin 17b:17",
-      "start": 3537.06,
-      "end": 3537.13,
+      "start": 3537.6,
+      "end": 3537.67,
       "he": "וְכִי תֵּימָא הָכִי נָמֵי, וְהָא תַּנְיָא: הָיָה",
       "w0": 0,
       "w1": 6,
@@ -2062,8 +2016,8 @@
     },
     {
       "ref": "Arakhin 17b:17",
-      "start": 3537.13,
-      "end": 3537.21,
+      "start": 3537.67,
+      "end": 3537.75,
       "he": "יוֹדֵעַ לוֹ בְּעֵדוּת עַד שֶׁלֹּא נַעֲשָׂה חֲתָנוֹ, וְנַעֲשָׂה",
       "w0": 7,
       "w1": 14,
@@ -2071,8 +2025,8 @@
     },
     {
       "ref": "Arakhin 17b:17",
-      "start": 3537.21,
-      "end": 3537.28,
+      "start": 3537.75,
+      "end": 3537.82,
       "he": "חֲתָנוֹ, פִּקֵּחַ וְנִתְחָרֵשׁ, פָּתוּחַ וְנִסְתַּמֵּא, שָׁפוּי וְנִשְׁתַּטָּה",
       "w0": 15,
       "w1": 21,
@@ -2080,8 +2034,8 @@
     },
     {
       "ref": "Arakhin 17b:17",
-      "start": 3537.28,
-      "end": 3537.36,
+      "start": 3537.82,
+      "end": 3537.9,
       "he": "— הֲרֵי זֶה פָּסוּל. אֲבָל הָיָה יוֹדֵעַ לוֹ",
       "w0": 22,
       "w1": 29,
@@ -2089,8 +2043,8 @@
     },
     {
       "ref": "Arakhin 17b:17",
-      "start": 3537.36,
-      "end": 3537.43,
+      "start": 3537.9,
+      "end": 3537.97,
       "he": "עֵדוּת עַד שֶׁלֹּא נַעֲשָׂה חֲתָנוֹ, וְנַעֲשָׂה חֲתָנוֹ,",
       "w0": 30,
       "w1": 36,
@@ -2098,8 +2052,8 @@
     },
     {
       "ref": "Arakhin 18a:1",
-      "start": 3538.06,
-      "end": 3538.15,
+      "start": 3538.6,
+      "end": 3538.69,
       "he": "וְאַחַר כָּךְ מֵתָה בִּתּוֹ, פִּקֵּחַ וְנִתְחָרֵשׁ וְחָזַר וְנִתְפַּקֵּחַ, פָּתוּחַ",
       "w0": 0,
       "w1": 8,
@@ -2107,8 +2061,8 @@
     },
     {
       "ref": "Arakhin 18a:1",
-      "start": 3538.15,
-      "end": 3538.24,
+      "start": 3538.69,
+      "end": 3538.78,
       "he": "וְנִסְתַּמֵּא וְאַחַר כָּךְ נִתְפַּתֵּחַ, שָׁפוּי וְנִשְׁתַּטָּה וְחָזַר וְנִשְׁתַּפָּה —",
       "w0": 9,
       "w1": 17,
@@ -2116,8 +2070,8 @@
     },
     {
       "ref": "Arakhin 18a:1",
-      "start": 3538.24,
-      "end": 3538.33,
+      "start": 3538.78,
+      "end": 3538.87,
       "he": "כָּשֵׁר. זֶה הַכְּלָל: כֹּל שֶׁתְּחִילָּתוֹ וְסוֹפוֹ בְּכַשְׁרוּת — כָּשֵׁר.",
       "w0": 18,
       "w1": 26,
@@ -2125,8 +2079,8 @@
     },
     {
       "ref": "Arakhin 18a:2",
-      "start": 3539.06,
-      "end": 3539.16,
+      "start": 3539.6,
+      "end": 3539.7,
       "he": "שָׁאנֵי הָתָם, דְּאָמַר קְרָא: ״אוֹ רָאָה... אִם לֹא יַגִּיד״, בִּרְאִיָּיה",
       "w0": 0,
       "w1": 9,
@@ -2134,8 +2088,8 @@
     },
     {
       "ref": "Arakhin 18a:2",
-      "start": 3539.16,
-      "end": 3539.26,
+      "start": 3539.7,
+      "end": 3539.8,
       "he": "וְהַגָּדָה תְּלָא רַחְמָנָא מִילְּתָא, וְהָא אִיכָּא. וְאֶלָּא ״וְהוּא״ לְמָה לִי?",
       "w0": 10,
       "w1": 19,
@@ -2143,8 +2097,8 @@
     },
     {
       "ref": "Arakhin 18a:3",
-      "start": 3540.06,
-      "end": 3540.14,
+      "start": 3540.34,
+      "end": 3540.42,
       "he": "לְכִדְתַנְיָא: רָאָה סִיאָה שֶׁל בְּנֵי אָדָם עוֹמְדִין, וְעֵידָיו",
       "w0": 0,
       "w1": 7,
@@ -2152,8 +2106,8 @@
     },
     {
       "ref": "Arakhin 18a:3",
-      "start": 3540.14,
-      "end": 3540.21,
+      "start": 3540.34,
+      "end": 3540.34,
       "he": "בֵּינֵיהֶן, וְאָמַר ״מַשְׁבִּיעַנִי עֲלֵיכֶם אִם יוֹדְעִים אַתֶּם",
       "w0": 8,
       "w1": 14,
@@ -2161,8 +2115,8 @@
     },
     {
       "ref": "Arakhin 18a:3",
-      "start": 3540.21,
-      "end": 3540.28,
+      "start": 3540.34,
+      "end": 3540.34,
       "he": "לִי עֵדוּת שֶׁתָּבוֹאוּ וּתְעִידוּנִי״, יָכוֹל יְהוּ חַיָּיבִין?",
       "w0": 15,
       "w1": 21,
@@ -2170,8 +2124,8 @@
     },
     {
       "ref": "Arakhin 18a:3",
-      "start": 3540.28,
-      "end": 3540.36,
+      "start": 3540.34,
+      "end": 3540.34,
       "he": "תַּלְמוּד לוֹמַר ״וְהוּא עֵד״, וַהֲרֵי לֹא יִיחֵד עֵידָיו.",
       "w0": 22,
       "w1": 29,
@@ -2613,12 +2567,21 @@
     },
     {
       "start": 198.64,
-      "end": 208.78,
+      "end": 208.04,
       "ref": "Arakhin 16b:15",
       "w0": 6,
       "w1": 6,
       "heardText": "פליגי.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 208.04,
+      "end": 208.78,
+      "ref": "Arakhin 16b:15",
+      "w0": 7,
+      "w1": 8,
+      "heardText": "ach she'av shilu lo ke'lev",
+      "source": "claude-read"
     },
     {
       "start": 208.78,
@@ -2814,6 +2777,15 @@
       "end": 352.02,
       "ref": "Arakhin 16b:17",
       "w0": 15,
+      "w1": 16,
+      "heardText": "hamakom asher",
+      "source": "path-latin"
+    },
+    {
+      "start": 352.02,
+      "end": 352.02,
+      "ref": "Arakhin 16b:17",
+      "w0": 17,
       "w1": 17,
       "heardText": "hamakom asher",
       "source": "path-latin"
@@ -3383,7 +3355,7 @@
       "w0": 2,
       "w1": 4,
       "heardText": "ועלו בידו שתיים",
-      "source": "deterministic-local"
+      "source": "path-hebrew"
     },
     {
       "start": 703.48,
@@ -3621,12 +3593,21 @@
     },
     {
       "start": 813.27,
-      "end": 820.37,
+      "end": 820.01,
       "ref": "Arakhin 17a:2",
       "w0": 23,
       "w1": 26,
       "heardText": "ואשפטה אתכם לפני ה'.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 820.01,
+      "end": 820.37,
+      "ref": "Arakhin 17a:2",
+      "w0": 27,
+      "w1": 27,
+      "heardText": "as",
+      "source": "claude-read"
     },
     {
       "start": 820.37,
@@ -3648,12 +3629,21 @@
     },
     {
       "start": 820.91,
-      "end": 866.75,
+      "end": 822.23,
       "ref": "Arakhin 17a:2",
       "w0": 32,
       "w1": 33,
       "heardText": "עשתה אתכם",
       "source": "path-hebrew"
+    },
+    {
+      "start": 822.23,
+      "end": 866.75,
+      "ref": "Arakhin 17a:2",
+      "w0": 34,
+      "w1": 34,
+      "heardText": "ואבי",
+      "source": "claude-read"
     },
     {
       "start": 866.75,
@@ -3666,9 +3656,18 @@
     },
     {
       "start": 869.73,
-      "end": 874.91,
+      "end": 869.73,
       "ref": "Arakhin 17a:3",
       "w0": 0,
+      "w1": 0,
+      "heardText": "אבותיכם אין",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 869.73,
+      "end": 874.91,
+      "ref": "Arakhin 17a:3",
+      "w0": 1,
       "w1": 1,
       "heardText": "אבותיכם אין",
       "source": "path-hebrew"
@@ -3873,9 +3872,18 @@
     },
     {
       "start": 948.79,
-      "end": 965.93,
+      "end": 948.79,
       "ref": "Arakhin 17a:4",
       "w0": 26,
+      "w1": 26,
+      "heardText": "ודריה לא מעלי.",
+      "source": "path-hebrew"
+    },
+    {
+      "start": 948.79,
+      "end": 965.93,
+      "ref": "Arakhin 17a:4",
+      "w0": 27,
       "w1": 27,
       "heardText": "ודריה לא מעלי.",
       "source": "path-hebrew"
@@ -4458,7 +4466,7 @@
     },
     {
       "start": 2931.23,
-      "end": 2931.69,
+      "end": 2931.23,
       "ref": "Arakhin 17a:13",
       "w0": 2,
       "w1": 3,
@@ -4466,12 +4474,12 @@
       "source": "path-latin"
     },
     {
-      "start": 2931.69,
+      "start": 2931.23,
       "end": 2957.13,
       "ref": "Arakhin 17a:13",
       "w0": 4,
       "w1": 4,
-      "heardText": "b'marechu.",
+      "heardText": "yad b'marechu.",
       "source": "path-latin"
     },
     {
@@ -4863,7 +4871,7 @@
     },
     {
       "start": 3122.96,
-      "end": 3137.38,
+      "end": 3152.6,
       "ref": "Arakhin 17a:20",
       "w0": 4,
       "w1": 6,
@@ -4871,19 +4879,19 @@
       "source": "path-latin"
     },
     {
-      "start": 3137.38,
+      "start": 3152.6,
       "end": 3153.42,
       "ref": "Arakhin 17b:1",
-      "w0": 1,
-      "w1": 2,
-      "heardText": "Metzora ani's",
+      "w0": 0,
+      "w1": 1,
+      "heardText": "\"Chad a'metzora",
       "source": "path-latin"
     },
     {
       "start": 3153.42,
       "end": 3155.2,
       "ref": "Arakhin 17b:1",
-      "w0": 3,
+      "w0": 2,
       "w1": 5,
       "heardText": "ani u'madiri ani v'chad",
       "source": "path-latin"
@@ -5043,12 +5051,21 @@
     },
     {
       "start": 3316.92,
-      "end": 3364.88,
+      "end": 3362.72,
       "ref": "Arakhin 17b:4",
       "w0": 17,
       "w1": 18,
       "heardText": "קרא למעוטי.",
       "source": "path-hebrew"
+    },
+    {
+      "start": 3362.72,
+      "end": 3364.88,
+      "ref": "Arakhin 17b:4",
+      "w0": 19,
+      "w1": 21,
+      "heardText": "why do I need hu?",
+      "source": "claude-explained"
     },
     {
       "start": 3364.88,
@@ -5268,7 +5285,7 @@
     },
     {
       "start": 3454.54,
-      "end": 3463.7,
+      "end": 3454.54,
       "ref": "Arakhin 17b:7",
       "w0": 7,
       "w1": 9,
@@ -5276,10 +5293,19 @@
       "source": "path-latin"
     },
     {
+      "start": 3454.54,
+      "end": 3463.7,
+      "ref": "Arakhin 17b:7",
+      "w0": 10,
+      "w1": 10,
+      "heardText": "v'nichlei ribi.",
+      "source": "path-latin"
+    },
+    {
       "start": 3463.7,
       "end": 3466.86,
       "ref": "Arakhin 17b:7",
-      "w0": 10,
+      "w0": 11,
       "w1": 12,
       "heardText": "או ספינתו בים",
       "source": "path-hebrew"
@@ -5475,31 +5501,40 @@
     },
     {
       "start": 3529.06,
-      "end": 3531.06,
+      "end": 3529.6,
       "ref": "Arakhin 17b:9",
       "w0": 26,
       "w1": 27,
       "heardText": "מתחילת ועד",
       "source": "path-hebrew"
+    },
+    {
+      "start": 3529.6,
+      "end": 3531.6,
+      "ref": "Arakhin 17b:9",
+      "w0": 28,
+      "w1": 28,
+      "heardText": "סוף\".",
+      "source": "claude-read"
     }
   ],
   "matchStats": {
     "aligner": "path",
-    "totalRuns": 521,
+    "totalRuns": 525,
     "totalWords": 901,
-    "matchedWords": 735,
-    "unmatchedWords": 166,
+    "matchedWords": 741,
+    "unmatchedWords": 160,
     "excludedWords": 0,
     "bySource": {
       "path-latin": {
         "label": "Read from English-letter spelling",
-        "runs": 90,
-        "words": 259
+        "runs": 92,
+        "words": 261
       },
       "path-hebrew": {
         "label": "Read from Hebrew letters",
-        "runs": 150,
-        "words": 335
+        "runs": 153,
+        "words": 337
       },
       "path-bridge": {
         "label": "Filled in between two placed phrases a moment apart (not heard on its own)",
@@ -5518,8 +5553,8 @@
       },
       "deterministic-local": {
         "label": "Deterministic matching (locked tracking)",
-        "runs": 4,
-        "words": 9
+        "runs": 3,
+        "words": 6
       },
       "deterministic-relocalized": {
         "label": "Deterministic matching (re-checked between anchors)",
@@ -5528,8 +5563,13 @@
       },
       "claude-read": {
         "label": "Placed by Claude between two placed phrases (said, but garbled in the transcript)",
-        "runs": 9,
-        "words": 11
+        "runs": 13,
+        "words": 16
+      },
+      "claude-explained": {
+        "label": "Explained without being read (highlighted, not counted as matched)",
+        "runs": 1,
+        "words": 3
       }
     },
     "unmatched": [
@@ -6736,49 +6776,28 @@
     ],
     "excluded": [],
     "passes": 2,
-    "llmCalls": 2,
+    "llmCalls": 0,
     "witnesses": 2,
     "transcriptWords": 16026,
     "dafWords": 901,
-    "dafWordsHeard": 642,
+    "dafWordsHeard": 643,
     "dafWordsBridged": 82,
     "wordsRead": 1686,
     "ownDafWords": 664,
     "readingEndsAt": 3529.56,
     "droppedAfterReading": 1,
     "straightPath": true,
-    "relisten": {
-      "words": 2963,
-      "matchedBefore": 687
-    },
-    "skippedFilled": [
-      {
-        "start": 734.53,
-        "end": 789.85,
-        "words": 213
-      },
-      {
-        "start": 806.25,
-        "end": 831.63,
-        "words": 94
-      },
-      {
-        "start": 866.35,
-        "end": 984.83,
-        "words": 400
-      }
-    ],
-    "dafWordsPatched": 11,
-    "dafWordsExplained": 0,
+    "dafWordsPatched": 16,
+    "dafWordsExplained": 3,
     "claude": {
-      "model": "claude-opus-5-5",
-      "holes": 20,
-      "holeWords": 177,
-      "calls": 2,
-      "inputTokens": 19821,
-      "outputTokens": 2051,
-      "readWords": 11,
-      "explainedWords": 0
+      "model": "claude (in a Claude Code session)",
+      "holes": 19,
+      "holeWords": 176,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "readWords": 16,
+      "explainedWords": 3
     },
     "phraseMatcher": {
       "matchedWords": 426,
@@ -6788,9 +6807,10 @@
   },
   "transcription": {
     "engine": "elevenlabs",
-    "model": "scribe_v2"
+    "model": "scribe_v2",
+    "placedAgain": true
   },
-  "jobId": "077b8f7e3e664011836a6092f3eebecc",
+  "jobId": "realign-52167025669",
   "videoId": "L0214770336",
   "videoUrl": "https://lakewoodafyomi.appspot.com/m5/CAEQoZbNjgEaIMdjrn-EC0aEShud6MVx_LbI-BuhX8Ud3DrSFe1j-FBoIiCzrZmnilT9iKN1n8E8oucigoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvQXJhY2hpbiAxN18yMTQ3NzAzMzYubXAz/Arachin%2017_214770336.mp3",
   "coveredRefs": [
