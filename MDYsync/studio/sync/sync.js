@@ -369,12 +369,50 @@ function drawDaf(view) {
 function drawUnmatched(view) {
   const runs = S.report.unmatched.filter((run) => shown(run.from, run.to));
   if (!runs.length) { view.replaceChildren(el('p', { class: 'sd-empty' }, 'Every word here is matched.')); return; }
-  view.replaceChildren(el('ol', { class: 'sd-runs' }, ...runs.map((run) => el('li', { class: picked(run.from) ? 'is-picked' : '', 'data-from': String(run.from) },
+  view.replaceChildren(el('ol', { class: 'sd-runs' }, ...runs.map((run) => el('li', { class: `${pickedIn(run) ? 'is-picked' : ''}${pickedPart(run) ? ' is-part' : ''}`, 'data-from': String(run.from) },
     el('p', { class: 'sd-run-words', dir: 'rtl', lang: 'he' }, ...wordNodes(run.from, Math.min(run.to, run.from + 39)), run.to > run.from + 39 ? '…' : null),
     el('p', { class: 'sd-run-gap' }, el('strong', {}, gapLabel(run)), ` ${count(run.count, 'word')} on ${amudOf(S.report.words[run.from].ref).split(' ').pop()}, ${whereabouts(run)}`),
-    el('div', { class: 'sd-run-acts' },
-      el('button', { type: 'button', class: 'button secondary small', onclick: () => playSpan(run.gap.from - 2, run.gap.to + 1) }, 'Play the gap'),
-      el('button', { type: 'button', class: 'button primary small', onclick: () => pickRange(run.from, run.to, true) }, 'Sync these words'))))));
+    runActs(run)))));
+}
+
+const pickedIn = (run) => Boolean(S.pick && S.pick.from <= run.to && S.pick.to >= run.from);
+// Only some of the run's words, chosen beside the recording.
+const pickedPart = (run) => pickedIn(run) && S.pick.from >= run.from && S.pick.to <= run.to && S.pick.to - S.pick.from < run.to - run.from;
+
+// One run in the list, synced from where it stands: the first press is when its
+// words start, the second when they end, and that records them.
+function runActs(run) {
+  const begun = pickedIn(run) && S.marks.start !== undefined;
+  return el('div', { class: 'sd-run-acts' },
+    act(begun ? 'Start over' : 'Play the gap', () => { if (begun) steady(() => { S.marks = {}; drawMarks(); }); playSpan(run.gap.from - 2, run.gap.to + 1); }),
+    act(begun ? 'They end now' : 'They start now', () => steady(() => (begun ? mark('end') : startRun(run))), { class: 'button primary small' }),
+    begun ? el('span', { class: 'sd-run-note', role: 'status' }, `Started at ${clock(S.marks.start)}. Press “They end now” when the last word is said.`) : null);
+}
+
+// On a phone the tools for the words are above the list, and grow and shrink
+// with it: the run being read stays where it is on the screen.
+function steady(change) {
+  const tops = [...$('sdDafView').querySelectorAll('li[data-from]')].map((li) => [li.dataset.from, li.getBoundingClientRect().top])
+    .filter(([, top]) => top >= 0 && top < window.innerHeight);
+  change();
+  for (const [from, top] of tops) {
+    const li = $('sdDafView').querySelector(`li[data-from="${from}"]`);
+    if (li) { window.scrollBy({ top: li.getBoundingClientRect().top - top, behavior: 'instant' }); return; }
+  }
+}
+
+function startRun(run) {
+  if (!S.media) { toast('The recording is still loading.'); return; }
+  const time = S.media.time();
+  // The recording is somewhere else: nothing to mark there yet.
+  if (time < run.gap.from - 5 || time > run.gap.to + 5) {
+    playSpan(run.gap.from - 2, run.gap.to + 1);
+    toast('Playing the gap. Press “They start now” when you hear the first word.');
+    return;
+  }
+  if (!pickedPart(run)) S.pick = { from: run.from, to: run.to };
+  S.marks = {};
+  mark('start');
 }
 
 function drawMatched(view) {
@@ -400,15 +438,16 @@ function whereabouts(run) {
 
 // --- Picking words -------------------------------------------------------------------
 
-function pickRange(from, to, play = false, start = undefined) {
+function pickRange(from, to, start = undefined) {
   S.pick = { from, to, start };
   S.marks = {};
   for (const node of $('sdDafView').querySelectorAll('.sd-word')) node.classList.toggle('is-picked', picked(Number(node.dataset.i)));
-  for (const node of $('sdDafView').querySelectorAll('li[data-from], tr[data-from]')) node.classList.toggle('is-picked', picked(Number(node.dataset.from)));
+  if (S.view === 'unmatched') drawView();
+  for (const node of $('sdDafView').querySelectorAll('tr[data-from]')) node.classList.toggle('is-picked', picked(Number(node.dataset.from)));
   drawEdit();
   const said = firstTime(from, to);
   const run = said === null ? runAt(from) : null;
-  if (play) { if (run) playSpan(run.gap.from - 2, null); } else if (S.media) S.media.seek(Math.max(0, said !== null ? said - 0.3 : run ? run.gap.from : 0));
+  if (S.media) S.media.seek(Math.max(0, said !== null ? said - 0.3 : run ? run.gap.from : 0));
 }
 
 function clickWord(event) {
@@ -472,7 +511,7 @@ function wordPicker(from, to) {
       type: 'button', class: `is-${words[i].status}`, 'aria-pressed': String(picked(i)),
       onclick: () => {
         const start = S.pick.start ?? null;
-        if (start === null) pickRange(i, i, false, i); else pickRange(Math.min(start, i), Math.max(start, i));
+        if (start === null) pickRange(i, i, i); else pickRange(Math.min(start, i), Math.max(start, i));
       },
     }, words[i].text));
   }
@@ -504,6 +543,7 @@ function unmatchedTools(from, to, run) {
     onchange: (event) => { const t = readClock(event.target.value); if (t === null) toast('Write a time like 15:21.5', true); else S.marks[key] = t; drawEdit(); },
   })), act(set, () => mark(key), { class: 'button primary small' }),
   ...[-0.1, 0.1].map((d) => act(`${d > 0 ? '+' : '−'}0.1`, () => { S.marks[key] = Math.max(0, (S.marks[key] ?? 0) + d); drawEdit(); }, { disabled: S.marks[key] === undefined })));
+  parts.push(el('p', { class: 'sd-hint' }, 'While it plays, press “Start now” at the first word and “End now” at the last. That records them.'));
   parts.push(el('div', { class: 'sd-marks' }, field('They start at', 'start', 'Start now (S)'), field('They end at', 'end', 'End now (E)')));
   const ready = start !== undefined && end !== undefined && end > start;
   if (start !== undefined && end !== undefined && end <= start) parts.push(el('p', { class: 'sd-warn' }, 'The end must come after the start.'));
@@ -514,11 +554,26 @@ function unmatchedTools(from, to, run) {
   return parts;
 }
 
-function mark(key) {
-  if (!S.pick || !S.media) return;
-  if (kindOf(S.pick.from, S.pick.to) === 'matched') { if (key === 'start') nudge(S.media.time() - firstTime(S.pick.from, S.pick.to)); return; }
-  S.marks[key] = Math.round(S.media.time() * 100) / 100;
+// The words to sync changed, or their marks did: the tools beside the recording
+// show them, and so does the list.
+function drawMarks() {
   drawEdit();
+  if (S.view === 'unmatched') drawView();
+}
+
+function mark(key) {
+  if (!S.pick) return;
+  if (!S.media) { toast('The recording is still loading.'); return; }
+  if (kindOf(S.pick.from, S.pick.to) === 'matched') { if (key === 'start') nudge(S.media.time() - firstTime(S.pick.from, S.pick.to)); return; }
+  const time = Math.round(S.media.time() * 100) / 100;
+  if (key === 'end' && S.marks.start !== undefined) {
+    if (time <= S.marks.start) { toast(`The words start at ${clock(S.marks.start)}. The end must come after that.`, true); return; }
+    S.marks.end = time;
+    place();
+    return;
+  }
+  S.marks[key] = time;
+  drawMarks();
 }
 
 function place() {
@@ -535,10 +590,24 @@ function place() {
     const share = (i) => start + ((end - start) * (i - from)) / (to - from + 1);
     added.push(...placementsFor(S.report.words, first, spare[k], share(first), share(spare[k] + 1)));
   }
+  S.marks = {};
+  stopAt = null;
+  S.media?.pause();
   change(mergePlacements(S.draft, added));
-  // On to the next words nothing was matched to.
-  const next = S.report.unmatched.find((run) => run.from > to && shown(run.from, run.to));
-  if (next) { pickRange(next.from, next.to); reveal(next.from); } else pickRange(from, to);
+  // They stay picked, to be heard and moved; the next ones are a press away.
+  pickRange(from, to);
+  toast(`Synced ${count(S.report.words.slice(from, to + 1).filter((word) => !word.mark).length, 'word')} at ${clock(start)}. Press Publish when you are done.`);
+}
+
+const nextRun = () => {
+  const runs = S.report.unmatched.filter((run) => shown(run.from, run.to));
+  return runs.find((run) => run.from > (S.pick?.to ?? -1)) || runs[0];
+};
+function goToNext() {
+  const next = nextRun();
+  if (!next) return;
+  pickRange(next.from, next.to);
+  reveal(next.from);
 }
 
 function matchedTools(from, to) {
@@ -551,7 +620,8 @@ function matchedTools(from, to) {
   parts.push(el('p', { class: 'sd-verdict' }, el('strong', {}, `Said at ${clock(first.start)}, until ${clock(Math.max(first.end, last.end))}.`), ` ${sourceLabel(first.source, S.plain.generator)}.`));
   const times = [...new Set(phrases.flatMap((p) => words[p.from].times || []))].filter((t) => Math.abs(t - first.start) > 5);
   if (times.length) parts.push(el('p', { class: 'sd-hint' }, 'Also matched at ', ...times.slice(0, 8).flatMap((t) => [act(clock(t), () => playSpan(t - 1, t + 5), { class: 'sd-jump' }), ' '])));
-  parts.push(el('div', { class: 'sd-acts' }, act('Hear it', hear, { class: 'button primary small', id: 'sdHear' }), act('Starts now (S)', () => mark('start'))));
+  parts.push(el('div', { class: 'sd-acts' }, act('Hear it', hear, { class: 'button primary small', id: 'sdHear' }), act('Starts now (S)', () => mark('start')),
+    nextRun() ? act('Next unmatched words (N)', goToNext, { id: 'sdNext' }) : null));
   parts.push(el('div', { class: 'sd-nudge', role: 'group', 'aria-label': 'Move these words, in seconds' },
     el('span', {}, 'Move earlier (−) or later (+), in seconds'), ...NUDGES.map((d) => act(`${d > 0 ? '+' : '−'}${Math.abs(d)}`, () => nudge(d), { 'aria-label': `${Math.abs(d)} ${Math.abs(d) === 1 ? 'second' : 'seconds'} ${d > 0 ? 'later' : 'earlier'}` }))));
   if (phrases.length > 1) parts.push(el('p', { class: 'sd-hint' }, `${phrases.length} phrases picked. They move together.`));
@@ -778,7 +848,7 @@ function wire() {
     const onButton = Boolean(event.target.closest?.('button, a, summary'));
     const keys = {
       ' ': onButton ? null : playPause,
-      s: () => mark('start'), S: () => mark('start'), e: () => mark('end'), E: () => mark('end'),
+      s: () => mark('start'), S: () => mark('start'), e: () => mark('end'), E: () => mark('end'), n: goToNext, N: goToNext,
       Enter: onButton ? null : place,
       ArrowLeft: () => S.media?.seek(Math.max(0, S.media.time() - 2)), ArrowRight: () => S.media?.seek(S.media.time() + 2),
     };
