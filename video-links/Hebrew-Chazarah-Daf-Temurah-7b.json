@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=1wEGuMlW0kI","videoId":"1wEGuMlW0kI","label":"חזרה - תמורה דף ז | \"רק הדף\" עם ר' אלי סטפנסקי","coveredRefs":["Temurah 6b","Temurah 7a","Temurah 7b"],"source":"channel-auto","published":"2026-12-27T14:51:33+00:00"}
+{
+  "label": "חזרה - תמורה דף ז | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=1wEGuMlW0kI",
+  "videoId": "1wEGuMlW0kI"
+}
