@@ -1,0 +1,49 @@
+name: Speech model trial, full shiurim (temporary)
+# Temporary, on one branch only: two free speech models on three full shiurim. No secrets, publishes nothing to the site.
+on:
+  push:
+    branches: [claude/project-thread-jn6dx4]
+    paths: ['.stt-trial/full.json']
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {"vid": "L0216577018", "piece": 0, "engine": "torah"}
+          - {"vid": "L0216577018", "piece": 1, "engine": "torah"}
+          - {"vid": "L0216577018", "piece": 2, "engine": "torah"}
+          - {"vid": "L0216577018", "piece": 3, "engine": "torah"}
+          - {"vid": "L0216577018", "piece": 0, "engine": "ivritturbo"}
+          - {"vid": "L0216577018", "piece": 1, "engine": "ivritturbo"}
+          - {"vid": "L0216577018", "piece": 2, "engine": "ivritturbo"}
+          - {"vid": "L0216577018", "piece": 3, "engine": "ivritturbo"}
+          - {"vid": "L0215970988", "piece": 0, "engine": "torah"}
+          - {"vid": "L0215970988", "piece": 1, "engine": "torah"}
+          - {"vid": "L0215970988", "piece": 2, "engine": "torah"}
+          - {"vid": "L0215970988", "piece": 3, "engine": "torah"}
+          - {"vid": "L0215970988", "piece": 0, "engine": "ivritturbo"}
+          - {"vid": "L0215970988", "piece": 1, "engine": "ivritturbo"}
+          - {"vid": "L0215970988", "piece": 2, "engine": "ivritturbo"}
+          - {"vid": "L0215970988", "piece": 3, "engine": "ivritturbo"}
+          - {"vid": "L0215796383", "piece": 0, "engine": "torah"}
+          - {"vid": "L0215796383", "piece": 1, "engine": "torah"}
+          - {"vid": "L0215796383", "piece": 2, "engine": "torah"}
+          - {"vid": "L0215796383", "piece": 3, "engine": "torah"}
+          - {"vid": "L0215796383", "piece": 0, "engine": "ivritturbo"}
+          - {"vid": "L0215796383", "piece": 1, "engine": "ivritturbo"}
+          - {"vid": "L0215796383", "piece": 2, "engine": "ivritturbo"}
+          - {"vid": "L0215796383", "piece": 3, "engine": "ivritturbo"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r MDYsync/tools/caption-sync/requirements-voice.txt huggingface_hub
+      - run: python -W ignore .stt-trial/full.py ${{ matrix.engine }} ${{ matrix.vid }} ${{ matrix.piece }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'f-${{ matrix.engine }}-${{ matrix.vid }}-${{ matrix.piece }}', path: out }
