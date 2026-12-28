@@ -536,6 +536,175 @@
    "kind": "explained",
    "confidence": 0.85,
    "why": "'they told him'"
+  },
+  {
+   "daf": [
+    1077,
+    1079
+   ],
+   "heard": [
+    14488,
+    14495
+   ],
+   "kind": "explained",
+   "confidence": 0.92,
+   "why": "'No, we don't hold that way' = לא סבירא לן"
+  },
+  {
+   "daf": [
+    1080,
+    1083
+   ],
+   "heard": [
+    14502,
+    14511
+   ],
+   "kind": "explained",
+   "confidence": 0.92,
+   "why": "'We bought it' = דאנן מיזבן קא זבנינן"
+  },
+  {
+   "daf": [
+    1086,
+    1089
+   ],
+   "heard": [
+    14542,
+    14546
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'don't you know this Mishnah?' = ולא סבירא לכו הדתנן"
+  },
+  {
+   "daf": [
+    1090,
+    1095
+   ],
+   "heard": [
+    14549,
+    14577
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'he has to take care of it while it's an infant' = עד כמה ישראל חייב ליטפל בבכור"
+  },
+  {
+   "daf": [
+    1096,
+    1098
+   ],
+   "heard": [
+    14579,
+    14584
+   ],
+   "kind": "explained",
+   "confidence": 0.93,
+   "why": "'if it's a Dakah, 30 days' = בדקה שלשים יום"
+  },
+  {
+   "daf": [
+    1102,
+    1108
+   ],
+   "heard": [
+    14586,
+    14599
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'the Kohen tells the Israel, give it to me earlier' = ואם אמר לו תנהו לי בתוך זמנו"
+  },
+  {
+   "daf": [
+    1130,
+    1133
+   ],
+   "heard": [
+    14637,
+    14640
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'I just bought it' = הכא מזבן קא זבנינן"
+  },
+  {
+   "daf": [
+    1136,
+    1137
+   ],
+   "heard": [
+    14673,
+    14675
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'they told him' = אמרו ליה, before the second version"
+  },
+  {
+   "daf": [
+    1138,
+    1145
+   ],
+   "heard": [
+    14688,
+    14699
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'one case he's giving money, the other he's not' = הכא לא יהיב דמי הכא קא יהיב דמי"
+  },
+  {
+   "daf": [
+    1146,
+    1147
+   ],
+   "heard": [
+    14700,
+    14704
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'What are you worried about?' = מאי אמרת"
+  },
+  {
+   "daf": [
+    1148,
+    1150
+   ],
+   "heard": [
+    14714,
+    14723
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'he's gonna make it cheaper' = מוזיל כהן גביה"
+  },
+  {
+   "daf": [
+    1151,
+    1159
+   ],
+   "heard": [
+    14724,
+    14746
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'maybe I'll get your next Bechor' = דסבר כהן דכי הוי ליה בכור אחרינא יהיב ניהליה"
+  },
+  {
+   "daf": [
+    1160,
+    1162
+   ],
+   "heard": [
+    14747,
+    14755
+   ],
+   "kind": "explained",
+   "confidence": 0.78,
+   "why": "'So the Gemara says, that's not a Taina' = לא דמסיק אדעתיה"
   }
  ]
 }
