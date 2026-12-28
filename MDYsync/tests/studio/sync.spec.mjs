@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
-import { preparePage, failOnPageError } from '../support/harness.mjs';
+import { preparePage } from '../support/harness.mjs';
 import { sessionFor, USERS } from '../fixtures/dataset.mjs';
 import { NAME, alignment } from '../fixtures/sync-alignment.mjs';
 
@@ -20,7 +21,10 @@ const YOUTUBE = `window.YT = { Player: function (host, { events }) {
   setTimeout(() => events.onReady({ target: this }), 0);
 } }; window.onYouTubeIframeAPIReady();`;
 
-async function open(page, { user = USERS.admin, publish } = {}) {
+// MDY's file, standing in: 12 seconds long. Without `mdy` its server has none.
+const CLIP = readFileSync(new URL('../fixtures/mdy-shiur-12s.webm', import.meta.url));
+
+async function open(page, { user = USERS.admin, publish, mdy = false, sync = {} } = {}) {
   await preparePage(page, { session: sessionFor(user) });
   await page.route('**/api/sync-index*', (route) => route.fulfill({
     json: route.request().url().includes('history=')
@@ -28,9 +32,10 @@ async function open(page, { user = USERS.admin, publish } = {}) {
       : { shiurim: [{ name: NAME, refs: ['Temurah 9a'], manual: false }] },
   }));
   await page.route('**/api/get-results-file*', (route) => route.fulfill({
-    json: new URL(route.request().url()).searchParams.get('path') === `by-video/${NAME}.json` ? alignment() : null,
+    json: new URL(route.request().url()).searchParams.get('path') === `by-video/${NAME}.json` ? alignment(sync) : null,
   }));
   await page.route('https://www.youtube.com/iframe_api*', (route) => route.fulfill({ contentType: 'text/javascript', body: YOUTUBE }));
+  if (mdy) await page.route(/^https:\/\/cdn\.mdydaf\.com\//, (route) => route.fulfill({ contentType: 'video/webm', body: CLIP }));
   const sent = [];
   await page.route('**/api/save-manual-syncs', (route) => {
     sent.push({ body: route.request().postDataJSON(), authorization: route.request().headers().authorization });
@@ -57,7 +62,8 @@ test.describe('The sync dashboard', () => {
   });
 
   test('shows when each word is said, and the likely gap of the words nothing was matched to', async ({ page }) => {
-    const errors = failOnPageError(page);
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(String(error)));
     await open(page);
     await ready(page);
     await expect(page.locator('#sdTitle')).toContainText('Temurah 9, R\' Eli Stefansky: Full shiur, English');
@@ -134,6 +140,43 @@ test.describe('The sync dashboard', () => {
     await expect(page.locator('#sdEdit')).toContainText('Said at 0:20.0, until 0:23.0. Synced by hand.');
     await page.click('#sdNext');
     await expect(page.locator('#sdEdit')).toContainText('Most likely between 0:56 and 1:40');
+  });
+
+  test('only some of the unmatched words can be selected in the list', async ({ page }) => {
+    const sent = await open(page);
+    await ready(page);
+    await page.click('[data-view=unmatched]');
+    const run = page.locator('.sd-runs li').first();
+    await run.getByRole('button', { name: 'Select unmatched words' }).click();
+    await expect(run).toContainText('Click the first word you want, then the last.');
+    await page.evaluate(() => window.testVideo.set(20));
+    await run.locator('.sd-word').nth(0).click();
+    await expect(run).toContainText('Now click the last word you want.');
+    await run.locator('.sd-word').nth(1).click();
+    await run.getByRole('button', { name: 'They start now (2 words)' }).click();
+    await expect(run).toContainText('Started at 0:20.0');
+    await page.evaluate(() => window.testVideo.set(22));
+    await run.getByRole('button', { name: 'They end now (2 words)' }).click();
+    await expect(page.locator('#toast')).toContainText('Synced 2 words at 0:20.0');
+    await expect(run).toContainText('0:22 to 0:40 1 word on 9a');
+    await page.click('#sdPublish');
+    await expect.poll(() => sent.length).toBe(1);
+    expect(sent[0].body.placements).toMatchObject([{ w0: 3, w1: 4, start: 20, end: 22 }]);
+  });
+
+  test('plays MDY\'s own video when it is the recording that was synced', async ({ page }) => {
+    let youTube = false;
+    page.on('request', (request) => { youTube ||= request.url().includes('youtube.com'); });
+    await open(page, { mdy: true, sync: { duration: 12.008 } });
+    await expect(page.locator('.sd-from')).toHaveText('MDY’s own video');
+    await expect(page.locator('.sd-video video')).toHaveAttribute('src', /^https:\/\/cdn\.mdydaf\.com\/shiur\/english\/temurah\/(720|360)\/9\.mp4$/);
+    expect(youTube).toBe(false);
+  });
+
+  test('plays YouTube\'s when MDY\'s is another recording', async ({ page }) => {
+    await open(page, { mdy: true });
+    await ready(page);
+    await expect(page.locator('.sd-from')).toContainText('From YouTube');
   });
 
   test('a start and an end typed in are recorded by Enter', async ({ page }) => {

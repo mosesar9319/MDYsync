@@ -16,12 +16,13 @@ import { dafYomiOfDay, localDayNumber } from '/shared/daf-yomi.mjs';
 import { MAGGIDIM } from '/shared/maggidim.mjs';
 
 const $ = (id) => document.getElementById(id);
+const { MdyFiles } = window; // mdy-files.js, a plain script
 const NUDGES = [-1, -0.5, -0.1, 0.1, 0.5, 1];
 const DRAFT_KEY = 'dafsync.syncDraft.';
 
 const S = {
   shiurim: [], name: null, plain: null, jobId: null, base: null, saved: [], draft: [], undo: [],
-  report: null, view: 'daf', amudim: null, pick: null, marks: {}, media: null, now: null, loading: 0,
+  report: null, view: 'daf', amudim: null, pick: null, choosing: null, marks: {}, media: null, now: null, loading: 0,
 };
 
 // --- Small things -------------------------------------------------------------
@@ -369,23 +370,39 @@ function drawDaf(view) {
 function drawUnmatched(view) {
   const runs = S.report.unmatched.filter((run) => shown(run.from, run.to));
   if (!runs.length) { view.replaceChildren(el('p', { class: 'sd-empty' }, 'Every word here is matched.')); return; }
-  view.replaceChildren(el('ol', { class: 'sd-runs' }, ...runs.map((run) => el('li', { class: `${pickedIn(run) ? 'is-picked' : ''}${pickedPart(run) ? ' is-part' : ''}`, 'data-from': String(run.from) },
-    el('p', { class: 'sd-run-words', dir: 'rtl', lang: 'he' }, ...wordNodes(run.from, Math.min(run.to, run.from + 39)), run.to > run.from + 39 ? '…' : null),
+  // A long run is cut short, except while its words are being chosen.
+  const end = (run) => (pickedPart(run) || choosing(run) ? run.to : Math.min(run.to, run.from + 39));
+  view.replaceChildren(el('ol', { class: 'sd-runs' }, ...runs.map((run) => el('li', {
+    class: `${pickedIn(run) ? 'is-picked' : ''}${pickedPart(run) ? ' is-part' : ''}${choosing(run) ? ' is-choosing' : ''}`, 'data-from': String(run.from),
+  },
+    el('p', { class: 'sd-run-words', dir: 'rtl', lang: 'he' }, ...wordNodes(run.from, end(run)), end(run) < run.to ? '…' : null),
     el('p', { class: 'sd-run-gap' }, el('strong', {}, gapLabel(run)), ` ${count(run.count, 'word')} on ${amudOf(S.report.words[run.from].ref).split(' ').pop()}, ${whereabouts(run)}`),
     runActs(run)))));
 }
 
 const pickedIn = (run) => Boolean(S.pick && S.pick.from <= run.to && S.pick.to >= run.from);
-// Only some of the run's words, chosen beside the recording.
+// Only some of the run's words.
 const pickedPart = (run) => pickedIn(run) && S.pick.from >= run.from && S.pick.to <= run.to && S.pick.to - S.pick.from < run.to - run.from;
+
+// "Select unmatched words" was pressed on it: a click is on a word, not on the run.
+const choosing = (run) => S.choosing === run.from && pickedIn(run);
+
+function chooseWords(run) {
+  S.choosing = choosing(run) ? null : run.from;
+  pickRange(run.from, run.to);
+}
 
 // One run in the list, synced from where it stands: the first press is when its
 // words start, the second when they end, and that records them.
 function runActs(run) {
   const begun = pickedIn(run) && S.marks.start !== undefined;
+  const words = pickedPart(run) ? ` (${count(S.report.words.slice(S.pick.from, S.pick.to + 1).filter((word) => !word.mark).length, 'word')})` : '';
   return el('div', { class: 'sd-run-acts' },
     act(begun ? 'Start over' : 'Play the gap', () => { if (begun) steady(() => { S.marks = {}; drawMarks(); }); playSpan(run.gap.from - 2, run.gap.to + 1); }),
-    act(begun ? 'They end now' : 'They start now', () => steady(() => (begun ? mark('end') : startRun(run))), { class: 'button primary small' }),
+    act((begun ? 'They end now' : 'They start now') + words, () => steady(() => (begun ? mark('end') : startRun(run))), { class: 'button primary small' }),
+    !begun && run.count > 1 ? act(choosing(run) ? 'Select all of them' : 'Select unmatched words', () => steady(() => chooseWords(run))) : null,
+    !begun && choosing(run) ? el('span', { class: 'sd-run-note', role: 'status' }, S.pick.start !== undefined ? 'Now click the last word you want.'
+      : pickedPart(run) ? 'Selected. To choose others, click the first word again.' : 'Click the first word you want, then the last.') : null,
     begun ? el('span', { class: 'sd-run-note', role: 'status' }, `Started at ${clock(S.marks.start)}. Press “They end now” when the last word is said.`) : null);
 }
 
@@ -441,13 +458,22 @@ function whereabouts(run) {
 function pickRange(from, to, start = undefined) {
   S.pick = { from, to, start };
   S.marks = {};
+  if (S.choosing !== null && !S.report.unmatched.some(choosing)) S.choosing = null;
   for (const node of $('sdDafView').querySelectorAll('.sd-word')) node.classList.toggle('is-picked', picked(Number(node.dataset.i)));
   if (S.view === 'unmatched') drawView();
   for (const node of $('sdDafView').querySelectorAll('tr[data-from]')) node.classList.toggle('is-picked', picked(Number(node.dataset.from)));
   drawEdit();
-  const said = firstTime(from, to);
-  const run = said === null ? runAt(from) : null;
-  if (S.media) S.media.seek(Math.max(0, said !== null ? said - 0.3 : run ? run.gap.from : 0));
+  seekToPick();
+}
+
+function seekToPick() {
+  if (!S.media || !S.pick) return;
+  const said = firstTime(S.pick.from, S.pick.to);
+  const run = said === null ? runAt(S.pick.from) : null;
+  const time = S.media.time();
+  // Already in the gap: choosing which of its words to sync does not move it.
+  if (run && time >= run.gap.from - 3 && time <= run.gap.to + 3) return;
+  S.media.seek(Math.max(0, said !== null ? said - 0.3 : run ? run.gap.from : 0));
 }
 
 function clickWord(event) {
@@ -455,6 +481,7 @@ function clickWord(event) {
   const phraseNodeAt = event.target.closest('[data-from]');
   if (event.target.closest('button') || (!node && !phraseNodeAt)) return;
   const i = Number(node ? node.dataset.i : phraseNodeAt.dataset.from);
+  if (S.view === 'unmatched' && choosing(runAt(i))) { if (node) steady(() => chooseWord(i)); return; }
   if (node && event.shiftKey && S.pick) {
     event.preventDefault();
     pickRange(Math.min(S.pick.from, i), Math.max(S.pick.to, i));
@@ -498,8 +525,13 @@ function drawEdit() {
   box.replaceChildren(wordPicker(from, to), ...(kind === 'matched' ? matchedTools(from, to) : unmatchedTools(from, to, run)));
 }
 
-// The words picked, with a few either side, to narrow or widen the pick: the
-// first click is where it starts, the next where it ends.
+// The first click is where the pick starts, the next where it ends.
+function chooseWord(i) {
+  const start = S.pick.start ?? null;
+  if (start === null) pickRange(i, i, i); else pickRange(Math.min(start, i), Math.max(start, i));
+}
+
+// The words picked, with a few either side, to narrow or widen the pick.
 function wordPicker(from, to) {
   const words = S.report.words;
   const run = runAt(from) || S.report.phrases.find((p) => from >= p.from && from <= p.to);
@@ -509,10 +541,7 @@ function wordPicker(from, to) {
   for (let i = lo; i <= hi; i += 1) {
     nodes.push(el('button', {
       type: 'button', class: `is-${words[i].status}`, 'aria-pressed': String(picked(i)),
-      onclick: () => {
-        const start = S.pick.start ?? null;
-        if (start === null) pickRange(i, i, i); else pickRange(Math.min(start, i), Math.max(start, i));
-      },
+      onclick: () => chooseWord(i),
     }, words[i].text));
   }
   return el('div', { class: 'sd-chosen' }, el('div', { class: 'sd-chosen-words', dir: 'rtl', lang: 'he' }, ...nodes),
@@ -728,28 +757,78 @@ function stopMedia() {
   $('sdMedia').replaceChildren();
 }
 
-// One shape for both kinds: time, seek, play, pause, playing, speed, stop.
+const speed = () => Number($('sdSpeed').value);
+
+// One shape for every kind: time, seek, play, pause, playing, speed, stop.
+const fileMedia = (node) => ({
+  time: () => node.currentTime, seek: (t) => { node.currentTime = t; }, play: () => { node.playbackRate = speed(); node.play().catch(() => {}); },
+  pause: () => node.pause(), playing: () => !node.paused, speed: (r) => { node.playbackRate = r; },
+  stop: () => { node.pause(); node.removeAttribute('src'); node.load(); },
+});
+
+// Where MDY's own server may have this shiur, as the player plays it
+// (mdy-files.js): one address for each daf the sync is of.
+function mdyFiles() {
+  const about = describe(S.name);
+  const refs = (S.plain.primaryRefs?.length ? S.plain.primaryRefs : S.plain.coveredRefs || []).map(splitRef).filter(Boolean);
+  const connection = navigator.connection || {};
+  const quality = MdyFiles.defaultQuality({
+    narrowScreen: window.matchMedia('(max-width: 760px)').matches, saveData: connection.saveData, slowConnection: /(^|-)2g$/.test(connection.effectiveType || ''),
+  });
+  return [...new Set(refs.map(({ tractate, daf }) => MdyFiles.fileUrl(
+    { tractate, daf, variant: about.chazarah ? 'chazarah' : 'regular', language: about.hebrew ? 'he' : 'en', maggid: about.maggid.id }, { quality },
+  )).filter(Boolean))];
+}
+
+// The file, once it is known to be the recording that was synced: same length.
+// Anything else (no such file, no answer) is null.
+const FILE_WAIT_MS = 12000;
+function sameFile(url, seconds) {
+  return new Promise((resolve) => {
+    const video = el('video', { src: url, controls: true, playsinline: true, preload: 'metadata' });
+    const done = (found) => {
+      clearTimeout(timer);
+      if (!found) { video.removeAttribute('src'); video.load(); }
+      resolve(found ? video : null);
+    };
+    const timer = setTimeout(() => done(false), FILE_WAIT_MS);
+    video.addEventListener('loadedmetadata', () => done(MdyFiles.sameRecording(video.duration, seconds)), { once: true });
+    video.addEventListener('error', () => done(false), { once: true });
+  });
+}
+
 async function openMedia() {
   stopMedia();
   const { name, plain } = S;
-  const speed = () => Number($('sdSpeed').value);
+  const turn = S.loading;
   const url = String(plain.videoUrl || '');
   if (!/youtube\.com|youtu\.be/.test(url)) {
     if (!/^https:\/\//.test(url)) { $('sdMedia').append(el('p', {}, 'This recording has no address to play from.')); return; }
     const audio = el('audio', { src: url, controls: true, preload: 'metadata' });
     $('sdMedia').append(audio);
     audio.addEventListener('error', () => toast('The recording could not be loaded.', true));
-    S.media = {
-      time: () => audio.currentTime, seek: (t) => { audio.currentTime = t; }, play: () => { audio.playbackRate = speed(); audio.play().catch(() => {}); },
-      pause: () => audio.pause(), playing: () => !audio.paused, speed: (r) => { audio.playbackRate = r; }, stop: () => { audio.pause(); audio.removeAttribute('src'); },
-    };
+    S.media = fileMedia(audio);
     return;
   }
   const host = el('div', {});
-  $('sdMedia').append(el('div', { class: 'sd-video' }, host));
+  const frame = el('div', { class: 'sd-video' }, host);
+  const from = el('p', { class: 'sd-from' }, 'Loading the video…');
+  $('sdMedia').append(frame, from);
+  for (const file of mdyFiles()) {
+    const video = await sameFile(file, plain.duration);
+    if (turn !== S.loading) { video?.removeAttribute('src'); return; }
+    if (!video) continue;
+    frame.replaceChildren(video);
+    from.textContent = 'MDY’s own video';
+    video.addEventListener('error', () => { if (video.getAttribute('src')) toast('MDY’s video stopped loading. Open the shiur again to go on.', true); });
+    S.media = fileMedia(video);
+    seekToPick(); // words may have been picked while it loaded
+    return;
+  }
+  from.textContent = 'From YouTube: MDY has no video of the same length as this sync.';
   try {
     const YT = await loadYouTube();
-    if (S.name !== name || !host.isConnected) return;
+    if (turn !== S.loading || !host.isConnected) return;
     const player = new YT.Player(host, {
       videoId: plain.videoId,
       playerVars: { playsinline: 1, rel: 0 },
@@ -766,6 +845,7 @@ async function openMedia() {
             play: () => { player.setPlaybackRate(speed()); player.playVideo(); }, pause: () => player.pauseVideo(),
             playing: () => player.getPlayerState() === 1, speed: (r) => player.setPlaybackRate(r), stop: () => player.destroy(),
           };
+          seekToPick();
         },
         onError: () => toast('YouTube would not play this video here.', true),
       },
