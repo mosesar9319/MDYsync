@@ -90,6 +90,9 @@ jobs:
           git worktree prune
           git fetch -q origin results
           git worktree add --detach /tmp/results-checkout origin/results
+          # The patch is made on the captions' own sync. What was synced by hand
+          # (studio/sync/) is taken out here and put back once it is patched.
+          node MDYsync/tools/apply-manual-syncs.mjs --results /tmp/results-checkout --undo
           tool=MDYsync/tools/caption-sync/caption_patch.py
           write=()
           if [ "$PUBLISH" = "true" ]; then write=(--write); fi
@@ -115,8 +118,9 @@ jobs:
             echo "Not published: \"publish\" was not ticked."
             exit 0
           fi
+          node MDYsync/tools/apply-manual-syncs.mjs --results /tmp/results-checkout
           cd /tmp/results-checkout
-          for folder in by-video by-ref caption-plain caption-patch-answers; do
+          for folder in by-video by-ref manual-plain caption-plain caption-patch-answers; do
             if [ -e "$folder" ]; then git add "$folder"; fi
           done
           if git diff --cached --quiet; then

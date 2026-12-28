@@ -263,6 +263,8 @@ jobs:
               --video-id "$VIDEO_ID" \
               ${MAGGID:+--maggid "$MAGGID"} \
               --voice
+            # What was synced by hand on this shiur (studio/sync/) goes back into the new sync.
+            node MDYsync/tools/apply-manual-syncs.mjs --results /tmp/results-checkout
           fi
           python3 MDYsync/tools/caption-sync/test_runs.py publish \
             --alignment "$out" \
@@ -281,6 +283,7 @@ jobs:
           [ -d credits ] && git add credits
           [ "$TRANSCRIPTS_CHANGED" = "true" ] && git add transcripts
           [ "$PUBLISH" = "true" ] && git add by-ref by-video
+          if [ "$PUBLISH" = "true" ] && [ -d manual-plain ]; then git add manual-plain; fi
           git commit -q -m "Placed ${VIDEO_ID} again from its saved transcripts (${JOB_ID})"
           for attempt in 1 2 3 4 5; do
             if git push origin HEAD:results; then

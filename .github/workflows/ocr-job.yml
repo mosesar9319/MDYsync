@@ -421,8 +421,12 @@ jobs:
             fi
           fi
 
+          # What was synced by hand on this shiur (studio/sync/) goes back into the new sync.
+          node MDYsync/tools/apply-manual-syncs.mjs --results /tmp/results-checkout
+
           cd /tmp/results-checkout
           git add by-ref by-video live-outcomes 2>/dev/null || git add by-ref by-video
+          if [ -d manual-plain ]; then git add manual-plain; fi
           if git diff --cached --quiet; then
             echo "Nothing new to publish."
             exit 0
