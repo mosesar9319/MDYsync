@@ -48,7 +48,10 @@ SOURCE_LABELS = {
 }
 
 CONTEXT_WORDS = 4            # placed daf words shown either side of a hole
-OPEN_END_SECONDS = 120.0     # how far a hole at the daf's very start or end may reach
+OPEN_START_SECONDS = 120.0   # how far back a hole at the daf's very start may reach
+# How far on a hole at the daf's end may reach. The last lines can take longer than
+# two minutes: on Temurah 8 he read on for almost four after the last matched words.
+OPEN_END_SECONDS = 300.0
 MAX_GAP_SECONDS = 480.0      # a longer stretch is not one hole's worth of transcript
 MAX_GAP_HEARD_WORDS = 1800
 PAD_BEFORE_SECONDS = 1.0     # transcript shown before the first placed moment...
@@ -153,13 +156,15 @@ def find_gaps(canon, events, counted, heard, duration=None):
             t1 = min(end_of_audio, t0 + OPEN_END_SECONDS)
         elif after:
             t1 = min(after)
-            t0 = max(0.0, t1 - OPEN_END_SECONDS)
+            t0 = max(0.0, t1 - OPEN_START_SECONDS)
         else:
             continue       # nothing placed next to it at all
         if t1 - t0 > MAX_GAP_SECONDS:
             continue
         a = bisect.bisect_left(starts, t0 - PAD_BEFORE_SECONDS)
         b = bisect.bisect_right(starts, t1 + PAD_AFTER_SECONDS)
+        if before and not after:
+            b = min(b, a + MAX_GAP_HEARD_WORDS)     # an open end is cut short, not left out
         if b <= a or b - a > MAX_GAP_HEARD_WORDS:
             continue
         gaps.append(Gap(lo, hi, t0, t1, a, b))

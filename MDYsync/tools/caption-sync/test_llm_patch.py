@@ -56,6 +56,19 @@ class Gaps(unittest.TestCase):
         self.assertEqual([(g.lo, g.hi) for g in gaps], [(2, 4), (7, 15)])
         self.assertEqual(gaps[1].t1 - gaps[1].t0, LP.OPEN_END_SECONDS)
 
+    def test_a_hole_at_the_start_reaches_back_only_so_far(self):
+        late = [WordEvent(1000.0, 5, 15, 90.0, '', 'path-hebrew')]
+        heard = heard_from(' '.join(['word'] * 2000), start=0.0)
+        (gap,) = LP.find_gaps(self.canon, late, set(range(16)), heard)
+        self.assertEqual(gap.t1 - gap.t0, LP.OPEN_START_SECONDS)
+
+    def test_an_end_with_too_much_speech_is_cut_short_not_left_out(self):
+        fast = [{'text': 'word', 'start': 0.1 * i, 'end': 0.1 * i + 0.1} for i in range(4000)]
+        first = [WordEvent(0.0, 0, 6, 90.0, '', 'path-hebrew')]
+        (gap,) = LP.find_gaps(self.canon, first, set(range(16)), fast)
+        self.assertEqual((gap.lo, gap.hi, gap.a), (7, 15, 0))
+        self.assertEqual(gap.b - gap.a, LP.MAX_GAP_HEARD_WORDS)
+
     def test_a_stretch_too_long_to_be_one_hole_is_left(self):
         late = [event(self.heard, 0, 0, 1), WordEvent(100.0 + LP.MAX_GAP_SECONDS + 5, 5, 6, 90.0, '', 'path-hebrew')]
         self.assertEqual(LP.find_gaps(self.canon, late, set(range(7)), self.heard), [])
