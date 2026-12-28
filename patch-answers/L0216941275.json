@@ -1,0 +1,385 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0216941275",
+ "shiur": "R' Sruly Bornstein, Temurah 9",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    329,
+    329
+   ],
+   "heard": [
+    73,
+    73
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "\"the Mishnah\" announces מתני׳"
+  },
+  {
+   "daf": [
+    353,
+    353
+   ],
+   "heard": [
+    331,
+    331
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "\"al\" between min hanekevos and hazacharin"
+  },
+  {
+   "daf": [
+    429,
+    429
+   ],
+   "heard": [
+    1896,
+    1896
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"yachlif\" before apilu kadam mum is יכול"
+  },
+  {
+   "daf": [
+    529,
+    529
+   ],
+   "heard": [
+    3453,
+    3456
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "\"is gonna tell you\" gives אמר of Abaye"
+  },
+  {
+   "daf": [
+    584,
+    584
+   ],
+   "heard": [
+    4245,
+    4245
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"רצה\" is אותו after לא ימיר"
+  },
+  {
+   "daf": [
+    585,
+    586
+   ],
+   "heard": [
+    4293,
+    4294
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"אילו ספחי\" is אי כתב הכי, before הוה אמינא"
+  },
+  {
+   "daf": [
+    638,
+    638
+   ],
+   "heard": [
+    5212,
+    5212
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"דלא\" before בהמה דהקדש is ואלא"
+  },
+  {
+   "daf": [
+    649,
+    649
+   ],
+   "heard": [
+    5288,
+    5288
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "\"לאיזה\" before בהמה דהקדש is לעולם"
+  },
+  {
+   "daf": [
+    659,
+    659
+   ],
+   "heard": [
+    5354,
+    5355
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "\"of הקדש\" said of the owner of the animal"
+  },
+  {
+   "daf": [
+    666,
+    666
+   ],
+   "heard": [
+    5558,
+    5558
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Says the Mishnah\" before ממירין"
+  },
+  {
+   "daf": [
+    696,
+    696
+   ],
+   "heard": [
+    5844,
+    5844
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Says the Gemara\" before מנא הני מילי"
+  },
+  {
+   "daf": [
+    716,
+    716
+   ],
+   "heard": [
+    5930,
+    5930
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "\"says\" after Rav Shimon is אומר"
+  },
+  {
+   "daf": [
+    740,
+    740
+   ],
+   "heard": [
+    6016,
+    6016
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"רב\" before שמעון בהמה רבה איקרי"
+  },
+  {
+   "daf": [
+    755,
+    755
+   ],
+   "heard": [
+    6212,
+    6212
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "\"but\" opens the question, before טעמא דרבי שמעון"
+  },
+  {
+   "daf": [
+    767,
+    767
+   ],
+   "heard": [
+    6299,
+    6299
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "\"מכל\" before אמר להם רבי שמעון is מעיקרא"
+  },
+  {
+   "daf": [
+    846,
+    846
+   ],
+   "heard": [
+    6992,
+    6992
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "\"Yeah\" before כשם שאמר is יכול"
+  },
+  {
+   "daf": [
+    867,
+    867
+   ],
+   "heard": [
+    7109,
+    7109
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "\"איבעיא\" from Rav Abin is בעי"
+  },
+  {
+   "daf": [
+    870,
+    871
+   ],
+   "heard": [
+    7132,
+    7137
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "\"predicated on שיטת Rav Shimon\" explains לדברי האומר"
+  },
+  {
+   "daf": [
+    895,
+    895
+   ],
+   "heard": [
+    9421,
+    9421
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Abaya\" before Mai kami bailey"
+  },
+  {
+   "daf": [
+    909,
+    910
+   ],
+   "heard": [
+    9534,
+    9534
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"iabei\" before kedushos is אי שתי"
+  },
+  {
+   "daf": [
+    918,
+    918
+   ],
+   "heard": [
+    9617,
+    9617
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"Rab\" of Rab Abba (רבי אבין) before chad ami goi chad"
+  },
+  {
+   "daf": [
+    972,
+    972
+   ],
+   "heard": [
+    10443,
+    10443
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "\"nischa'ah\" before beasham acher"
+  },
+  {
+   "daf": [
+    991,
+    991
+   ],
+   "heard": [
+    10751,
+    10751
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"l'ni\" before bayah humam is לא ני(בעי)"
+  },
+  {
+   "daf": [
+    1002,
+    1002
+   ],
+   "heard": [
+    10826,
+    10826
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "\"l'ni\" before bayah nischa'ah is לא ני(בעי)"
+  },
+  {
+   "daf": [
+    1007,
+    1007
+   ],
+   "heard": [
+    10875,
+    10875
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "\"Rabba\" is רבי אבין, before chad ami koi chad"
+  },
+  {
+   "daf": [
+    1064,
+    1064
+   ],
+   "heard": [
+    11128,
+    11128
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Elo\" is אלא"
+  },
+  {
+   "daf": [
+    1065,
+    1065
+   ],
+   "heard": [
+    11138,
+    11138
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Nischa'ah\" before beasham acher"
+  },
+  {
+   "daf": [
+    1102,
+    1102
+   ],
+   "heard": [
+    11235,
+    11235
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"kim\" before dema ois gufu is כיון"
+  },
+  {
+   "daf": [
+    1106,
+    1106
+   ],
+   "heard": [
+    11255,
+    11255
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "\"Ein\" before hu chozer u'meimar"
+  }
+ ]
+}
