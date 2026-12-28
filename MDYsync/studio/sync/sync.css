@@ -127,7 +127,8 @@ body.sd-has-bar .sd-side { max-height: calc(100vh - 92px); }
 .sd-phrase.is-now { background: #f4d68f; }
 .sd-word.is-picked { background: var(--text); color: #fff; border-radius: 4px; box-shadow: 0 0 0 2px var(--text); }
 
-.sd-join-all { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 14px; color: var(--muted); }
+.sd-join-all { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 14px; }
+.sd-join-all span { color: var(--muted); }
 .sd-runs { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .sd-runs li { padding: 12px 18px 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
 .sd-runs li.is-picked { border-color: var(--sd-missing); box-shadow: 0 0 0 1px var(--sd-missing); }
