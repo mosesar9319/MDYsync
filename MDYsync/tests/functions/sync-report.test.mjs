@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  applyPlacements, countWords, dafCopies, mergePlacements, movedPlacements, placementProblem, placementsFor, syncReport,
+  applyPlacements, countWords, dafCopies, joinedPlacement, joinShortRuns, mergePlacements, movedPlacements, placementProblem, placementsFor, syncReport,
 } from '../../sync-report.mjs';
 import { HALACHA, NAME, alignment } from '../fixtures/sync-alignment.mjs';
 
@@ -104,4 +104,104 @@ test('with nothing synced by hand the answer is the engine\'s own sync', () => {
 test('the daf files a sync may be copied to', () => {
   assert.deepEqual(dafCopies(`Hebrew-${NAME}`, alignment()), ['by-ref/Hebrew-Temurah-9a.json']);
   assert.deepEqual(dafCopies('Hebrew-zzzzzzzzzzz', alignment()), []);
+});
+
+test('words joined to the phrase before are lit with it, and nothing else changes', () => {
+  const report = syncReport(alignment());
+  const join = joinedPlacement(report, 3, 4, 'before');
+  assert.deepEqual([join.ref, join.w0, join.w1, join.start, join.join], ['Temurah 9a:1', 3, 4, 10, 'before']);
+  const out = applyPlacements(alignment(), [join]).alignment;
+  assert.deepEqual(out.segments[0], { ref: 'Temurah 9a:1', w0: 0, w1: 4, start: 10, end: 16, he: 'אָמַר רַב הוּנָא הֲלָכָה כְּרַבִּי', joined: [[3, 4]] });
+  assert.deepEqual([out.segments[1].w0, out.segments[1].w1, out.segments[1].he, out.segments[1].estimated], [5, 5, 'מֵאִיר', true]);
+  assert.deepEqual(out.segments.slice(2), alignment().segments.slice(2));
+  assert.deepEqual(phrasesOf(syncReport(out)).slice(0, 4), [[0, 2, 'matched', 10], [3, 4, 'manual', 10], [5, 5, 'unmatched', undefined], [6, 6, 'matched', 40]]);
+});
+
+test('one missing word can be joined back and the other forward', () => {
+  const report = syncReport(alignment());
+  const out = applyPlacements(alignment(), [joinedPlacement(report, 3, 4, 'before'), joinedPlacement(report, 5, 5, 'after')]).alignment;
+  assert.deepEqual(out.segments.map((s) => [s.w0, s.w1, s.start]), [[0, 4, 10], [5, 6, 40], [0, 1, 50], [2, 3, 56]]);
+  assert.equal(countWords(syncReport(out).words).unmatched, 2);
+});
+
+test('words are joined only to matched words of their own paragraph', () => {
+  const report = syncReport(alignment());
+  assert.equal(joinedPlacement(report, 9, 10, 'after'), null, 'nothing comes after');
+  assert.equal(joinedPlacement(report, 4, 5, 'before'), null, 'the word before is not matched');
+  assert.equal(joinedPlacement(report, 5, 6, 'before'), null, 'a matched word is not joined');
+});
+
+test('joined words follow their phrase when it is moved, and leave it when moved alone', () => {
+  let draft = [joinedPlacement(syncReport(alignment()), 3, 5, 'after')];
+  const now = () => syncReport(applyPlacements(alignment(), draft).alignment);
+  draft = mergePlacements(draft, movedPlacements(now(), 6, 6, 1));
+  assert.deepEqual([now().words[3].start, now().words[6].start], [41, 41]);
+  draft = mergePlacements(draft, movedPlacements(now(), 3, 6, 1));
+  assert.deepEqual([now().words[3].start, now().words[6].start], [42, 42]);
+  draft = mergePlacements(draft, movedPlacements(now(), 3, 5, -10));
+  assert.deepEqual([now().words[3].start, now().words[6].start], [32, 42]);
+});
+
+test('a join that no longer fits a new sync is left out, with the reason', () => {
+  const join = joinedPlacement(syncReport(alignment()), 3, 5, 'before');
+  const read = alignment();
+  delete read.segments[1].estimated;
+  assert.match(applyPlacements(read, [join]).refused[0].why, /matched now/);
+  const lost = alignment();
+  lost.segments[0].estimated = true;
+  const { alignment: out, refused } = applyPlacements(lost, [join]);
+  assert.match(refused[0].why, /not matched any more/);
+  assert.equal(out, lost);
+});
+
+// One section of the daf, `[` and `]` around each stretch that was not read.
+function reading(text) {
+  let w = 0; let start = 10;
+  const segments = text.split(/[[\]]/).map((part, n) => {
+    const he = part.trim();
+    if (!he) return null;
+    const w0 = w; w += he.split(/\s+/).length; start += 10;
+    return { ref: 'Temurah 9a:1', w0, w1: w - 1, start, end: start + 5, he, ...(n % 2 ? { estimated: true } : {}) };
+  }).filter(Boolean);
+  return alignment({ segments, wordTimeline: segments.filter((s) => !s.estimated).map(({ ref, w0, w1, start: at, end }) => ({ ref, w0, w1, start: at, end })) });
+}
+
+test('short runs are joined to the side that the punctuation of Sefaria puts them on', () => {
+  const cases = [
+    ['א ב [ג] ד ה', [[2, 2, 'before']], 'no stop'],
+    ['א ב. [ג] ד ה', [[2, 2, 'after']], 'it opens a sentence'],
+    ['א ב [ג.] ד ה', [[2, 2, 'before']], 'it ends a sentence'],
+    ['א ב, [ג:] ד ה', [[2, 2, 'before']], 'a full stop parts more than a comma'],
+    ['א ״ב?״ [ג,] ד ה', [[2, 2, 'after']], 'a stop inside a quote'],
+    ['א ב — [ג] ד ה', [[3, 3, 'after']], 'a dash'],
+    ['א ב [ג. ד] ה', [[2, 2, 'before'], [3, 3, 'after']], 'one to each side'],
+    ['א ב [ג — ד] ה', [[2, 3, 'before'], [4, 4, 'after']], 'one to each side of a dash'],
+    ['א ב, [ג ד,] ה', [[2, 3, 'before']], 'two alike'],
+    ['[א] ב ג', [[0, 0, 'after']], 'the head of a section'],
+    ['א ב, [ג]', [[2, 2, 'before']], 'the end of a section'],
+    ['א ב [ג ד ה] ו', [], 'three words are not a short run'],
+  ];
+  for (const [text, joins, why] of cases) {
+    const read = reading(text);
+    const found = joinShortRuns(syncReport(read));
+    assert.deepEqual(found.map((p) => [p.w0, p.w1, p.join]), joins, why);
+    const { alignment: out, refused } = applyPlacements(read, found);
+    assert.deepEqual(refused, [], why);
+    if (joins.length) assert.equal(countWords(syncReport(out).words).unmatched, 0, why);
+  }
+});
+
+test('short runs stay in their own section, and other dapim can be left out', () => {
+  const report = syncReport(alignment());
+  assert.deepEqual(joinShortRuns(report).map((p) => [p.ref, p.w0, p.join]), [['Temurah 9a:2', 2, 'before']]);
+  assert.deepEqual(joinShortRuns(report, 2, (ref) => ref !== 'Temurah 9a:2'), []);
+});
+
+test('every caption that reaches the joined words holds them, so they do not flash', () => {
+  const read = alignment();
+  read.wordTimeline.splice(0, 1,
+    { ref: 'Temurah 9a:1', w0: 0, w1: 2, start: 10, end: 11 }, { ref: 'Temurah 9a:1', w0: 0, w1: 1, start: 11, end: 12 },
+    { ref: 'Temurah 9a:1', w0: 1, w1: 2, start: 12, end: 40 });
+  const { alignment: out } = applyPlacements(read, [joinedPlacement(syncReport(read), 3, 3, 'before')]);
+  assert.deepEqual(out.wordTimeline.slice(0, 3).map((e) => [e.w0, e.w1]), [[0, 3], [0, 1], [1, 3]]);
 });

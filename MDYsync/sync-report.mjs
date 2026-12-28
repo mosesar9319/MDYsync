@@ -25,6 +25,7 @@ export const MANUAL_SCHEMA = 'dafsync-manual-syncs-v1';
 // How a stretch of the timeline came to be placed (its `source`), in words.
 const SOURCES = [
   [/^manual$/, 'Synced by hand'],
+  [/^joined$/, 'Joined by hand to the words beside them'],
   [/^claude-read$/, 'Placed by Claude from the transcript'],
   [/^claude-explained$/, 'Explained, not read (placed by Claude)'],
   [/^path-bridge$/, 'Filled in between two matched phrases'],
@@ -141,6 +142,7 @@ export function syncReport(alignment) {
         end: Math.max(segment.end, entry && !segment.manual ? Math.min(entry.end, segment.end) : segment.end),
         entry: entry || null,
         manual: Boolean(segment.manual),
+        joined: Boolean(segment.joined?.some(([w0, w1]) => w >= w0 && w <= w1)),
       });
     }
   }
@@ -150,10 +152,10 @@ export function syncReport(alignment) {
     const list = [...moments[i]].sort((a, b) => a.at - b.at);
     if (!list.length) { word.status = 'unmatched'; return; }
     const moment = path[i] || list.find((m) => m.manual) || list[0];
-    word.status = moment.manual ? 'manual' : 'matched';
+    word.status = moment.manual || moment.joined ? 'manual' : 'matched';
     word.start = moment.at;
     word.end = Math.max(moment.at, moment.end);
-    word.source = moment.manual ? 'manual' : moment.entry?.source || '';
+    word.source = moment.joined ? 'joined' : moment.manual ? 'manual' : moment.entry?.source || '';
     word.heard = moment.entry?.heardText || '';
     word.times = [...new Set(list.map((m) => round(m.at)))];
     word.offOrder = !path[i];
@@ -172,7 +174,8 @@ export function syncReport(alignment) {
   const phrases = [];
   for (const word of words) {
     const last = phrases[phrases.length - 1];
-    if (last && last.status === word.status && last.ref === word.ref && last.start === word.start && last.offOrder === Boolean(word.offOrder)) {
+    if (last && last.status === word.status && last.ref === word.ref && last.start === word.start && last.offOrder === Boolean(word.offOrder)
+      && (last.source === 'joined') === (word.source === 'joined')) {
       last.to = word.i;
       last.end = Math.max(last.end ?? 0, word.end ?? 0);
       continue;
@@ -278,12 +281,81 @@ export function placementsFor(words, from, to, start, end) {
 const SHORTEST = 0.3;
 export function movedPlacements(report, from, to, seconds) {
   const out = [];
-  for (const phrase of report.phrases) {
-    if (phrase.to < from || phrase.from > to || phrase.status === 'unmatched') continue;
+  const moved = report.phrases.filter((phrase) => phrase.to >= from && phrase.from <= to && phrase.status !== 'unmatched');
+  // Joined words go along with the phrase they hang on; alone, they leave it.
+  const alone = moved.every((phrase) => phrase.source === 'joined');
+  for (const phrase of moved) {
+    if (phrase.source === 'joined' && !alone) continue;
     const start = round(Math.max(0, phrase.start + seconds));
     const span = Math.max(SHORTEST, phrase.end - phrase.start);
     for (const placed of placementsFor(report.words, Math.max(from, phrase.from), Math.min(to, phrase.to), start, start + span)) {
       out.push({ ...placed, was: round(phrase.start) });
+    }
+  }
+  return out;
+}
+
+// Unmatched words that were left out of a sentence, or not picked up in it, joined
+// to the matched words right before or right after them (`side`): they are lit
+// with those, and no time of their own is kept. Null when there are none to join
+// to: a phrase does not run over the end of a paragraph. With `inOrder`, words
+// matched out of the order of the daf are none to join to either.
+export function joinedPlacement(report, from, to, side, inOrder = false) {
+  const { words } = report;
+  const step = side === 'before' ? -1 : 1;
+  let i = side === 'before' ? from - 1 : to + 1;
+  while (words[i]?.mark) i += step; // a dash is no word to join to
+  const beside = words[i];
+  if (!beside || beside.ref !== words[from].ref || beside.ref !== words[to].ref) return null;
+  if (beside.status === 'unmatched' || (inOrder && beside.offOrder)) return null;
+  for (let n = from; n <= to; n += 1) if (words[n].status !== 'unmatched') return null;
+  const [span] = spansOf(words, from, to);
+  return { ...span, start: round(beside.start), end: round(Math.max(beside.end, beside.start + SHORTEST)), join: side };
+}
+
+// How much of a stop Sefaria's text makes after a word: the end of a sentence, a
+// dash or a semicolon, a comma, or none. A quote or bracket may close after it.
+function stopAfter(text) {
+  const end = String(text).replace(/[\s"'”’״׳)\]]+$/, '').slice(-1);
+  return /[.:?!]/.test(end) ? 3 : /[;…—–-]/.test(end) ? 2 : end === ',' ? 1 : 0;
+}
+
+// Every run of at most `most` unmatched words, joined to the words it belongs with
+// as Sefaria divides the text: never into another of its sections, and within one
+// parted at the strongest stop in or around the run, with what comes before that
+// joined back and what comes after it joined forward. With no stop, or two alike,
+// to the words before. A side with nothing matched in it leaves the other.
+export function joinShortRuns(report, most = 2, wanted = () => true) {
+  const { words } = report;
+  const out = [];
+  for (const run of report.unmatched) {
+    if (run.count > most) continue;
+    for (let from = run.from, to; from <= run.to; from = to + 1) {
+      to = from;
+      while (to < run.to && words[to + 1].ref === words[from].ref) to += 1; // a run can go over into the next section
+      const spoken = words.slice(from, to + 1).filter((word) => !word.mark).map((word) => word.i);
+      if (!wanted(words[from].ref) || !spoken.length) continue;
+      // The stop just before word i: what the word before it ends with, or a dash.
+      const stopBefore = (i) => {
+        if (words[i]?.ref !== words[from].ref) return Infinity;
+        let stop = 0;
+        for (let n = i - 1; ; n -= 1) {
+          if (words[n]?.ref !== words[from].ref) return Infinity;
+          stop = Math.max(stop, stopAfter(words[n].text));
+          if (!words[n].mark) return stop;
+        }
+      };
+      let next = to + 1;
+      while (words[next]?.mark && words[next].ref === words[from].ref) next += 1;
+      const cut = [...spoken, next].reduce((best, i) => (stopBefore(i) >= stopBefore(best) ? i : best));
+      const back = cut === spoken[0] ? null : [from, cut === next ? to : cut - 1];
+      const forward = cut === next ? null : [back ? cut : from, to];
+      const joins = [back && joinedPlacement(report, ...back, 'before', true), forward && joinedPlacement(report, ...forward, 'after', true)];
+      if ((back && !joins[0]) || (forward && !joins[1])) {
+        const sides = forward && joins[1] ? ['after', 'before'] : ['before', 'after'];
+        const whole = sides.map((side) => joinedPlacement(report, from, to, side, true)).find(Boolean);
+        out.push(...(whole ? [whole] : []));
+      } else out.push(...joins.filter(Boolean));
     }
   }
   return out;
@@ -318,6 +390,7 @@ export function placementProblem(alignment, placement, words = dafWords(alignmen
   const p = placement || {};
   if (typeof p.ref !== 'string' || !hasRange(p) || p.w0 < 0) return 'It does not name words of the daf.';
   if (!Number.isFinite(p.start) || !Number.isFinite(p.end) || p.start < 0 || p.end <= p.start) return 'Its end must come after its start.';
+  if (p.join !== undefined && p.join !== 'before' && p.join !== 'after') return 'It does not say which words to join.';
   if (alignment.duration && p.end > Number(alignment.duration) + 1) return 'It ends after the shiur does.';
   const there = words.filter((word) => word.ref === p.ref && word.w >= p.w0 && word.w <= p.w1);
   if (there.length !== p.w1 - p.w0 + 1) return 'Those words are not in this sync.';
@@ -404,6 +477,39 @@ function placeInTimeline(timeline, placement, duration) {
   return [...before, { start, end: round(Math.max(start, until)), ref, w0, w1, heardText: '', source: 'manual' }, ...timeline.slice(n)];
 }
 
+// Words joined to the phrase beside them (joinedPlacement), whichever one that is
+// by now: the engine's own, or one synced or moved by hand. Answers why not, or null.
+function joinToPhrase(segments, timeline, placement, words) {
+  const { ref, w0, w1, start, text, join } = placement;
+  const row = words.filter((word) => word.ref === ref);
+  const only = (a, b) => row.every((word) => word.w < a || word.w > b || word.mark); // nothing but dashes there
+  const touches = (r) => r.ref === ref && hasRange(r) && (join === 'before' ? r.w1 < w0 && only(r.w1 + 1, w0 - 1) : r.w0 > w1 && only(w1 + 1, r.w0 - 1));
+  const nearest = (rows) => rows.reduce((best, r) => (!best || Math.abs(r.start - start) < Math.abs(best.start - start) ? r : best), null);
+  if (segments.some((s) => !s.estimated && s.ref === ref && hasRange(s) && s.w1 >= w0 && s.w0 <= w1)) return 'Those words are matched now.';
+  const phrase = nearest(segments.filter((s) => !s.estimated && touches(s)));
+  if (!phrase) return 'The words beside them are not matched any more.';
+  // A caption sync has an entry every third of a second or so: each that reaches
+  // the joined words has to hold them, or they would only flash.
+  const entries = timeline.filter((e) => touches(e) && e.start <= phrase.end + NEAR_SECONDS && e.end >= phrase.start - NEAR_SECONDS);
+
+  const from = join === 'before' ? phrase.w1 + 1 : w0;
+  const to = join === 'before' ? w1 : phrase.w0 - 1;
+  const he = from === w0 && to === w1 ? text : row.filter((word) => word.w >= from && word.w <= to).map((word) => word.text).join(' ');
+  // The placeholders that held them keep the rest of their words.
+  for (let n = segments.length - 1; n >= 0; n -= 1) {
+    const s = segments[n];
+    if (!s.estimated || s.ref !== ref || !hasRange(s) || s.w1 < from || s.w0 > to) continue;
+    const held = wordsOf(s);
+    segments.splice(n, 1,
+      ...(s.w0 < from ? [{ ...s, he: held.slice(0, from - s.w0).join(' '), w1: from - 1 }] : []),
+      ...(s.w1 > to ? [{ ...s, he: held.slice(to + 1 - s.w0).join(' '), w0: to + 1 }] : []));
+  }
+  phrase.he = join === 'before' ? `${phrase.he} ${he}` : `${he} ${phrase.he}`;
+  phrase.joined = [...(phrase.joined || []), [w0, w1]];
+  for (const r of [phrase, ...entries]) { if (join === 'before') r.w1 = to; else r.w0 = from; }
+  return null;
+}
+
 // A sync as its engine made it (`plain`), with what was synced by hand put in.
 // Answers { alignment, placed, refused: [{ placement, why }] }. `plain` is not
 // changed. With nothing to place the answer is the plain sync itself.
@@ -415,13 +521,13 @@ export function applyPlacements(plain, placements, at = null) {
     const why = placementProblem(plain, placement, words);
     if (why) { refused.push({ placement, why }); continue; }
     const text = words.filter((w) => w.ref === placement.ref && w.w >= placement.w0 && w.w <= placement.w1).map((w) => w.text).join(' ');
-    good.push({ ref: placement.ref, w0: placement.w0, w1: placement.w1, start: round(placement.start), end: round(placement.end), text, was: placement.was });
+    good.push({ ref: placement.ref, w0: placement.w0, w1: placement.w1, start: round(placement.start), end: round(placement.end), text, was: placement.was, join: placement.join, placement });
   }
   if (!good.length) return { alignment: plain, placed: 0, refused };
   good.sort((a, b) => a.start - b.start);
 
   let segments = (plain.segments || []).map((segment) => ({ ...segment }));
-  let timeline = [...(plain.wordTimeline || [])];
+  let timeline = (plain.wordTimeline || []).map((entry) => ({ ...entry }));
   // When the engine reached word w of a phrase of its own: the timeline knows,
   // and a phrase it says nothing about is taken to be read evenly.
   const startOf = (segment, w) => {
@@ -430,10 +536,19 @@ export function applyPlacements(plain, placements, at = null) {
     const even = segment.start + ((segment.end - segment.start) * (w - segment.w0)) / (segment.w1 - segment.w0 + 1);
     return round(entry ? entry.start : even);
   };
-  for (const placement of good) {
+  for (const placement of good.filter((p) => !p.join)) {
     segments = placeInSegments(segments, placement, startOf);
     timeline = placeInTimeline(liftFromTimeline(timeline, placement), placement, Number(plain.duration));
   }
+  // Joined last, the nearest to its phrase first, so that they follow it wherever
+  // it was moved, and one joined word can hold the next.
+  const joins = good.filter((p) => p.join).sort((a, b) => (a.join === b.join ? (a.join === 'before' ? a.w0 - b.w0 : b.w0 - a.w0) : a.join === 'before' ? -1 : 1));
+  for (const { placement, ...join } of joins) {
+    const why = joinToPhrase(segments, timeline, join, words);
+    if (why) refused.push({ placement, why });
+  }
+  const placed = good.length - joins.filter((join) => refused.some((entry) => entry.placement === join.placement)).length;
+  if (!placed) return { alignment: plain, placed, refused };
   // The highlight stays on a phrase until its end, or the next one's start. So a
   // phrase still running when one placed by hand starts ends there, and that one
   // gives way to a phrase that starts before it ends: it never steps back.
@@ -446,8 +561,8 @@ export function applyPlacements(plain, placements, at = null) {
     }
   }
   return {
-    alignment: { ...plain, segments, wordTimeline: timeline, manualSync: { count: good.length, ...(at ? { at } : {}) } },
-    placed: good.length,
+    alignment: { ...plain, segments, wordTimeline: timeline, manualSync: { count: placed, ...(at ? { at } : {}) } },
+    placed,
     refused,
   };
 }

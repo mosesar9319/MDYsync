@@ -8,7 +8,7 @@
 // save-manual-syncs.mjs.
 
 import {
-  amudOf, applyPlacements, countWords, mergePlacements, movedPlacements, pathsOf, placementId, placementsFor,
+  amudOf, applyPlacements, countWords, joinedPlacement, joinShortRuns, mergePlacements, movedPlacements, pathsOf, placementId, placementsFor,
   sourceLabel, spansOf, syncReport,
 } from '/sync-report.mjs';
 import { MASECHTOS, displayName, masechtaByName } from '/shared/masechtos.mjs';
@@ -205,7 +205,7 @@ function keepDraft() {
   } catch { /* storage blocked: the draft lives as long as the page */ }
 }
 
-const same = (a, b) => placementId(a) === placementId(b) && a.start === b.start && a.end === b.end;
+const same = (a, b) => placementId(a) === placementId(b) && a.start === b.start && a.end === b.end && a.join === b.join;
 function pending() {
   const news = S.draft.filter((p) => !S.saved.some((q) => same(p, q))).length;
   const words = new Set(S.draft.map(placementId));
@@ -213,8 +213,11 @@ function pending() {
 }
 
 function change(next) {
+  // Words joined to a phrase that this takes out have nothing to go with: they are
+  // unmatched again.
+  const gone = new Set(applyPlacements(S.plain, next).refused.map(({ placement }) => placement));
   S.undo.push(S.draft);
-  S.draft = next;
+  S.draft = next.filter((p) => !(p.join && gone.has(p)));
   keepDraft();
   recompute();
 }
@@ -372,15 +375,42 @@ function drawUnmatched(view) {
   if (!runs.length) { view.replaceChildren(el('p', { class: 'sd-empty' }, 'Every word here is matched.')); return; }
   // A long run is cut short, except while its words are being chosen.
   const end = (run) => (pickedPart(run) || choosing(run) ? run.to : Math.min(run.to, run.from + 39));
-  view.replaceChildren(el('ol', { class: 'sd-runs' }, ...runs.map((run) => el('li', {
+  view.replaceChildren(joinAllBar(), el('ol', { class: 'sd-runs' }, ...runs.map((run) => el('li', {
     class: `${pickedIn(run) ? 'is-picked' : ''}${pickedPart(run) ? ' is-part' : ''}${choosing(run) ? ' is-choosing' : ''}`, 'data-from': String(run.from),
   },
-    el('p', { class: 'sd-run-words', dir: 'rtl', lang: 'he' }, ...wordNodes(run.from, end(run)), end(run) < run.to ? '…' : null),
+    el('p', { class: 'sd-run-words', dir: 'rtl', lang: 'he' }, besideRun(run, 'before'), ...wordNodes(run.from, end(run)), end(run) < run.to ? '… ' : null, besideRun(run, 'after')),
     el('p', { class: 'sd-run-gap' }, el('strong', {}, gapLabel(run)), ` ${count(run.count, 'word')} on ${amudOf(S.report.words[run.from].ref).split(' ').pop()}, ${whereabouts(run)}`),
     runActs(run)))));
 }
 
+// The gaps of a word or two, all at once: what is left to do by hand is the few
+// that landed on the wrong side, and the longer ones.
+function joinAllBar() {
+  const joins = joinShortRuns(S.report, 2, (ref) => S.amudim.includes(amudOf(ref)));
+  if (!joins.length) return '';
+  // Two words with a stop between them are joined one to each side.
+  const holds = (run, { ref, w0 }) => S.report.words.slice(run.from, run.to + 1).some((word) => word.ref === ref && word.w === w0);
+  const gaps = S.report.unmatched.filter((run) => joins.some((join) => holds(run, join))).length;
+  return el('div', { class: 'sd-join-all' },
+    act(`Join all gaps of 1 or 2 words (${gaps})`, () => joinAll(joins, gaps), { id: 'sdJoinAll' }),
+    el('span', {}, 'Each goes with the words before or after it, as Sefaria’s sections and punctuation divide the text.'));
+}
+
+function joinAll(joins, gaps) {
+  change(mergePlacements(S.draft, joins));
+  toast(`Joined ${count(gaps, 'gap')} to the words beside them. “Undo last change” takes them all back. Press Publish when you are done.`);
+}
+
 const pickedIn = (run) => Boolean(S.pick && S.pick.from <= run.to && S.pick.to >= run.from);
+// The matched words right before or after a run, to see the sentence it is in.
+function besideRun(run, side) {
+  const { words } = S.report;
+  const ref = words[run.from].ref;
+  const [from, to] = side === 'before' ? [run.from - 3, run.from - 1] : [run.to + 1, run.to + 3];
+  const text = words.slice(Math.max(0, from), to + 1).filter((word) => word.ref === ref && word.status !== 'unmatched').map((word) => word.text).join(' ');
+  return text ? el('span', { class: 'sd-beside' }, side === 'before' ? `${text} ` : text) : null;
+}
+
 // Only some of the run's words.
 const pickedPart = (run) => pickedIn(run) && S.pick.from >= run.from && S.pick.to <= run.to && S.pick.to - S.pick.from < run.to - run.from;
 
@@ -399,8 +429,34 @@ function runActs(run) {
     act('Play the gap', () => playSpan(run.gap.from - 2, run.gap.to + 1)),
     act(`They start now${words}`, () => steady(() => startRun(run)), { class: 'button primary small' }),
     run.count > 1 ? act(choosing(run) ? 'Select all of them' : 'Select unmatched words', () => steady(() => chooseWords(run))) : null,
+    ...joinActs(...(pickedPart(run) ? [S.pick.from, S.pick.to] : [run.from, run.to])),
     choosing(run) ? el('span', { class: 'sd-run-note', role: 'status' }, S.pick.start !== undefined ? 'Now click the last word you want.'
       : pickedPart(run) ? 'Selected. To choose others, click the first word again.' : 'Click the first word you want, then the last.') : null);
+}
+
+// Words left out of a sentence, or not picked up in it, go with the matched words
+// beside them. A side with none to go with has no button.
+function joinActs(from, to) {
+  return ['before', 'after'].filter((side) => joinedPlacement(S.report, from, to, side))
+    .map((side) => act(`Join to the words ${side}`, () => steady(() => join(from, to, side)), { title: `Lit together with the matched words right ${side} them` }));
+}
+
+function join(from, to, side) {
+  const placement = joinedPlacement(S.report, from, to, side);
+  if (!placement) return;
+  change(mergePlacements(S.draft, [placement]));
+  setPick(from, to);
+  toast(`Joined ${count(S.report.words.slice(from, to + 1).filter((word) => !word.mark).length, 'word')} to the words ${side} ${from === to ? 'it' : 'them'}, at ${clock(S.report.words[from].start)}. Press Publish when you are done.`);
+}
+
+// Joined words, joined to the words on their other side: that join, and the draft
+// with it. Null when there are none there.
+function otherSide(from, to, hand) {
+  if (hand.length !== 1 || !hand[0].join) return null;
+  const rest = S.draft.filter((p) => p !== hand[0]);
+  const { join } = hand[0];
+  const placement = joinedPlacement(syncReport(applyPlacements(S.plain, rest).alignment), from, to, join === 'before' ? 'after' : 'before');
+  return placement && { join: placement.join, next: mergePlacements(rest, [placement]) };
 }
 
 // On a phone the tools for the words are above the list, and grow and shrink
@@ -567,7 +623,7 @@ function unmatchedTools(from, to, run) {
       el('ul', {}, ...run.heard.slice(0, 40).map((h) => el('li', {}, act(clock(h.start), () => playSpan(h.start - 1, h.end + 1), { class: 'sd-jump' }), ' ', el('bdi', {}, h.text))))));
   }
 
-  parts.push(el('div', { class: 'sd-acts' }, act('They start now (S)', startNow, { class: 'button primary small', id: 'sdStart' })));
+  parts.push(el('div', { class: 'sd-acts' }, act('They start now (S)', startNow, { class: 'button primary small', id: 'sdStart' }), ...joinActs(from, to)));
   const field = (label, key) => el('label', {}, el('span', {}, label), el('input', {
     type: 'text', inputmode: 'decimal', id: `sdMark-${key}`, placeholder: '0:00.0', value: S.marks[key] !== undefined ? clock(S.marks[key]) : '',
     onchange: (event) => {
@@ -683,8 +739,10 @@ function matchedTools(from, to) {
   const warning = outOfPlace(from, to);
   if (warning) parts.push(el('p', { class: 'sd-warn' }, warning));
   if (hand.length) {
+    const other = otherSide(from, to, hand);
     const was = hand.find((p) => Number.isFinite(p.was))?.was;
-    parts.push(el('div', { class: 'sd-acts' }, act(was !== undefined ? `Put back where the sync had it (${clock(was)})` : 'Take this hand sync out', () => putBack(from, to))));
+    parts.push(el('div', { class: 'sd-acts' }, act(was !== undefined ? `Put back where the sync had it (${clock(was)})` : hand.every((p) => p.join) ? 'Take the join out' : 'Take this hand sync out', () => putBack(from, to)),
+    other ? act(`Join to the words ${other.join} instead`, () => steady(() => { change(other.next); setPick(from, to); }), { id: 'sdOther' }) : null));
   }
   return parts;
 }

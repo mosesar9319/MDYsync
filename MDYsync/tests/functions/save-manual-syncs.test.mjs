@@ -132,3 +132,11 @@ test('what does not fit the daf is refused', async (t) => {
   assert.equal((await send({ name: 'zzzzzzzzzzz' })).status, 404);
   assert.deepEqual(state.commits, []);
 });
+
+test('words joined to the ones beside them are published and kept as joined', async (t) => {
+  const state = world(t, { files: published() });
+  const join = { ...HALACHA, start: 10, end: 16, join: 'before' };
+  assert.equal((await send({ placements: [join] })).status, 200);
+  assert.deepEqual(state.files[MANUAL].placements, [join]);
+  assert.deepEqual([state.files[VIDEO].segments[0].w1, state.files[VIDEO].segments[0].start], [5, 10]);
+});
