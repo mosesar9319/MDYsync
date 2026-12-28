@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T20:30:25.051Z",
+  "generatedAt": "2026-12-28T05:15:20.112Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5541,6 +5541,13 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 4349
+        },
+        "regularEn": {
+          "videoId": "esBLbwn1UnA",
+          "label": "Daf Yomi Temurah Daf 08 by R’ Eli Stefansky (unedited)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ]
