@@ -1,35 +1,14 @@
 {
   "type": "youtube",
-  "url": "https://www.youtube.com/watch?v=esBLbwn1UnA",
-  "videoId": "esBLbwn1UnA",
-  "label": "Daf Yomi Temurah Daf 08 by R’ Eli Stefansky (unedited)",
+  "url": "https://www.youtube.com/watch?v=0XYeboy3UUE",
+  "videoId": "0XYeboy3UUE",
+  "label": "Daf Yomi Temurah Daf 8 by R' Eli Stefansky",
   "coveredRefs": [
+    "Temurah 7b",
     "Temurah 8a",
     "Temurah 8b"
   ],
-  "source": "live-auto",
-  "liveBroadcast": true,
-  "liveStatus": "finished",
-  "durationSeconds": 4121,
-  "actualStartTime": "2026-12-28T05:12:17Z",
-  "actualEndTime": "2026-12-28T06:20:59Z",
-  "locked": false,
-  "liveCaptionsDispatchedAt": "2026-12-28T05:15:16.772Z",
-  "lengthCheck": {
-    "seconds": 4121,
-    "firstSeenAt": "2026-12-28T06:25:18.632Z"
-  },
-  "alignmentDispatchedAt": "2026-12-28T06:40:18.586Z",
-  "pendingEdit": {
-    "videoId": "0XYeboy3UUE",
-    "label": "Daf Yomi Temurah Daf 8 by R' Eli Stefansky",
-    "coveredRefs": [
-      "Temurah 7b",
-      "Temurah 8a",
-      "Temurah 8b"
-    ],
-    "published": "2026-12-28T11:01:13+00:00",
-    "firstSeenAt": "2026-12-28T12:01:22.939Z",
-    "dispatchedAt": "2026-12-28T12:01:22.939Z"
-  }
+  "source": "channel-auto",
+  "published": "2026-12-28T11:01:13+00:00",
+  "locked": false
 }
