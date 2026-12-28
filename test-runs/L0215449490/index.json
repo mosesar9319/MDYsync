@@ -23,7 +23,29 @@
         "unmatchedWords": 238,
         "durationSeconds": 3500.95
       }
+    },
+    {
+      "id": "regular-2",
+      "engine": "regular",
+      "number": 2,
+      "name": "Regular #2 · 28 Dec 2026 · placed again from saved transcripts (main): holes answered in a Claude Code session",
+      "notes": "placed again from saved transcripts (main): holes answered in a Claude Code session",
+      "engineVersion": "2b58130",
+      "createdAt": "2026-12-28T17:13:17Z",
+      "file": "regular-2.json",
+      "jobId": "realign-52344869109",
+      "summary": {
+        "segments": 227,
+        "estimatedSegments": 113,
+        "placements": 255,
+        "placedWords": 572,
+        "totalRuns": 423,
+        "totalWords": 779,
+        "matchedWords": 557,
+        "unmatchedWords": 222,
+        "durationSeconds": 3500.95
+      }
     }
   ],
-  "updatedAt": "2026-12-24T16:29:55Z"
+  "updatedAt": "2026-12-28T17:13:17Z"
 }
