@@ -22,7 +22,7 @@ const DRAFT_KEY = 'dafsync.syncDraft.';
 
 const S = {
   shiurim: [], name: null, plain: null, jobId: null, base: null, saved: [], draft: [], undo: [],
-  report: null, view: 'daf', amudim: null, pick: null, choosing: null, marks: {}, media: null, now: null, loading: 0,
+  report: null, view: 'daf', amudim: null, pick: null, choosing: null, fresh: null, marks: {}, media: null, now: null, loading: 0,
 };
 
 // --- Small things -------------------------------------------------------------
@@ -168,7 +168,7 @@ async function openShiur(name) {
     if (!plain) throw new Error('The sync from before the changes by hand is missing, so this shiur cannot be shown.');
     if (turn !== S.loading) return;
     Object.assign(S, {
-      name, plain, jobId: published.jobId ?? null, base: list?.savedAt ?? null, saved: list?.placements || [], undo: [], pick: null, marks: {}, now: null,
+      name, plain, jobId: published.jobId ?? null, base: list?.savedAt ?? null, saved: list?.placements || [], undo: [], pick: null, choosing: null, fresh: null, marks: {}, now: null,
     });
     S.draft = savedDraft() || S.saved;
     const url = new URL(location.href);
@@ -392,18 +392,15 @@ function chooseWords(run) {
   pickRange(run.from, run.to);
 }
 
-// One run in the list, synced from where it stands: the first press is when its
-// words start, the second when they end, and that records them.
+// One run in the list, synced from where it stands.
 function runActs(run) {
-  const begun = pickedIn(run) && S.marks.start !== undefined;
   const words = pickedPart(run) ? ` (${count(S.report.words.slice(S.pick.from, S.pick.to + 1).filter((word) => !word.mark).length, 'word')})` : '';
   return el('div', { class: 'sd-run-acts' },
-    act(begun ? 'Start over' : 'Play the gap', () => { if (begun) steady(() => { S.marks = {}; drawMarks(); }); playSpan(run.gap.from - 2, run.gap.to + 1); }),
-    act((begun ? 'They end now' : 'They start now') + words, () => steady(() => (begun ? mark('end') : startRun(run))), { class: 'button primary small' }),
-    !begun && run.count > 1 ? act(choosing(run) ? 'Select all of them' : 'Select unmatched words', () => steady(() => chooseWords(run))) : null,
-    !begun && choosing(run) ? el('span', { class: 'sd-run-note', role: 'status' }, S.pick.start !== undefined ? 'Now click the last word you want.'
-      : pickedPart(run) ? 'Selected. To choose others, click the first word again.' : 'Click the first word you want, then the last.') : null,
-    begun ? el('span', { class: 'sd-run-note', role: 'status' }, `Started at ${clock(S.marks.start)}. Press “They end now” when the last word is said.`) : null);
+    act('Play the gap', () => playSpan(run.gap.from - 2, run.gap.to + 1)),
+    act(`They start now${words}`, () => steady(() => startRun(run)), { class: 'button primary small' }),
+    run.count > 1 ? act(choosing(run) ? 'Select all of them' : 'Select unmatched words', () => steady(() => chooseWords(run))) : null,
+    choosing(run) ? el('span', { class: 'sd-run-note', role: 'status' }, S.pick.start !== undefined ? 'Now click the last word you want.'
+      : pickedPart(run) ? 'Selected. To choose others, click the first word again.' : 'Click the first word you want, then the last.') : null);
 }
 
 // On a phone the tools for the words are above the list, and grow and shrink
@@ -428,8 +425,7 @@ function startRun(run) {
     return;
   }
   if (!pickedPart(run)) S.pick = { from: run.from, to: run.to };
-  S.marks = {};
-  mark('start');
+  startNow();
 }
 
 function drawMatched(view) {
@@ -456,6 +452,11 @@ function whereabouts(run) {
 // --- Picking words -------------------------------------------------------------------
 
 function pickRange(from, to, start = undefined) {
+  setPick(from, to, start);
+  seekToPick();
+}
+
+function setPick(from, to, start = undefined) {
   S.pick = { from, to, start };
   S.marks = {};
   if (S.choosing !== null && !S.report.unmatched.some(choosing)) S.choosing = null;
@@ -463,7 +464,6 @@ function pickRange(from, to, start = undefined) {
   if (S.view === 'unmatched') drawView();
   for (const node of $('sdDafView').querySelectorAll('tr[data-from]')) node.classList.toggle('is-picked', picked(Number(node.dataset.from)));
   drawEdit();
-  seekToPick();
 }
 
 function seekToPick() {
@@ -567,48 +567,55 @@ function unmatchedTools(from, to, run) {
       el('ul', {}, ...run.heard.slice(0, 40).map((h) => el('li', {}, act(clock(h.start), () => playSpan(h.start - 1, h.end + 1), { class: 'sd-jump' }), ' ', el('bdi', {}, h.text))))));
   }
 
-  const field = (label, key, set) => el('div', { class: 'sd-mark' }, el('label', {}, el('span', {}, label), el('input', {
+  parts.push(el('div', { class: 'sd-acts' }, act('They start now (S)', startNow, { class: 'button primary small', id: 'sdStart' })));
+  const field = (label, key) => el('label', {}, el('span', {}, label), el('input', {
     type: 'text', inputmode: 'decimal', id: `sdMark-${key}`, placeholder: '0:00.0', value: S.marks[key] !== undefined ? clock(S.marks[key]) : '',
-    onchange: (event) => { const t = readClock(event.target.value); if (t === null) toast('Write a time like 15:21.5', true); else S.marks[key] = t; drawEdit(); },
-  })), act(set, () => mark(key), { class: 'button primary small' }),
-  ...[-0.1, 0.1].map((d) => act(`${d > 0 ? '+' : '−'}0.1`, () => { S.marks[key] = Math.max(0, (S.marks[key] ?? 0) + d); drawEdit(); }, { disabled: S.marks[key] === undefined })));
-  parts.push(el('p', { class: 'sd-hint' }, 'While it plays, press “Start now” at the first word and “End now” at the last. That records them.'));
-  parts.push(el('div', { class: 'sd-marks' }, field('They start at', 'start', 'Start now (S)'), field('They end at', 'end', 'End now (E)')));
-  const ready = start !== undefined && end !== undefined && end > start;
-  if (start !== undefined && end !== undefined && end <= start) parts.push(el('p', { class: 'sd-warn' }, 'The end must come after the start.'));
+    onchange: (event) => {
+      const text = event.target.value.trim();
+      const time = text ? readClock(text) : undefined;
+      if (time === null) toast('Write a time like 15:21.5', true); else S.marks[key] = time;
+      drawEdit();
+    },
+  }));
+  const wrong = start !== undefined && end !== undefined && end <= start;
+  parts.push(el('div', { class: 'sd-marks' }, el('p', { class: 'sd-hint' }, 'Or write the time they start. The end may stay empty.'),
+    el('div', { class: 'sd-mark' }, field('Start', 'start'), field('End', 'end'),
+      act(`Sync ${count(n, 'word')} (Enter)`, place, { id: 'sdPlace', disabled: start === undefined || wrong }))));
+  if (wrong) parts.push(el('p', { class: 'sd-warn' }, 'The end must come after the start.'));
   else if (start !== undefined && (start < run.gap.from - 1 || start > run.gap.to + 1)) parts.push(el('p', { class: 'sd-warn' }, `That start is outside the likely gap (${gapLabel(run)}). It is allowed, if that is where the words are said.`));
-  parts.push(el('div', { class: 'sd-acts' },
-    act('Hear it', () => playSpan(start - 1, end + 0.5), { disabled: !ready }),
-    act(`Sync ${count(n, 'word')} (Enter)`, place, { class: 'button primary small', id: 'sdPlace', disabled: !ready })));
   return parts;
 }
 
-// The words to sync changed, or their marks did: the tools beside the recording
-// show them, and so does the list.
-function drawMarks() {
-  drawEdit();
-  if (S.view === 'unmatched') drawView();
+const mediaTime = () => {
+  if (!S.media) { toast('The recording is still loading.'); return null; }
+  return Math.round(S.media.time() * 100) / 100;
+};
+
+// The picked words start at this moment: that syncs unmatched ones, and moves
+// matched ones there.
+function startNow() {
+  const time = S.pick ? mediaTime() : null;
+  if (time === null) return;
+  if (kindOf(S.pick.from, S.pick.to) === 'matched') { nudge(time - firstTime(S.pick.from, S.pick.to)); return; }
+  S.marks = { start: time };
+  place();
 }
 
-function mark(key) {
-  if (!S.pick) return;
-  if (!S.media) { toast('The recording is still loading.'); return; }
-  if (kindOf(S.pick.from, S.pick.to) === 'matched') { if (key === 'start') nudge(S.media.time() - firstTime(S.pick.from, S.pick.to)); return; }
-  const time = Math.round(S.media.time() * 100) / 100;
-  if (key === 'end' && S.marks.start !== undefined) {
-    if (time <= S.marks.start) { toast(`The words start at ${clock(S.marks.start)}. The end must come after that.`, true); return; }
-    S.marks.end = time;
-    place();
-    return;
-  }
-  S.marks[key] = time;
-  drawMarks();
+// Where words end when only their start is given: read at the pace of the
+// published caption syncs (their median), and over when the next words start.
+const SECONDS_PER_WORD = 0.5;
+function likelyEnd(from, to, start) {
+  const words = S.report.words.slice(from, to + 1).filter((word) => !word.mark).length;
+  const next = S.report.phrases.filter((p) => p.status !== 'unmatched' && !p.offOrder && p.start > start + 0.3).map((p) => p.start);
+  return Math.min(start + Math.max(1, words * SECONDS_PER_WORD), ...next, Math.max(start + 0.3, S.report.duration));
 }
 
 function place() {
-  const { start, end } = S.marks;
-  if (!S.pick || !(end > start) || kindOf(S.pick.from, S.pick.to) === 'matched') return;
+  const { start } = S.marks;
+  if (!S.pick || start === undefined || kindOf(S.pick.from, S.pick.to) === 'matched') return;
   const { from, to } = S.pick;
+  const end = S.marks.end ?? likelyEnd(from, to, start);
+  if (end <= start) return;
   // Words of the pick that were already matched keep their own times.
   const added = [];
   const spare = [];
@@ -619,13 +626,31 @@ function place() {
     const share = (i) => start + ((end - start) * (i - from)) / (to - from + 1);
     added.push(...placementsFor(S.report.words, first, spare[k], share(first), share(spare[k] + 1)));
   }
-  S.marks = {};
-  stopAt = null;
-  S.media?.pause();
   change(mergePlacements(S.draft, added));
-  // They stay picked, to be heard and moved; the next ones are a press away.
-  pickRange(from, to);
+  // They stay picked, to be heard and moved, and the recording plays on: the
+  // end can still be marked, and the next words may follow at once.
+  setPick(from, to);
+  S.fresh = spare.length === to - from + 1 ? `${from}-${to}` : null;
   toast(`Synced ${count(S.report.words.slice(from, to + 1).filter((word) => !word.mark).length, 'word')} at ${clock(start)}. Press Publish when you are done.`);
+}
+
+// The picked words end at this moment. Nothing needs it: it is for words said
+// slower or faster than likelyEnd takes them to be.
+function endNow() {
+  const time = S.pick ? mediaTime() : null;
+  if (time === null) return;
+  const { from, to } = S.pick;
+  if (kindOf(from, to) !== 'matched') { toast('First press “They start now” at the first word.'); return; }
+  const phrases = S.report.phrases.filter((p) => p.to >= from && p.from <= to);
+  // Words just synced together, over two paragraphs: the time is shared anew.
+  const together = S.fresh === `${from}-${to}`;
+  const last = phrases[phrases.length - 1];
+  const start = together ? phrases[0].start : last.start;
+  if (time <= start) { toast(`The words start at ${clock(start)}. The end must come after that.`, true); return; }
+  let ended;
+  if (together) ended = placementsFor(S.report.words, from, to, start, time);
+  else { ended = movedPlacements(S.report, last.from, last.to, 0); ended[ended.length - 1].end = time; }
+  change(mergePlacements(S.draft, ended));
 }
 
 const nextRun = () => {
@@ -649,7 +674,8 @@ function matchedTools(from, to) {
   parts.push(el('p', { class: 'sd-verdict' }, el('strong', {}, `Said at ${clock(first.start)}, until ${clock(Math.max(first.end, last.end))}.`), ` ${sourceLabel(first.source, S.plain.generator)}.`));
   const times = [...new Set(phrases.flatMap((p) => words[p.from].times || []))].filter((t) => Math.abs(t - first.start) > 5);
   if (times.length) parts.push(el('p', { class: 'sd-hint' }, 'Also matched at ', ...times.slice(0, 8).flatMap((t) => [act(clock(t), () => playSpan(t - 1, t + 5), { class: 'sd-jump' }), ' '])));
-  parts.push(el('div', { class: 'sd-acts' }, act('Hear it', hear, { class: 'button primary small', id: 'sdHear' }), act('Starts now (S)', () => mark('start')),
+  parts.push(el('div', { class: 'sd-acts' }, act('Hear it', hear, { class: 'button primary small', id: 'sdHear' }), act('Starts now (S)', startNow),
+    act('Ends now (E)', endNow, { id: 'sdEnd' }),
     nextRun() ? act('Next unmatched words (N)', goToNext, { id: 'sdNext' }) : null));
   parts.push(el('div', { class: 'sd-nudge', role: 'group', 'aria-label': 'Move these words, in seconds' },
     el('span', {}, 'Move earlier (−) or later (+), in seconds'), ...NUDGES.map((d) => act(`${d > 0 ? '+' : '−'}${Math.abs(d)}`, () => nudge(d), { 'aria-label': `${Math.abs(d)} ${Math.abs(d) === 1 ? 'second' : 'seconds'} ${d > 0 ? 'later' : 'earlier'}` }))));
@@ -928,7 +954,7 @@ function wire() {
     const onButton = Boolean(event.target.closest?.('button, a, summary'));
     const keys = {
       ' ': onButton ? null : playPause,
-      s: () => mark('start'), S: () => mark('start'), e: () => mark('end'), E: () => mark('end'), n: goToNext, N: goToNext,
+      s: startNow, S: startNow, e: endNow, E: endNow, n: goToNext, N: goToNext,
       Enter: onButton ? null : place,
       ArrowLeft: () => S.media?.seek(Math.max(0, S.media.time() - 2)), ArrowRight: () => S.media?.seek(S.media.time() + 2),
     };

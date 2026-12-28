@@ -90,8 +90,6 @@ test.describe('The sync dashboard', () => {
     await expect(page.locator('#sdEdit')).toContainText('Most likely between 0:16 and 0:40');
     await page.evaluate(() => window.testVideo.set(20));
     await page.keyboard.press('s');
-    await page.evaluate(() => window.testVideo.set(23));
-    await page.keyboard.press('e');
     await expect(phrase(page, 1)).toHaveClass(/is-manual/);
     await expect(phrase(page, 1).locator('.sd-time')).toHaveText('0:20.0');
     await expect(page.locator('#sdPending')).toHaveText('1 change not published. Viewers do not see it yet.');
@@ -106,11 +104,11 @@ test.describe('The sync dashboard', () => {
     await expect(page.locator('#toast')).toContainText('Published');
     expect(sent).toHaveLength(1);
     expect(sent[0].authorization).toBe(`Bearer test-token-${USERS.admin.id}`);
-    expect(sent[0].body).toMatchObject({ name: NAME, jobId: 'job-1', base: null, placements: [{ ref: 'Temurah 9a:1', w0: 3, w1: 5, start: 20, end: 23 }] });
+    expect(sent[0].body).toMatchObject({ name: NAME, jobId: 'job-1', base: null, placements: [{ ref: 'Temurah 9a:1', w0: 3, w1: 5, start: 20, end: 21.5 }] });
     await expect(page.locator('#sdPublishBar')).toBeHidden();
   });
 
-  test('the list of unmatched words records their start and end where they stand', async ({ page }) => {
+  test('the list of unmatched words records them from their start alone, and an end can be added', async ({ page }) => {
     await open(page);
     await ready(page);
     await page.click('[data-view=unmatched]');
@@ -121,22 +119,22 @@ test.describe('The sync dashboard', () => {
     await expect(page.locator('#sdPublishBar')).toBeHidden();
 
     await page.evaluate(() => window.testVideo.set(20));
-    const top = () => run.evaluate((li) => Math.round(li.getBoundingClientRect().top));
+    const top = () => page.locator('.sd-runs li').last().evaluate((li) => Math.round(li.getBoundingClientRect().top));
     await run.evaluate((li) => li.scrollIntoView({ block: 'center', behavior: 'instant' }));
     const before = await top();
     await run.getByRole('button', { name: 'They start now' }).click();
-    await expect(run).toContainText('Started at 0:20.0');
-    expect(Math.abs(await top() - before), 'the run stays under the finger').toBeLessThan(5);
-    // Ending before the start records nothing.
-    await page.evaluate(() => window.testVideo.set(19));
-    await run.getByRole('button', { name: 'They end now' }).click();
-    await expect(page.locator('#toast')).toContainText('The end must come after that');
-    await page.evaluate(() => window.testVideo.set(23));
-    await run.getByRole('button', { name: 'They end now' }).click();
-
     await expect(page.locator('#toast')).toContainText('Synced 3 words at 0:20.0');
     await expect(page.locator('#sdPending')).toContainText('1 change not published');
     await expect(page.locator('.sd-runs li')).toHaveCount(1);
+    expect(Math.abs(await top() - before), 'the next run stays where it is on the screen').toBeLessThan(5);
+    await expect(page.locator('#sdEdit')).toContainText('Said at 0:20.0, until 0:21.5. Synced by hand.');
+
+    // An end before the start changes nothing; after it, it is the end.
+    await page.evaluate(() => window.testVideo.set(19));
+    await page.click('#sdEnd');
+    await expect(page.locator('#toast')).toContainText('The end must come after that');
+    await page.evaluate(() => window.testVideo.set(23));
+    await page.click('#sdEnd');
     await expect(page.locator('#sdEdit')).toContainText('Said at 0:20.0, until 0:23.0. Synced by hand.');
     await page.click('#sdNext');
     await expect(page.locator('#sdEdit')).toContainText('Most likely between 0:56 and 1:40');
@@ -154,14 +152,11 @@ test.describe('The sync dashboard', () => {
     await expect(run).toContainText('Now click the last word you want.');
     await run.locator('.sd-word').nth(1).click();
     await run.getByRole('button', { name: 'They start now (2 words)' }).click();
-    await expect(run).toContainText('Started at 0:20.0');
-    await page.evaluate(() => window.testVideo.set(22));
-    await run.getByRole('button', { name: 'They end now (2 words)' }).click();
     await expect(page.locator('#toast')).toContainText('Synced 2 words at 0:20.0');
-    await expect(run).toContainText('0:22 to 0:40 1 word on 9a');
+    await expect(run).toContainText('0:21 to 0:40 1 word on 9a');
     await page.click('#sdPublish');
     await expect.poll(() => sent.length).toBe(1);
-    expect(sent[0].body.placements).toMatchObject([{ w0: 3, w1: 4, start: 20, end: 22 }]);
+    expect(sent[0].body.placements).toMatchObject([{ w0: 3, w1: 4, start: 20, end: 21 }]);
   });
 
   test('plays MDY\'s own video when it is the recording that was synced', async ({ page }) => {
@@ -179,7 +174,7 @@ test.describe('The sync dashboard', () => {
     await expect(page.locator('.sd-from')).toContainText('From YouTube');
   });
 
-  test('a start and an end typed in are recorded by Enter', async ({ page }) => {
+  test('a start typed in is recorded by Enter, with an end or without', async ({ page }) => {
     await open(page);
     await ready(page);
     await pick(page, 1);
@@ -189,6 +184,14 @@ test.describe('The sync dashboard', () => {
     await page.locator('#sdMark-end').blur();
     await page.keyboard.press('Enter');
     await expect(phrase(page, 1).locator('.sd-time')).toHaveText('0:21.0');
+    await expect(page.locator('#sdEdit')).toContainText('until 0:24.5');
+
+    await pick(page, 4);
+    await page.fill('#sdMark-start', '1:39.8');
+    await page.locator('#sdMark-start').blur();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#sdEdit')).toContainText('Said at 1:39.8, until');
+    await expect(page.locator('#sdPending')).toContainText('2 changes');
   });
 
   test('nudges matched words later and earlier, and puts them back', async ({ page }) => {
