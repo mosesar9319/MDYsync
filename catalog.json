@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T19:00:31.009Z",
+  "generatedAt": "2026-12-28T19:01:34.194Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5551,6 +5551,12 @@
           "label": "חזרה - תמורה דף ח | \"רק הדף\" עם ר' אלי סטפנסקי",
           "amud": "a",
           "published": "2026-12-28T12:07:33+00:00"
+        },
+        "chazarahEn": {
+          "videoId": "ORcgUyasacU",
+          "label": "CHAZARAH - Temurah Daf 8 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-28T18:16:45+00:00"
         }
       },
       {
