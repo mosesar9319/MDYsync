@@ -1,0 +1,39 @@
+name: Speech model trial (temporary)
+# Temporary, on one branch only: free speech models on three short clips. No secrets, publishes nothing to the site.
+on:
+  push:
+    branches: [claude/project-thread-jn6dx4]
+    paths: ['.stt-trial/clips.json']
+permissions:
+  contents: write
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        engine: [ivritturbo-hot, ivritturbo, ivritlarge-hot, stockturbo-hot, torah, daf]
+        vid: [L0216673506, L0214543471, L0215624824]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r MDYsync/tools/caption-sync/requirements-voice.txt huggingface_hub
+      - if: matrix.engine == 'daf'
+        run: git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp && cmake -S whisper.cpp -B whisper.cpp/build -DCMAKE_BUILD_TYPE=Release > /dev/null && cmake --build whisper.cpp/build -j4 --target whisper-cli > /dev/null
+      - run: python -W ignore .stt-trial/trial.py ${{ matrix.engine }} ${{ matrix.vid }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'o-${{ matrix.engine }}-${{ matrix.vid }}', path: out }
+  keep:
+    needs: listen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: .stt-trial/out, merge-multiple: true }
+      - run: |
+          git config user.name dafsync-bot && git config user.email dafsync-bot@users.noreply.github.com
+          git add .stt-trial/out && git commit -qm "Speech model trial: transcripts" && git push -q
