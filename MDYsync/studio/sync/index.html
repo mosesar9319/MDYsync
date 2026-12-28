@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DafSync">
+  <script src="/pwa.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76E94HBP3Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76E94HBP3Y');
+  </script>
+  <meta name="description" content="How each shiur is lined up with the daf, word by word." />
+  <title>DafSync Studio — Shiur syncs</title>
+  <link rel="canonical" href="https://dafsync.com/studio/sync/">
+  <meta property="og:url" content="https://dafsync.com/studio/sync/">
+  <meta name="robots" content="noindex">
+  <script>
+    // Same dependency-free failure banner every other page carries, inline and
+    // ahead of every other <script> so it still works when a stylesheet or
+    // another script is the thing that failed. See chaburah/index.html.
+    (function () {
+      var shown = false;
+      function showBanner(message) {
+        if (shown) return;
+        shown = true;
+        var bar = document.createElement('div');
+        bar.textContent = 'Something on this page failed to load: ' + message + ' -- try reloading the page.';
+        bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#7c1d1d;color:#fff;'
+          + 'font:14px/1.4 -apple-system,system-ui,sans-serif;padding:10px 40px 10px 14px;text-align:left;';
+        var close = document.createElement('button');
+        close.textContent = '×';
+        close.setAttribute('aria-label', 'Dismiss');
+        close.style.cssText = 'position:absolute;right:8px;top:6px;background:transparent;border:0;color:#fff;'
+          + 'font-size:20px;line-height:1;cursor:pointer;padding:4px 8px;';
+        close.onclick = function () { bar.remove(); };
+        bar.appendChild(close);
+        document.body ? document.body.prepend(bar) : document.addEventListener('DOMContentLoaded', function () { document.body.prepend(bar); });
+      }
+      window.addEventListener('error', function (event) {
+        if (event.target && event.target.tagName !== 'SCRIPT') return;
+        var src = event.target && event.target.src;
+        // Google Analytics is blocked by most ad blockers, and nothing on the
+        // page depends on it, so the reader has nothing to fix by reloading.
+        if (/^https:\/\/www\.googletagmanager\.com\//.test(src)) return;
+        var message = event.message || src || 'unknown error';
+        showBanner(String(message));
+      }, true);
+      window.addEventListener('unhandledrejection', function (event) {
+        showBanner(String(event.reason && event.reason.message || event.reason || 'unknown error'));
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/watch-theme.css?v=2" />
+  <link rel="stylesheet" href="./sync.css?v=1" />
+</head>
+<body data-page="sync" class="studio-locked">
+  <div class="studio-gate" id="studioGate">
+    <div class="studio-gate-card">
+      <h2>Admin sign-in required</h2>
+      <p>This is the DafSync backend. Sign in with an admin account to continue.</p>
+      <div class="studio-gate-actions">
+        <button class="button primary" id="studioGateSignInButton" type="button">Sign in</button>
+        <a class="button ghost" href="/">Back to the library</a>
+      </div>
+    </div>
+  </div>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="DafSync home"><span class="brand-mark"><img src="/assets/dafsync-lockup.png" alt="" /></span></a>
+    <nav class="desktop-navigation" aria-label="Primary navigation"></nav>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="mobile-brand"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/dafsync-mark.png" alt="" /></span><span class="brand-name" translate="no">DafSync</span></a></div>
+      <div class="top-actions">
+        <a class="button secondary small" href="/studio/">Back to the studio</a>
+        <div class="auth-widget" id="authWidget">
+          <button class="button secondary small" id="signInButton" type="button">Sign in</button>
+          <div class="account-menu" id="accountMenu" hidden>
+            <button class="button secondary small account-trigger" id="accountMenuButton" type="button">
+              <span id="accountEmailLabel">Account</span>
+              <span class="admin-badge admin-only" id="adminBadge">Admin</span>
+            </button>
+            <div class="account-dropdown" id="accountDropdown" hidden>
+              <a class="account-dropdown-item admin-only" id="studioLink" href="/studio/">Open studio</a>
+              <button class="account-dropdown-item" id="signOutButton" type="button">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- The sync dashboard (sync.js). Hidden from anyone but an admin, as the
+         studio is; save-manual-syncs.mjs is what checks who publishes. -->
+    <main class="sd" id="sync">
+      <header class="sd-head">
+        <h1>Shiur syncs</h1>
+        <p>Every word of the daf, and when it is said in the shiur.</p>
+      </header>
+
+      <form class="sd-pick" id="sdPick">
+        <label><span>Masechta</span><select id="sdMasechta"></select></label>
+        <label><span>Daf</span><select id="sdDaf"></select></label>
+        <label class="sd-pick-shiur"><span>Shiur</span><select id="sdShiur"></select></label>
+        <label class="sd-pick-link"><span>Or a YouTube link</span><input id="sdLink" type="text" inputmode="url" placeholder="Paste a link and press Enter" autocomplete="off" spellcheck="false" /></label>
+      </form>
+
+      <p class="sd-status" id="sdStatus" role="status" aria-live="polite">Loading the list of shiurim…</p>
+
+      <div id="sdBoard" hidden>
+        <section class="sd-summary" aria-label="This sync">
+          <div class="sd-title">
+            <h2 id="sdTitle"></h2>
+            <a id="sdOpen" href="/" target="_blank" rel="noopener">Open in the player</a>
+          </div>
+          <dl class="sd-figures" id="sdFigures"></dl>
+          <p class="sd-facts" id="sdFacts"></p>
+          <details class="sd-history" id="sdHistory"><summary>When it was synced</summary><ol id="sdChanges"></ol></details>
+        </section>
+
+        <div class="sd-strip-wrap">
+          <div class="sd-strip" id="sdStrip" role="slider" tabindex="0" aria-label="The whole shiur" aria-valuemin="0">
+            <div class="sd-strip-marks" id="sdMarks"></div>
+            <div class="sd-strip-gap" id="sdStripGap" hidden></div>
+            <div class="sd-strip-now" id="sdStripNow"></div>
+          </div>
+          <p class="sd-key"><span class="is-matched">Matched</span><span class="is-manual">Synced by hand</span><span class="is-gap">The gap for the words you picked</span><span class="sd-key-blank">Blank: nothing on the daf is matched there</span></p>
+        </div>
+
+        <div class="sd-work">
+          <div class="sd-side">
+            <div class="sd-media" id="sdMedia"></div>
+            <div class="sd-transport">
+              <button type="button" class="button secondary small" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+              <button type="button" class="button primary small" id="sdPlay">Play</button>
+              <button type="button" class="button secondary small" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+              <output id="sdNow" class="sd-clock">0:00.0</output>
+              <label><span class="sd-hide">Speed</span><select id="sdSpeed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+            </div>
+            <section class="sd-edit" id="sdEdit" aria-label="The words picked"></section>
+          </div>
+
+          <div class="sd-main">
+            <div class="sd-bar">
+              <div class="sd-seg" id="sdViews" role="group" aria-label="What is shown">
+                <button type="button" data-view="daf" aria-pressed="true">Daf</button>
+                <button type="button" data-view="unmatched" aria-pressed="false">Not matched</button>
+                <button type="button" data-view="matched" aria-pressed="false">Matched</button>
+              </div>
+              <div class="sd-seg" id="sdAmudim" role="group" aria-label="Amud"></div>
+              <label class="sd-follow"><input type="checkbox" id="sdFollow" /> Follow the shiur</label>
+            </div>
+            <div class="sd-daf" id="sdDafView"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="sd-publish" id="sdPublishBar" hidden>
+    <span id="sdPending"></span>
+    <button type="button" class="button ghost small" id="sdUndo">Undo last change</button>
+    <button type="button" class="button secondary small" id="sdDiscard">Discard all</button>
+    <button type="button" class="button primary small" id="sdPublish">Publish</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="authDialog">
+    <button class="dialog-close" id="closeAuthDialog" aria-label="Close">×</button>
+    <div class="eyebrow" id="authDialogEyebrow">Account</div>
+    <h2 id="authDialogTitle">Sign in</h2>
+    <p class="dialog-note" id="authDialogNote">Sign in with an admin account.</p>
+    <button class="button secondary google-auth-button" id="googleAuthButton" type="button">
+      <svg viewBox="0 0 18 18" aria-hidden="true" width="18" height="18">
+        <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.13-.84 2.09-1.79 2.73v2.27h2.9c1.7-1.56 2.68-3.87 2.68-6.64z"/>
+        <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.17l-2.9-2.27c-.8.54-1.83.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.96v2.34C2.44 15.98 5.48 18 9 18z"/>
+        <path fill="#FBBC05" d="M3.95 10.7c-.18-.54-.28-1.11-.28-1.7s.1-1.16.28-1.7V4.96H.96A8.996 8.996 0 0 0 0 9c0 1.45.35 2.83.96 4.04l2.99-2.34z"/>
+        <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l2.99 2.34C4.66 5.17 6.65 3.58 9 3.58z"/>
+      </svg>
+      Continue with Google
+    </button>
+    <div class="auth-divider"><span>or</span></div>
+    <form class="auth-form" id="authForm">
+      <label class="sync-field">
+        <span>Email</span>
+        <input id="authEmail" type="email" autocomplete="email" required />
+      </label>
+      <label class="sync-field">
+        <span>Password</span>
+        <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" />
+      </label>
+      <p class="auth-error" id="authError" hidden></p>
+      <div class="auth-form-actions">
+        <button class="button primary" id="authSubmitButton" type="submit">Sign in</button>
+        <button class="button ghost small" id="authSwitchModeButton" type="button">Need an account? Sign up</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- auth.js needs the sign-in library before it; sync.js is a module and so
+       runs after both. -->
+  <script src="/vendor/supabase-js.min.js"></script>
+  <script src="/auth.js"></script>
+  <script src="/nav.js" defer></script>
+  <script type="module" src="./sync.js?v=1"></script>
+</body>
+</html>

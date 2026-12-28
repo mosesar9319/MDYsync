@@ -423,8 +423,12 @@ jobs:
               --job-id "$JOB_ID"
           fi
 
+          # What was synced by hand on this shiur (studio/sync/) goes back into the new sync.
+          node MDYsync/tools/apply-manual-syncs.mjs --results /tmp/results-checkout
+
           cd /tmp/results-checkout
           git add by-ref by-video
+          if [ -d manual-plain ]; then git add manual-plain; fi
           [ -d test-runs ] && git add test-runs
           git commit -m "Add voice-recognition result for job ${JOB_ID}"
           for attempt in 1 2 3 4 5; do

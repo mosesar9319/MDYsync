@@ -59,9 +59,14 @@ script needs nothing installed.
 
 ```bash
 git fetch origin results && git worktree add --detach $W/results origin/results
+node MDYsync/tools/apply-manual-syncs.mjs --results $W/results --undo
 cd MDYsync/tools/caption-sync
 python3 caption_patch.py list --results $W/results
 ```
+
+The `--undo` line takes out words synced by hand on the sync dashboard, in your
+checkout only, so the phrases are numbered as the workflow numbers them. The workflow
+puts those words back.
 
 ## 3. Write the questions
 

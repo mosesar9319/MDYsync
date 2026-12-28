@@ -54,11 +54,16 @@ jobs:
           git config user.email "dafsync-bot@users.noreply.github.com"
           git fetch origin results
           git worktree add --detach /tmp/results-checkout origin/results
+          # What was synced by hand (studio/sync/) is no part of the engine's path:
+          # taken out here, put back after.
+          node MDYsync/tools/apply-manual-syncs.mjs --results /tmp/results-checkout --undo
           cd MDYsync/tools/caption-sync
           python3 straighten_alignment.py --results /tmp/results-checkout \
             ${VIDEO_ID:+--video-id "$VIDEO_ID"} --cache-dir /tmp/straighten-cache
+          node ../apply-manual-syncs.mjs --results /tmp/results-checkout
           cd /tmp/results-checkout
           git add by-ref by-video test-runs
+          if [ -d manual-plain ]; then git add manual-plain; fi
           if git diff --cached --quiet; then
             echo "Every voice sync is straight already."
             exit 0
