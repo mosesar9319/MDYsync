@@ -1,0 +1,115 @@
+{
+  "schema": "dafsync-manual-syncs-v1",
+  "name": "Voice-Bornstein-L0216673506",
+  "videoId": "L0216673506",
+  "savedAt": "2026-12-29T15:03:58.147Z",
+  "placements": [
+    {
+      "ref": "Temurah 7a:2",
+      "w0": 22,
+      "w1": 23,
+      "start": 1175.1,
+      "end": 1175.4,
+      "text": "וְגוֹ׳״ —",
+      "join": "before"
+    },
+    {
+      "ref": "Temurah 7a:7",
+      "w0": 16,
+      "w1": 17,
+      "start": 1391.3,
+      "end": 1391.6,
+      "text": "מַפְּקִינַן [לֵיהּ]",
+      "join": "after"
+    },
+    {
+      "ref": "Temurah 7a:8",
+      "w0": 16,
+      "w1": 16,
+      "start": 1399.56,
+      "end": 1399.86,
+      "text": "לֵיהּ?",
+      "join": "before"
+    },
+    {
+      "ref": "Temurah 7a:11",
+      "w0": 14,
+      "w1": 14,
+      "start": 2324.32,
+      "end": 2324.62,
+      "text": "נִינְהוּ.",
+      "join": "before"
+    },
+    {
+      "ref": "Temurah 7a:13",
+      "w0": 29,
+      "w1": 30,
+      "start": 2406.58,
+      "end": 2406.88,
+      "text": "דְּאִיכָּא נָמֵי",
+      "join": "after"
+    },
+    {
+      "ref": "Temurah 7b:1",
+      "w0": 10,
+      "w1": 10,
+      "start": 2654.56,
+      "end": 2654.86,
+      "text": "אֶלָּא",
+      "join": "before"
+    },
+    {
+      "ref": "Temurah 7b:1",
+      "w0": 4,
+      "w1": 7,
+      "start": 2701,
+      "end": 2703,
+      "text": "זֶה קׇדְשֵׁי בֶּדֶק הַבַּיִת,"
+    },
+    {
+      "ref": "Temurah 7b:1",
+      "w0": 8,
+      "w1": 9,
+      "start": 2702.47,
+      "end": 2702.77,
+      "text": "וְאֵין לִי",
+      "was": 2654.56
+    },
+    {
+      "ref": "Temurah 7b:1",
+      "w0": 11,
+      "w1": 11,
+      "start": 2707.93,
+      "end": 2708.23,
+      "text": "נְדָבָה,",
+      "was": 2660.02
+    },
+    {
+      "ref": "Temurah 7b:3",
+      "w0": 24,
+      "w1": 24,
+      "start": 2781.14,
+      "end": 2781.44,
+      "text": "אֲבָל",
+      "join": "after"
+    },
+    {
+      "ref": "Temurah 7b:4",
+      "w0": 4,
+      "w1": 4,
+      "start": 2793.64,
+      "end": 2793.94,
+      "text": "לְכִדְתַנְיָא:",
+      "join": "before"
+    },
+    {
+      "ref": "Temurah 7b:4",
+      "w0": 17,
+      "w1": 18,
+      "start": 2813.74,
+      "end": 2814.04,
+      "text": "לְבֶדֶק הַבַּיִת.",
+      "join": "before"
+    }
+  ]
+}
