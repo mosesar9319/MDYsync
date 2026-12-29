@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:30:26.383Z",
+  "generatedAt": "2026-12-29T22:01:29.626Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5570,6 +5570,12 @@
           "label": "Daf Yomi Temurah Daf 9 by R' Eli Stefansky",
           "amud": "a",
           "published": "2026-12-29T11:59:45+00:00"
+        },
+        "chazarahEn": {
+          "videoId": "klqSoCLPu1k",
+          "label": "CHAZARAH - Temurah Daf 9 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a",
+          "published": "2026-12-29T21:31:35+00:00"
         }
       },
       {
