@@ -1,5 +1,5 @@
 // POST /api/save-manual-syncs
-//   { name, jobId, base, placements: [{ ref, w0, w1, start, end, text, was? }] }
+//   { name, jobId, base, placements: [{ ref, w0, w1, start, end, text, was?, join? }] }
 // Publishes what an admin synced by hand on the sync dashboard (studio/sync/).
 //
 // `placements` is everything synced by hand on that shiur, not only what is new,
@@ -21,7 +21,7 @@
 // is_admin with that same token.
 
 import { ALLOWED_ORIGINS, OWNER, REPO } from '../../shared/dafsync-config.mjs';
-import { MANUAL_SCHEMA, SYNC_NAME, applyPlacements, dafCopies, pathsOf, placementProblem, sameSync } from '../../sync-report.mjs';
+import { MANUAL_SCHEMA, SYNC_NAME, applyPlacements, dafCopies, pathsOf, sameSync } from '../../sync-report.mjs';
 
 // Both are public: auth.js sends them to every browser.
 const SUPABASE_URL = 'https://cyexvsymuivvvhvpeber.supabase.co';
@@ -84,15 +84,13 @@ async function publish(repo, { name, jobId, base, placements }) {
 
   const plain = published.manualSync ? kept : published;
   if (!plain) return refuse(500, 'The sync from before the first change by hand was not kept, so this cannot be published.');
-  const wrong = placements.map((placement) => ({ placement, why: placementProblem(plain, placement) })).filter((entry) => entry.why);
-  if (wrong.length) return refuse(400, `${wrong[0].placement?.ref || 'A change'}: ${wrong[0].why}`, { refused: wrong });
-
   const savedAt = new Date().toISOString();
-  const { alignment } = applyPlacements(plain, placements, savedAt);
+  const { alignment, refused } = applyPlacements(plain, placements, savedAt);
+  if (refused.length) return refuse(400, `${refused[0].placement?.ref || 'A change'}: ${refused[0].why}`, { refused });
   const copies = await Promise.all(dafCopies(name, published).map(async (path) => ({ path, there: await repo.file(path, head) })));
   const list = {
     schema: MANUAL_SCHEMA, name, videoId: plain.videoId, savedAt,
-    placements: placements.map(({ ref, w0, w1, start, end, text, was }) => ({ ref, w0, w1, start, end, text, ...(Number.isFinite(was) ? { was } : {}) })),
+    placements: placements.map(({ ref, w0, w1, start, end, text, was, join }) => ({ ref, w0, w1, start, end, text, ...(Number.isFinite(was) ? { was } : {}), ...(join ? { join } : {}) })),
   };
   const files = [
     [paths.manual, list],

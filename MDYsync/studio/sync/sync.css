@@ -11,6 +11,7 @@
   padding: 4px 0 48px 24px; color: var(--text); font-size: 15px;
 }
 body.sd-has-bar .sd { padding-bottom: 120px; }
+body[data-page="sync"] { overflow-anchor: none; } /* steady() in sync.js does this */
 .sd button, .sd select, .sd input { font: inherit; color: inherit; }
 .sd [hidden], .sd-publish[hidden] { display: none !important; }
 .sd-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -70,9 +71,10 @@ body[data-page="sync"] .top-actions { margin-inline-start: auto; }
 .sd-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
 body.sd-has-bar .sd-side { max-height: calc(100vh - 92px); }
 .sd-video { position: relative; aspect-ratio: 16 / 9; background: #0d1a2a; }
-.sd-video iframe, .sd-video > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sd-video iframe, .sd-video video, .sd-video > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .sd-media audio { display: block; width: calc(100% - 32px); margin: 16px 16px 4px; }
 .sd-media p { margin: 16px; color: var(--muted); }
+.sd-media .sd-from { margin: 8px 16px 0; font-size: 13px; }
 .sd-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
 .sd-transport select { min-height: 36px; padding: 0 6px; }
 .sd-clock { min-width: 74px; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-start: auto; text-align: end; }
@@ -125,14 +127,20 @@ body.sd-has-bar .sd-side { max-height: calc(100vh - 92px); }
 .sd-phrase.is-now { background: #f4d68f; }
 .sd-word.is-picked { background: var(--text); color: #fff; border-radius: 4px; box-shadow: 0 0 0 2px var(--text); }
 
+.sd-join-all { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 14px; }
+.sd-join-all span { color: var(--muted); }
 .sd-runs { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .sd-runs li { padding: 12px 18px 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
 .sd-runs li.is-picked { border-color: var(--sd-missing); box-shadow: 0 0 0 1px var(--sd-missing); }
-.sd-runs .sd-word.is-picked, .sd-table .sd-word.is-picked { background: none; color: inherit; box-shadow: none; }
+.sd-runs li:not(.is-part) .sd-word.is-picked, .sd-table .sd-word.is-picked { background: none; color: inherit; box-shadow: none; }
 .sd-run-words { margin: 0; font-family: var(--sd-serif); font-size: 21px; line-height: 1.45; }
+.sd-beside { color: var(--muted); opacity: .75; }
 .sd-run-gap { margin: 6px 0 10px; color: var(--muted); }
 .sd-run-gap strong { color: var(--sd-missing); font-variant-numeric: tabular-nums; }
-.sd-run-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sd-run-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sd-runs .is-choosing .sd-word { padding: 2px 3px; border-radius: 6px; cursor: pointer; }
+.sd-runs .is-choosing .sd-word:not(.is-picked):hover { background: var(--sd-missing-wash); color: inherit; }
+.sd-run-note { font-weight: 700; color: var(--sd-manual); }
 
 .sd-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
 .sd-table { width: 100%; border-collapse: collapse; }
@@ -164,6 +172,7 @@ body.sd-has-bar .toast { bottom: 86px; }
   .sd-publish { left: 0; bottom: calc(64px + env(safe-area-inset-bottom)); padding: 10px 14px; }
   .sd-publish span { flex: 1 1 100%; }
   body.sd-has-bar .sd { padding-bottom: 220px; }
+  body.sd-has-bar .toast { bottom: calc(190px + env(safe-area-inset-bottom)); }
   .sd-pick label { flex: 1 1 130px; }
   .sd-pick .sd-pick-shiur, .sd-pick .sd-pick-link { flex: 1 1 100%; }
   .sd-daf.is-daf { padding: 4px 14px 16px; }
