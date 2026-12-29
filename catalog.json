@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:15:14.788Z",
+  "generatedAt": "2026-12-29T20:20:24.846Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5580,7 +5580,7 @@
           "amud": "a",
           "liveBroadcast": true,
           "liveStatus": "finished",
-          "durationSeconds": 4713
+          "durationSeconds": 4695
         }
       }
     ]
