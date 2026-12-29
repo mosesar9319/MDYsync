@@ -427,7 +427,7 @@ function runActs(run) {
   const words = pickedPart(run) ? ` (${count(S.report.words.slice(S.pick.from, S.pick.to + 1).filter((word) => !word.mark).length, 'word')})` : '';
   return el('div', { class: 'sd-run-acts' },
     act('Play the gap', () => playSpan(run.gap.from - 2, run.gap.to + 1)),
-    act(`They start now${words}`, () => steady(() => startRun(run)), { class: 'button primary small' }),
+    act(`Sync now${words}`, () => steady(() => startRun(run)), { class: 'button primary small' }),
     run.count > 1 ? act(choosing(run) ? 'Select all of them' : 'Select unmatched words', () => steady(() => chooseWords(run))) : null,
     ...joinActs(...(pickedPart(run) ? [S.pick.from, S.pick.to] : [run.from, run.to])),
     choosing(run) ? el('span', { class: 'sd-run-note', role: 'status' }, S.pick.start !== undefined ? 'Now click the last word you want.'
@@ -477,7 +477,7 @@ function startRun(run) {
   // The recording is somewhere else: nothing to mark there yet.
   if (time < run.gap.from - 5 || time > run.gap.to + 5) {
     playSpan(run.gap.from - 2, run.gap.to + 1);
-    toast('Playing the gap. Press “They start now” when you hear the first word.');
+    toast('Playing the gap. Press “Sync now” when you hear the first word.');
     return;
   }
   if (!pickedPart(run)) S.pick = { from: run.from, to: run.to };
@@ -623,7 +623,7 @@ function unmatchedTools(from, to, run) {
       el('ul', {}, ...run.heard.slice(0, 40).map((h) => el('li', {}, act(clock(h.start), () => playSpan(h.start - 1, h.end + 1), { class: 'sd-jump' }), ' ', el('bdi', {}, h.text))))));
   }
 
-  parts.push(el('div', { class: 'sd-acts' }, act('They start now (S)', startNow, { class: 'button primary small', id: 'sdStart' }), ...joinActs(from, to)));
+  parts.push(el('div', { class: 'sd-acts' }, act('Sync now (S)', startNow, { class: 'button primary small', id: 'sdStart' }), ...joinActs(from, to)));
   const field = (label, key) => el('label', {}, el('span', {}, label), el('input', {
     type: 'text', inputmode: 'decimal', id: `sdMark-${key}`, placeholder: '0:00.0', value: S.marks[key] !== undefined ? clock(S.marks[key]) : '',
     onchange: (event) => {
@@ -696,7 +696,7 @@ function endNow() {
   const time = S.pick ? mediaTime() : null;
   if (time === null) return;
   const { from, to } = S.pick;
-  if (kindOf(from, to) !== 'matched') { toast('First press “They start now” at the first word.'); return; }
+  if (kindOf(from, to) !== 'matched') { toast('First press “Sync now” at the first word.'); return; }
   const phrases = S.report.phrases.filter((p) => p.to >= from && p.from <= to);
   // Words just synced together, over two paragraphs: the time is shared anew.
   const together = S.fresh === `${from}-${to}`;
@@ -730,7 +730,7 @@ function matchedTools(from, to) {
   parts.push(el('p', { class: 'sd-verdict' }, el('strong', {}, `Said at ${clock(first.start)}, until ${clock(Math.max(first.end, last.end))}.`), ` ${sourceLabel(first.source, S.plain.generator)}.`));
   const times = [...new Set(phrases.flatMap((p) => words[p.from].times || []))].filter((t) => Math.abs(t - first.start) > 5);
   if (times.length) parts.push(el('p', { class: 'sd-hint' }, 'Also matched at ', ...times.slice(0, 8).flatMap((t) => [act(clock(t), () => playSpan(t - 1, t + 5), { class: 'sd-jump' }), ' '])));
-  parts.push(el('div', { class: 'sd-acts' }, act('Hear it', hear, { class: 'button primary small', id: 'sdHear' }), act('Starts now (S)', startNow),
+  parts.push(el('div', { class: 'sd-acts' }, act('Hear it', hear, { class: 'button primary small', id: 'sdHear' }), act('Sync now (S)', startNow),
     act('Ends now (E)', endNow, { id: 'sdEnd' }),
     nextRun() ? act('Next unmatched words (N)', goToNext, { id: 'sdNext' }) : null));
   parts.push(el('div', { class: 'sd-nudge', role: 'group', 'aria-label': 'Move these words, in seconds' },
@@ -749,7 +749,7 @@ function matchedTools(from, to) {
 
 function outOfPlace(from, to) {
   const { words, phrases } = S.report;
-  if (words[from].offOrder) return 'This was matched out of the order of the daf. If the time is wrong, find where the words are said and press “Starts now”.';
+  if (words[from].offOrder) return 'This was matched out of the order of the daf. If the time is wrong, find where the words are said and press “Sync now”.';
   const read = phrases.filter((p) => p.status !== 'unmatched');
   const before = read.filter((p) => p.to < from).pop();
   const after = read.find((p) => p.from > to);
