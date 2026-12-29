@@ -1,0 +1,450 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0217005763",
+ "shiur": "R' Sruly Bornstein, Temurah 10",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    165,
+    166
+   ],
+   "heard": [
+    1462,
+    1466
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "recap: 'he can't be Meimar V'Chozer', the side that he may not substitute again"
+  },
+  {
+   "daf": [
+    168,
+    170
+   ],
+   "heard": [
+    1788,
+    1790
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Im Tim Tzelimar' is ואם תימצא לומר, just before its explanation"
+  },
+  {
+   "daf": [
+    171,
+    179
+   ],
+   "heard": [
+    1791,
+    1806
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'the answer is no, because... it came from the original Asham' explains this phrase"
+  },
+  {
+   "daf": [
+    227,
+    227
+   ],
+   "heard": [
+    1908,
+    1908
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Teku'"
+  },
+  {
+   "daf": [
+    266,
+    266
+   ],
+   "heard": [
+    2405,
+    2405
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'הויף' before אשם is הפריש"
+  },
+  {
+   "daf": [
+    312,
+    312
+   ],
+   "heard": [
+    2807,
+    2807
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'תיפיי' is תיבעי"
+  },
+  {
+   "daf": [
+    315,
+    316
+   ],
+   "heard": [
+    2942,
+    2942
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Rabbin,' just before חדא מגו חדא"
+  },
+  {
+   "daf": [
+    358,
+    358
+   ],
+   "heard": [
+    3209,
+    3209
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'חמישית' after יוסיף is חומש"
+  },
+  {
+   "daf": [
+    368,
+    368
+   ],
+   "heard": [
+    3355,
+    3355
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'חמישית' after שיוסיף עליו is חומש"
+  },
+  {
+   "daf": [
+    428,
+    430
+   ],
+   "heard": [
+    3647,
+    3648
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'אימתם סולמי' is אם תימצא לומר"
+  },
+  {
+   "daf": [
+    510,
+    510
+   ],
+   "heard": [
+    4094,
+    4094
+   ],
+   "kind": "read",
+   "confidence": 0.96,
+   "why": "'מוצאים' is מצינו"
+  },
+  {
+   "daf": [
+    519,
+    519
+   ],
+   "heard": [
+    4416,
+    4420
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'I'll bring you another rayah' is ועוד"
+  },
+  {
+   "daf": [
+    540,
+    541
+   ],
+   "heard": [
+    4549,
+    4554
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'So how does that come in?' is הא כיצד"
+  },
+  {
+   "daf": [
+    624,
+    624
+   ],
+   "heard": [
+    5418,
+    5418
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'חמישית' after מקדיש מוסיף is חומש"
+  },
+  {
+   "daf": [
+    695,
+    695
+   ],
+   "heard": [
+    6592,
+    6594
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'says the Gemara' just before איתמר"
+  },
+  {
+   "daf": [
+    730,
+    731
+   ],
+   "heard": [
+    7566,
+    7566
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'שווינא' before בהך קמייתא is (דאי) אשמעינן"
+  },
+  {
+   "daf": [
+    734,
+    735
+   ],
+   "heard": [
+    7591,
+    7591
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Chasam' is התם (הוא), before דאקדשיה"
+  },
+  {
+   "daf": [
+    748,
+    748
+   ],
+   "heard": [
+    7858,
+    7858
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'ויש' starts ואי אשמעינן בתרייתא"
+  },
+  {
+   "daf": [
+    750,
+    750
+   ],
+   "heard": [
+    7860,
+    7861
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'הבא שריצן' is בתרייתא"
+  },
+  {
+   "daf": [
+    751,
+    751
+   ],
+   "heard": [
+    7888,
+    7888
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Chasam' is התם"
+  },
+  {
+   "daf": [
+    752,
+    752
+   ],
+   "heard": [
+    7894,
+    7894
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'who' before דאקדש is הוא"
+  },
+  {
+   "daf": [
+    756,
+    757
+   ],
+   "heard": [
+    7948,
+    7953
+   ],
+   "kind": "explained",
+   "confidence": 0.78,
+   "why": "'which is part of the mother' explains דאית בה"
+  },
+  {
+   "daf": [
+    765,
+    765
+   ],
+   "heard": [
+    7980,
+    7980
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'Like Kodesh' is לא קדיש"
+  },
+  {
+   "daf": [
+    802,
+    802
+   ],
+   "heard": [
+    8661,
+    8662
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'maybe not' is לא"
+  },
+  {
+   "daf": [
+    819,
+    819
+   ],
+   "heard": [
+    8713,
+    8713
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'לוי, צריך' is לא. צריכא"
+  },
+  {
+   "daf": [
+    821,
+    821
+   ],
+   "heard": [
+    8869,
+    8869
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "'יוסף' before רב זירא is יתיב"
+  },
+  {
+   "daf": [
+    827,
+    827
+   ],
+   "heard": [
+    8950,
+    8950
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'איספי' is איתיביה"
+  },
+  {
+   "daf": [
+    836,
+    836
+   ],
+   "heard": [
+    9098,
+    9099
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'אמא וקריס' is המבכרת"
+  },
+  {
+   "daf": [
+    871,
+    871
+   ],
+   "heard": [
+    9562,
+    9562
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'ואן' is אין"
+  },
+  {
+   "daf": [
+    872,
+    872
+   ],
+   "heard": [
+    9563,
+    9564
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "'What not' is והתנן; he then says 'I have a Mishnah for this'"
+  },
+  {
+   "daf": [
+    883,
+    883
+   ],
+   "heard": [
+    9719,
+    9719
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'דקיימא' before דלאחר שנפדו is טעמא"
+  },
+  {
+   "daf": [
+    913,
+    914
+   ],
+   "heard": [
+    10121,
+    10125
+   ],
+   "kind": "explained",
+   "confidence": 0.9,
+   "why": "'Rab Zeira told Rab Yirmiya' is אמר ליה"
+  },
+  {
+   "daf": [
+    934,
+    934
+   ],
+   "heard": [
+    10265,
+    10265
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'טעים' is טעמא"
+  },
+  {
+   "daf": [
+    937,
+    937
+   ],
+   "heard": [
+    10289,
+    10289
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'הו' before קודם שנפדו is הא"
+  }
+ ]
+}
