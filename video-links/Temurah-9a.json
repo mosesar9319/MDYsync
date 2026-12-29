@@ -1,0 +1,18 @@
+{
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=KRx1qHedB10",
+  "videoId": "KRx1qHedB10",
+  "label": "Daf Yomi Temurah Daf 09 by R’ Eli Stefansky (unedited)",
+  "coveredRefs": [
+    "Temurah 9a",
+    "Temurah 9b"
+  ],
+  "source": "live-auto",
+  "liveBroadcast": true,
+  "liveStatus": "live",
+  "durationSeconds": null,
+  "actualStartTime": "2026-12-29T05:11:33Z",
+  "actualEndTime": null,
+  "locked": false,
+  "liveCaptionsDispatchedAt": "2026-12-29T05:15:16.635Z"
+}
