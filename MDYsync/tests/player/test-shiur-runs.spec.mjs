@@ -207,6 +207,43 @@ test.describe('Test shiur — one dropdown per engine, numbered runs', () => {
       { id: 'regular-1', why: 'best' }, { id: 'regular-1', why: 'best' }, { id: null, why: null }]);
   });
 
+  // Moshe synced twelve phrases of R' Bornstein's Temurah 7 by hand (December 2026).
+  // They were published, and every reader was still shown the run without them.
+  test('words synced by hand are what everyone sees, in the place of the run they were made on', async ({ page }) => {
+    const runs = RUNS.map((run) => ({ ...run, jobId: `job-${run.id}` }));
+    const files = { ...FILES,
+      'test-runs/Zsy7oDUP6Pw/index.json': { videoId: VIDEO, runs },
+      'by-ref/Voice-Bornstein-Bekhorot-2a.json': { ...alignment('by hand', 500), jobId: 'job-regular-1', manualSync: { count: 1 } } };
+    const latest = () => page.evaluate(() => Math.max(...state.segments.map((s) => s.start)));
+    const asked = await open(page, { files });
+    await expect.poll(latest).toBe(520);
+    await showVideo(page, VIDEO, { admin: false });
+    await expect.poll(() => page.evaluate(() => state.testRuns?.activeId)).toBe('regular-1');
+    expect(await latest()).toBe(520);
+    expect(asked.filter((path) => /(regular|live)-\d/.test(path))).toEqual([]);
+    // An admin can still look at another run, and come back.
+    await showVideo(page);
+    await expect(page.locator('#testRunNote')).toHaveText('Everyone sees Regular #1 · 10 Oct 2026 · baseline: with the words synced by hand.');
+    await page.locator('#testRunRegularSelect').selectOption('regular-2');
+    await expect.poll(latest).toBe(220);
+    await page.locator('#testRunRegularSelect').selectOption('regular-1');
+    await expect.poll(latest).toBe(520);
+  });
+
+  test('a hand sync made on none of the runs stays up, unless an admin chose a run', async ({ page }) => {
+    const files = { ...FILES,
+      'by-ref/Voice-Bornstein-Bekhorot-2a.json': { ...alignment('by hand', 500), jobId: 'another', manualSync: { count: 1 } } };
+    const latest = () => page.evaluate(() => Math.max(...state.segments.map((s) => s.start)));
+    await open(page, { files });
+    await expect.poll(latest).toBe(520);
+    await showVideo(page);
+    await expect(page.locator('#testRunNote')).toHaveText('Everyone sees the published alignment, with the words synced by hand.');
+    expect(await latest()).toBe(520);
+    files['settings.json'] = { shownTestRun: { [VIDEO]: 'live-1' } };
+    await showVideo(page);
+    await expect.poll(latest).toBe(320);
+  });
+
   test('picking a run loads that alignment; picking from the other dropdown swaps it, and the first resets', async ({ page }) => {
     await open(page);
     await showVideo(page);

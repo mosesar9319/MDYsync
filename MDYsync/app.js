@@ -288,6 +288,9 @@ const state = {
   // The numbered test runs of the video on screen, when it is a test shiur
   // (see refreshTestRuns): { videoId, runs: [...], activeId } or null.
   testRuns: null,
+  // The published sync that is up, when it has words synced by hand in it
+  // (studio/sync/, its manualSync block), else null. See shownTestRun.
+  handSync: null,
   activeSyncMethod: null,
   // Admin-set per-ref overrides of which method is the default for readers
   // (results/settings.json's preferredSyncMethod, keyed by ref) -- see
@@ -12080,6 +12083,8 @@ async function loadAlignmentData(data, { restoreSource = true, dafRefOverride = 
         }))
         .sort((a, b) => a.start - b.start)
     : [];
+  // A test run is the engine's own sync, which was never edited by hand.
+  if (!data.testRun) state.handSync = data.manualSync ? data : null;
   state.alignmentDuration = Number(data.duration) || 0;
   state.dafRef = dafRefOverride || data.dafRef || state.dafRef;
   // An alignment that arrives after MDY's file (switching sync method keeps
@@ -12254,17 +12259,25 @@ function testRunMatchedWords(run) {
 // 2026: placed on one straight path, R' Bornstein's Eruchin 2 matched 492 words
 // where the older run, straightened after the fact, kept 496 -- and the older
 // one was shown.)
+//
+// Words synced by hand are in the published sync, not in the run it came from. So
+// with a hand sync (`hand`) the shown run is the one it was made on, and
+// refreshTestRuns has the published sync stand in for that run; when it was made
+// on none of them, the published sync stays up.
 const TEST_RUN_NEAR_TIE = 0.02;
-function shownTestRun(runs, chosenId) {
+function shownTestRun(runs, chosenId, hand = null) {
   const chosen = runs.find((run) => run.id === chosenId);
   if (chosen) return { id: chosen.id, why: 'admin' };
   if (!runs.length) return { id: null, why: null };
+  if (hand) return { id: handSyncedRun(runs, hand)?.id ?? null, why: 'hand' };
   const most = Math.max(...runs.map(testRunMatchedWords));
   const best = runs.filter((run) => testRunMatchedWords(run) >= most * (1 - TEST_RUN_NEAR_TIE))
     .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')) || (b.number || 0) - (a.number || 0)
       || testRunMatchedWords(b) - testRunMatchedWords(a))[0];
   return { id: best.id, why: testRunMatchedWords(best) < most ? 'newest' : 'best' };
 }
+
+const handSyncedRun = (runs, hand) => (hand?.jobId ? runs.find((run) => run.jobId === hand.jobId) : null) || null;
 
 // Every page that plays a shiur shows the chosen run; only the player page has
 // the box to compare them.
@@ -12283,8 +12296,12 @@ async function refreshTestRuns(videoId) {
   if (state.videoSource?.videoId !== videoId) return;
   const runs = Array.isArray(index?.runs) ? index.runs : [];
   if (!runs.length) return;
-  const shown = shownTestRun(runs, settings?.shownTestRun?.[videoId]);
-  state.testRuns = { videoId, runs, activeId: null, cache: new Map(), everyoneId: shown.id, everyoneWhy: shown.why };
+  const hand = state.handSync?.videoId === videoId ? state.handSync : null;
+  const shown = shownTestRun(runs, settings?.shownTestRun?.[videoId], hand);
+  const cache = new Map();
+  const edited = handSyncedRun(runs, hand);
+  if (edited) cache.set(edited.id, hand);
+  state.testRuns = { videoId, runs, hand, activeId: null, cache, everyoneId: shown.id, everyoneWhy: shown.why };
   renderTestRunSelects();
   if (panel) panel.hidden = false;
   if (shown.id) await applyTestRun(shown.id, { quiet: true });
@@ -12300,9 +12317,10 @@ function testRunOptionLabel(run) {
 function testRunNoteText(testRuns) {
   const active = testRuns.runs.find((run) => run.id === testRuns.activeId);
   const everyone = testRuns.runs.find((run) => run.id === testRuns.everyoneId);
+  if (!everyone && testRuns.everyoneWhy === 'hand' && !active) return 'Everyone sees the published alignment, with the words synced by hand.';
   if (!everyone) return active ? `Showing ${active.name}.` : 'Showing the default alignment. Pick a run to compare.';
   const matched = testRunMatchedWords(everyone);
-  const why = { admin: 'chosen by an admin', newest: `the newest of the runs that matched the most daf words (${matched})` }[testRuns.everyoneWhy]
+  const why = { admin: 'chosen by an admin', newest: `the newest of the runs that matched the most daf words (${matched})`, hand: 'with the words synced by hand' }[testRuns.everyoneWhy]
     || `the most daf words matched (${matched})`;
   if (!active || active.id === everyone.id) return `Everyone sees ${everyone.name}: ${why}.`;
   return `You are previewing ${active.name}. Everyone sees ${everyone.name}: ${why}.`;
@@ -12355,14 +12373,14 @@ async function saveShownTestRun(runId) {
     return;
   }
   if (state.testRuns !== testRuns) return;
-  const shown = shownTestRun(testRuns.runs, runId);
+  const shown = shownTestRun(testRuns.runs, runId, testRuns.hand);
   testRuns.everyoneId = shown.id;
   testRuns.everyoneWhy = shown.why;
   const everyone = testRuns.runs.find((run) => run.id === shown.id);
   if (shown.id && shown.id !== testRuns.activeId) await applyTestRun(shown.id, { quiet: true });
   else renderTestRunSelects();
   showToast(runId ? `Everyone now sees ${everyone?.name || 'this run'}.`
-    : `Everyone now sees the run with the most daf words matched${everyone ? ` (${everyone.name})` : ''}.`);
+    : `Everyone now sees ${shown.why === 'hand' ? 'the alignment with the words synced by hand' : 'the run with the most daf words matched'}${everyone ? ` (${everyone.name})` : ''}.`);
 }
 
 async function applyTestRun(runId, { quiet = false } = {}) {
