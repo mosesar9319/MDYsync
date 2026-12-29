@@ -114,7 +114,7 @@ test.describe('The sync dashboard', () => {
     await page.click('[data-view=unmatched]');
     const run = page.locator('.sd-runs li').first();
     // The recording is not there yet: it goes there, and records nothing.
-    await run.getByRole('button', { name: 'They start now' }).click();
+    await run.getByRole('button', { name: 'Sync now' }).click();
     await expect(page.locator('#toast')).toContainText('Playing the gap');
     await expect(page.locator('#sdPublishBar')).toBeHidden();
 
@@ -122,7 +122,7 @@ test.describe('The sync dashboard', () => {
     const top = () => page.locator('.sd-runs li').last().evaluate((li) => Math.round(li.getBoundingClientRect().top));
     await run.evaluate((li) => li.scrollIntoView({ block: 'center', behavior: 'instant' }));
     const before = await top();
-    await run.getByRole('button', { name: 'They start now' }).click();
+    await run.getByRole('button', { name: 'Sync now' }).click();
     await expect(page.locator('#toast')).toContainText('Synced 3 words at 0:20.0');
     await expect(page.locator('#sdPending')).toContainText('1 change not published');
     await expect(page.locator('.sd-runs li')).toHaveCount(1);
@@ -151,7 +151,7 @@ test.describe('The sync dashboard', () => {
     await run.locator('.sd-word').nth(0).click();
     await expect(run).toContainText('Now click the last word you want.');
     await run.locator('.sd-word').nth(1).click();
-    await run.getByRole('button', { name: 'They start now (2 words)' }).click();
+    await run.getByRole('button', { name: 'Sync now (2 words)' }).click();
     await expect(page.locator('#toast')).toContainText('Synced 2 words at 0:20.0');
     await expect(run).toContainText('0:21 to 0:40 1 word on 9a');
     await page.click('#sdPublish');
@@ -208,7 +208,7 @@ test.describe('The sync dashboard', () => {
     await page.evaluate(() => window.testVideo.set(20));
     await run.locator('.sd-word').nth(0).click();
     await run.locator('.sd-word').nth(0).click();
-    await run.getByRole('button', { name: 'They start now (1 word)' }).click();
+    await run.getByRole('button', { name: 'Sync now (1 word)' }).click();
     await run.getByRole('button', { name: 'Join to the words before' }).click();
     await expect(page.locator('.sd-runs li')).toHaveCount(1);
     await page.click('[data-view=daf]');
