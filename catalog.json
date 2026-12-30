@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:23:35.782Z",
+  "generatedAt": "2026-12-30T18:55:41.765Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5595,6 +5595,16 @@
           "label": "Daf Yomi Temurah Daf 10 by R' Eli Stefansky",
           "amud": "a",
           "published": "2026-12-30T12:22:36+00:00"
+        }
+      },
+      {
+        "daf": 11,
+        "regularHe": {
+          "videoId": "UI8EDoBT38U",
+          "label": "מרכז דף יומי -  תמורה דף יא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+          "amud": "a",
+          "liveBroadcast": true,
+          "liveStatus": "live"
         }
       }
     ]
