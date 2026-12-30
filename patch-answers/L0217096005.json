@@ -1,0 +1,476 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0217096005",
+ "shiur": "R' Sruly Bornstein, Temurah 11",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    234,
+    234
+   ],
+   "heard": [
+    1874,
+    1874
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'if' right before the read 'בולד קדשים': אי ולד קדשים"
+  },
+  {
+   "daf": [
+    245,
+    246
+   ],
+   "heard": [
+    1941,
+    1944
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'But now we learned' introduces the quoted mishna"
+  },
+  {
+   "daf": [
+    276,
+    277
+   ],
+   "heard": [
+    3554,
+    3555
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'Ama lei' = אמר ליה"
+  },
+  {
+   "daf": [
+    284,
+    284
+   ],
+   "heard": [
+    3573,
+    3573
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'tluy ba' = תלויה בו"
+  },
+  {
+   "daf": [
+    318,
+    318
+   ],
+   "heard": [
+    4120,
+    4120
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "'לא ממירין' is his saying of אין ממירין"
+  },
+  {
+   "daf": [
+    320,
+    320
+   ],
+   "heard": [
+    4124,
+    4124
+   ],
+   "kind": "read",
+   "confidence": 0.8,
+   "why": "'ממירין man' = ממירין בהן"
+  },
+  {
+   "daf": [
+    329,
+    329
+   ],
+   "heard": [
+    4257,
+    4257
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'הוון רואי עבדי' = הא אבראי עבדי"
+  },
+  {
+   "daf": [
+    349,
+    349
+   ],
+   "heard": [
+    4440,
+    4440
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'הלכה רבי יהודה' = הא לרבי יהודה"
+  },
+  {
+   "daf": [
+    406,
+    408
+   ],
+   "heard": [
+    4774,
+    4778
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'not only in the עזרה' explains ואינן נאכלין בעזרה"
+  },
+  {
+   "daf": [
+    426,
+    426
+   ],
+   "heard": [
+    5200,
+    5200
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Says the Gemara lo' = לא"
+  },
+  {
+   "daf": [
+    459,
+    459
+   ],
+   "heard": [
+    5791,
+    5791
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'ואחר קכנסה' = ואחר כך נתעברה"
+  },
+  {
+   "daf": [
+    504,
+    504
+   ],
+   "heard": [
+    6747,
+    6747
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'ואחר כך נתשבה' = ואחר כך נטרפה"
+  },
+  {
+   "daf": [
+    523,
+    523
+   ],
+   "heard": [
+    7410,
+    7410
+   ],
+   "kind": "read",
+   "confidence": 0.87,
+   "why": "'ואי נחלקו' = לא נחלקו"
+  },
+  {
+   "daf": [
+    557,
+    557
+   ],
+   "heard": [
+    7564,
+    7564
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'לשון אחרנה' = לישנא אחרינא, just before אבל כלאים"
+  },
+  {
+   "daf": [
+    634,
+    634
+   ],
+   "heard": [
+    8849,
+    8849
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'אומר הגמרא ברבי יוסי' = אמר רבי יוסי"
+  },
+  {
+   "daf": [
+    661,
+    661
+   ],
+   "heard": [
+    9150,
+    9150
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'ממנו להשם' = ממנו לה׳"
+  },
+  {
+   "daf": [
+    670,
+    671
+   ],
+   "heard": [
+    9394,
+    9395
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "'יוצא לחולין' = תצא לחולין"
+  },
+  {
+   "daf": [
+    716,
+    717
+   ],
+   "heard": [
+    10012,
+    10016
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'the whole thing is kodesh' explains לרבות את כולה"
+  },
+  {
+   "daf": [
+    718,
+    719
+   ],
+   "heard": [
+    10027,
+    10029
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Am aleh ma'alot' = אמר מר, before תימכר לצרכי עולות"
+  },
+  {
+   "daf": [
+    720,
+    720
+   ],
+   "heard": [
+    10037,
+    10038
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'Ki macheh l'tzorchei' = תימכר לצרכי"
+  },
+  {
+   "daf": [
+    757,
+    757
+   ],
+   "heard": [
+    10873,
+    10873
+   ],
+   "kind": "read",
+   "confidence": 0.96,
+   "why": "'ma ikka bein' = מאי איכא בין"
+  },
+  {
+   "daf": [
+    813,
+    813
+   ],
+   "heard": [
+    11582,
+    11582
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'מסוי אמר רבי' = מיתיבי אמר רבי"
+  },
+  {
+   "daf": [
+    853,
+    853
+   ],
+   "heard": [
+    11755,
+    11755
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'Elok' = אלא"
+  },
+  {
+   "daf": [
+    923,
+    923
+   ],
+   "heard": [
+    12318,
+    12318
+   ],
+   "kind": "read",
+   "confidence": 0.75,
+   "why": "'נמי קרבנו' = נמי קרבן הוא"
+  },
+  {
+   "daf": [
+    972,
+    972
+   ],
+   "heard": [
+    12809,
+    12809
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Chasam d'akdeshe l'kula' = התם דאקדשיה לכוליה"
+  },
+  {
+   "daf": [
+    979,
+    979
+   ],
+   "heard": [
+    12852,
+    12852
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'chad aver, my' = חד אבר מאי"
+  },
+  {
+   "daf": [
+    988,
+    988
+   ],
+   "heard": [
+    12940,
+    12941
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Ma hu begiza' = מהו בגיזה"
+  },
+  {
+   "daf": [
+    1047,
+    1048
+   ],
+   "heard": [
+    14118,
+    14118
+   ],
+   "kind": "read",
+   "confidence": 0.88,
+   "why": "'אמאי' = אמר ליה, before כי קתני"
+  },
+  {
+   "daf": [
+    1060,
+    1061
+   ],
+   "heard": [
+    14192,
+    14192
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'Amalei' = אמר ליה"
+  },
+  {
+   "daf": [
+    1063,
+    1063
+   ],
+   "heard": [
+    14198,
+    14198
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'עבודה דמקדשנו' = עבודה דמיכחשא"
+  },
+  {
+   "daf": [
+    1072,
+    1072
+   ],
+   "heard": [
+    14304,
+    14304
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'בעי מיניה אביי' = בעא מיניה אביי"
+  },
+  {
+   "daf": [
+    1096,
+    1096
+   ],
+   "heard": [
+    14690,
+    14698
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'or is there not a problem of חולין בפנים' explains או לא"
+  },
+  {
+   "daf": [
+    1097,
+    1098
+   ],
+   "heard": [
+    14699,
+    14699
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'אמאי, so he told him' = אמר ליה"
+  },
+  {
+   "daf": [
+    1127,
+    1128
+   ],
+   "heard": [
+    15051,
+    15051
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'אמאי, so he told him' = אמר ליה"
+  },
+  {
+   "daf": [
+    1137,
+    1137
+   ],
+   "heard": [
+    15118,
+    15118
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'אמרי, so he told him' = אמר ליה in one word"
+  },
+  {
+   "daf": [
+    1143,
+    1144
+   ],
+   "heard": [
+    15144,
+    15145
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'חייב הנולד בכור' = חייבין עליו בחוץ"
+  }
+ ]
+}
