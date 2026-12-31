@@ -1,0 +1,151 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0217124863",
+ "shiur": "R' Sruly Bornstein, Temurah 12",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    566,
+    566
+   ],
+   "heard": [
+    2302,
+    2302
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "says 'Says the גמרא' just before מאן תנא"
+  },
+  {
+   "daf": [
+    614,
+    614
+   ],
+   "heard": [
+    2644,
+    2644
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "דאינה מחומץ מחמץ is his ואין המחומץ מחמץ"
+  },
+  {
+   "daf": [
+    637,
+    640
+   ],
+   "heard": [
+    2845,
+    2855
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "explains that by itself it could not make the dough rise"
+  },
+  {
+   "daf": [
+    641,
+    644
+   ],
+   "heard": [
+    2869,
+    2879
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "explains that each one by itself could not do it"
+  },
+  {
+   "daf": [
+    714,
+    715
+   ],
+   "heard": [
+    6790,
+    6794
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'and make the mikveh kosher' explains והן טהורין"
+  },
+  {
+   "daf": [
+    817,
+    817
+   ],
+   "heard": [
+    8159,
+    8159
+   ],
+   "kind": "read",
+   "confidence": 0.9,
+   "why": "'My time of the רבי שמעון' is מאי טעמא דרבי שמעון"
+  },
+  {
+   "daf": [
+    865,
+    870
+   ],
+   "heard": [
+    8290,
+    8299
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'just like the פרה אדומה, the order doesn't matter'"
+  },
+  {
+   "daf": [
+    871,
+    876
+   ],
+   "heard": [
+    8300,
+    8311
+   ],
+   "kind": "explained",
+   "confidence": 0.85,
+   "why": "'so too by the סוטה, the order doesn't matter either'"
+  },
+  {
+   "daf": [
+    902,
+    903
+   ],
+   "heard": [
+    8710,
+    8712
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'ותניא is not my time' is ותנא דידן מאי טעמא"
+  },
+  {
+   "daf": [
+    922,
+    923
+   ],
+   "heard": [
+    9035,
+    9038
+   ],
+   "kind": "explained",
+   "confidence": 0.8,
+   "why": "'you can't say that' translates לא מצית אמרת"
+  },
+  {
+   "daf": [
+    933,
+    934
+   ],
+   "heard": [
+    9047,
+    9048
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'אף כאן מח שומעילה' is אף כאן מכשיר למעלה"
+  }
+ ]
+}
