@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:45:19.255Z",
+  "generatedAt": "2026-12-31T12:01:27.916Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5614,6 +5614,12 @@
           "liveBroadcast": true,
           "liveStatus": "finished",
           "durationSeconds": 4253
+        },
+        "chazarahHe": {
+          "videoId": "VPLJMYZiHn8",
+          "label": "חזרה - תמורה דף יא | \"רק הדף\" עם ר' אלי סטפנסקי",
+          "amud": "a",
+          "published": "2026-12-31T11:59:14+00:00"
         }
       }
     ]
