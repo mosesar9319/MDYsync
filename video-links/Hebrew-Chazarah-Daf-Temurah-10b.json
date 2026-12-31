@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=z37n-XHaJ7U","videoId":"z37n-XHaJ7U","label":"חזרה - תמורה דף י | \"רק הדף\" עם ר' אלי סטפנסקי","coveredRefs":["Temurah 9b","Temurah 10a","Temurah 10b"],"source":"channel-auto","published":"2026-12-30T12:03:19+00:00"}
+{
+  "label": "חזרה - תמורה דף י | \"רק הדף\" עם ר' אלי סטפנסקי",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=z37n-XHaJ7U",
+  "videoId": "z37n-XHaJ7U"
+}
