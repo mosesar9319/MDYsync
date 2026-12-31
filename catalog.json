@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T22:01:28.218Z",
+  "generatedAt": "2026-12-31T01:23:33.320Z",
   "tractates": {
     "Arakhin": [
       {
@@ -5479,20 +5479,17 @@
         "chazarahEn": {
           "videoId": "SZ33lpX1NRY",
           "label": "CHAZARAH - Temurah Daf 6 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-26T23:35:53+00:00"
+          "amud": "a"
         },
         "chazarahHe": {
           "videoId": "oAwUsqYo1_I",
           "label": "חזרה - תמורה דף ו | \"רק הדף\" עם ר' אלי סטפנסקי",
-          "amud": "a",
-          "published": "2026-12-27T12:27:17+00:00"
+          "amud": "a"
         },
         "regularHe": {
           "videoId": "kKdNkqfzmDE",
           "label": "מרכז דף יומי - תמורה דף ו. - ר' אלי סטפנסקי שליט\"א",
-          "amud": "a",
-          "published": "2026-12-27T01:07:48+00:00"
+          "amud": "a"
         },
         "regularEn": {
           "videoId": "9rF6ZioNgPk",
@@ -5578,6 +5575,11 @@
       },
       {
         "daf": 10,
+        "chazarahEn": {
+          "videoId": "a5Z-I10ffZM",
+          "label": "CHAZARAH - Temurah Daf 10 | \"Nothing but the Daf\" with R' Eli Stefansky",
+          "amud": "a"
+        },
         "chazarahHe": {
           "videoId": "z37n-XHaJ7U",
           "label": "חזרה - תמורה דף י | \"רק הדף\" עם ר' אלי סטפנסקי",
@@ -5595,12 +5597,6 @@
           "label": "Daf Yomi Temurah Daf 10 by R' Eli Stefansky",
           "amud": "a",
           "published": "2026-12-30T12:22:36+00:00"
-        },
-        "chazarahEn": {
-          "videoId": "a5Z-I10ffZM",
-          "label": "CHAZARAH - Temurah Daf 10 | \"Nothing but the Daf\" with R' Eli Stefansky",
-          "amud": "a",
-          "published": "2026-12-30T21:39:56+00:00"
         }
       },
       {
@@ -8838,6 +8834,17 @@
               "published": "2026-12-30T16:26:40.000Z",
               "source": "lakewood",
               "url": "https://lakewoodafyomi.appspot.com/m5/CAEQwby5hgEaIDz_QFhOQkm-pIFg3lC5PO3PI-ywCT6sXUhyqT3EceI5IiA93K4eSwe5R8wGfMhBjByrgoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvVGVtdXJhaCAxMV8yMTcwOTYwMDUubXAz/Temurah%2011_217096005.mp3"
+            }
+          },
+          {
+            "daf": 12,
+            "regularEn": {
+              "videoId": "L0217124863",
+              "label": "Temurah 12",
+              "amud": "a",
+              "published": "2026-12-31T00:27:42.000Z",
+              "source": "lakewood",
+              "url": "https://lakewoodafyomi.appspot.com/m5/CAEQgbC3jwEaIKJrcDUNcfxkTKPythvl2gcmWFDduChTk5Cj2WDQNrN4IiAZa66L4KXmi9q23J9IBDN0goAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvVGVtdXJhaCAxMl8yMTcxMjQ4NjMubXAz/Temurah%2012_217124863.mp3"
             }
           }
         ]
