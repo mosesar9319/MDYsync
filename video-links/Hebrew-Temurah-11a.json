@@ -1,35 +1,14 @@
 {
   "type": "youtube",
-  "url": "https://www.youtube.com/watch?v=UI8EDoBT38U",
-  "videoId": "UI8EDoBT38U",
-  "label": "מרכז דף יומי -  תמורה דף יא. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+  "url": "https://www.youtube.com/watch?v=S7r-oMcoiyQ",
+  "videoId": "S7r-oMcoiyQ",
+  "label": "מרכז דף יומי - תמורה דף יא. - ר' אלי סטפנסקי שליט\"א",
   "coveredRefs": [
+    "Temurah 10b",
     "Temurah 11a",
     "Temurah 11b"
   ],
-  "source": "live-auto",
-  "liveBroadcast": true,
-  "liveStatus": "finished",
-  "durationSeconds": 4890,
-  "actualStartTime": "2026-12-30T18:55:35Z",
-  "actualEndTime": "2026-12-30T20:17:07Z",
-  "locked": false,
-  "liveCaptionsDispatchedAt": "2026-12-30T19:00:21.841Z",
-  "lengthCheck": {
-    "seconds": 4892,
-    "firstSeenAt": "2026-12-30T20:18:23.163Z"
-  },
-  "alignmentDispatchedAt": "2026-12-30T20:30:19.265Z",
-  "pendingEdit": {
-    "videoId": "S7r-oMcoiyQ",
-    "label": "מרכז דף יומי - תמורה דף יא. - ר' אלי סטפנסקי שליט\"א",
-    "coveredRefs": [
-      "Temurah 10b",
-      "Temurah 11a",
-      "Temurah 11b"
-    ],
-    "published": "2026-12-31T05:32:01+00:00",
-    "firstSeenAt": "2026-12-31T08:01:20.859Z",
-    "dispatchedAt": "2026-12-31T08:01:20.859Z"
-  }
+  "source": "channel-auto",
+  "published": "2026-12-31T05:32:01+00:00",
+  "locked": false
 }
