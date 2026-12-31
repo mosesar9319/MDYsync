@@ -1,1 +1,8 @@
-{"type":"youtube","url":"https://www.youtube.com/watch?v=r_8HSeQPL1I","videoId":"r_8HSeQPL1I","label":"CHAZARAH - Temurah Daf 11 | \"Nothing but the Daf\" with R' Eli Stefansky","coveredRefs":["Temurah 10b","Temurah 11a","Temurah 11b"],"source":"channel-auto","published":"2026-12-31T15:09:06+00:00"}
+{
+  "label": "CHAZARAH - Temurah Daf 11 | \"Nothing but the Daf\" with R' Eli Stefansky",
+  "locked": false,
+  "source": "manual",
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=r_8HSeQPL1I",
+  "videoId": "r_8HSeQPL1I"
+}
