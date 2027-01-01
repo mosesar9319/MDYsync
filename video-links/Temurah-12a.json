@@ -1,0 +1,18 @@
+{
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=SyWdp5wAM9Y",
+  "videoId": "SyWdp5wAM9Y",
+  "label": "Daf Yomi Temurah Daf 12 by R’ Eli Stefansky (unedited)",
+  "coveredRefs": [
+    "Temurah 12a",
+    "Temurah 12b"
+  ],
+  "source": "live-auto",
+  "liveBroadcast": true,
+  "liveStatus": "live",
+  "durationSeconds": null,
+  "actualStartTime": "2027-01-01T05:14:25Z",
+  "actualEndTime": null,
+  "locked": false,
+  "liveCaptionsDispatchedAt": "2027-01-01T05:15:15.476Z"
+}
