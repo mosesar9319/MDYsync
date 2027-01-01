@@ -1,0 +1,18 @@
+{
+  "type": "youtube",
+  "url": "https://www.youtube.com/watch?v=UFUfuZ32OO4",
+  "videoId": "UFUfuZ32OO4",
+  "label": "מרכז דף יומי -  תמורה דף יג. - ר' אלי סטפנסקי שליט\"א (לא ערוך)",
+  "coveredRefs": [
+    "Temurah 13a",
+    "Temurah 13b"
+  ],
+  "source": "live-auto",
+  "liveBroadcast": true,
+  "liveStatus": "live",
+  "durationSeconds": null,
+  "actualStartTime": "2027-01-01T11:28:32Z",
+  "actualEndTime": null,
+  "locked": false,
+  "liveCaptionsDispatchedAt": "2027-01-01T11:30:17.038Z"
+}
