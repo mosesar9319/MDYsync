@@ -1,0 +1,346 @@
+{
+ "schema": "dafsync-patch-answers-v1",
+ "videoId": "L0217265993",
+ "shiur": "R' Sruly Bornstein, Temurah 13",
+ "answeredBy": "Claude, in a Claude Code session",
+ "placements": [
+  {
+   "daf": [
+    227,
+    227
+   ],
+   "heard": [
+    89,
+    89
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'Becholut' right after Beis Haparas is vechulu"
+  },
+  {
+   "daf": [
+    228,
+    229
+   ],
+   "heard": [
+    666,
+    669
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'the Mishnah is not' (like Rabbi Eliezer) translates masnisin d'lo"
+  },
+  {
+   "daf": [
+    260,
+    260
+   ],
+   "heard": [
+    1564,
+    1564
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'vekamah'"
+  },
+  {
+   "daf": [
+    275,
+    275
+   ],
+   "heard": [
+    1596,
+    1596
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'meah amas' is me'ah amah"
+  },
+  {
+   "daf": [
+    280,
+    280
+   ],
+   "heard": [
+    2848,
+    2848
+   ],
+   "kind": "read",
+   "confidence": 0.93,
+   "why": "'וכולה' is vechulu"
+  },
+  {
+   "daf": [
+    281,
+    282
+   ],
+   "heard": [
+    2849,
+    2850
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'מסיסא מני' is masnisin mani"
+  },
+  {
+   "daf": [
+    354,
+    355
+   ],
+   "heard": [
+    4108,
+    4110
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'The rabbi says, Havlad' is l'rabos es havlad"
+  },
+  {
+   "daf": [
+    361,
+    361
+   ],
+   "heard": [
+    4460,
+    4460
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'Says the Mishnah' opens the mishnah"
+  },
+  {
+   "daf": [
+    401,
+    401
+   ],
+   "heard": [
+    5044,
+    5045
+   ],
+   "kind": "explained",
+   "confidence": 0.75,
+   "why": "'it was' בכלל translates haya"
+  },
+  {
+   "daf": [
+    404,
+    405
+   ],
+   "heard": [
+    5107,
+    5113
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'the Torah is coming to teach me' is lomar lach"
+  },
+  {
+   "daf": [
+    444,
+    444
+   ],
+   "heard": [
+    5689,
+    5690
+   ],
+   "kind": "read",
+   "confidence": 0.82,
+   "why": "'אבל אי' after 'the Gemara asks' is v'lo, then 'is that true?'"
+  },
+  {
+   "daf": [
+    461,
+    461
+   ],
+   "heard": [
+    5796,
+    5796
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'קרבן השם'"
+  },
+  {
+   "daf": [
+    516,
+    516
+   ],
+   "heard": [
+    6323,
+    6326
+   ],
+   "kind": "explained",
+   "confidence": 0.82,
+   "why": "'but because it says', just before the verse, is v'haksiv"
+  },
+  {
+   "daf": [
+    555,
+    555
+   ],
+   "heard": [
+    6541,
+    6541
+   ],
+   "kind": "read",
+   "confidence": 0.92,
+   "why": "'ולא יומר עושה' is v'lo yamir oso"
+  },
+  {
+   "daf": [
+    611,
+    611
+   ],
+   "heard": [
+    6838,
+    6838
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'מיעטה' is me'atah"
+  },
+  {
+   "daf": [
+    617,
+    618
+   ],
+   "heard": [
+    6845,
+    6849
+   ],
+   "kind": "explained",
+   "confidence": 0.88,
+   "why": "'It's coming to teach me' is lomar lach"
+  },
+  {
+   "daf": [
+    662,
+    662
+   ],
+   "heard": [
+    8318,
+    8318
+   ],
+   "kind": "read",
+   "confidence": 0.85,
+   "why": "'in the Amrina' is in, d'amrinan"
+  },
+  {
+   "daf": [
+    692,
+    692
+   ],
+   "heard": [
+    8412,
+    8412
+   ],
+   "kind": "read",
+   "confidence": 0.78,
+   "why": "'Chidushei Ba' is chidusho bilvad, cut off"
+  },
+  {
+   "daf": [
+    700,
+    700
+   ],
+   "heard": [
+    8671,
+    8672
+   ],
+   "kind": "read",
+   "confidence": 0.94,
+   "why": "'Lo Rav Shimon' is l'Rabbi Shimon"
+  },
+  {
+   "daf": [
+    751,
+    752
+   ],
+   "heard": [
+    9518,
+    9519
+   ],
+   "kind": "read",
+   "confidence": 0.97,
+   "why": "'Ela Rav Shimon'"
+  },
+  {
+   "daf": [
+    812,
+    812
+   ],
+   "heard": [
+    9934,
+    9934
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'hodabei Rav Abin' is d'ba'i Rabbi Avin"
+  },
+  {
+   "daf": [
+    816,
+    816
+   ],
+   "heard": [
+    10140,
+    10140
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'לסחפר בה' is l'hiskaper bo"
+  },
+  {
+   "daf": [
+    818,
+    818
+   ],
+   "heard": [
+    10155,
+    10155
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'והמיר בה' is v'heimir bo"
+  },
+  {
+   "daf": [
+    828,
+    828
+   ],
+   "heard": [
+    10312,
+    10312
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'שיחזר ויאמר בה' is sheyachzor v'yamir bo"
+  },
+  {
+   "daf": [
+    871,
+    872
+   ],
+   "heard": [
+    10787,
+    10788
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'מנם מיסן' is min hamosaros"
+  },
+  {
+   "daf": [
+    878,
+    878
+   ],
+   "heard": [
+    10817,
+    10817
+   ],
+   "kind": "read",
+   "confidence": 0.95,
+   "why": "'שיחזר ויאמר בה' is sheyachzor v'yamir bo"
+  }
+ ]
+}
