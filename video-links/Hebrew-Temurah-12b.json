@@ -1,14 +1,8 @@
 {
+  "label": "מרכז דף יומי - תמורה דף יב. - ר' אלי סטפנסקי שליט\"א",
+  "locked": false,
+  "source": "manual",
   "type": "youtube",
   "url": "https://www.youtube.com/watch?v=IasH-rdsaJc",
-  "videoId": "IasH-rdsaJc",
-  "label": "מרכז דף יומי - תמורה דף יב. - ר' אלי סטפנסקי שליט\"א",
-  "coveredRefs": [
-    "Temurah 11b",
-    "Temurah 12a",
-    "Temurah 12b"
-  ],
-  "source": "channel-auto",
-  "published": "2027-01-01T07:05:45+00:00",
-  "locked": false
+  "videoId": "IasH-rdsaJc"
 }
