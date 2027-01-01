@@ -3,6 +3,15 @@
   "source": "https://app.daf-yomi.net/podcasts/DafYomi.xml",
   "videos": [
     {
+      "videoId": "L0217265993",
+      "title": "Temurah 13",
+      "published": "2027-01-01T15:39:48.000Z",
+      "tractate": "Temurah",
+      "daf": 13,
+      "url": "https://lakewoodafyomi.appspot.com/m5/CAEQkf63jwEaIG2VlniZgi7ULY0jYZHDoz8LgP-y6U5lmoEWf70vQBO-IiAUkiHH0MaFytyewzwjgvGggoAAtUXQcmJsQSiFcoIgoyoeYXVkL2QvVGVtdXJhaCAxM18yMTcyNjU5OTMubXAz/Temurah%2013_217265993.mp3",
+      "seconds": 3431
+    },
+    {
       "videoId": "L0217124863",
       "title": "Temurah 12",
       "published": "2026-12-31T00:27:42.000Z",
