@@ -1,35 +1,14 @@
 {
   "type": "youtube",
-  "url": "https://www.youtube.com/watch?v=SyWdp5wAM9Y",
-  "videoId": "SyWdp5wAM9Y",
-  "label": "Daf Yomi Temurah Daf 12 by R’ Eli Stefansky (unedited)",
+  "url": "https://www.youtube.com/watch?v=RokYQxeJSdc",
+  "videoId": "RokYQxeJSdc",
+  "label": "Daf Yomi Temurah Daf 12 by R' Eli Stefansky",
   "coveredRefs": [
+    "Temurah 11b",
     "Temurah 12a",
     "Temurah 12b"
   ],
-  "source": "live-auto",
-  "liveBroadcast": true,
-  "liveStatus": "finished",
-  "durationSeconds": 4027,
-  "actualStartTime": "2027-01-01T05:14:25Z",
-  "actualEndTime": "2027-01-01T06:21:32Z",
-  "locked": false,
-  "liveCaptionsDispatchedAt": "2027-01-01T05:15:15.476Z",
-  "lengthCheck": {
-    "seconds": 4027,
-    "firstSeenAt": "2027-01-01T06:25:14.966Z"
-  },
-  "alignmentDispatchedAt": "2027-01-01T06:40:17.585Z",
-  "pendingEdit": {
-    "videoId": "RokYQxeJSdc",
-    "label": "Daf Yomi Temurah Daf 12 by R' Eli Stefansky",
-    "coveredRefs": [
-      "Temurah 11b",
-      "Temurah 12a",
-      "Temurah 12b"
-    ],
-    "published": "2027-01-01T12:02:56+00:00",
-    "firstSeenAt": "2027-01-01T13:01:22.269Z",
-    "dispatchedAt": "2027-01-01T13:01:22.269Z"
-  }
+  "source": "channel-auto",
+  "published": "2027-01-01T12:02:56+00:00",
+  "locked": false
 }
